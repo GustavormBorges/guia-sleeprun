@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   buscarNoEpisodio,
   formatarTempo,
@@ -17,6 +17,7 @@ import {
   type Trecho,
 } from "@/lib/falas";
 import { Campo, ESTILO_CONTROLE } from "./Controles";
+import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 
 /** Dados de cada vídeo que o servidor já conhece (a fala em si vem do arquivo da temporada). */
 export type EpisodioParaFalas = {
@@ -40,8 +41,11 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
   const params = useSearchParams();
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const [q, setQ] = useState(params.get("q") ?? "");
-  const [temporada, setTemporada] = useState("");
-  const [exata, setExata] = useState(false);
+  const [temporada, setTemporada] = useState(() => {
+    const t = params.get("t");
+    return t !== null && ["1", "2", "3", "4", "5", "6", "7"].includes(t) ? t : "";
+  });
+  const [exata, setExata] = useState(() => params.get("e") === "1");
   const [estado, setEstado] = useState<"parado" | "carregando" | "pronto" | "erro">("parado");
   const [progresso, setProgresso] = useState("");
   const [resultados, setResultados] = useState<Resultado[]>([]);
@@ -50,6 +54,8 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
   const [limite, setLimite] = useState(POR_PAGINA);
   // Transcrições já baixadas e indexadas, por temporada; ficam na memória enquanto a página estiver aberta.
   const carregadas = useRef(new Map<number, Map<string, EpisodioIndexado>>());
+
+  useFiltrosNaUrl({ q: q.trim(), t: temporada, e: exata ? "1" : "" });
 
   const porId = useMemo(() => new Map(episodios.map((e) => [e.id, e])), [episodios]);
 
@@ -91,6 +97,15 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
       setEstado("erro");
     }
   }
+
+  // Ao voltar de um episódio (ou abrir um link com ?q=), refaz a busca sozinho.
+  const jaIniciou = useRef(false);
+  useEffect(() => {
+    if (jaIniciou.current) return;
+    jaIniciou.current = true;
+    // Adiado para depois da primeira pintura, como se a pessoa tivesse apertado "Buscar".
+    if (q.trim()) setTimeout(() => void buscar(q), 0);
+  });
 
   const padrao = useMemo(() => padraoDeDestaque(palavrasBuscadas), [palavrasBuscadas]);
   const totalDeTrechos = resultados.reduce((soma, r) => soma + r.achados.length, 0);

@@ -29,6 +29,9 @@ A página do episódio só é gerada para temporadas com conteúdo (hoje as temp
 - **Tema:** `data-tema="claro|escuro"` no `<html>`. Um script no `<head>` (`SCRIPT_DO_TEMA` em `layout.tsx`) lê a escolha salva (`localStorage`, chave `tema-guia-sleeprun`) ou a preferência do sistema antes da primeira pintura, sem piscar. As cores são variáveis CSS em `globals.css`.
 - **PWA:** `src/app/manifest.ts` (com o `basePath` do GitHub Pages) e `public/sw.js`. O service worker guarda as páginas principais e seus arquivos na instalação; depois guarda cada página visitada. Arquivos `_next/static/` usam cache primeiro, páginas usam rede primeiro com cópia como reserva, e as falas usam a cópia enquanto atualizam. O registro só acontece no site publicado (`RegistrarServiceWorker`). Para forçar a atualização do cache, mude `VERSAO` em `public/sw.js`.
 
+## Voltar para onde estava
+Os filtros da busca (`/busca/`, `/aberturas/[familia]/`) e da busca nas falas ficam no endereço (`?f=caro-kann&c=b&o=rating`), via `useFiltrosNaUrl`, sem criar entradas no histórico. `RastreadorDeRota` (no `layout.tsx`, antes de tudo) guarda em `sessionStorage` por quais páginas a pessoa passou e a rolagem de cada uma; `VoltarDoEpisodio` usa isso para mostrar "← Voltar para a busca" (mesmos filtros, mesma rolagem) ao lado de "← Temporada N". Lógica pura e testada em `src/lib/rotas.ts`. Quem chega direto no episódio vê só "← Temporada N".
+
 ## Decisões
 - **Sem persistência:** os dados são só leitura e mudam raramente. Banco de dados e ORM foram omitidos de propósito.
 - **Sem Cache Components:** o Next gerado vem com `cacheComponents` e `partialPrefetching`, que ainda não funcionam com export estático. Foram removidos do `next.config.ts` (fonte: `node_modules/next/dist/docs/app/guides/static-exports.md`, versão 16.5.1).

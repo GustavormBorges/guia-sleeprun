@@ -4,6 +4,7 @@ import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { BotaoDeTema } from "@/components/BotaoDeTema";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { Logo } from "@/components/Logo";
+import { RastreadorDeRota } from "@/components/RastreadorDeRota";
 import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import "./globals.css";
 
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_TEMA }} />
       </head>
       <body className="flex min-h-full flex-col">
+        {/* Antes de tudo: seus efeitos precisam rodar antes dos das páginas (ver VoltarDoEpisodio). */}
+        <RastreadorDeRota />
         <header className="sticky top-0 z-20 border-b border-borda bg-background/85 backdrop-blur">
           <nav
             className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3"

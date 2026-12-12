@@ -13,6 +13,7 @@ import {
   type Sentido,
 } from "./Controles";
 import { LinhaDePartida } from "./LinhaDePartida";
+import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 
 type Familia = { slug: string; nome: string };
 
@@ -24,6 +25,11 @@ type Props = {
 };
 
 const POR_PAGINA = 40;
+
+/** O valor do endereço, se for uma das opções válidas; senão vazio (filtro desligado). */
+function escolha(valor: string | null, validos: string[]): string {
+  return valor !== null && validos.includes(valor) ? valor : "";
+}
 
 /** "20/8/2024" → 20240820, para ordenar por data. */
 function chaveData(data: string): number {
@@ -41,13 +47,29 @@ const ORDENS: Record<Ordem, (a: ItemDaBusca, b: ItemDaBusca) => number> = {
 export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
-  const [temporada, setTemporada] = useState("");
-  const [familia, setFamilia] = useState("");
-  const [resultado, setResultado] = useState("");
-  const [cor, setCor] = useState("");
-  const [ordem, setOrdem] = useState<Ordem>("data");
-  const [sentido, setSentido] = useState<Sentido>("crescente");
-  const [limite, setLimite] = useState(POR_PAGINA);
+  const [temporada, setTemporada] = useState(() => escolha(params.get("t"), ["1", "2", "3", "4", "5", "6", "7"]));
+  const [familia, setFamilia] = useState(() => escolha(params.get("f"), familias.map((f) => f.slug)));
+  const [resultado, setResultado] = useState(() => escolha(params.get("r"), ["v", "e", "d"]));
+  const [cor, setCor] = useState(() => escolha(params.get("c"), ["b", "p"]));
+  const [ordem, setOrdem] = useState<Ordem>(() => (escolha(params.get("o"), ["rating", "precisao"]) || "data") as Ordem);
+  const [sentido, setSentido] = useState<Sentido>(
+    () => (escolha(params.get("s"), ["crescente", "decrescente"]) || sentidoPadrao(ordem)) as Sentido,
+  );
+  const [limite, setLimite] = useState(() => {
+    const n = Number(params.get("n"));
+    return Number.isInteger(n) && n > POR_PAGINA ? Math.min(n, 5000) : POR_PAGINA;
+  });
+
+  useFiltrosNaUrl({
+    q,
+    t: temporada,
+    f: familia,
+    r: resultado,
+    c: cor,
+    o: ordem === "data" ? "" : ordem,
+    s: sentido === sentidoPadrao(ordem) ? "" : sentido,
+    n: limite > POR_PAGINA ? String(limite) : "",
+  });
 
   const nomeDaFamilia = useMemo(() => new Map(familias.map((f) => [f.slug, f.nome])), [familias]);
 

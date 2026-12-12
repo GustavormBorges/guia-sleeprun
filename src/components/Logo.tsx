@@ -9,7 +9,7 @@ export function Logo({ tamanho = 30 }: { tamanho?: number }) {
       alt=""
       width={tamanho}
       height={tamanho}
-      className="shrink-0 rounded-lg"
+      className="shrink-0"
     />
   );
 }

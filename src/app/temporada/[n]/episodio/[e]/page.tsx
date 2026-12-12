@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LinhaDePartida } from "@/components/LinhaDePartida";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
+import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
@@ -82,9 +83,11 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
 
   return (
     <>
-      <Link href={`/temporada/${n}/#episodio-${ep.numero}`} className="text-sm text-suave hover:text-foreground">
-        ← Temporada {n}
-      </Link>
+      <VoltarDoEpisodio
+        temporada={Number(n)}
+        rota={`/temporada/${n}/episodio/${ep.numero}/`}
+        hrefDaTemporada={`/temporada/${n}/#episodio-${ep.numero}`}
+      />
       <p className="mt-4 text-sm font-medium tracking-widest text-destaque uppercase">
         Temporada {n} · Episódio {ep.numero}
       </p>
