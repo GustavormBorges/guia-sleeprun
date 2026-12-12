@@ -20,3 +20,6 @@ Os CSVs em `dados/` vêm da planilha `sleeprerun_games`. Para atualizar, veja `d
 
 ## Créditos
 GM Krikor e canal SleepReRun; `lucascmrg`, autor do guia da temporada 7 usado como referência, com permissão; e a planilha original `sleeprerun_games`. Detalhes na página `/creditos/`.
+
+## Licença
+O código está sob a licença MIT (ver `LICENSE`). Ela não cobre o conteúdo de terceiros: os dados das partidas (`dados/`), os resumos dos episódios e as falas (`public/transcricoes/`) pertencem aos seus autores (GM Krikor / SleepReRun e `lucascmrg`) e são usados aqui com crédito e, no caso dos resumos, com permissão.
