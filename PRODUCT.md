@@ -7,7 +7,7 @@ As partidas da série SleepRun do GM Krikor (canal SleepReRun) ficam numa planil
 Fãs e alunos de xadrez que assistem à série e querem localizar partidas e vídeos rapidamente. Idioma: português do Brasil.
 
 ## MVP (feito)
-- Página inicial com apresentação, busca, números da série, as temporadas 1 a 7 (partidas, vídeos, faixa e curva de rating, período) e as aberturas mais enfrentadas.
+- Página inicial com apresentação, busca, números da série, as temporadas 1 a 7 (partidas, vídeos, faixa de rating, período) e as aberturas mais enfrentadas.
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
 - Resultado (vitória, empate ou derrota) e cor do Krikor em cada partida, vindos do Chess.com.
@@ -17,7 +17,6 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Busca nas falas do Krikor (legendas automáticas dos vídeos) nas 7 temporadas, com palavras ou frase exata e link para o minuto do vídeo.
 - Tema claro e escuro, com a escolha lembrada.
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
-- Curva de rating: uma partida por ponto, por temporada ou nas 7, com as faixas de rating ao fundo e a cor do resultado; cada ponto mostra o episódio, o adversário, o resultado e a abertura, e leva ao episódio. Na home e em `/curva/`.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.
 - Tabuleiro nas aberturas: cada família mostra 1 a 4 linhas principais (ex.: Najdorf, Dragão e Alapin na Siciliana) com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
 - Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).

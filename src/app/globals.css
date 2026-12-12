@@ -19,11 +19,6 @@
   --peca-preta: #0b161e;
   --casa-clara: #d9c9a3;
   --casa-escura: #8a6f4a;
-  /* Faixas de rating (400-800 … 1600+): do azul-acinzentado ao dourado, sem verde nem vermelho, que são dos resultados. */
-  --faixa-1: #7f9bb0;
-  --faixa-2: #4f93d6;
-  --faixa-3: #8f78e0;
-  --faixa-4: #d5ad54;
 }
 
 /* Tema claro: papel quente com o petróleo do cavalo no texto e o dourado escurecido para ter contraste. */
@@ -43,10 +38,6 @@
   --tabuleiro: rgba(15, 35, 48, 0.05);
   --casa-clara: #eadfc2;
   --casa-escura: #b99a6b;
-  --faixa-1: #6d8799;
-  --faixa-2: #3f7fc4;
-  --faixa-3: #7a62c9;
-  --faixa-4: #b98a1f;
 }
 
 @theme inline {

@@ -46,7 +46,6 @@ export const viewport: Viewport = {
 
 const LINKS = [
   { href: "/temporada/1/", rotulo: "Temporadas" },
-  { href: "/curva/", rotulo: "Curva" },
   { href: "/aberturas/", rotulo: "Aberturas" },
   { href: "/conceitos/", rotulo: "Conceitos" },
   { href: "/busca/", rotulo: "Busca" },
