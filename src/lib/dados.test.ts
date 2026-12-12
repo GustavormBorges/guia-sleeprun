@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import {
+  TEMPORADAS,
+  agruparEpisodios,
+  carregarTemporada,
+  lerPartidas,
+  parseCsv,
+} from "./dados";
+
+describe("parseCsv", () => {
+  it("lê campos com aspas, vírgulas e aspas duplas", () => {
+    expect(parseCsv('a,"b,c","d ""e"""\n1,2,3\n')).toEqual([
+      ["a", "b,c", 'd "e"'],
+      ["1", "2", "3"],
+    ]);
+  });
+});
+
+describe("lerPartidas e agruparEpisodios", () => {
+  const csv = [
+    "LINK DA PARTIDA,LINK DO VÍDEO,ABERTURA,NOME ADVERSÁRIO,RATING KRIKOR,RATING ADVERSÁRIO,PRECISÃO KRIKOR,PRECISÃO ADVERSÁRIO,DATA",
+    "https://www.chess.com/game/live/1,https://youtu.be/a,Abertura A,x,500,400,90,80,3/4/2021",
+    "https://www.chess.com/game/live/2,https://youtu.be/a,Abertura B,y,510,,95,,3/4/2021",
+    "https://www.chess.com/game/live/3,https://youtu.be/b,Abertura C,z,520,450,,,4/4/2021",
+    ",,,,,,,,",
+  ].join("\n");
+
+  it("ignora linhas sem link de partida e trata números vazios", () => {
+    const partidas = lerPartidas(csv);
+    expect(partidas).toHaveLength(3);
+    expect(partidas[1].ratingAdversario).toBeNull();
+    expect(partidas[2].precisaoKrikor).toBeNull();
+  });
+
+  it("agrupa partidas por vídeo mantendo a ordem", () => {
+    const episodios = agruparEpisodios(lerPartidas(csv));
+    expect(episodios.map((e) => e.partidas.length)).toEqual([2, 1]);
+    expect(episodios.map((e) => e.numero)).toEqual([1, 2]);
+  });
+});
+
+describe("dados reais", () => {
+  const esperado: Record<number, number> = {
+    1: 120,
+    2: 226,
+    3: 219,
+    4: 304,
+    5: 247,
+    6: 226,
+    7: 204,
+  };
+
+  it.each(TEMPORADAS)("temporada %i tem todas as partidas e vídeos", (n) => {
+    const t = carregarTemporada(n);
+    expect(t.totalPartidas).toBe(esperado[n]);
+    expect(t.episodios.length).toBeGreaterThan(0);
+    for (const ep of t.episodios) {
+      expect(ep.linkVideo).toMatch(/^https:\/\//);
+    }
+  });
+
+  it.each(TEMPORADAS)("temporada %i tem datas no formato d/m/aaaa", (n) => {
+    const t = carregarTemporada(n);
+    for (const ep of t.episodios) {
+      for (const p of ep.partidas) {
+        expect(p.data).toMatch(/^\d{1,2}\/\d{1,2}\/\d{4}$/);
+      }
+    }
+    expect(t.primeiraData).toMatch(/^\d{1,2}\/\d{1,2}\/\d{4}$/);
+    expect(t.ultimaData).toMatch(/^\d{1,2}\/\d{1,2}\/\d{4}$/);
+  });
+});

@@ -1,0 +1,22 @@
+# Guia SleepRun do GM Krikor
+
+Site estático em português com as partidas das temporadas 1 a 7 da série SleepRun do GM Krikor (canal SleepReRun): 1546 partidas, organizadas por temporada e por vídeo, com busca por abertura ou adversário e links para o YouTube e para o Chess.com.
+
+Site no ar: https://gustavormborges.github.io/guia-sleeprun/
+
+## Como rodar
+```bash
+pnpm install
+pnpm dev      # desenvolvimento em http://localhost:3000
+pnpm check    # lint, tipos, testes e build
+pnpm build    # site estático em out/
+```
+
+## Dados
+Os CSVs em `dados/` vêm da planilha `sleeprerun_games`. Para atualizar, veja `docs/onboarding.md`.
+
+## Documentação
+`PRODUCT.md` (o que é e para quem), `docs/architecture.md`, `docs/design.md`, `docs/onboarding.md`, `docs/quality.md` e `docs/setup.md`.
+
+## Créditos
+GM Krikor e canal SleepReRun; `lucascmrg`, autor do guia da temporada 7 usado como referência, com permissão; e a planilha original `sleeprerun_games`. Detalhes na página `/creditos/`.
