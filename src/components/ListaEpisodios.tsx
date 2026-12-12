@@ -1,26 +1,43 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { combina, normalizar } from "@/lib/busca";
 import type { Episodio } from "@/lib/dados";
+import { TabelaPartidas } from "./TabelaPartidas";
 
-export function ListaEpisodios({ episodios }: { episodios: Episodio[] }) {
+/**
+ * O que a lista precisa de cada episódio. O resumo completo fica só na página do
+ * episódio, para não pesar no navegador; aqui vai apenas o título.
+ */
+export type EpisodioNaLista = Pick<Episodio, "numero" | "linkVideo" | "partidas"> & {
+  titulo?: string;
+  faixaRating: string;
+};
+
+type Props = { temporada: number; episodios: EpisodioNaLista[] };
+
+export function ListaEpisodios({ temporada, episodios }: Props) {
   const [busca, setBusca] = useState("");
   const termo = normalizar(busca.trim());
 
   const visiveis = episodios
-    .map((ep) => ({
-      ...ep,
-      partidas: termo
-        ? ep.partidas.filter((p) => combina(`${p.abertura} ${p.adversario}`, termo))
-        : ep.partidas,
-    }))
+    .map((ep) => {
+      const tituloCombina = ep.titulo ? combina(ep.titulo, termo) : false;
+      return {
+        ...ep,
+        partidas:
+          !termo || tituloCombina
+            ? ep.partidas
+            : ep.partidas.filter((p) => combina(`${p.abertura} ${p.adversario}`, termo)),
+      };
+    })
     .filter((ep) => ep.partidas.length > 0);
 
   return (
     <>
       <label className="mt-6 block text-sm text-suave" htmlFor="busca">
-        Buscar por abertura ou adversário
+        Buscar por abertura, adversário ou título
       </label>
       <input
         id="busca"
@@ -36,57 +53,40 @@ export function ListaEpisodios({ episodios }: { episodios: Episodio[] }) {
 
       <ol className="mt-4 space-y-6">
         {visiveis.map((ep) => (
-          <li key={ep.linkVideo} className="rounded-lg border border-borda bg-card p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-semibold">Vídeo {ep.numero}</h2>
-              <a
-                href={ep.linkVideo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-destaque underline"
-              >
-                Assistir no YouTube
-              </a>
+          <li
+            key={ep.linkVideo}
+            id={`episodio-${ep.numero}`}
+            className="rounded-lg border border-borda bg-card p-4"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 className="font-semibold">
+                  {ep.titulo ? `Episódio ${ep.numero} · ${ep.titulo}` : `Vídeo ${ep.numero}`}
+                </h2>
+                {ep.faixaRating && (
+                  <p className="text-sm text-suave">Rating do Krikor: {ep.faixaRating}</p>
+                )}
+              </div>
+              <div className="flex gap-4 text-sm">
+                {ep.titulo && (
+                  <Link
+                    href={`/temporada/${temporada}/episodio/${ep.numero}/`}
+                    className="text-destaque underline"
+                  >
+                    Resumo e lições
+                  </Link>
+                )}
+                <a
+                  href={ep.linkVideo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-destaque underline"
+                >
+                  Assistir no YouTube
+                </a>
+              </div>
             </div>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[34rem] text-left text-sm">
-                <thead className="text-suave">
-                  <tr>
-                    <th className="py-1 pr-3 font-normal">Abertura</th>
-                    <th className="py-1 pr-3 font-normal">Adversário</th>
-                    <th className="py-1 pr-3 font-normal">Rating (Krikor / adv.)</th>
-                    <th className="py-1 pr-3 font-normal">Precisão (K / adv.)</th>
-                    <th className="py-1 pr-3 font-normal">Data</th>
-                    <th className="py-1 font-normal">Partida</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ep.partidas.map((p) => (
-                    <tr key={p.linkPartida} className="border-t border-borda">
-                      <td className="py-2 pr-3">{p.abertura}</td>
-                      <td className="py-2 pr-3">{p.adversario}</td>
-                      <td className="py-2 pr-3">
-                        {p.ratingKrikor ?? "–"} / {p.ratingAdversario ?? "–"}
-                      </td>
-                      <td className="py-2 pr-3">
-                        {p.precisaoKrikor ?? "–"} / {p.precisaoAdversario ?? "–"}
-                      </td>
-                      <td className="py-2 pr-3 whitespace-nowrap">{p.data}</td>
-                      <td className="py-2">
-                        <a
-                          href={p.linkPartida}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-destaque underline"
-                        >
-                          Chess.com
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <TabelaPartidas partidas={ep.partidas} />
           </li>
         ))}
       </ol>

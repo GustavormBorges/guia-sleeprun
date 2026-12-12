@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
-import { TEMPORADAS, carregarTemporada } from "@/lib/dados";
+import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 
 export const dynamicParams = false;
 
@@ -38,7 +38,16 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
         {temporada.ratingMin} a {temporada.ratingMax}.
       </p>
 
-      <ListaEpisodios episodios={temporada.episodios} />
+      <ListaEpisodios
+        temporada={numero}
+        episodios={temporada.episodios.map((ep) => ({
+          numero: ep.numero,
+          linkVideo: ep.linkVideo,
+          partidas: ep.partidas,
+          titulo: ep.conteudo?.titulo,
+          faixaRating: faixaDeRating(ep),
+        }))}
+      />
 
       <nav className="mt-10 flex justify-between text-sm" aria-label="Temporadas">
         {anterior ? (

@@ -11,6 +11,11 @@
 2. Se o número de partidas mudar, atualize os valores esperados em `src/lib/dados.test.ts`.
 3. Rode `pnpm check`.
 
+## Importar o conteúdo de uma temporada
+1. Pegue o `data/sNN/episodes.json` do guia de `lucascmrg` (com a permissão dele).
+2. Rode `node scripts/importar-conteudo.mjs N caminho/para/episodes.json`. O script grava `dados/conteudo/temporada_N.json` só com o que o site usa.
+3. Rode `pnpm test`: o teste confere que cada vídeo da planilha tem resumo. Adapte `src/lib/conteudo.test.ts` para a nova temporada.
+
 ## Onde mexer
 - Dados, leitura do CSV e regras de agrupamento: `src/lib/dados.ts`. Normalização da busca: `src/lib/busca.ts`.
 - Visual das listas: `src/components/ListaEpisodios.tsx`.

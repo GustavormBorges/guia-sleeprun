@@ -10,6 +10,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Página inicial com as temporadas 1 a 7 e um resumo de cada (partidas, vídeos, faixa de rating, período).
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
+- Temporada 6: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). As outras temporadas entram aos poucos.
 - Página de créditos.
 
 ## Fluxos principais
@@ -21,18 +22,23 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Site estático, sem banco de dados e sem servidor (`output: "export"`).
 - Fonte da verdade: os CSVs em `dados/`, exportados da planilha `sleeprerun_games` (cópia do autor do projeto, abas Temporada 1 a 7).
 - A temporada 8 fica de fora.
-- O site não hospeda vídeos nem copia conteúdo do guia de referência; só organiza links públicos.
+- O site não hospeda vídeos; só organiza links públicos. Os resumos dos episódios vêm do guia de `lucascmrg`, usados com a permissão dele, e aparecem sempre com crédito.
 - Créditos obrigatórios: GM Krikor / SleepReRun, `lucascmrg` (guia da temporada 7, usado como referência, com permissão do autor) e a planilha original.
 
 ## Premissas (reversíveis)
-- Um "vídeo" agrupa as partidas que apontam para o mesmo link de vídeo; a numeração segue a ordem da planilha.
+- Um "vídeo" agrupa as partidas que apontam para o mesmo link de vídeo. Onde há resumo, o número é o do episódio no YouTube; onde não há, segue a ordem da planilha.
+- O rating do episódio vem da planilha, nunca do guia de referência (nele os episódios 48 e 49 da T6 têm rating errado).
 - Tema escuro, sem login, sem analytics.
 - Hospedagem: GitHub Pages, publicado a cada push na `main` (ver `docs/setup.md`). Qualquer host estático serviria; a pasta é `out/`.
 
 ## Pendências externas
 - Confirmar por escrito, se o autor do guia de referência quiser, a forma exata do crédito.
 
+- Os resumos foram escritos a partir de legendas automáticas e podem ter erros de transcrição (por exemplo, frases-gatilho com palavras trocadas). Revisar por amostra contra os vídeos.
+- Na T2 há 4 episódios (54, 57, 178 e 179) que o guia de referência não tem, e uma partida cujo link é uma live de outro canal.
+
 ## Critérios de aceite
 - `pnpm check` passa (lint, tipos, testes e build).
 - Cada temporada tem o mesmo número de partidas da aba correspondente: 120, 226, 219, 304, 247, 226 e 204 (total 1546).
 - Todo vídeo da lista tem link `https://`.
+- Temporada 6: 169 episódios numerados de 1 a 169, cada um com resumo, e o episódio 122 vem antes do 123.

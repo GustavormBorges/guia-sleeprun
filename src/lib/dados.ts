@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { carregarConteudo, idDoVideo, type Conteudo } from "./conteudo";
 
 export type Partida = {
   linkPartida: string;
@@ -14,9 +15,12 @@ export type Partida = {
 };
 
 export type Episodio = {
+  /** Número do episódio no YouTube quando há conteúdo; senão, a posição na planilha. */
   numero: number;
   linkVideo: string;
   partidas: Partida[];
+  /** Título e resumo do episódio, quando a temporada já tem conteúdo. */
+  conteudo?: Conteudo;
 };
 
 export type Temporada = {
@@ -173,9 +177,36 @@ export function montarTemporada(numero: number, partidas: Partida[]): Temporada 
   };
 }
 
+/** Rating do Krikor no episódio ("1049–1057", ou um número só); vazio se não houver. */
+export function faixaDeRating(ep: Episodio): string {
+  const r = ep.partidas.map((p) => p.ratingKrikor).filter((x): x is number => x !== null);
+  if (r.length === 0) return "";
+  const min = Math.min(...r);
+  const max = Math.max(...r);
+  return min === max ? String(min) : `${min}–${max}`;
+}
+
+/** Junta o conteúdo aos episódios pelo id do vídeo e ordena pelo número do episódio. */
+export function juntarConteudo(
+  episodios: Episodio[],
+  conteudo: Map<string, Conteudo>,
+): Episodio[] {
+  if (conteudo.size === 0) return episodios;
+  return episodios
+    .map((ep) => {
+      const c = conteudo.get(idDoVideo(ep.linkVideo) ?? "");
+      return c ? { ...ep, numero: c.num, conteudo: c } : ep;
+    })
+    .sort((a, b) => a.numero - b.numero);
+}
+
 export function carregarTemporada(numero: number): Temporada {
   const arquivo = path.join(process.cwd(), "dados", `temporada_${numero}.csv`);
-  return montarTemporada(numero, lerPartidas(readFileSync(arquivo, "utf-8")));
+  const temporada = montarTemporada(numero, lerPartidas(readFileSync(arquivo, "utf-8")));
+  return {
+    ...temporada,
+    episodios: juntarConteudo(temporada.episodios, carregarConteudo(numero)),
+  };
 }
 
 export function carregarTemporadas(): Temporada[] {

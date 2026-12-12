@@ -23,7 +23,7 @@ export default function Creditos() {
             guia da temporada 7
           </a>
           , que serviu de referência de organização e de experiência. O autor deu
-          permissão para este projeto.
+          permissão para este projeto, inclusive para usar os resumos dos episódios.
         </li>
         <li>
           A planilha original <em>sleeprerun_games</em>, que reúne as partidas e os links
