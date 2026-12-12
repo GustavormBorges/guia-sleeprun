@@ -131,3 +131,12 @@ export function linkNoMinuto(linkVideo: string, segundos: number): string {
   const inicio = Math.max(0, segundos - 3);
   return `${linkVideo}${linkVideo.includes("?") ? "&" : "?"}t=${inicio}s`;
 }
+
+/** Segundos de folga antes do primeiro lance, para ver o tabuleiro sendo montado. */
+export const FOLGA_DO_INICIO = 5;
+
+/** Link do YouTube no começo de uma partida (`inicio` é o segundo do primeiro lance). */
+export function linkDaPartida(linkVideo: string, inicio: number): string {
+  const segundos = Math.max(0, Math.round(inicio) - FOLGA_DO_INICIO);
+  return `${linkVideo}${linkVideo.includes("?") ? "&" : "?"}t=${segundos}s`;
+}

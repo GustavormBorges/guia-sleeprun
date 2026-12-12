@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import type { Partida } from "@/lib/dados";
+import { formatarTempo, linkDaPartida } from "@/lib/falas";
 import { traduzirAbertura } from "@/lib/traduzirAbertura";
 import { PecaDaCor, SeloResultado } from "./Selos";
 
@@ -56,6 +57,17 @@ export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
                   >
                     Chess.com
                   </a>
+                  {p.inicio !== undefined && (
+                    <a
+                      href={linkDaPartida(p.linkVideo, p.inicio)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block whitespace-nowrap text-destaque underline"
+                      title="Abre o vídeo no começo desta partida"
+                    >
+                      No vídeo · {formatarTempo(p.inicio)}
+                    </a>
+                  )}
                 </td>
               </tr>
             );

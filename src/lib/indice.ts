@@ -1,6 +1,6 @@
 import { FAMILIAS, familiaDaAbertura, nomeSemLances, type FamiliaDeAbertura } from "./aberturas";
 import { idDaVariacao } from "./busca";
-import { temResumo } from "./conteudo";
+import { idDoVideo, temResumo } from "./conteudo";
 import { traduzirAbertura } from "./traduzirAbertura";
 import { carregarTemporadas, type Partida, type Temporada } from "./dados";
 import { aproveitamento, placar, type Placar } from "./resultados";
@@ -65,6 +65,9 @@ export type ItemDaBusca = {
   lp: string;
   c?: "b" | "p";
   r?: "v" | "d" | "e";
+  /** Id do vídeo e segundo em que a partida começa; só nas partidas cujo começo foi achado. */
+  vi?: string;
+  ini?: number;
 };
 
 const COR_CURTA = { brancas: "b", pretas: "p" } as const;
@@ -90,6 +93,11 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
   };
   if (p.cor) item.c = COR_CURTA[p.cor];
   if (p.resultado) item.r = RESULTADO_CURTO[p.resultado];
+  const video = idDoVideo(p.linkVideo);
+  if (p.inicio !== undefined && video) {
+    item.vi = video;
+    item.ini = p.inicio;
+  }
   return item;
 }
 

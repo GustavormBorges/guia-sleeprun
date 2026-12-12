@@ -4,6 +4,7 @@ import {
   consultaDaBusca,
   formatarTempo,
   indexar,
+  linkDaPartida,
   linkNoMinuto,
   padraoDeDestaque,
   partirParaDestaque,
@@ -118,6 +119,15 @@ describe("tempo", () => {
       "https://www.youtube.com/watch?v=abc&t=97s",
     );
     expect(linkNoMinuto("https://www.youtube.com/watch?v=abc", 1)).toBe(
+      "https://www.youtube.com/watch?v=abc&t=0s",
+    );
+  });
+
+  it("leva ao começo da partida, 5 segundos antes do primeiro lance", () => {
+    expect(linkDaPartida("https://www.youtube.com/watch?v=abc", 125)).toBe(
+      "https://www.youtube.com/watch?v=abc&t=120s",
+    );
+    expect(linkDaPartida("https://www.youtube.com/watch?v=abc", 3)).toBe(
       "https://www.youtube.com/watch?v=abc&t=0s",
     );
   });

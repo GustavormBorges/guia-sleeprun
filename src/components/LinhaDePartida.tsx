@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatarTempo, linkDaPartida } from "@/lib/falas";
 import type { ItemDaBusca } from "@/lib/indice";
 import type { Cor, Resultado } from "@/lib/placar";
 import { PecaDaCor, SeloResultado } from "./Selos";
@@ -60,6 +61,17 @@ export function LinhaDePartida({
         >
           Ver no Chess.com
         </a>
+        {item.vi !== undefined && item.ini !== undefined && (
+          <a
+            href={linkDaPartida(`https://www.youtube.com/watch?v=${item.vi}`, item.ini)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap text-destaque underline"
+            title="Abre o vídeo no começo desta partida"
+          >
+            No vídeo · {formatarTempo(item.ini)}
+          </a>
+        )}
       </div>
     </li>
   );
