@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
-import { BuscaGeral } from "@/components/BuscaGeral";
+import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
 import { descreverPlacar } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 
@@ -54,43 +54,17 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
       </div>
 
       <h2 className="mt-10 font-display text-2xl font-semibold">Variações mais frequentes</h2>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[28rem] text-left text-sm">
-          <thead className="text-suave">
-            <tr>
-              <th className="py-2 pr-3 font-normal">Abertura</th>
-              <th className="py-2 pr-3 font-normal">Partidas</th>
-              <th className="py-2 font-normal">V · E · D</th>
-            </tr>
-          </thead>
-          <tbody>
-            {variacoes.slice(0, 12).map((v) => (
-              <tr key={v.nome} className="border-t border-borda">
-                <td className="py-2 pr-3">{v.nome}</td>
-                <td className="py-2 pr-3">{v.partidas}</td>
-                <td className="py-2 whitespace-nowrap">
-                  {v.placar.total === 0 ? (
-                    "–"
-                  ) : (
-                    <>
-                      <span className="text-vitoria">{v.placar.vitorias}</span> ·{" "}
-                      <span className="text-empate">{v.placar.empates}</span> ·{" "}
-                      <span className="text-derrota">{v.placar.derrotas}</span>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <h2 className="mt-10 font-display text-2xl font-semibold">Todas as partidas</h2>
-      <div className="mt-4">
-        <Suspense fallback={null}>
-          <BuscaGeral itens={e.partidas.map(paraItemDaBusca)} familias={[e.familia]} ocultarFamilia />
-        </Suspense>
-      </div>
+      <p className="mt-1 text-sm text-suave">Clique numa variação para ver só as partidas dela.</p>
+      <Suspense
+        fallback={
+          <>
+            <TabelaDeVariacoes variacoes={variacoes} />
+            <TituloDasPartidas />
+          </>
+        }
+      >
+        <VariacoesDaFamilia variacoes={variacoes} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} />
+      </Suspense>
     </>
   );
 }

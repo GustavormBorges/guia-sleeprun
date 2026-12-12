@@ -17,7 +17,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
 | `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
 | `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem e aproveitamento |
-| `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Variações mais frequentes e todas as partidas da família |
+| `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Variações (as 12 mais frequentes e um botão para ver todas) e todas as partidas da família; clicar numa variação filtra a lista (`?v=`) |
 | `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca |
 | `/temporada/[n]/episodio/[e]/` | `src/app/temporada/[n]/episodio/[e]/page.tsx` | Resumo e lições de um episódio (só temporadas com conteúdo) |
 | `/creditos/` | `src/app/creditos/page.tsx` | Créditos |
@@ -31,6 +31,8 @@ A página do episódio só é gerada para temporadas com conteúdo (hoje as temp
 
 ## Voltar para onde estava
 Os filtros da busca (`/busca/`, `/aberturas/[familia]/`), da lista de cada temporada e da busca nas falas ficam no endereço (`?f=caro-kann&c=b&o=rating`), via `useFiltrosNaUrl`, sem criar entradas no histórico. `RastreadorDeRota` (no `layout.tsx`, antes de tudo) guarda em `sessionStorage` por quais páginas a pessoa passou e a rolagem de cada uma; `VoltarDoEpisodio` usa isso para mostrar "← Voltar para a busca" (mesmos filtros, mesma rolagem) ao lado de "← Temporada N". Lógica pura e testada em `src/lib/rotas.ts`. Quem chega direto no episódio vê só "← Temporada N".
+
+Na página de cada família, as variações são excludentes: cada partida pertence a uma só, identificada pelo nome em português (`idDaVariacao` em `src/lib/busca.ts`). Nomes originais diferentes que viram o mesmo nome em português formam uma linha só. O filtro `v` compara esse identificador por igualdade exata e combina com os demais filtros; `VariacoesDaFamilia.tsx` liga a tabela à lista e mostra a variação ativa como um chip que limpa só esse filtro.
 
 ## Decisões
 - **Sem persistência:** os dados são só leitura e mudam raramente. Banco de dados e ORM foram omitidos de propósito.

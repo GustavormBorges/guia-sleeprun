@@ -1,4 +1,5 @@
 import { FAMILIAS, familiaDaAbertura, nomeSemLances, type FamiliaDeAbertura } from "./aberturas";
+import { idDaVariacao } from "./busca";
 import { temResumo } from "./conteudo";
 import { traduzirAbertura } from "./traduzirAbertura";
 import { carregarTemporadas, type Partida, type Temporada } from "./dados";
@@ -92,7 +93,8 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
   return item;
 }
 
-export type Variacao = { nome: string; partidas: number; placar: Placar };
+/** Partidas com o mesmo nome em português (um ou mais nomes originais sem lances). */
+export type Variacao = { id: string; nome: string; originais: string[]; partidas: number; placar: Placar };
 
 export type EstatisticaDaFamilia = {
   familia: FamiliaDeAbertura;
@@ -107,7 +109,11 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
   return FAMILIAS.map((familia) => {
     const daFamilia = partidas.filter((p) => p.familia.slug === familia.slug);
     const porNome = new Map<string, PartidaNoGuia[]>();
-    for (const p of daFamilia) porNome.set(p.aberturaLimpa, [...(porNome.get(p.aberturaLimpa) ?? []), p]);
+    // Agrupa pelo identificador, o mesmo que o filtro `v` compara, para os dois nunca divergirem.
+    for (const p of daFamilia) {
+      const id = idDaVariacao(p.aberturaTraduzida);
+      porNome.set(id, [...(porNome.get(id) ?? []), p]);
+    }
     const pl = placar(daFamilia);
     return {
       familia,
@@ -115,7 +121,13 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
       placar: pl,
       aproveitamento: aproveitamento(pl),
       variacoes: [...porNome.entries()]
-        .map(([, lista]) => ({ nome: lista[0].aberturaTraduzida, partidas: lista.length, placar: placar(lista) }))
+        .map(([id, lista]) => ({
+          id,
+          nome: lista[0].aberturaTraduzida,
+          originais: [...new Set(lista.map((p) => p.aberturaLimpa))],
+          partidas: lista.length,
+          placar: placar(lista),
+        }))
         .sort((a, b) => b.partidas - a.partidas || a.nome.localeCompare(b.nome)),
     };
   })

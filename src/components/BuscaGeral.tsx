@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { chaveData, combinaTodas, normalizar } from "@/lib/busca";
+import { chaveData, combinaTodas, idDaVariacao, normalizar } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
 import {
   Campo,
@@ -22,6 +22,10 @@ type Props = {
   familias: Familia[];
   /** Na página de uma família, o filtro de família não faz sentido. */
   ocultarFamilia?: boolean;
+  /** Na página de uma família: a variação escolhida na tabela (vai para o endereço como `v`). */
+  variacoes?: Array<{ id: string; nome: string }>;
+  variacao?: string;
+  aoMudarVariacao?: (id: string) => void;
 };
 
 const POR_PAGINA = 40;
@@ -38,7 +42,14 @@ const ORDENS: Record<Ordem, (a: ItemDaBusca, b: ItemDaBusca) => number> = {
   precisao: (a, b) => (a.pk ?? 0) - (b.pk ?? 0),
 };
 
-export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
+export function BuscaGeral({
+  itens,
+  familias,
+  ocultarFamilia = false,
+  variacoes = [],
+  variacao = "",
+  aoMudarVariacao = () => {},
+}: Props) {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [temporada, setTemporada] = useState(() => escolha(params.get("t"), ["1", "2", "3", "4", "5", "6", "7"]));
@@ -58,6 +69,7 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
     q,
     t: temporada,
     f: familia,
+    v: variacao,
     r: resultado,
     c: cor,
     o: ordem === "data" ? "" : ordem,
@@ -73,12 +85,21 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
       .filter((i) => {
         if (temporada && String(i.t) !== temporada) return false;
         if (familia && i.f !== familia) return false;
+        if (variacao && idDaVariacao(i.a) !== variacao) return false;
         if (resultado && i.r !== resultado) return false;
         if (cor && i.c !== cor) return false;
         return !termo || combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
       })
       .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
-  }, [itens, q, temporada, familia, resultado, cor, ordem, sentido, nomeDaFamilia]);
+  }, [itens, q, temporada, familia, variacao, resultado, cor, ordem, sentido, nomeDaFamilia]);
+
+  const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
+  // A troca de variação vem da tabela, fora deste componente: volta à primeira página da lista.
+  const [variacaoAnterior, setVariacaoAnterior] = useState(variacao);
+  if (variacao !== variacaoAnterior) {
+    setVariacaoAnterior(variacao);
+    setLimite(POR_PAGINA);
+  }
 
   const v = filtrados.filter((i) => i.r === "v").length;
   const d = filtrados.filter((i) => i.r === "d").length;
@@ -171,6 +192,22 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
           aoMudarSentido={mudar(setSentido)}
         />
       </div>
+
+      {nomeDaVariacao && (
+        <p className="mt-5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-destaque py-1 pr-1 pl-3 text-sm">
+            Variação: {nomeDaVariacao}
+            <button
+              type="button"
+              onClick={() => aoMudarVariacao("")}
+              aria-label={`Limpar o filtro de variação (${nomeDaVariacao})`}
+              className="rounded-full px-2 leading-6 hover:bg-destaque/15"
+            >
+              ×
+            </button>
+          </span>
+        </p>
+      )}
 
       <p className="mt-5 text-sm text-suave" aria-live="polite">
         <strong className="text-foreground">{filtrados.length}</strong> partidas

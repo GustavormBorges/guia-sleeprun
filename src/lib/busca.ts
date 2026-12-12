@@ -15,6 +15,14 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
+/**
+ * Identificador da variação no endereço (`?v=`), a partir do nome em português. Nomes originais
+ * que viram o mesmo nome em português formam uma variação só.
+ */
+export function idDaVariacao(nomeEmPortugues: string): string {
+  return normalizar(nomeEmPortugues).replaceAll(" ", "-");
+}
+
 /** Todas as palavras do termo (já normalizado) aparecem no texto, em qualquer ordem. */
 export function combinaTodas(texto: string, termoNormalizado: string): boolean {
   const normalizado = normalizar(texto);
