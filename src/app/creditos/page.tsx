@@ -26,6 +26,11 @@ export default function Creditos() {
           permissão para este projeto, inclusive para usar os resumos dos episódios.
         </li>
         <li>
+          As <strong>falas</strong> da busca nas falas vêm das legendas automáticas do YouTube dos
+          vídeos do GM Krikor, reunidas no guia de <strong>lucascmrg</strong>. O site mostra só
+          pequenos trechos, sempre com o link para o vídeo no minuto correspondente.
+        </li>
+        <li>
           A planilha original <em>sleeprerun_games</em>, que reúne as partidas e os links
           dos vídeos. Os dados deste site vêm de uma cópia mantida pelo autor do projeto.
         </li>

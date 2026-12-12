@@ -14,6 +14,9 @@
 ## Resultados das partidas
 `dados/resultados.json` guarda a cor e o resultado de cada partida (código de 2 letras por partida). Ao incluir partidas novas, colete-as no Chess.com e gere o arquivo de novo com `node scripts/montar-resultados.mjs <arquivo-de-codigos>`; o passo a passo está em `docs/setup.md`. O teste `src/lib/resultados.test.ts` exige que toda partida tenha cor e resultado e confere o placar da série; atualize os números dele junto.
 
+## Falas (transcrições)
+Depois de importar o conteúdo de uma temporada, rode `node scripts/importar-transcricoes.mjs N caminho/para/transcripts.json` (o `transcripts.json` do guia de `lucascmrg`). O script grava `public/transcricoes/temporada_N.json` com o id do vídeo como chave. `src/lib/transcricoes.test.ts` confere que todo episódio com resumo tem falas.
+
 ## Famílias de abertura
 As regras ficam em `src/lib/aberturas.ts` (a primeira que combina vale). Se aparecer uma abertura nova em "Outras aberturas", acrescente uma regra; o teste `src/lib/aberturas.test.ts` avisa quando passam de 3 partidas.
 

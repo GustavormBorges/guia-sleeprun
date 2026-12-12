@@ -31,7 +31,7 @@ export function PecaDaCor({ cor }: { cor?: Cor }) {
       role="img"
       aria-label={texto}
       className={`inline-block h-3.5 w-3.5 rounded-full border ${
-        cor === "brancas" ? "border-foreground/60 bg-foreground" : "border-suave bg-background"
+        cor === "brancas" ? "border-suave bg-peca-branca" : "border-suave bg-peca-preta"
       }`}
     />
   );

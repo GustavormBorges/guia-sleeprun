@@ -32,7 +32,7 @@ export function VideoDoYoutube({ id, titulo }: { id: string; titulo: string }) {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-90"
           />
-          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-destaque text-background shadow-lg">
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-destaque text-sobre-destaque shadow-lg">
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
               <path d="M8 5v14l11-7z" fill="currentColor" />
             </svg>

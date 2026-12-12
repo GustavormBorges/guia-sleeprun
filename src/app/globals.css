@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   /* Paleta do cavalo: fundo azul-petróleo escuro e dourado. */
   --background: #08121a;
   --foreground: #eef3f6;
@@ -9,9 +10,30 @@
   --borda: #1d3a4d;
   --suave: #8ea7b6;
   --destaque: #d5ad54;
+  --sobre-destaque: #08121a;
   --vitoria: #5fcf9a;
   --derrota: #e8715f;
   --empate: #9bb0bd;
+  --tabuleiro: rgba(255, 255, 255, 0.045);
+  --peca-branca: #f4f1e8;
+  --peca-preta: #0b161e;
+}
+
+/* Tema claro: papel quente com o petróleo do cavalo no texto e o dourado escurecido para ter contraste. */
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --background: #f7f4ed;
+  --foreground: #0f2330;
+  --card: #ffffff;
+  --card-alto: #efe9dc;
+  --borda: #ddd4c1;
+  --suave: #566b7a;
+  --destaque: #8a6516;
+  --sobre-destaque: #ffffff;
+  --vitoria: #1b7f53;
+  --derrota: #b93b29;
+  --empate: #566b7a;
+  --tabuleiro: rgba(15, 35, 48, 0.05);
 }
 
 @theme inline {
@@ -25,6 +47,9 @@
   --color-vitoria: var(--vitoria);
   --color-derrota: var(--derrota);
   --color-empate: var(--empate);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --color-peca-branca: var(--peca-branca);
+  --color-peca-preta: var(--peca-preta);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-fraunces);
@@ -38,7 +63,7 @@ body {
 /* Tabuleiro discreto no fundo dos destaques, esmaecendo para baixo. */
 .tabuleiro {
   background-image:
-    conic-gradient(rgba(255, 255, 255, 0.045) 25%, transparent 0 50%, rgba(255, 255, 255, 0.045) 0 75%, transparent 0);
+    conic-gradient(var(--tabuleiro) 25%, transparent 0 50%, var(--tabuleiro) 0 75%, transparent 0);
   background-size: 72px 72px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
   -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 85%);

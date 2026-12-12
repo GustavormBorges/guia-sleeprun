@@ -15,6 +15,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | --- | --- | --- |
 | `/` | `src/app/page.tsx` | Apresentação, busca, números da série, temporadas com gráfico de rating e aberturas mais enfrentadas |
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
+| `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
 | `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem e aproveitamento |
 | `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Variações mais frequentes e todas as partidas da família |
 | `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca |
@@ -23,12 +24,18 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 
 A página do episódio só é gerada para temporadas com conteúdo (hoje as temporadas 1 a 7) e só para episódios que têm resumo (`temResumo` em `src/lib/conteudo.ts`). Entradas sem resumo (T2: 54, 57, 178, 179) aparecem só na lista; a live de outro canal (`foraDaSerie`) fica logo depois do vídeo anterior na planilha, sem número. Esses itens vêm de `scripts/extras/temporada_2.json`, passado como terceiro argumento do `importar-conteudo.mjs`. `/temporada/[n]` usa `generateStaticParams` com `dynamicParams = false`: só existem as temporadas 1 a 7.
 
+## Falas, tema e uso offline
+- **Falas:** `public/transcricoes/temporada_N.json` guarda as legendas automáticas de cada vídeo (`{ idDoVideo: [[segundo, texto], ...] }`, 25 MB no total). `BuscaNasFalas` baixa só as temporadas necessárias, indexa o texto sem acento na memória e busca por palavras (que precisam começar uma palavra do texto) ou por frase exata. A lógica pura fica em `src/lib/falas.ts` (testada) e o link do minuto é `...watch?v=ID&t=NNs`.
+- **Tema:** `data-tema="claro|escuro"` no `<html>`. Um script no `<head>` (`SCRIPT_DO_TEMA` em `layout.tsx`) lê a escolha salva (`localStorage`, chave `tema-guia-sleeprun`) ou a preferência do sistema antes da primeira pintura, sem piscar. As cores são variáveis CSS em `globals.css`.
+- **PWA:** `src/app/manifest.ts` (com o `basePath` do GitHub Pages) e `public/sw.js`. O service worker guarda as páginas principais e seus arquivos na instalação; depois guarda cada página visitada. Arquivos `_next/static/` usam cache primeiro, páginas usam rede primeiro com cópia como reserva, e as falas usam a cópia enquanto atualizam. O registro só acontece no site publicado (`RegistrarServiceWorker`). Para forçar a atualização do cache, mude `VERSAO` em `public/sw.js`.
+
 ## Decisões
 - **Sem persistência:** os dados são só leitura e mudam raramente. Banco de dados e ORM foram omitidos de propósito.
 - **Sem Cache Components:** o Next gerado vem com `cacheComponents` e `partialPrefetching`, que ainda não funcionam com export estático. Foram removidos do `next.config.ts` (fonte: `node_modules/next/dist/docs/app/guides/static-exports.md`, versão 16.5.1).
 - **Busca no cliente:** a busca geral envia ao navegador as 1546 partidas em formato enxuto (chaves curtas, cerca de 400 KB só na página `/busca/`) e filtra lá. É suficiente para esse volume e dispensa servidor. `src/lib/busca.ts` ignora acentos, caixa e pontuação ("Caro-Kann" acha "Caro Kann").
 - **Resumo fora da lista:** o texto completo dos resumos fica só na página do episódio. A lista (componente de cliente) recebe apenas título e faixa de rating, para a página da temporada não pesar.
 - **Rating da planilha:** o conteúdo importado não guarda rating nem faixa do guia; o site calcula a partir das partidas.
+- **Falas em arquivos à parte:** as transcrições não entram nas páginas (seriam dezenas de MB de HTML); ficam em JSON em `public/` e só são baixadas quando alguém busca. Os arquivos não têm hash, então o service worker os serve da cópia e atualiza em segundo plano.
 - **Resultado fora da planilha:** a planilha não tem resultado nem cor. Eles vieram do Chess.com, uma vez, e ficam em `dados/resultados.json`, que não muda quando a planilha é reexportada (partidas novas precisam ser coletadas de novo).
 - **Famílias por regra:** a classificação é uma lista ordenada de expressões em `src/lib/aberturas.ts`; um teste exige que no máximo 3 partidas fiquem em "Outras aberturas".
 - **Colunas por nome:** o CSV vem de uma planilha que pode ter as colunas reordenadas. Ler por posição trocaria dados em silêncio, então o leitor usa o cabeçalho e falha se faltar coluna.

@@ -14,6 +14,9 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Busca nas 7 temporadas ao mesmo tempo, com filtros por temporada, família de abertura, resultado e cor, e ordenação por data, rating ou precisão, em ordem crescente ou decrescente.
 - Lista de cada temporada com filtros por família e resultado e a mesma ordenação (por episódio, rating ou precisão, nos dois sentidos).
 - Página do episódio com o vídeo do YouTube embutido (carrega só ao clicar), as partidas, as regras de ouro e as fases do jogo em linha do tempo.
+- Busca nas falas do Krikor (legendas automáticas dos vídeos) nas 7 temporadas, com palavras ou frase exata e link para o minuto do vídeo.
+- Tema claro e escuro, com a escolha lembrada.
+- Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
 - Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.
 - Página de créditos.
@@ -33,7 +36,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 ## Premissas (reversíveis)
 - Um "vídeo" agrupa as partidas que apontam para o mesmo link de vídeo. Onde há resumo, o número é o do episódio no YouTube; onde não há, segue a ordem da planilha.
 - O rating do episódio vem da planilha, nunca do guia de referência (nele os episódios 48 e 49 da T6 têm rating errado).
-- Tema escuro, sem login, sem analytics.
+- Tema escuro por padrão (claro opcional), sem login, sem analytics.
 - Hospedagem: GitHub Pages, publicado a cada push na `main` (ver `docs/setup.md`). Qualquer host estático serviria; a pasta é `out/`.
 
 ## Pendências externas

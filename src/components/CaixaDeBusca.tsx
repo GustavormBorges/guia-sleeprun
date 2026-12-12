@@ -36,7 +36,7 @@ export function CaixaDeBusca({ sugestoes }: { sugestoes: string[] }) {
         />
         <button
           type="submit"
-          className="rounded-xl bg-destaque px-5 py-3 font-semibold text-background hover:brightness-110"
+          className="rounded-xl bg-destaque px-5 py-3 font-semibold text-sobre-destaque hover:brightness-110"
         >
           Buscar
         </button>

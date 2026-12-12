@@ -1,0 +1,27 @@
+import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
+
+// No GitHub Pages o site fica em /guia-sleeprun; o deploy define GITHUB_PAGES=true.
+const base = process.env.GITHUB_PAGES === "true" ? "/guia-sleeprun" : "";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Guia SleepRun do GM Krikor",
+    short_name: "Guia SleepRun",
+    description:
+      "Todas as partidas da série SleepRun do GM Krikor: busca por abertura, resultado e fala, e resumos de cada episódio.",
+    lang: "pt-BR",
+    id: `${base}/`,
+    start_url: `${base}/`,
+    scope: `${base}/`,
+    display: "standalone",
+    background_color: "#08121a",
+    theme_color: "#08121a",
+    icons: [
+      { src: `${base}/icone-192.png`, sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: `${base}/icone-512.png`, sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: `${base}/icone-mascaravel-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  };
+}

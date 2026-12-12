@@ -8,6 +8,7 @@ const basePath = process.env.GITHUB_PAGES === "true" ? "/guia-sleeprun" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   trailingSlash: true,
   basePath,
   turbopack: {

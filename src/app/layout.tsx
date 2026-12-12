@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { BotaoDeTema } from "@/components/BotaoDeTema";
+import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { Logo } from "@/components/Logo";
+import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,10 +33,21 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESCRICAO, locale: "pt_BR", type: "website" },
 };
 
+/** Define o tema antes da primeira pintura (escolha salva ou preferência do sistema), sem piscar. */
+const SCRIPT_DO_TEMA = `try{var t=localStorage.getItem("tema-guia-sleeprun");if(t!=="claro"&&t!=="escuro"){t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"}document.documentElement.dataset.tema=t}catch(e){}`;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#08121a" },
+  ],
+};
+
 const LINKS = [
   { href: "/temporada/1/", rotulo: "Temporadas" },
   { href: "/aberturas/", rotulo: "Aberturas" },
   { href: "/busca/", rotulo: "Busca" },
+  { href: "/falas/", rotulo: "Falas" },
   { href: "/creditos/", rotulo: "Créditos" },
 ];
 
@@ -41,8 +55,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_TEMA }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <header className="sticky top-0 z-20 border-b border-borda bg-background/85 backdrop-blur">
           <nav
@@ -61,17 +79,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <BotaoDeTema />
+              </li>
             </ul>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
         <footer className="border-t border-borda py-8 text-center text-sm text-suave">
-          Projeto de fã, sem fins lucrativos. Os vídeos e as partidas são de GM Krikor
-          Mekhitarian (SleepReRun).{" "}
-          <Link href="/creditos/" className="underline hover:text-foreground">
-            Ver créditos
-          </Link>
+          <p>
+            Projeto de fã, sem fins lucrativos. Os vídeos e as partidas são de GM Krikor
+            Mekhitarian (SleepReRun).{" "}
+            <Link href="/creditos/" className="underline hover:text-foreground">
+              Ver créditos
+            </Link>
+          </p>
+          <div className="mt-4 flex justify-center">
+            <BotaoInstalar />
+          </div>
         </footer>
+        <RegistrarServiceWorker />
       </body>
     </html>
   );
