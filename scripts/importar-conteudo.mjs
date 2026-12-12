@@ -12,8 +12,14 @@ if (!/^[1-7]$/.test(temporada ?? "") || !origem) {
 }
 
 // O guia usa pontuação de largura total (：！？) em alguns títulos.
+// Alguns títulos ainda trazem o sufixo " - SleepRun S03E01", que o site mostra à parte.
 const titulo = (t) =>
-  t.replace(/：/g, ":").replace(/！/g, "!").replace(/？/g, "?").replace(/，/g, ",");
+  t
+    .replace(/：/g, ":")
+    .replace(/！/g, "!")
+    .replace(/？/g, "?")
+    .replace(/，/g, ",")
+    .replace(/\s*[-–]\s*sleeprun\s*S\d+E\d+\s*$/i, "");
 
 const episodios = JSON.parse(readFileSync(origem, "utf-8")).map((e) => ({
   num: e.num,
