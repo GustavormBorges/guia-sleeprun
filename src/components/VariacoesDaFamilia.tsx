@@ -37,16 +37,23 @@ export function TabelaDeVariacoes({
           </thead>
           <tbody>
             {visiveis.map((v) => (
-              <tr key={v.id} className={`border-t border-borda ${v.id === ativa ? "bg-destaque/10" : ""}`}>
+              <tr
+                key={v.id}
+                className={`border-t border-borda ${aoEscolher ? "group relative cursor-pointer hover:bg-destaque/5" : ""} ${v.id === ativa ? "bg-destaque/10 hover:bg-destaque/10" : ""}`}
+              >
                 <td className="py-2 pr-3">
                   {aoEscolher ? (
+                    // O ::after cobre a linha inteira: clicar em qualquer ponto dela aciona o botão.
                     <button
                       type="button"
                       onClick={() => aoEscolher(v.id === ativa ? "" : v.id)}
                       aria-pressed={v.id === ativa}
-                      className="text-left underline decoration-borda underline-offset-4 hover:text-destaque hover:decoration-destaque"
+                      className="cursor-pointer text-left underline decoration-suave decoration-dotted underline-offset-4 after:absolute after:inset-0 group-hover:text-destaque group-hover:decoration-destaque group-hover:decoration-solid focus-visible:text-destaque focus-visible:decoration-destaque focus-visible:decoration-solid"
                     >
                       {v.nome}
+                      <span aria-hidden="true" className="ml-1.5 inline-block text-suave group-hover:text-destaque">
+                        ›
+                      </span>
                     </button>
                   ) : (
                     v.nome
