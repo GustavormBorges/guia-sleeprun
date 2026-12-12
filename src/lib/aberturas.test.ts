@@ -33,6 +33,14 @@ describe("familiaDaAbertura", () => {
     ["Petrovs Defense Classical Cozio Attack", "petrov"],
     ["Slav Defense Modern Three Knights Variation", "gambito-da-dama"],
     ["Three Knights Opening", "viena"],
+    // "slav" e "nimzo" não podem pegar "Yugoslav" e "Nimzowitsch".
+    ["Kings Indian Attack Yugoslav Variation", "ataque-india-do-rei"],
+    ["Kings Indian Defense Fianchetto Yugoslav Panno System", "india-do-rei"],
+    ["Semi Slav Defense Meran Variation", "gambito-da-dama"],
+    ["Nimzowitsch Defense Declined", "peao-da-dama"],
+    ["Nimzowitsch Larsen Attack Modern Variation", "flancos"],
+    ["Nimzo Indian Defense Kmoch Variation", "nimzo-catala"],
+    ["Queens Indian Defense Fianchetto Nimzowitsch Variation", "nimzo-catala"],
   ])("%s fica em %s", (nome, slug) => {
     expect(familiaDaAbertura(nome).slug).toBe(slug);
   });

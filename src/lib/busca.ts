@@ -1,3 +1,6 @@
+import { familiaDaAbertura } from "./aberturas";
+import type { Partida } from "./dados";
+
 /**
  * Normaliza texto para busca: sem acentos, minúsculo e com qualquer pontuação
  * (hífen, ponto, apóstrofo) tratada como espaço. Assim "Caro-Kann" acha "Caro Kann".
@@ -11,6 +14,30 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
-export function combina(texto: string, termoNormalizado: string): boolean {
-  return normalizar(texto).includes(termoNormalizado);
+/** Todas as palavras do termo (já normalizado) aparecem no texto, em qualquer ordem. */
+export function combinaTodas(texto: string, termoNormalizado: string): boolean {
+  const normalizado = normalizar(texto);
+  return termoNormalizado.split(" ").every((palavra) => normalizado.includes(palavra));
+}
+
+/** "20/8/2024" → 20240820, para ordenar por data. */
+export function chaveData(data: string): number {
+  const [d, m, a] = data.split("/").map(Number);
+  return a * 10000 + m * 100 + d;
+}
+
+/** Mesma regra da busca geral: cada palavra em qualquer lugar do título, abertura, adversário ou família. */
+export function filtrarPartidas(
+  partidas: Partida[],
+  titulo: string,
+  termo: string,
+  familia: string,
+  resultado: string,
+): Partida[] {
+  return partidas.filter((p) => {
+    const fam = familiaDaAbertura(p.abertura);
+    if (familia && fam.slug !== familia) return false;
+    if (resultado && p.resultado !== resultado) return false;
+    return !termo || combinaTodas(`${titulo} ${p.abertura} ${p.adversario} ${fam.nome}`, termo);
+  });
 }

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { chaveData } from "./busca";
 import { carregarConteudo, idDoVideo, type Conteudo } from "./conteudo";
 import {
   carregarResultados,
@@ -88,12 +89,6 @@ function numeroOuNulo(valor: string | undefined): number | null {
   if (valor === undefined || valor.trim() === "") return null;
   const n = Number(valor.replace(",", "."));
   return Number.isFinite(n) ? n : null;
-}
-
-/** Converte "d/m/aaaa" em um número comparável (aaaammdd). */
-function chaveData(data: string): number {
-  const [d, m, a] = data.split("/").map(Number);
-  return a * 10000 + m * 100 + d;
 }
 
 export function agruparEpisodios(partidas: Partida[]): Episodio[] {

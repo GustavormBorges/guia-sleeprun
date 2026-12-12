@@ -52,36 +52,47 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
   const [buscado, setBuscado] = useState("");
   const [palavrasBuscadas, setPalavrasBuscadas] = useState<string[]>([]);
   const [limite, setLimite] = useState(POR_PAGINA);
-  // Transcrições já baixadas e indexadas, por temporada; ficam na memória enquanto a página estiver aberta.
-  const carregadas = useRef(new Map<number, Map<string, EpisodioIndexado>>());
+  // Transcrições por temporada (o download em andamento conta, para não baixar duas vezes);
+  // ficam na memória enquanto a página estiver aberta.
+  const carregadas = useRef(new Map<number, Promise<Map<string, EpisodioIndexado>>>());
+  // Só a busca mais recente mostra resultado: uma anterior que termine depois é descartada.
+  const ultimaBusca = useRef(0);
 
   useFiltrosNaUrl({ q: q.trim(), t: temporada, e: exata ? "1" : "" });
 
   const porId = useMemo(() => new Map(episodios.map((e) => [e.id, e])), [episodios]);
 
-  async function garantir(t: number) {
-    if (carregadas.current.has(t)) return;
-    setProgresso(`Baixando as falas da temporada ${t}…`);
-    const resposta = await fetch(`${base}/transcricoes/temporada_${t}.json`);
-    if (!resposta.ok) throw new Error(`temporada ${t}`);
-    const dados = (await resposta.json()) as Record<string, Trecho[]>;
-    carregadas.current.set(
-      t,
-      new Map(Object.entries(dados).map(([id, trechos]) => [id, indexar(trechos)])),
-    );
+  function garantir(t: number): Promise<Map<string, EpisodioIndexado>> {
+    let carga = carregadas.current.get(t);
+    if (!carga) {
+      setProgresso(`Baixando as falas da temporada ${t}…`);
+      carga = (async () => {
+        const resposta = await fetch(`${base}/transcricoes/temporada_${t}.json`);
+        if (!resposta.ok) throw new Error(`temporada ${t}`);
+        const dados = (await resposta.json()) as Record<string, Trecho[]>;
+        return new Map(Object.entries(dados).map(([id, trechos]) => [id, indexar(trechos)]));
+      })();
+      // Se falhar, a próxima busca tenta baixar de novo.
+      carga.catch(() => carregadas.current.delete(t));
+      carregadas.current.set(t, carga);
+    }
+    return carga;
   }
 
   async function buscar(texto: string) {
     const consulta = consultaDaBusca(texto, exata);
     if (consulta.palavras.length === 0) return;
+    const esta = ++ultimaBusca.current;
     setEstado("carregando");
     setLimite(POR_PAGINA);
     try {
       const temporadas = temporada ? [Number(temporada)] : [1, 2, 3, 4, 5, 6, 7];
-      for (const t of temporadas) await garantir(t);
+      const porTemporada = [];
+      for (const t of temporadas) porTemporada.push(await garantir(t));
+      if (esta !== ultimaBusca.current) return;
       const achados: Resultado[] = [];
-      for (const t of temporadas) {
-        for (const [id, indexado] of carregadas.current.get(t) ?? []) {
+      for (const indexados of porTemporada) {
+        for (const [id, indexado] of indexados) {
           const ep = porId.get(id);
           if (!ep) continue;
           const lista = buscarNoEpisodio(indexado, consulta);
@@ -94,7 +105,7 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
       setPalavrasBuscadas(consulta.palavras);
       setEstado("pronto");
     } catch {
-      setEstado("erro");
+      if (esta === ultimaBusca.current) setEstado("erro");
     }
   }
 

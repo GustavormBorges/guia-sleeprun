@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
-import { combina, normalizar } from "@/lib/busca";
-import type { Episodio, Partida } from "@/lib/dados";
+import { filtrarPartidas, normalizar } from "@/lib/busca";
+import type { Episodio } from "@/lib/dados";
 import { placar } from "@/lib/placar";
 import {
   Campo,
@@ -15,6 +15,7 @@ import {
   type Sentido,
 } from "./Controles";
 import { TabelaPartidas } from "./TabelaPartidas";
+import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 
 /**
  * O que a lista precisa de cada episódio. O resumo completo fica só na página do
@@ -34,20 +35,6 @@ type Props = { temporada: number; episodios: EpisodioNaLista[] };
 const maximo = (valores: Array<number | null>) =>
   Math.max(0, ...valores.filter((v): v is number => v !== null));
 
-function filtrarPartidas(
-  partidas: Partida[],
-  tituloCombina: boolean,
-  termo: string,
-  familia: string,
-  resultado: string,
-): Partida[] {
-  return partidas.filter((p) => {
-    if (familia && familiaDaAbertura(p.abertura).slug !== familia) return false;
-    if (resultado && p.resultado !== resultado) return false;
-    return !termo || tituloCombina || combina(`${p.abertura} ${p.adversario}`, termo);
-  });
-}
-
 export function ListaEpisodios({ temporada, episodios }: Props) {
   const [busca, setBusca] = useState("");
   const [familia, setFamilia] = useState("");
@@ -55,6 +42,35 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [ordem, setOrdem] = useState<Ordem>("data");
   const [sentido, setSentido] = useState<Sentido>("crescente");
   const termo = normalizar(busca.trim());
+
+  // Filtros vindos do endereço (ao voltar de um episódio). Lidos depois da primeira pintura para a
+  // lista completa continuar no HTML estático; antes de useFiltrosNaUrl, que reescreve o endereço.
+  // Uma vez só: na segunda execução (modo estrito) o endereço já foi reescrito.
+  const jaLeu = useRef(false);
+  useEffect(() => {
+    if (jaLeu.current) return;
+    jaLeu.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const o = params.get("o");
+    const ordemDoEndereco: Ordem = o === "rating" || o === "precisao" ? o : "data";
+    const s = params.get("s");
+    setBusca(params.get("q") ?? "");
+    const f = params.get("f") ?? "";
+    const temFamilia = episodios.some((ep) => ep.partidas.some((x) => familiaDaAbertura(x.abertura).slug === f));
+    setFamilia(temFamilia ? f : "");
+    const r = params.get("r") ?? "";
+    setResultado(["vitoria", "empate", "derrota"].includes(r) ? r : "");
+    setOrdem(ordemDoEndereco);
+    setSentido(s === "crescente" || s === "decrescente" ? s : sentidoPadrao(ordemDoEndereco));
+  }, [episodios]);
+
+  useFiltrosNaUrl({
+    q: busca.trim(),
+    f: familia,
+    r: resultado,
+    o: ordem === "data" ? "" : ordem,
+    s: sentido === sentidoPadrao(ordem) ? "" : sentido,
+  });
 
   const familiasDaTemporada = useMemo(() => {
     const mapa = new Map<string, string>();
@@ -69,11 +85,10 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const visiveis = useMemo(() => {
     const lista = episodios
       .map((ep, posicao) => {
-        const tituloCombina = ep.titulo ? combina(ep.titulo, termo) : false;
         return {
           ...ep,
           posicao,
-          partidas: filtrarPartidas(ep.partidas, tituloCombina, termo, familia, resultado),
+          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado),
         };
       })
       .filter((ep) => ep.partidas.length > 0);

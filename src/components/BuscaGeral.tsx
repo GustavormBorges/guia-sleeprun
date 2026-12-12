@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { combina, normalizar } from "@/lib/busca";
+import { chaveData, combinaTodas, normalizar } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
 import {
   Campo,
@@ -29,12 +29,6 @@ const POR_PAGINA = 40;
 /** O valor do endereço, se for uma das opções válidas; senão vazio (filtro desligado). */
 function escolha(valor: string | null, validos: string[]): string {
   return valor !== null && validos.includes(valor) ? valor : "";
-}
-
-/** "20/8/2024" → 20240820, para ordenar por data. */
-function chaveData(data: string): number {
-  const [d, m, a] = data.split("/").map(Number);
-  return a * 10000 + m * 100 + d;
 }
 
 /** Comparadores em ordem crescente; o sentido decrescente inverte o sinal. */
@@ -81,9 +75,7 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
         if (familia && i.f !== familia) return false;
         if (resultado && i.r !== resultado) return false;
         if (cor && i.c !== cor) return false;
-        if (!termo) return true;
-        const texto = `${i.a} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`;
-        return termo.split(" ").every((palavra) => combina(texto, palavra));
+        return !termo || combinaTodas(`${i.a} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
       })
       .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
   }, [itens, q, temporada, familia, resultado, cor, ordem, sentido, nomeDaFamilia]);
