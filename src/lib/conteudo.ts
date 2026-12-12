@@ -9,8 +9,18 @@ export type Conteudo = {
   regrasDeOuro: string[];
   errosDoAdversario: string[];
   padroes: string[];
-  fases: { abertura: string; meioJogo: string; final: string };
+  /** Ausente nos episódios que o guia de referência não cobre. */
+  fases?: { abertura: string; meioJogo: string; final: string };
+  /** Vídeo que não é um episódio da série (ex.: live de outro canal). */
+  foraDaSerie?: boolean;
 };
+
+/** Só há página de resumo para episódios que têm resumo de fato. */
+export function temResumo(c: Conteudo | undefined): c is Conteudo & {
+  fases: NonNullable<Conteudo["fases"]>;
+} {
+  return c !== undefined && !c.foraDaSerie && c.fases !== undefined && c.regrasDeOuro.length > 0;
+}
 
 /** Extrai o id de 11 caracteres de um link do YouTube (`watch?v=ID`). */
 export function idDoVideo(link: string): string | null {

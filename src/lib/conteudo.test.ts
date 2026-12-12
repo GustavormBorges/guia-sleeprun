@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { carregarConteudo, idDoVideo } from "./conteudo";
-import { carregarTemporada } from "./dados";
+import { carregarConteudo, idDoVideo, temResumo } from "./conteudo";
+import { carregarTemporada, juntarConteudo } from "./dados";
 
 describe("idDoVideo", () => {
   it("extrai o id de links do YouTube", () => {
@@ -13,8 +13,19 @@ describe("idDoVideo", () => {
   });
 });
 
-/** Temporadas com conteúdo e quantos episódios cada uma tem no YouTube. A T2 ainda não entrou. */
-const COM_CONTEUDO: Record<number, number> = { 1: 112, 3: 206, 4: 271, 5: 158, 6: 169, 7: 104 };
+/** Temporadas com conteúdo e quantos episódios cada uma tem no YouTube. */
+const COM_CONTEUDO: Record<number, number> = {
+  1: 112,
+  2: 192,
+  3: 206,
+  4: 271,
+  5: 158,
+  6: 169,
+  7: 104,
+};
+
+/** Episódios que o guia de referência não cobre: entram só com título. */
+const SEM_RESUMO = new Set(["RYSHNV6mb4U", "79HZ3F6nV_s", "qqNxfVPfofA", "-ZiiNYYBTw0"]);
 
 describe.each(Object.entries(COM_CONTEUDO).map(([n, total]) => [Number(n), total]))(
   "conteúdo da temporada %i (%i episódios)",
@@ -30,7 +41,8 @@ describe.each(Object.entries(COM_CONTEUDO).map(([n, total]) => [Number(n), total
     });
 
     it("numera os episódios de 1 ao total, em ordem", () => {
-      expect(temporada.episodios.map((ep) => ep.numero)).toEqual(
+      const daSerie = temporada.episodios.filter((ep) => !ep.conteudo?.foraDaSerie);
+      expect(daSerie.map((ep) => ep.numero)).toEqual(
         Array.from({ length: total }, (_, i) => i + 1),
       );
     });
@@ -39,12 +51,14 @@ describe.each(Object.entries(COM_CONTEUDO).map(([n, total]) => [Number(n), total
       for (const c of conteudo.values()) {
         expect(c.titulo.trim()).not.toBe("");
         expect(c.titulo).not.toMatch(/sleeprun\s*S\d+E\d+/i);
+        if (c.foraDaSerie || SEM_RESUMO.has(c.id)) continue;
+        expect(temResumo(c), `episódio ${c.num} sem resumo`).toBe(true);
         for (const lista of [c.regrasDeOuro, c.errosDoAdversario, c.padroes]) {
           expect(lista.length).toBeGreaterThan(0);
         }
-        expect(c.fases.abertura).not.toBe("");
-        expect(c.fases.meioJogo).not.toBe("");
-        expect(c.fases.final).not.toBe("");
+        expect(c.fases?.abertura).not.toBe("");
+        expect(c.fases?.meioJogo).not.toBe("");
+        expect(c.fases?.final).not.toBe("");
       }
     });
 
@@ -67,10 +81,32 @@ describe("ordem dos episódios da temporada 6", () => {
   });
 });
 
-describe("temporadas sem conteúdo", () => {
-  it("mantêm a numeração pela posição na planilha", () => {
-    const t = carregarTemporada(2);
-    expect(t.episodios[0].numero).toBe(1);
-    expect(t.episodios.every((ep) => ep.conteudo === undefined)).toBe(true);
+describe("temporada 2", () => {
+  const episodios = carregarTemporada(2).episodios;
+
+  it("lista os 4 episódios que o guia não tem, só com título e sem página de resumo", () => {
+    for (const num of [54, 57, 178, 179]) {
+      const ep = episodios.find((x) => x.numero === num);
+      expect(ep?.conteudo?.titulo, `episódio ${num}`).toBeTruthy();
+      expect(temResumo(ep?.conteudo)).toBe(false);
+    }
+  });
+
+  it("deixa a live de outro canal logo depois do episódio 181, sem número", () => {
+    const i = episodios.findIndex((x) => x.conteudo?.foraDaSerie);
+    expect(i).toBeGreaterThan(0);
+    expect(episodios[i - 1].numero).toBe(181);
+    expect(episodios[i + 1].numero).toBe(182);
+    expect(temResumo(episodios[i].conteudo)).toBe(false);
+  });
+});
+
+describe("juntarConteudo", () => {
+  it("sem conteúdo, devolve os episódios como estão (numeração pela planilha)", () => {
+    const eps = carregarTemporada(7).episodios.map((ep) => ({
+      ...ep,
+      conteudo: undefined,
+    }));
+    expect(juntarConteudo(eps, new Map())).toBe(eps);
   });
 });

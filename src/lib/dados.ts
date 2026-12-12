@@ -186,18 +186,26 @@ export function faixaDeRating(ep: Episodio): string {
   return min === max ? String(min) : `${min}–${max}`;
 }
 
-/** Junta o conteúdo aos episódios pelo id do vídeo e ordena pelo número do episódio. */
+/**
+ * Junta o conteúdo aos episódios pelo id do vídeo e ordena pelo número do episódio.
+ * Um vídeo de fora da série (live de outro canal) não tem número: fica logo depois do
+ * vídeo que o antecede na planilha.
+ */
 export function juntarConteudo(
   episodios: Episodio[],
   conteudo: Map<string, Conteudo>,
 ): Episodio[] {
   if (conteudo.size === 0) return episodios;
+  let chaveAnterior = 0;
   return episodios
     .map((ep) => {
       const c = conteudo.get(idDoVideo(ep.linkVideo) ?? "");
-      return c ? { ...ep, numero: c.num, conteudo: c } : ep;
+      const chave = c?.foraDaSerie ? chaveAnterior + 0.5 : (c?.num ?? ep.numero);
+      chaveAnterior = chave;
+      return { chave, ep: c ? { ...ep, numero: c.num, conteudo: c } : ep };
     })
-    .sort((a, b) => a.numero - b.numero);
+    .sort((a, b) => a.chave - b.chave)
+    .map(({ ep }) => ep);
 }
 
 export function carregarTemporada(numero: number): Temporada {

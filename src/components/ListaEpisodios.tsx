@@ -12,6 +12,10 @@ import { TabelaPartidas } from "./TabelaPartidas";
  */
 export type EpisodioNaLista = Pick<Episodio, "numero" | "linkVideo" | "partidas"> & {
   titulo?: string;
+  /** Há página de resumo para este episódio. */
+  temResumo: boolean;
+  /** Vídeo que não é da série (ex.: live de outro canal). */
+  foraDaSerie: boolean;
   faixaRating: string;
 };
 
@@ -55,20 +59,24 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         {visiveis.map((ep) => (
           <li
             key={ep.linkVideo}
-            id={`episodio-${ep.numero}`}
+            id={ep.foraDaSerie ? undefined : `episodio-${ep.numero}`}
             className="rounded-lg border border-borda bg-card p-4"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="font-semibold">
-                  {ep.titulo ? `Episódio ${ep.numero} · ${ep.titulo}` : `Vídeo ${ep.numero}`}
+                  {ep.foraDaSerie
+                    ? `Vídeo de outro canal · ${ep.titulo}`
+                    : ep.titulo
+                      ? `Episódio ${ep.numero} · ${ep.titulo}`
+                      : `Vídeo ${ep.numero}`}
                 </h2>
                 {ep.faixaRating && (
                   <p className="text-sm text-suave">Rating do Krikor: {ep.faixaRating}</p>
                 )}
               </div>
               <div className="flex gap-4 text-sm">
-                {ep.titulo && (
+                {ep.temResumo && (
                   <Link
                     href={`/temporada/${temporada}/episodio/${ep.numero}/`}
                     className="text-destaque underline"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
+import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 
 export const dynamicParams = false;
@@ -45,6 +46,8 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
           linkVideo: ep.linkVideo,
           partidas: ep.partidas,
           titulo: ep.conteudo?.titulo,
+          temResumo: temResumo(ep.conteudo),
+          foraDaSerie: ep.conteudo?.foraDaSerie ?? false,
           faixaRating: faixaDeRating(ep),
         }))}
       />

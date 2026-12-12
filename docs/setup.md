@@ -29,3 +29,4 @@ Node 22 ou superior, pnpm 10.28.0, Next 16.5.1, React 19.3.1, Tailwind 4.3.5, ES
 ## Publicação
 O site é publicado no GitHub Pages pelo workflow `.github/workflows/pages.yml`, a cada push na `main`. O workflow roda `pnpm check` com `GITHUB_PAGES=true`, que aplica o prefixo `/guia-sleeprun` (ver `next.config.ts`), e publica a pasta `out/`.
 URL: https://gustavormborges.github.io/guia-sleeprun/
+- 2026-12-12: temporada 2 importada (192 episódios + 1 live de outro canal). O guia de referência não tem os episódios 54, 57, 178 e 179; os títulos foram conferidos no YouTube (oEmbed) e eles entram só com título e link. O vídeo `6Fs-3oSW-CA` não é da série: é uma live do canal de MF Julia Alboredo, e a partida (28/4/2022) fica entre os episódios 181 e 182, marcada como "Vídeo de outro canal". `pnpm check` passou com 65 testes e 1220 páginas estáticas.

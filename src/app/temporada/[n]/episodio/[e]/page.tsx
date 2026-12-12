@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TabelaPartidas } from "@/components/TabelaPartidas";
+import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 
 export const dynamicParams = false;
@@ -10,7 +11,7 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return TEMPORADAS.flatMap((n) =>
     carregarTemporada(n)
-      .episodios.filter((ep) => ep.conteudo)
+      .episodios.filter((ep) => temResumo(ep.conteudo))
       .map((ep) => ({ n: String(n), e: String(ep.numero) })),
   );
 }
@@ -41,11 +42,11 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
   const temporada = carregarTemporada(Number(n));
   const indice = temporada.episodios.findIndex((x) => String(x.numero) === e);
   const ep = temporada.episodios[indice];
-  if (!ep?.conteudo) notFound();
+  const c = ep?.conteudo;
+  if (!ep || !temResumo(c)) notFound();
 
-  const c = ep.conteudo;
-  const anterior = temporada.episodios[indice - 1]?.conteudo ? temporada.episodios[indice - 1] : null;
-  const proximo = temporada.episodios[indice + 1]?.conteudo ? temporada.episodios[indice + 1] : null;
+  const anterior = [...temporada.episodios.slice(0, indice)].reverse().find((x) => temResumo(x.conteudo)) ?? null;
+  const proximo = temporada.episodios.slice(indice + 1).find((x) => temResumo(x.conteudo)) ?? null;
   const faixa = faixaDeRating(ep);
 
   return (

@@ -16,7 +16,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | `/temporada/[n]/episodio/[e]/` | `src/app/temporada/[n]/episodio/[e]/page.tsx` | Resumo e lições de um episódio (só temporadas com conteúdo) |
 | `/creditos/` | `src/app/creditos/page.tsx` | Créditos |
 
-A página do episódio só é gerada para temporadas com conteúdo (hoje as temporadas 1, 3, 4, 5, 6 e 7). `/temporada/[n]` usa `generateStaticParams` com `dynamicParams = false`: só existem as temporadas 1 a 7.
+A página do episódio só é gerada para temporadas com conteúdo (hoje as temporadas 1 a 7) e só para episódios que têm resumo (`temResumo` em `src/lib/conteudo.ts`). Entradas sem resumo (T2: 54, 57, 178, 179) aparecem só na lista; a live de outro canal (`foraDaSerie`) fica logo depois do vídeo anterior na planilha, sem número. Esses itens vêm de `scripts/extras/temporada_2.json`, passado como terceiro argumento do `importar-conteudo.mjs`. `/temporada/[n]` usa `generateStaticParams` com `dynamicParams = false`: só existem as temporadas 1 a 7.
 
 ## Decisões
 - **Sem persistência:** os dados são só leitura e mudam raramente. Banco de dados e ORM foram omitidos de propósito.

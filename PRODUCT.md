@@ -10,7 +10,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Página inicial com as temporadas 1 a 7 e um resumo de cada (partidas, vídeos, faixa de rating, período).
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
-- Temporadas 1, 3, 4, 5, 6 e 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). A temporada 2 fica para depois: o guia de referência não tem 4 episódios dela (54, 57, 178 e 179) e uma partida aponta para uma live de outro canal.
+- Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.
 - Página de créditos.
 
 ## Fluxos principais
@@ -35,10 +35,10 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Confirmar por escrito, se o autor do guia de referência quiser, a forma exata do crédito.
 
 - Os resumos foram escritos a partir de legendas automáticas e podem ter erros de transcrição (por exemplo, frases-gatilho com palavras trocadas). Revisar por amostra contra os vídeos.
-- Na T2 há 4 episódios (54, 57, 178 e 179) que o guia de referência não tem, e uma partida cujo link é uma live de outro canal. Por isso a T2 ainda não tem resumos.
+- Na T2 há 4 episódios (54, 57, 178 e 179) que o guia de referência não tem, e uma partida cujo link é uma live de outro canal (MF Julia Alboredo, "Ep# 8"). Os títulos desses 4 vieram do YouTube e eles não têm resumo; a live não tem número nem página.
 
 ## Critérios de aceite
 - `pnpm check` passa (lint, tipos, testes e build).
 - Cada temporada tem o mesmo número de partidas da aba correspondente: 120, 226, 219, 304, 247, 226 e 204 (total 1546).
 - Todo vídeo da lista tem link `https://`.
-- Temporadas 1, 3, 4, 5, 6 e 7: episódios numerados de 1 ao total (112, 206, 271, 158, 169 e 104), cada um com resumo. Na T6 o episódio 122 vem antes do 123.
+- Temporadas 1 a 7: episódios numerados de 1 ao total (112, 192, 206, 271, 158, 169 e 104), cada um com resumo (exceto os 4 da T2 acima). Na T6 o episódio 122 vem antes do 123.

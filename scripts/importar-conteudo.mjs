@@ -3,10 +3,12 @@
 // Ratings e faixa do guia ficam de fora de propósito: o site calcula esses
 // valores a partir da planilha (no guia, os episódios 48 e 49 da T6 têm rating errado).
 //
-// Uso: node scripts/importar-conteudo.mjs <temporada> <caminho/para/episodes.json>
+// Uso: node scripts/importar-conteudo.mjs <temporada> <caminho/para/episodes.json> [extras.json]
+// `extras.json` (opcional) traz episódios que o guia não tem, só com num, id e título
+// (ver scripts/extras/temporada_2.json); eles entram sem resumo.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const [temporada, origem] = process.argv.slice(2);
+const [temporada, origem, extras] = process.argv.slice(2);
 if (!/^[1-7]$/.test(temporada ?? "") || !origem) {
   throw new Error("Uso: node scripts/importar-conteudo.mjs <1-7> <episodes.json>");
 }
@@ -34,6 +36,19 @@ const episodios = JSON.parse(readFileSync(origem, "utf-8")).map((e) => ({
     final: e.fases_do_jogo.final,
   },
 }));
+
+if (extras) {
+  for (const e of JSON.parse(readFileSync(extras, "utf-8"))) {
+    episodios.push({
+      regrasDeOuro: [],
+      errosDoAdversario: [],
+      padroes: [],
+      ...e,
+    });
+  }
+  // Os de fora da série (num 0) vão para o fim; o site os posiciona pela planilha.
+  episodios.sort((a, b) => a.num - b.num);
+}
 
 mkdirSync("dados/conteudo", { recursive: true });
 const destino = `dados/conteudo/temporada_${temporada}.json`;
