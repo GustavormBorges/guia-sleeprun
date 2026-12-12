@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
+import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
 import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
+import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { descreverPlacar } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 
@@ -52,6 +54,8 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
       <div className="mt-3 max-w-md">
         <BarraDoPlacar placar={placar} />
       </div>
+
+      {linhasDaFamilia(familia).length > 0 && <TabuleiroDeAbertura linhas={linhasDaFamilia(familia)} />}
 
       <h2 className="mt-10 font-display text-2xl font-semibold">Variações mais frequentes</h2>
       <p className="mt-1 text-sm text-suave">Clique numa variação para ver só as partidas dela.</p>

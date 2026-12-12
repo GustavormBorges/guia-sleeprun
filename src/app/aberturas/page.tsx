@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
+import { TabuleiroSvg } from "@/components/TabuleiroSvg";
+import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
 
 export const metadata: Metadata = {
@@ -21,18 +23,26 @@ export default function PaginaDeAberturas() {
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {familias.map(({ familia, partidas, placar, aproveitamento, variacoes }) => (
           <li key={familia.slug}>
-            <Link href={`/aberturas/${familia.slug}/`} className="cartao block h-full p-5">
-              <h2 className="font-display text-xl font-semibold">{familia.nome}</h2>
-              <p className="mt-1 text-sm text-suave">
-                {partidas.length} partidas
-                {aproveitamento !== null && <> · aproveitamento de {aproveitamento}%</>}
-              </p>
-              <div className="mt-3">
-                <BarraDoPlacar placar={placar} />
+            <Link href={`/aberturas/${familia.slug}/`} className="cartao flex h-full gap-4 p-5">
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-xl font-semibold">{familia.nome}</h2>
+                <p className="mt-1 text-sm text-suave">
+                  {partidas.length} partidas
+                  {aproveitamento !== null && <> · aproveitamento de {aproveitamento}%</>}
+                </p>
+                <div className="mt-3">
+                  <BarraDoPlacar placar={placar} />
+                </div>
+                <p className="mt-4 text-sm text-suave">
+                  Mais frequente: <span className="text-foreground">{variacoes[0]?.nome}</span>
+                </p>
               </div>
-              <p className="mt-4 text-sm text-suave">
-                Mais frequente: <span className="text-foreground">{variacoes[0]?.nome}</span>
-              </p>
+              {linhasDaFamilia(familia.slug)[0] && (
+                <TabuleiroSvg
+                  posicao={linhasDaFamilia(familia.slug)[0].posicoes.at(-1) ?? ""}
+                  className="h-24 w-24 shrink-0 self-start rounded-md"
+                />
+              )}
             </Link>
           </li>
         ))}

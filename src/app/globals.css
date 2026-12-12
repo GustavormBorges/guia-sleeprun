@@ -17,6 +17,8 @@
   --tabuleiro: rgba(255, 255, 255, 0.045);
   --peca-branca: #f4f1e8;
   --peca-preta: #0b161e;
+  --casa-clara: #d9c9a3;
+  --casa-escura: #8a6f4a;
 }
 
 /* Tema claro: papel quente com o petróleo do cavalo no texto e o dourado escurecido para ter contraste. */
@@ -34,6 +36,8 @@
   --derrota: #b93b29;
   --empate: #566b7a;
   --tabuleiro: rgba(15, 35, 48, 0.05);
+  --casa-clara: #eadfc2;
+  --casa-escura: #b99a6b;
 }
 
 @theme inline {
