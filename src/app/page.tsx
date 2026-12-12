@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
+import { CurvaDeRating, EsperaDaCurva } from "@/components/CurvaDeRating";
 import { Sparkline } from "@/components/Sparkline";
 import { carregarTemporadas } from "@/lib/dados";
 import { estatisticasPorFamilia, resumoDaSerie, todasAsPartidas } from "@/lib/indice";
@@ -51,6 +53,23 @@ export default function Home() {
           rotulo="de aproveitamento"
         />
       </dl>
+
+      <section className="mt-14" aria-labelledby="curva">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="curva" className="font-display text-3xl font-semibold">
+            Curva de rating
+          </h2>
+          <Link href="/curva/" className="text-sm text-destaque underline">
+            Abrir em página inteira
+          </Link>
+        </div>
+        <p className="mt-2 text-suave">Uma partida por ponto, com a cor do resultado e as faixas de rating ao fundo.</p>
+        <div className="mt-6">
+          <Suspense fallback={<EsperaDaCurva />}>
+            <CurvaDeRating />
+          </Suspense>
+        </div>
+      </section>
 
       <section className="mt-14" aria-labelledby="temporadas">
         <h2 id="temporadas" className="font-display text-3xl font-semibold">

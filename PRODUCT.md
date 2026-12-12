@@ -17,6 +17,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Busca nas falas do Krikor (legendas automáticas dos vídeos) nas 7 temporadas, com palavras ou frase exata e link para o minuto do vídeo.
 - Tema claro e escuro, com a escolha lembrada.
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
+- Curva de rating: uma partida por ponto, por temporada ou nas 7, com as faixas de rating ao fundo e a cor do resultado; cada ponto mostra o episódio, o adversário, o resultado e a abertura, e leva ao episódio. Na home e em `/curva/`.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.
 - Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.

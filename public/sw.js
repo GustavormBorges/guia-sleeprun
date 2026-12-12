@@ -8,7 +8,7 @@
 // Ao instalar, guarda as páginas principais e os arquivos que elas usam, para a primeira
 // visita offline já funcionar. As outras páginas ficam guardadas conforme a pessoa as abre.
 
-const VERSAO = "v4";
+const VERSAO = "v5";
 const CACHE_ESTATICO = `guia-estatico-${VERSAO}`;
 const CACHE_PAGINAS = `guia-paginas-${VERSAO}`;
 const CACHE_ARQUIVOS = `guia-arquivos-${VERSAO}`;
@@ -19,9 +19,12 @@ const PAGINAS_PRINCIPAIS = [
   "/falas/",
   "/aberturas/",
   "/conceitos/",
+  "/curva/",
   "/creditos/",
   ...[1, 2, 3, 4, 5, 6, 7].map((n) => `/temporada/${n}/`),
 ];
+/** Dados que as páginas buscam no navegador: guardados na instalação e sempre buscados na rede primeiro. */
+const DADOS = ["/curva/dados.json"];
 
 const RECURSOS_NO_HTML = /["'(](\/[^"'()\s\\]*_next\/static\/[^"'()\s\\]+)/g;
 const RECURSOS_NO_CSS = /url\(["']?(\/[^"')\s]*_next\/static\/[^"')\s]+)/g;
@@ -57,6 +60,8 @@ self.addEventListener("install", (evento) => {
         }
       }
       await Promise.all([...vistos].map((url) => guardarEstatico(estaticos, url)));
+      const arquivos = await caches.open(CACHE_ARQUIVOS);
+      await Promise.all(DADOS.map((caminho) => guardarEstatico(arquivos, BASE + caminho)));
       // Fontes e imagens citadas dentro dos arquivos de estilo.
       const extras = new Set();
       for (const url of vistos) {
@@ -91,14 +96,14 @@ async function cachePrimeiro(requisicao, nomeDoCache) {
   return resposta;
 }
 
-async function redePrimeiro(requisicao) {
-  const cache = await caches.open(CACHE_PAGINAS);
+async function redePrimeiro(requisicao, nomeDoCache = CACHE_PAGINAS, reserva = BASE + "/") {
+  const cache = await caches.open(nomeDoCache);
   try {
     const resposta = await fetch(requisicao);
     if (resposta.ok) await cache.put(requisicao, resposta.clone());
     return resposta;
   } catch (erro) {
-    const guardada = (await cache.match(requisicao)) ?? (await cache.match(BASE + "/"));
+    const guardada = (await cache.match(requisicao)) ?? (reserva ? await cache.match(reserva) : undefined);
     if (guardada) return guardada;
     throw erro;
   }
@@ -125,6 +130,8 @@ self.addEventListener("fetch", (evento) => {
     evento.respondWith(cachePrimeiro(requisicao, CACHE_ESTATICO));
   } else if (requisicao.mode === "navigate") {
     evento.respondWith(redePrimeiro(requisicao));
+  } else if (DADOS.some((caminho) => url.pathname === BASE + caminho)) {
+    evento.respondWith(redePrimeiro(requisicao, CACHE_ARQUIVOS, null));
   } else {
     evento.respondWith(guardadaEAtualiza(requisicao));
   }
