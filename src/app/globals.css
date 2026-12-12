@@ -1,23 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0e1116;
-  --foreground: #e8ecf1;
-  --card: #161b22;
-  --borda: #262d38;
-  --suave: #9aa6b5;
-  --destaque: #f2b134;
+  --background: #0a0d12;
+  --foreground: #eef1f6;
+  --card: #121821;
+  --card-alto: #18202c;
+  --borda: #232c3a;
+  --suave: #8f9bad;
+  --destaque: #f0b84a;
+  --vitoria: #58c98a;
+  --derrota: #ef6b6b;
+  --empate: #9aa6b5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-card-alto: var(--card-alto);
   --color-borda: var(--borda);
   --color-suave: var(--suave);
   --color-destaque: var(--destaque);
+  --color-vitoria: var(--vitoria);
+  --color-derrota: var(--derrota);
+  --color-empate: var(--empate);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
 }
 
 body {
@@ -25,8 +34,39 @@ body {
   color: var(--foreground);
 }
 
+/* Tabuleiro discreto no fundo dos destaques, esmaecendo para baixo. */
+.tabuleiro {
+  background-image:
+    conic-gradient(rgba(255, 255, 255, 0.045) 25%, transparent 0 50%, rgba(255, 255, 255, 0.045) 0 75%, transparent 0);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+.cartao {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+a.cartao:hover {
+  border-color: var(--destaque);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.cartao:hover {
+    transform: none;
+  }
+}
+
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--destaque);
   outline-offset: 2px;
 }

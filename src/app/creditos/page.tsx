@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Créditos | Guia SleepRun" };
+export const metadata: Metadata = { title: "Créditos" };
 
 export default function Creditos() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Créditos</h1>
+      <h1 className="font-display text-4xl font-semibold">Créditos</h1>
       <ul className="mt-6 max-w-2xl list-disc space-y-3 pl-5">
         <li>
           <strong>GM Krikor Mekhitarian</strong> e o canal SleepReRun, autores

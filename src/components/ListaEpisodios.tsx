@@ -40,8 +40,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
   return (
     <>
-      <label className="mt-6 block text-sm text-suave" htmlFor="busca">
-        Buscar por abertura, adversário ou título
+      <label className="mt-8 block text-sm text-suave" htmlFor="busca">
+        Buscar nesta temporada por abertura, adversário ou título
       </label>
       <input
         id="busca"
@@ -49,7 +49,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
         placeholder="Ex.: Siciliana, Ruy Lopez, nome do adversário"
-        className="mt-1 w-full rounded-md border border-borda bg-card px-3 py-2"
+        className="mt-1 w-full rounded-xl border border-borda bg-card px-4 py-3"
       />
       <p className="mt-2 text-sm text-suave" aria-live="polite">
         {visiveis.length} de {episodios.length} vídeos
@@ -60,11 +60,11 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           <li
             key={ep.linkVideo}
             id={ep.foraDaSerie ? undefined : `episodio-${ep.numero}`}
-            className="rounded-lg border border-borda bg-card p-4"
+            className="cartao scroll-mt-24 p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 className="font-semibold">
+                <h2 className="font-display text-xl font-semibold">
                   {ep.foraDaSerie
                     ? `Vídeo de outro canal · ${ep.titulo}`
                     : ep.titulo

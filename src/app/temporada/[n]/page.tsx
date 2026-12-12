@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
+import { Sparkline } from "@/components/Sparkline";
 import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
+import { placar } from "@/lib/resultados";
 
 export const dynamicParams = false;
 
@@ -15,7 +18,7 @@ export async function generateMetadata(
   props: PageProps<"/temporada/[n]">,
 ): Promise<Metadata> {
   const { n } = await props.params;
-  return { title: `Temporada ${n} | Guia SleepRun` };
+  return { title: `Temporada ${n}` };
 }
 
 export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">) {
@@ -26,18 +29,31 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
   const temporada = carregarTemporada(numero);
   const anterior = numero > 1 ? numero - 1 : null;
   const proxima = numero < TEMPORADAS.length ? numero + 1 : null;
+  const todas = temporada.episodios.flatMap((ep) => ep.partidas);
+  const pl = placar(todas);
+  const ratings = todas.map((p) => p.ratingKrikor).filter((r): r is number => r !== null);
 
   return (
     <>
       <Link href="/" className="text-sm text-suave hover:text-foreground">
         ← Todas as temporadas
       </Link>
-      <h1 className="mt-2 text-3xl font-bold">Temporada {numero}</h1>
+      <h1 className="mt-2 font-display text-4xl font-semibold">Temporada {numero}</h1>
       <p className="mt-2 text-suave">
         {temporada.totalPartidas} partidas em {temporada.episodios.length} vídeos, de{" "}
         {temporada.primeiraData} a {temporada.ultimaData}. Rating do Krikor de{" "}
-        {temporada.ratingMin} a {temporada.ratingMax}.
+        {temporada.ratingMin} a {temporada.ratingMax}
+        {pl.total > 0 && (
+          <>
+            ; {pl.vitorias} vitórias, {pl.empates} empates e {pl.derrotas} derrotas
+          </>
+        )}
+        .
       </p>
+      <div className="mt-4 grid max-w-xl items-center gap-4 sm:grid-cols-2">
+        <Sparkline valores={ratings} rotulo={`Rating do Krikor ao longo da temporada ${numero}`} />
+        <BarraDoPlacar placar={pl} />
+      </div>
 
       <ListaEpisodios
         temporada={numero}

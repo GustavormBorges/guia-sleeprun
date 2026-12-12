@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { carregarConteudo, idDoVideo, type Conteudo } from "./conteudo";
+import {
+  carregarResultados,
+  idDaPartida,
+  type Cor,
+  type InfoDaPartida,
+  type Resultado,
+} from "./resultados";
 
 export type Partida = {
   linkPartida: string;
@@ -12,6 +19,9 @@ export type Partida = {
   precisaoKrikor: number | null;
   precisaoAdversario: number | null;
   data: string;
+  /** Cor do Krikor e resultado, vindos do Chess.com (ausentes se a partida não foi coletada). */
+  cor?: Cor;
+  resultado?: Resultado;
 };
 
 export type Episodio = {
@@ -208,9 +218,22 @@ export function juntarConteudo(
     .map(({ ep }) => ep);
 }
 
+/** Acrescenta cor e resultado às partidas que constam em `resultados`. */
+export function juntarResultados(
+  partidas: Partida[],
+  resultados: Map<string, InfoDaPartida>,
+): Partida[] {
+  if (resultados.size === 0) return partidas;
+  return partidas.map((p) => {
+    const info = resultados.get(idDaPartida(p.linkPartida) ?? "");
+    return info ? { ...p, ...info } : p;
+  });
+}
+
 export function carregarTemporada(numero: number): Temporada {
   const arquivo = path.join(process.cwd(), "dados", `temporada_${numero}.csv`);
-  const temporada = montarTemporada(numero, lerPartidas(readFileSync(arquivo, "utf-8")));
+  const partidas = juntarResultados(lerPartidas(readFileSync(arquivo, "utf-8")), carregarResultados());
+  const temporada = montarTemporada(numero, partidas);
   return {
     ...temporada,
     episodios: juntarConteudo(temporada.episodios, carregarConteudo(numero)),

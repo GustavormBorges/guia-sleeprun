@@ -21,13 +21,13 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { n, e } = await props.params;
   const ep = carregarTemporada(Number(n)).episodios.find((x) => String(x.numero) === e);
-  return { title: `Episódio ${e} da temporada ${n}: ${ep?.conteudo?.titulo ?? ""} | Guia SleepRun` };
+  return { title: `Episódio ${e} da temporada ${n}: ${ep?.conteudo?.titulo ?? ""}` };
 }
 
 function Lista({ titulo, itens }: { titulo: string; itens: string[] }) {
   return (
     <section className="mt-8">
-      <h2 className="text-xl font-semibold">{titulo}</h2>
+      <h2 className="font-display text-2xl font-semibold">{titulo}</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5">
         {itens.map((item) => (
           <li key={item}>{item}</li>
@@ -54,7 +54,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
       <Link href={`/temporada/${n}/#episodio-${ep.numero}`} className="text-sm text-suave hover:text-foreground">
         ← Temporada {n}
       </Link>
-      <h1 className="mt-2 text-3xl font-bold">
+      <h1 className="mt-2 font-display text-4xl font-semibold">
         Episódio {ep.numero}: {c.titulo}
       </h1>
       <p className="mt-2 text-suave">
@@ -76,7 +76,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
       <Lista titulo="Padrões táticos e estratégicos" itens={c.padroes} />
 
       <section className="mt-8">
-        <h2 className="text-xl font-semibold">Fases do jogo</h2>
+        <h2 className="font-display text-2xl font-semibold">Fases do jogo</h2>
         <dl className="mt-3 space-y-4">
           <div>
             <dt className="font-medium">Abertura</dt>

@@ -6,7 +6,7 @@
 | `pnpm lint:typed` | ESLint com tipos: `no-floating-promises` e `no-misused-promises` em `src/` |
 | `pnpm lint:rules` | Autoteste das regras locais em `eslint-rules/` (RuleTester do ESLint) |
 | `pnpm typecheck` | `next typegen` e `tsc --noEmit` |
-| `pnpm test` | Vitest: leitor de CSV (por cabeçalho), busca, agrupamento, formato das datas, partidas sem repetição, contagem por temporada e conteúdo das temporadas 1 a 7 (um resumo por vídeo, episódios de 1 ao total; na T2, os 4 sem resumo e a live de outro canal no lugar certo) |
+| `pnpm test` | Vitest: leitor de CSV (por cabeçalho), busca, agrupamento, formato das datas, partidas sem repetição, contagem por temporada e conteúdo das temporadas 1 a 7 (um resumo por vídeo, episódios de 1 ao total; na T2, os 4 sem resumo e a live de outro canal no lugar certo), famílias de abertura (no máximo 3 partidas em "Outras aberturas") e resultados (as 1546 partidas com cor e resultado, placar da série) |
 | `pnpm build` | Build estático em `out/` |
 | `pnpm check` | Todos os anteriores, em sequência. É o mesmo comando que o deploy roda |
 

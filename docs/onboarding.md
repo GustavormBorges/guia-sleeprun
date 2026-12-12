@@ -11,6 +11,12 @@
 2. Se o número de partidas mudar, atualize os valores esperados em `src/lib/dados.test.ts`.
 3. Rode `pnpm check`.
 
+## Resultados das partidas
+`dados/resultados.json` guarda a cor e o resultado de cada partida (código de 2 letras por partida). Ao incluir partidas novas, colete-as no Chess.com e gere o arquivo de novo com `node scripts/montar-resultados.mjs <arquivo-de-codigos>`; o passo a passo está em `docs/setup.md`. O teste `src/lib/resultados.test.ts` exige que toda partida tenha cor e resultado e confere o placar da série; atualize os números dele junto.
+
+## Famílias de abertura
+As regras ficam em `src/lib/aberturas.ts` (a primeira que combina vale). Se aparecer uma abertura nova em "Outras aberturas", acrescente uma regra; o teste `src/lib/aberturas.test.ts` avisa quando passam de 3 partidas.
+
 ## Importar o conteúdo de uma temporada
 1. Pegue o `data/sNN/episodes.json` do guia de `lucascmrg` (com a permissão dele).
 2. Rode `node scripts/importar-conteudo.mjs N caminho/para/episodes.json`. O script grava `dados/conteudo/temporada_N.json` só com o que o site usa.
@@ -18,5 +24,5 @@
 
 ## Onde mexer
 - Dados, leitura do CSV e regras de agrupamento: `src/lib/dados.ts`. Normalização da busca: `src/lib/busca.ts`.
-- Visual das listas: `src/components/ListaEpisodios.tsx`.
+- Visual das listas: `src/components/ListaEpisodios.tsx` (por temporada) e `src/components/BuscaGeral.tsx` (busca nas 7 temporadas). Famílias e estatísticas: `src/lib/aberturas.ts` e `src/lib/indice.ts`. Resultados: `src/lib/resultados.ts`.
 - Páginas: `src/app/`.

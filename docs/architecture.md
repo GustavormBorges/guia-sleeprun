@@ -6,12 +6,17 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 1. `dados/temporada_N.csv` (N de 1 a 7) guarda as partidas de cada aba da planilha.
 2. `src/lib/dados.ts` lê os CSVs em tempo de build (`process.cwd()/dados`), localiza cada coluna pelo nome do cabeçalho, converte em `Partida` e agrupa por link de vídeo em `Episodio`.
 3. `src/lib/conteudo.ts` lê, quando existir, `dados/conteudo/temporada_N.json` (resumos dos episódios) e liga cada resumo ao vídeo pelo id do YouTube. Com resumo, o episódio passa a ter o número do YouTube e a lista fica em ordem de episódio.
-4. As páginas são Server Components e viram HTML no build. Só a busca (`src/components/ListaEpisodios.tsx`) roda no navegador.
+4. `src/lib/resultados.ts` lê `dados/resultados.json` (id da partida no Chess.com → código de 2 letras: cor do Krikor B/P e resultado V/D/E) e `dados.ts` acrescenta `cor` e `resultado` a cada `Partida`. O arquivo é gerado por `scripts/montar-resultados.mjs` (ver `docs/setup.md`).
+5. `src/lib/aberturas.ts` agrupa os 1084 nomes de abertura da planilha em famílias com nome em português (regras em ordem, a primeira que combina vale) e tira os lances do fim do nome. `src/lib/indice.ts` junta tudo em `PartidaNoGuia` (com temporada, episódio e família), calcula as estatísticas por família e monta o formato enxuto da busca geral.
+6. As páginas são Server Components e viram HTML no build. Só as buscas (`ListaEpisodios.tsx`, por temporada, e `BuscaGeral.tsx`, nas 7 temporadas) e a caixa de busca da home rodam no navegador.
 
 ## Rotas
 | Rota | Arquivo | Conteúdo |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Cartões das temporadas com resumo |
+| `/` | `src/app/page.tsx` | Apresentação, busca, números da série, temporadas com gráfico de rating e aberturas mais enfrentadas |
+| `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
+| `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem e aproveitamento |
+| `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Variações mais frequentes e todas as partidas da família |
 | `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca |
 | `/temporada/[n]/episodio/[e]/` | `src/app/temporada/[n]/episodio/[e]/page.tsx` | Resumo e lições de um episódio (só temporadas com conteúdo) |
 | `/creditos/` | `src/app/creditos/page.tsx` | Créditos |
@@ -21,7 +26,9 @@ A página do episódio só é gerada para temporadas com conteúdo (hoje as temp
 ## Decisões
 - **Sem persistência:** os dados são só leitura e mudam raramente. Banco de dados e ORM foram omitidos de propósito.
 - **Sem Cache Components:** o Next gerado vem com `cacheComponents` e `partialPrefetching`, que ainda não funcionam com export estático. Foram removidos do `next.config.ts` (fonte: `node_modules/next/dist/docs/app/guides/static-exports.md`, versão 16.5.1).
-- **Busca no cliente:** com 304 partidas na maior temporada, filtrar no navegador é suficiente. `src/lib/busca.ts` ignora acentos, caixa e pontuação ("Caro-Kann" acha "Caro Kann").
+- **Busca no cliente:** a busca geral envia ao navegador as 1546 partidas em formato enxuto (chaves curtas, cerca de 400 KB só na página `/busca/`) e filtra lá. É suficiente para esse volume e dispensa servidor. `src/lib/busca.ts` ignora acentos, caixa e pontuação ("Caro-Kann" acha "Caro Kann").
 - **Resumo fora da lista:** o texto completo dos resumos fica só na página do episódio. A lista (componente de cliente) recebe apenas título e faixa de rating, para a página da temporada não pesar.
 - **Rating da planilha:** o conteúdo importado não guarda rating nem faixa do guia; o site calcula a partir das partidas.
+- **Resultado fora da planilha:** a planilha não tem resultado nem cor. Eles vieram do Chess.com, uma vez, e ficam em `dados/resultados.json`, que não muda quando a planilha é reexportada (partidas novas precisam ser coletadas de novo).
+- **Famílias por regra:** a classificação é uma lista ordenada de expressões em `src/lib/aberturas.ts`; um teste exige que no máximo 3 partidas fiquem em "Outras aberturas".
 - **Colunas por nome:** o CSV vem de uma planilha que pode ter as colunas reordenadas. Ler por posição trocaria dados em silêncio, então o leitor usa o cabeçalho e falha se faltar coluna.

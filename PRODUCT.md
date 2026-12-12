@@ -7,20 +7,23 @@ As partidas da série SleepRun do GM Krikor (canal SleepReRun) ficam numa planil
 Fãs e alunos de xadrez que assistem à série e querem localizar partidas e vídeos rapidamente. Idioma: português do Brasil.
 
 ## MVP (feito)
-- Página inicial com as temporadas 1 a 7 e um resumo de cada (partidas, vídeos, faixa de rating, período).
+- Página inicial com apresentação, busca, números da série, as temporadas 1 a 7 (partidas, vídeos, faixa e curva de rating, período) e as aberturas mais enfrentadas.
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
+- Resultado (vitória, empate ou derrota) e cor do Krikor em cada partida, vindos do Chess.com.
+- Busca nas 7 temporadas ao mesmo tempo, com filtros por temporada, família de abertura, resultado e cor, e ordenação por data, rating ou precisão.
+- Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.
 - Página de créditos.
 
 ## Fluxos principais
-1. Abrir a página inicial e escolher uma temporada.
-2. Buscar uma abertura ou adversário dentro da temporada.
+1. Abrir a página inicial e escolher uma temporada, ou buscar direto uma abertura, adversário ou título.
+2. Filtrar a busca geral por família, resultado ou cor e abrir o episódio.
 3. Abrir o vídeo ou a partida em uma nova aba.
 
 ## Requisitos e restrições
 - Site estático, sem banco de dados e sem servidor (`output: "export"`).
-- Fonte da verdade: os CSVs em `dados/`, exportados da planilha `sleeprerun_games` (cópia do autor do projeto, abas Temporada 1 a 7).
+- Fonte da verdade: os CSVs em `dados/`, exportados da planilha `sleeprerun_games` (cópia do autor do projeto, abas Temporada 1 a 7). Resultado e cor vêm de `dados/resultados.json`, coletado do Chess.com.
 - A temporada 8 fica de fora.
 - O site não hospeda vídeos; só organiza links públicos. Os resumos dos episódios vêm do guia de `lucascmrg`, usados com a permissão dele, e aparecem sempre com crédito.
 - Créditos obrigatórios: GM Krikor / SleepReRun, `lucascmrg` (guia da temporada 7, usado como referência, com permissão do autor) e a planilha original.
