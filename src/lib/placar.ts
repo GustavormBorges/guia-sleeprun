@@ -17,7 +17,8 @@ export function placar(partidas: Array<{ resultado?: Resultado }>): Placar {
   return p;
 }
 
-const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+/** "1 derrota", "2 derrotas". */
+export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
 /** "225 vitórias, 0 empates e 1 derrota". */
 export function descreverPlacar(p: Placar): string {

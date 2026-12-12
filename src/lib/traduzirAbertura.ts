@@ -202,7 +202,10 @@ function emPortugues(item: Item, g: Genero): string {
 const modificadores = (itens: Item[], g: Genero) => itens.toReversed().map((x) => emPortugues(x, g));
 
 export function traduzirAbertura(abertura: string): string {
-  const [principal, ...resto] = nomeSemLances(abertura).split(/\s+with\s+/);
+  const [principal, ...resto] = nomeSemLances(abertura)
+    // O Chess.com chama o Gambito Evans de "Giuoco Piano Game Evans Accepted ...".
+    .replace(/^Giuoco Piano Game Evans Accepted/, "Evans Gambit Accepted")
+    .split(/\s+with\s+/);
   const trechos: string[] = [];
   let pendentes: Item[] = [];
   let genero: Genero = "f";

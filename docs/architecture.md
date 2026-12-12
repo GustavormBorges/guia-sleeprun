@@ -16,6 +16,8 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | `/` | `src/app/page.tsx` | Apresentação, busca, números da série, temporadas e aberturas mais enfrentadas |
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
 | `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
+| `/curva/` | `src/app/curva/page.tsx` | Só redireciona para a página inicial (a curva saiu do site; o endereço antigo não dá 404) |
+| `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | Gerados no build a partir de `src/lib/enderecos.ts` (todas as páginas do site) |
 | `/conceitos/` | `src/app/conceitos/page.tsx` | Temas que o Krikor ensina, com filtro por faixa de rating (`?faixa=`) |
 | `/conceitos/[conceito]/` | `src/app/conceitos/[conceito]/page.tsx` | Por faixa: lições em destaque (no máximo 2 por temporada) e chips de todos os episódios |
 | `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem e aproveitamento |

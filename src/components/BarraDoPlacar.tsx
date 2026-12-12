@@ -1,4 +1,4 @@
-import type { Placar } from "@/lib/placar";
+import { descreverPlacar, type Placar } from "@/lib/placar";
 
 /** Barra empilhada com vitórias, empates e derrotas do Krikor. */
 export function BarraDoPlacar({ placar }: { placar: Placar }) {
@@ -8,7 +8,7 @@ export function BarraDoPlacar({ placar }: { placar: Placar }) {
     <div
       className="flex h-2 w-full overflow-hidden rounded-full bg-borda"
       role="img"
-      aria-label={`${placar.vitorias} vitórias, ${placar.empates} empates, ${placar.derrotas} derrotas`}
+      aria-label={descreverPlacar(placar)}
     >
       <div className="bg-vitoria" style={{ width: pct(placar.vitorias) }} />
       <div className="bg-empate" style={{ width: pct(placar.empates) }} />

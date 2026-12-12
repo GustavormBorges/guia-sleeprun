@@ -88,4 +88,14 @@ describe("busca da temporada nos dois idiomas", () => {
     expect(buscar("scotch game")).toEqual(["Scotch Game 3...exd4 4.Nxd4"]);
     expect(buscar("exchange variation")).toEqual(["Queens Gambit Declined Exchange Variation"]);
   });
+
+  it("o Gambito Evans aparece com o nome conhecido, não como Giuoco Piano", () => {
+    expect(traduzirAbertura("Giuoco Piano Game Evans Accepted Bronstein Defense")).toBe(
+      "Gambito Evans Aceito, Defesa Bronstein",
+    );
+    expect(traduzirAbertura("Giuoco Piano Game Evans Accepted McDonnell Defense")).toBe(
+      "Gambito Evans Aceito, Defesa McDonnell",
+    );
+    expect(traduzirAbertura("Giuoco Piano Game Main Line")).toBe("Giuoco Piano, Linha Principal");
+  });
 });

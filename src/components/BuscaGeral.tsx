@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { chaveData, combinaTodas, idDaVariacao, normalizar } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
+import { plural } from "@/lib/placar";
 import {
   Campo,
   ESTILO_CONTROLE,
@@ -214,9 +215,9 @@ export function BuscaGeral({
         {aproveitamento !== null && (
           <>
             {" "}
-            · <span className="text-vitoria">{v} vitórias</span> ·{" "}
-            <span className="text-empate">{e} empates</span> ·{" "}
-            <span className="text-derrota">{d} derrotas</span> · aproveitamento de{" "}
+            · <span className="text-vitoria">{plural(v, "vitória", "vitórias")}</span> ·{" "}
+            <span className="text-empate">{plural(e, "empate", "empates")}</span> ·{" "}
+            <span className="text-derrota">{plural(d, "derrota", "derrotas")}</span> · aproveitamento de{" "}
             <strong className="text-foreground">{aproveitamento}%</strong>
           </>
         )}
