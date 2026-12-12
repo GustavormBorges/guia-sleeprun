@@ -75,7 +75,7 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
         if (familia && i.f !== familia) return false;
         if (resultado && i.r !== resultado) return false;
         if (cor && i.c !== cor) return false;
-        return !termo || combinaTodas(`${i.a} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
+        return !termo || combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
       })
       .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
   }, [itens, q, temporada, familia, resultado, cor, ordem, sentido, nomeDaFamilia]);

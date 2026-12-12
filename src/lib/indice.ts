@@ -1,5 +1,6 @@
 import { FAMILIAS, familiaDaAbertura, nomeSemLances, type FamiliaDeAbertura } from "./aberturas";
 import { temResumo } from "./conteudo";
+import { traduzirAbertura } from "./traduzirAbertura";
 import { carregarTemporadas, type Partida, type Temporada } from "./dados";
 import { aproveitamento, placar, type Placar } from "./resultados";
 
@@ -11,6 +12,8 @@ export type PartidaNoGuia = Partida & {
   episodioTemResumo: boolean;
   foraDaSerie: boolean;
   aberturaLimpa: string;
+  /** Nome em português, só para exibição. */
+  aberturaTraduzida: string;
   familia: FamiliaDeAbertura;
 };
 
@@ -34,6 +37,7 @@ function montarPartidas(temporadas: Temporada[]): PartidaNoGuia[] {
         episodioTemResumo: temResumo(ep.conteudo),
         foraDaSerie: ep.conteudo?.foraDaSerie ?? false,
         aberturaLimpa: nomeSemLances(p.abertura),
+        aberturaTraduzida: traduzirAbertura(p.abertura),
         familia: familiaDaAbertura(p.abertura),
       })),
     ),
@@ -48,6 +52,8 @@ export type ItemDaBusca = {
   rs: boolean;
   fs: boolean;
   a: string;
+  /** Nome original em inglês, para a busca achar nos dois idiomas. */
+  ao: string;
   f: string;
   v: string;
   rk: number | null;
@@ -70,7 +76,8 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
     ti: p.tituloDoEpisodio,
     rs: p.episodioTemResumo,
     fs: p.foraDaSerie,
-    a: p.aberturaLimpa,
+    a: p.aberturaTraduzida,
+    ao: p.aberturaLimpa,
     f: p.familia.slug,
     v: p.adversario,
     rk: p.ratingKrikor,
@@ -108,7 +115,7 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
       placar: pl,
       aproveitamento: aproveitamento(pl),
       variacoes: [...porNome.entries()]
-        .map(([nome, lista]) => ({ nome, partidas: lista.length, placar: placar(lista) }))
+        .map(([, lista]) => ({ nome: lista[0].aberturaTraduzida, partidas: lista.length, placar: placar(lista) }))
         .sort((a, b) => b.partidas - a.partidas || a.nome.localeCompare(b.nome)),
     };
   })

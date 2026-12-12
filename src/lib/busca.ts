@@ -1,4 +1,5 @@
 import { familiaDaAbertura } from "./aberturas";
+import { traduzirAbertura } from "./traduzirAbertura";
 import type { Partida } from "./dados";
 
 /**
@@ -38,6 +39,6 @@ export function filtrarPartidas(
     const fam = familiaDaAbertura(p.abertura);
     if (familia && fam.slug !== familia) return false;
     if (resultado && p.resultado !== resultado) return false;
-    return !termo || combinaTodas(`${titulo} ${p.abertura} ${p.adversario} ${fam.nome}`, termo);
+    return !termo || combinaTodas(`${titulo} ${p.abertura} ${traduzirAbertura(p.abertura)} ${p.adversario} ${fam.nome}`, termo);
   });
 }

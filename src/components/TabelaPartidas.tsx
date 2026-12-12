@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { familiaDaAbertura, nomeSemLances } from "@/lib/aberturas";
+import { familiaDaAbertura } from "@/lib/aberturas";
 import type { Partida } from "@/lib/dados";
+import { traduzirAbertura } from "@/lib/traduzirAbertura";
 import { PecaDaCor, SeloResultado } from "./Selos";
 
 export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
@@ -30,7 +31,7 @@ export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
                   </span>
                 </td>
                 <td className="py-2 pr-3">
-                  {nomeSemLances(p.abertura)}
+                  {traduzirAbertura(p.abertura)}
                   <Link
                     href={`/aberturas/${familia.slug}/`}
                     className="block text-xs text-suave hover:text-destaque"
