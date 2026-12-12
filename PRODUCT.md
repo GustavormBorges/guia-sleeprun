@@ -27,10 +27,9 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 ## Premissas (reversíveis)
 - Um "vídeo" agrupa as partidas que apontam para o mesmo link de vídeo; a numeração segue a ordem da planilha.
 - Tema escuro, sem login, sem analytics.
-- Hospedagem ainda não escolhida (qualquer host estático serve, a pasta é `out/`).
+- Hospedagem: GitHub Pages, publicado a cada push na `main` (ver `docs/setup.md`). Qualquer host estático serviria; a pasta é `out/`.
 
 ## Pendências externas
-- Escolher onde publicar (GitHub Pages, Vercel, Netlify etc.).
 - Confirmar por escrito, se o autor do guia de referência quiser, a forma exata do crédito.
 
 ## Critérios de aceite

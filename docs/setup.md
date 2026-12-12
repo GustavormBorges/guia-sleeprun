@@ -3,16 +3,22 @@
 Projeto criado em 2026-12-12 com `create-next-app` (App Router, TypeScript, Tailwind, ESLint, `src/`, alias `@/*`, pnpm).
 
 ## Versões
-Node 22 ou superior, pnpm 10.28.0, Next 16.5.1, React 19.3.1, Tailwind 4.3.3, ESLint 10, Vitest 5.1.2.
+Node 22 ou superior, pnpm 10.28.0, Next 16.5.1, React 19.3.1, Tailwind 4.3.5, ESLint 10, Vitest 5.1.2.
 
 ## O que o projeto inclui
 - Documentação: README, PRODUCT e `docs/` com architecture, design, onboarding, quality e setup.
-- Vitest e scripts `lint`, `typecheck`, `test`, `test:watch`, `build` e `check`.
+- Vitest e scripts `lint`, `lint:typed`, `lint:rules`, `typecheck`, `test`, `test:watch`, `build` e `check`.
+- Regras de lint locais em `eslint-rules/` (limite de 350 linhas) com autoteste em `scripts/verify-quality-rules.mjs`, e lint com tipos em `eslint.typed.config.mjs`. Detalhes em `docs/quality.md`.
 - Sem hooks de Git e sem bloqueio de push.
 
 ## O que foi omitido, com motivo
 - Banco de dados, ORM, validação de esquema e logger: o produto é um site estático de leitura, sem servidor.
-- Regras de lint personalizadas e auditoria de dependências: ver `docs/quality.md`.
+- Regras de console e de acesso a dados: existem em `eslint-rules/`, mas ficam desligadas pelo mesmo motivo.
+
+## Atualizações e revisões
+- 2026-12-12: lint com limite de 350 linhas e lint com tipos adotados (zero violações na adoção); Tailwind 4.3.5; auditoria de dependências limpa. Antes e depois: `pnpm check` passou nas duas medições.
+- 2026-12-12: conferência manual no navegador com `pnpm dev`: a home mostra 1546 partidas; na temporada 7 a busca filtra por abertura ("Caro Kann": 8 de 104 vídeos) e por adversário, e limpar o campo volta a 104 de 104; links externos em `https` com `noopener`; sem erros no console. Observação: a busca não ignora hífens ("Caro-Kann" não acha "Caro Kann").
+- A revisar quando houver motivo: TypeScript 7 e `@types/node` mais novo (versões major), e um teste de interface automatizado se a busca ganhar regras mais complexas.
 
 ## Rodar
 `pnpm install && pnpm dev`

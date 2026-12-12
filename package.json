@@ -7,10 +7,12 @@
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint",
+    "lint:typed": "eslint --config eslint.typed.config.mjs",
+    "lint:rules": "node scripts/verify-quality-rules.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm lint:typed && pnpm lint:rules && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -18,13 +20,13 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
