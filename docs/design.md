@@ -13,4 +13,4 @@
 - Acessibilidade: `lang="pt-BR"`, rótulos associados aos campos, contagem de resultados em `aria-live`, foco visível (sem ficar sob o cabeçalho fixo), link "Pular para o conteúdo", `prefers-reduced-motion` respeitado e links externos com `rel="noopener noreferrer"`.
 
 ## Logo e ícones
-O símbolo é o cavalo dourado da imagem do usuário sobre um círculo azul-petróleo `#0e2634`, refeito a partir de uma imagem pequena (138 px): só o contorno dourado foi aproveitado e o fundo é gerado limpo. Vale trocar por uma versão maior, se existir, em `src/components/logo-dados.ts`, `src/app/icon.png`, `src/app/apple-icon.png` e `public/icone-*.png`.
+O símbolo é o cavalo dourado (`#d5ad54`) da imagem do usuário sobre um círculo azul-petróleo (`#143646` a `#0b202d`). A imagem original tem só 138 px; por isso o contorno foi vetorizado (curvas, não pixels) e o fundo é gerado limpo, o que mantém a nitidez em qualquer tamanho. O vetor está em `src/app/icon.svg`; os PNG (`src/app/icon.png`, `apple-icon.png`, `opengraph-image.png`, `public/icone-*.png` e `src/components/logo-dados.ts`) saem dele. Uma versão maior da imagem original, se existir, permite refinar o traço.
