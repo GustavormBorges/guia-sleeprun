@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { GradeDeConceitos, type ConceitoParaGrade } from "@/components/GradeDeConceitos";
+import { CONCEITOS, FAIXAS, type FaixaId } from "@/lib/conceitos";
+import { indiceDeConceitos } from "@/lib/indiceDeConceitos";
+
+export const metadata: Metadata = {
+  title: "Conceitos por faixa de rating",
+  description:
+    "O que o GM Krikor ensina em cada fase da série, do 400 ao 1600+: táticas, aberturas, finais e mentalidade, com os episódios de cada tema.",
+};
+
+export default function PaginaDeConceitos() {
+  const indice = indiceDeConceitos();
+  const conceitos: ConceitoParaGrade[] = CONCEITOS.map((c) => ({
+    slug: c.slug,
+    nome: c.nome,
+    resumo: c.resumo,
+    episodios: Object.fromEntries(
+      FAIXAS.map((f) => [f.id, indice.get(c.slug)?.get(f.id)?.episodios.length ?? 0]),
+    ) as Record<FaixaId, number>,
+  }));
+  return (
+    <>
+      <h1 className="font-display text-4xl font-semibold">Conceitos por faixa de rating</h1>
+      <p className="mt-3 max-w-3xl text-suave">
+        O que o Krikor ensina muda conforme o rating: aos 600 o assunto é parar de entregar peças, aos 1700 é calcular e
+        escolher planos. Aqui as lições dos resumos estão agrupadas por tema, e cada tema mostra, faixa por faixa, os
+        episódios onde ele aparece.
+      </p>
+      <Suspense fallback={<p className="mt-8 text-suave">Carregando…</p>}>
+        <GradeDeConceitos conceitos={conceitos} faixas={FAIXAS} />
+      </Suspense>
+      <p className="mt-10 max-w-3xl text-sm text-suave">
+        O agrupamento é automático, por palavras-chave nas regras de ouro de cada resumo; uma lição pode aparecer em mais de
+        um tema, e algumas podem cair no tema errado. A faixa é o rating do Krikor no episódio (mediana das partidas).
+      </p>
+    </>
+  );
+}

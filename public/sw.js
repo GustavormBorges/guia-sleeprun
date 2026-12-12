@@ -8,7 +8,7 @@
 // Ao instalar, guarda as páginas principais e os arquivos que elas usam, para a primeira
 // visita offline já funcionar. As outras páginas ficam guardadas conforme a pessoa as abre.
 
-const VERSAO = "v3";
+const VERSAO = "v4";
 const CACHE_ESTATICO = `guia-estatico-${VERSAO}`;
 const CACHE_PAGINAS = `guia-paginas-${VERSAO}`;
 const CACHE_ARQUIVOS = `guia-arquivos-${VERSAO}`;
@@ -18,6 +18,7 @@ const PAGINAS_PRINCIPAIS = [
   "/busca/",
   "/falas/",
   "/aberturas/",
+  "/conceitos/",
   "/creditos/",
   ...[1, 2, 3, 4, 5, 6, 7].map((n) => `/temporada/${n}/`),
 ];

@@ -16,6 +16,8 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | `/` | `src/app/page.tsx` | Apresentação, busca, números da série, temporadas com gráfico de rating e aberturas mais enfrentadas |
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
 | `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
+| `/conceitos/` | `src/app/conceitos/page.tsx` | Temas que o Krikor ensina, com filtro por faixa de rating (`?faixa=`) |
+| `/conceitos/[conceito]/` | `src/app/conceitos/[conceito]/page.tsx` | Por faixa: lições em destaque (no máximo 2 por temporada) e chips de todos os episódios |
 | `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem e aproveitamento |
 | `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Variações (as 12 mais frequentes e um botão para ver todas) e todas as partidas da família; clicar numa variação filtra a lista (`?v=`) |
 | `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca |
@@ -42,5 +44,6 @@ Na página de cada família, as variações são excludentes: cada partida perte
 - **Rating da planilha:** o conteúdo importado não guarda rating nem faixa do guia; o site calcula a partir das partidas.
 - **Falas em arquivos à parte:** as transcrições não entram nas páginas (seriam dezenas de MB de HTML); ficam em JSON em `public/` e só são baixadas quando alguém busca. Os arquivos não têm hash, então o service worker os serve da cópia e atualiza em segundo plano.
 - **Resultado fora da planilha:** a planilha não tem resultado nem cor. Eles vieram do Chess.com, uma vez, e ficam em `dados/resultados.json`, que não muda quando a planilha é reexportada (partidas novas precisam ser coletadas de novo).
+- **Conceitos por palavra-chave:** `src/lib/conceitos.ts` (puro) liga cada regra de ouro a temas por expressões sem acento, olhando só os primeiros 150 caracteres (é onde a regra diz o assunto); uma regra pode ter vários temas e bordões ficam de fora. A faixa de um episódio é a mediana do rating do Krikor nas partidas dele. `src/lib/indiceDeConceitos.ts` (só no build, lê os arquivos) monta o índice tema × faixa.
 - **Famílias por regra:** a classificação é uma lista ordenada de expressões em `src/lib/aberturas.ts`; um teste exige que no máximo 3 partidas fiquem em "Outras aberturas".
 - **Colunas por nome:** o CSV vem de uma planilha que pode ter as colunas reordenadas. Ler por posição trocaria dados em silêncio, então o leitor usa o cabeçalho e falha se faltar coluna.

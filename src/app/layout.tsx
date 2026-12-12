@@ -47,6 +47,7 @@ export const viewport: Viewport = {
 const LINKS = [
   { href: "/temporada/1/", rotulo: "Temporadas" },
   { href: "/aberturas/", rotulo: "Aberturas" },
+  { href: "/conceitos/", rotulo: "Conceitos" },
   { href: "/busca/", rotulo: "Busca" },
   { href: "/falas/", rotulo: "Falas" },
   { href: "/creditos/", rotulo: "Créditos" },
@@ -80,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Logo />
               Guia SleepRun
             </Link>
-            <ul className="flex items-center gap-5 text-sm text-suave">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-suave">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-foreground">
