@@ -1,14 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { combina, normalizar } from "@/lib/busca";
 import type { Episodio } from "@/lib/dados";
-
-function normalizar(texto: string): string {
-  return texto
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
-}
 
 export function ListaEpisodios({ episodios }: { episodios: Episodio[] }) {
   const [busca, setBusca] = useState("");
@@ -18,9 +12,7 @@ export function ListaEpisodios({ episodios }: { episodios: Episodio[] }) {
     .map((ep) => ({
       ...ep,
       partidas: termo
-        ? ep.partidas.filter((p) =>
-            normalizar(`${p.abertura} ${p.adversario}`).includes(termo),
-          )
+        ? ep.partidas.filter((p) => combina(`${p.abertura} ${p.adversario}`, termo))
         : ep.partidas,
     }))
     .filter((ep) => ep.partidas.length > 0);

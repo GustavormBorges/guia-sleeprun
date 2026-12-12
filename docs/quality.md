@@ -6,7 +6,7 @@
 | `pnpm lint:typed` | ESLint com tipos: `no-floating-promises` e `no-misused-promises` em `src/` |
 | `pnpm lint:rules` | Autoteste das regras locais em `eslint-rules/` (RuleTester do ESLint) |
 | `pnpm typecheck` | `next typegen` e `tsc --noEmit` |
-| `pnpm test` | Vitest: leitor de CSV, agrupamento, formato das datas e contagem de partidas por temporada |
+| `pnpm test` | Vitest: leitor de CSV (por cabeçalho), busca, agrupamento, formato das datas, partidas sem repetição e contagem por temporada |
 | `pnpm build` | Build estático em `out/` |
 | `pnpm check` | Todos os anteriores, em sequência. É o mesmo comando que o deploy roda |
 

@@ -17,7 +17,8 @@ Node 22 ou superior, pnpm 10.28.0, Next 16.5.1, React 19.3.1, Tailwind 4.3.5, ES
 
 ## Atualizações e revisões
 - 2026-12-12: lint com limite de 350 linhas e lint com tipos adotados (zero violações na adoção); Tailwind 4.3.5; auditoria de dependências limpa. Antes e depois: `pnpm check` passou nas duas medições.
-- 2026-12-12: conferência manual no navegador com `pnpm dev`: a home mostra 1546 partidas; na temporada 7 a busca filtra por abertura ("Caro Kann": 8 de 104 vídeos) e por adversário, e limpar o campo volta a 104 de 104; links externos em `https` com `noopener`; sem erros no console. Observação: a busca não ignora hífens ("Caro-Kann" não acha "Caro Kann").
+- 2026-12-12: conferência manual no navegador com `pnpm dev`: a home mostra 1546 partidas; na temporada 7 a busca filtra por abertura ("Caro Kann": 8 de 104 vídeos) e por adversário, e limpar o campo volta a 104 de 104; links externos em `https` com `noopener`; sem erros no console.
+- 2026-12-12: leitura do CSV passou a usar o cabeçalho (ordem das colunas livre) e a busca passou a ignorar pontuação ("Caro-Kann" acha "Caro Kann"). `pnpm check` passou com 31 testes. Conferência dos dados: os CSVs são idênticos às abas 1 a 7 da planilha nesta data.
 - A revisar quando houver motivo: TypeScript 7 e `@types/node` mais novo (versões major), e um teste de interface automatizado se a busca ganhar regras mais complexas.
 
 ## Rodar

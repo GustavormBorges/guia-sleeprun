@@ -7,11 +7,11 @@
 5. Gerar o site: `pnpm build`. A saída fica em `out/`.
 
 ## Atualizar os dados
-1. Exporte a aba da temporada em CSV, com as mesmas 9 colunas, e salve como `dados/temporada_N.csv`.
+1. Exporte a aba da temporada em CSV e salve como `dados/temporada_N.csv`. As 9 colunas são lidas pelo nome do cabeçalho (LINK DA PARTIDA, LINK DO VÍDEO, ABERTURA, NOME ADVERSÁRIO, RATING KRIKOR, RATING ADVERSÁRIO, PRECISÃO KRIKOR, PRECISÃO ADVERSÁRIO, DATA), então a ordem delas não importa. Se faltar alguma, o build falha e diz qual.
 2. Se o número de partidas mudar, atualize os valores esperados em `src/lib/dados.test.ts`.
 3. Rode `pnpm check`.
 
 ## Onde mexer
-- Dados e regras de agrupamento: `src/lib/dados.ts`.
+- Dados, leitura do CSV e regras de agrupamento: `src/lib/dados.ts`. Normalização da busca: `src/lib/busca.ts`.
 - Visual das listas: `src/components/ListaEpisodios.tsx`.
 - Páginas: `src/app/`.

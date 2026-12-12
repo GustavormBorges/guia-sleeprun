@@ -96,20 +96,61 @@ export function agruparEpisodios(partidas: Partida[]): Episodio[] {
   }));
 }
 
+/** Cabeçalho da planilha → campo de `Partida`. A ordem das colunas no CSV não importa. */
+const COLUNAS = {
+  "LINK DA PARTIDA": "linkPartida",
+  "LINK DO VIDEO": "linkVideo",
+  ABERTURA: "abertura",
+  "NOME ADVERSARIO": "adversario",
+  "RATING KRIKOR": "ratingKrikor",
+  "RATING ADVERSARIO": "ratingAdversario",
+  "PRECISAO KRIKOR": "precisaoKrikor",
+  "PRECISAO ADVERSARIO": "precisaoAdversario",
+  DATA: "data",
+} as const;
+
+type Campo = (typeof COLUNAS)[keyof typeof COLUNAS];
+
+function normalizarCabecalho(texto: string): string {
+  return texto
+    .replace(/^\uFEFF/, "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toUpperCase();
+}
+
+/** Descobre em qual posição do CSV está cada campo; falha se faltar alguma coluna. */
+function posicoesDasColunas(cabecalho: string[]): Record<Campo, number> {
+  const posicoes: Partial<Record<Campo, number>> = {};
+  cabecalho.forEach((nome, i) => {
+    const campo = COLUNAS[normalizarCabecalho(nome) as keyof typeof COLUNAS];
+    if (campo && posicoes[campo] === undefined) posicoes[campo] = i;
+  });
+  const faltando = Object.entries(COLUNAS)
+    .filter(([, campo]) => posicoes[campo] === undefined)
+    .map(([nome]) => nome);
+  if (faltando.length > 0) {
+    throw new Error(`CSV sem as colunas: ${faltando.join(", ")}`);
+  }
+  return posicoes as Record<Campo, number>;
+}
+
 export function lerPartidas(csv: string): Partida[] {
-  const [, ...linhas] = parseCsv(csv);
+  const [cabecalho = [], ...linhas] = parseCsv(csv);
+  const pos = posicoesDasColunas(cabecalho);
   return linhas
-    .filter((l) => (l[0] ?? "").startsWith("http"))
+    .filter((l) => (l[pos.linkPartida] ?? "").startsWith("http"))
     .map((l) => ({
-      linkPartida: l[0],
-      linkVideo: l[1] ?? "",
-      abertura: l[2] ?? "",
-      adversario: l[3] ?? "",
-      ratingKrikor: numeroOuNulo(l[4]),
-      ratingAdversario: numeroOuNulo(l[5]),
-      precisaoKrikor: numeroOuNulo(l[6]),
-      precisaoAdversario: numeroOuNulo(l[7]),
-      data: l[8] ?? "",
+      linkPartida: l[pos.linkPartida],
+      linkVideo: l[pos.linkVideo] ?? "",
+      abertura: l[pos.abertura] ?? "",
+      adversario: l[pos.adversario] ?? "",
+      ratingKrikor: numeroOuNulo(l[pos.ratingKrikor]),
+      ratingAdversario: numeroOuNulo(l[pos.ratingAdversario]),
+      precisaoKrikor: numeroOuNulo(l[pos.precisaoKrikor]),
+      precisaoAdversario: numeroOuNulo(l[pos.precisaoAdversario]),
+      data: l[pos.data] ?? "",
     }));
 }
 

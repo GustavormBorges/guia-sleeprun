@@ -32,6 +32,29 @@ describe("lerPartidas e agruparEpisodios", () => {
     expect(partidas[2].precisaoKrikor).toBeNull();
   });
 
+  it("lê as colunas pelo nome do cabeçalho, em qualquer ordem", () => {
+    const embaralhado = [
+      "DATA,NOME ADVERSÁRIO,LINK DO VÍDEO,LINK DA PARTIDA,PRECISÃO ADVERSÁRIO,ABERTURA,RATING KRIKOR,RATING ADVERSÁRIO,PRECISÃO KRIKOR",
+      "3/4/2021,x,https://youtu.be/a,https://www.chess.com/game/live/1,80,Abertura A,500,400,90",
+    ].join("\n");
+    expect(lerPartidas(embaralhado)[0]).toEqual({
+      linkPartida: "https://www.chess.com/game/live/1",
+      linkVideo: "https://youtu.be/a",
+      abertura: "Abertura A",
+      adversario: "x",
+      ratingKrikor: 500,
+      ratingAdversario: 400,
+      precisaoKrikor: 90,
+      precisaoAdversario: 80,
+      data: "3/4/2021",
+    });
+  });
+
+  it("falha, dizendo quais, quando falta uma coluna", () => {
+    const semData = "LINK DA PARTIDA,LINK DO VÍDEO,ABERTURA\nhttps://a,https://b,c";
+    expect(() => lerPartidas(semData)).toThrow(/NOME ADVERSARIO.*DATA/);
+  });
+
   it("agrupa partidas por vídeo mantendo a ordem", () => {
     const episodios = agruparEpisodios(lerPartidas(csv));
     expect(episodios.map((e) => e.partidas.length)).toEqual([2, 1]);
@@ -56,6 +79,22 @@ describe("dados reais", () => {
     expect(t.episodios.length).toBeGreaterThan(0);
     for (const ep of t.episodios) {
       expect(ep.linkVideo).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("nenhuma partida aparece duas vezes", () => {
+    const links = TEMPORADAS.flatMap((n) =>
+      carregarTemporada(n).episodios.flatMap((ep) => ep.partidas.map((p) => p.linkPartida)),
+    );
+    expect(new Set(links).size).toBe(links.length);
+  });
+
+  it.each(TEMPORADAS)("temporada %i tem nome do adversário em toda partida", (n) => {
+    for (const ep of carregarTemporada(n).episodios) {
+      for (const p of ep.partidas) {
+        expect(p.adversario).not.toBe("");
+        expect(Number.isNaN(Number(p.adversario))).toBe(true);
+      }
     }
   });
 
