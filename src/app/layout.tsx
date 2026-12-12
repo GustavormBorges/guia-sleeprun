@@ -63,6 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_TEMA }} />
       </head>
       <body className="flex min-h-full flex-col">
+        <a
+          href="#conteudo"
+          className="sr-only rounded-lg bg-destaque font-semibold text-sobre-destaque focus:not-sr-only focus:px-4 focus:py-2 focus:fixed focus:top-3 focus:left-3 focus:z-30"
+        >
+          Pular para o conteúdo
+        </a>
         {/* Antes de tudo: seus efeitos precisam rodar antes dos das páginas (ver VoltarDoEpisodio). */}
         <RastreadorDeRota />
         <header className="sticky top-0 z-20 border-b border-borda bg-background/85 backdrop-blur">
@@ -88,7 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </ul>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
+        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
         <footer className="border-t border-borda py-8 text-center text-sm text-suave">
           <p>
             Projeto de fã, sem fins lucrativos. Os vídeos e as partidas são de GM Krikor

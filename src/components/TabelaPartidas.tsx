@@ -39,10 +39,10 @@ export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
                   </Link>
                 </td>
                 <td className="py-2 pr-3">{p.adversario}</td>
-                <td className="py-2 pr-3">
+                <td className="py-2 pr-3 tabular-nums">
                   {p.ratingKrikor ?? "–"} / {p.ratingAdversario ?? "–"}
                 </td>
-                <td className="py-2 pr-3">
+                <td className="py-2 pr-3 tabular-nums">
                   {p.precisaoKrikor ?? "–"} / {p.precisaoAdversario ?? "–"}
                 </td>
                 <td className="py-2 pr-3 whitespace-nowrap">{p.data}</td>

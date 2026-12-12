@@ -89,10 +89,18 @@ a.cartao:hover {
   }
 }
 
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--destaque);
-  outline-offset: 2px;
+/* Em camada base para que utilitários (ex.: -outline-offset-4) possam ajustar caso a caso. */
+@layer base {
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+  }
+}
+
+/* Âncoras e foco pelo teclado não ficam escondidos sob o cabeçalho fixo. */
+html {
+  scroll-padding-top: 6rem;
 }
