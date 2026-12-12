@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
-import { Sparkline } from "@/components/Sparkline";
 import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 import { descreverPlacar, placar } from "@/lib/placar";
@@ -31,7 +30,6 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
   const proxima = numero < TEMPORADAS.length ? numero + 1 : null;
   const todas = temporada.episodios.flatMap((ep) => ep.partidas);
   const pl = placar(todas);
-  const ratings = todas.map((p) => p.ratingKrikor).filter((r): r is number => r !== null);
 
   return (
     <>
@@ -50,8 +48,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
         )}
         .
       </p>
-      <div className="mt-4 grid max-w-xl items-center gap-4 sm:grid-cols-2">
-        <Sparkline valores={ratings} rotulo={`Rating do Krikor ao longo da temporada ${numero}`} />
+      <div className="mt-4 max-w-md">
         <BarraDoPlacar placar={pl} />
       </div>
 

@@ -13,7 +13,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 ## Rotas
 | Rota | Arquivo | Conteúdo |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Apresentação, busca, números da série, temporadas com gráfico de rating e aberturas mais enfrentadas |
+| `/` | `src/app/page.tsx` | Apresentação, busca, números da série, curva de rating, temporadas (cartões que escolhem a temporada na curva, via `useTemporadaDaCurva`) e aberturas mais enfrentadas |
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
 | `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
 | `/curva/` | `src/app/curva/page.tsx` | Curva de rating, uma partida por ponto, com seletor de temporada (`?t=`); também na home |

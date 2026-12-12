@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { DadosDaCurva } from "@/lib/curva";
 import { GraficoDeRating, TEMPORADAS } from "./GraficoDeRating";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
+import { useTemporadaDaCurva } from "./useTemporadaDaCurva";
 
 /** Lugar do gráfico enquanto ele carrega: os 1500 pontos ficam fora do HTML gerado, que seria pesado demais. */
 export function EsperaDaCurva() {
@@ -30,14 +31,17 @@ function buscarDados(): Promise<DadosDaCurva> {
 /** Curva com a temporada escolhida no endereço (`?t=3`). */
 export function CurvaDeRating() {
   const params = useSearchParams();
-  const [temporada, setTemporada] = useState(() => {
-    const t = params.get("t");
-    return t !== null && TEMPORADAS.includes(t) ? t : "";
-  });
+  const [temporada, setTemporada] = useTemporadaDaCurva();
   const [dados, setDados] = useState<DadosDaCurva | null>(null);
   const [falhou, setFalhou] = useState(false);
   const [tentativa, setTentativa] = useState(0);
   useFiltrosNaUrl({ t: temporada });
+
+  // Quem chega com ?t=3 no endereço vê a temporada 3; sem isso, vale a última escolha feita no site.
+  const daUrl = params.get("t");
+  useEffect(() => {
+    if (daUrl !== null && TEMPORADAS.includes(daUrl)) setTemporada(daUrl);
+  }, [daUrl, setTemporada]);
 
   useEffect(() => {
     let ativo = true;

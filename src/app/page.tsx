@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
 import { CurvaDeRating, EsperaDaCurva } from "@/components/CurvaDeRating";
-import { Sparkline } from "@/components/Sparkline";
+import { CartoesDeTemporada } from "@/components/CartoesDeTemporada";
 import { carregarTemporadas } from "@/lib/dados";
 import { estatisticasPorFamilia, resumoDaSerie, todasAsPartidas } from "@/lib/indice";
 
@@ -75,38 +75,17 @@ export default function Home() {
         <h2 id="temporadas" className="font-display text-3xl font-semibold">
           Temporadas
         </h2>
-        <p className="mt-2 text-suave">A linha mostra o rating do Krikor ao longo de cada temporada.</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {temporadas.map((t) => {
-            const ratings = partidas
-              .filter((p) => p.temporada === t.numero && p.ratingKrikor !== null)
-              .map((p) => p.ratingKrikor as number);
-            return (
-              <li key={t.numero}>
-                <Link href={`/temporada/${t.numero}/`} className="cartao block h-full p-5">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="font-display text-2xl font-semibold">Temporada {t.numero}</h3>
-                    <span className="text-sm text-suave">{t.episodios.length} vídeos</span>
-                  </div>
-                  <p className="mt-1 text-sm text-suave">
-                    {t.primeiraData} a {t.ultimaData}
-                  </p>
-                  <div className="mt-4 h-14">
-                    <Sparkline
-                      valores={ratings}
-                      rotulo={`Rating do Krikor na temporada ${t.numero}, de ${t.ratingMin} a ${t.ratingMax}`}
-                    />
-                  </div>
-                  <p className="mt-3 text-sm">
-                    <span className="text-suave">Rating </span>
-                    {t.ratingMin}–{t.ratingMax}
-                    <span className="text-suave"> · {t.totalPartidas} partidas</span>
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <p className="mt-2 text-suave">Toque numa temporada para ver a curva dela lá em cima.</p>
+        <CartoesDeTemporada
+          temporadas={temporadas.map((t) => ({
+            numero: t.numero,
+            videos: t.episodios.length,
+            periodo: `${t.primeiraData} a ${t.ultimaData}`,
+            ratingMin: t.ratingMin,
+            ratingMax: t.ratingMax,
+            partidas: t.totalPartidas,
+          }))}
+        />
       </section>
 
       <section className="mt-14" aria-labelledby="aberturas">

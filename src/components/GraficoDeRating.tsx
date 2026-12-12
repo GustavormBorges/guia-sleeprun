@@ -15,8 +15,8 @@ import { hrefDoEpisodio } from "./LinhaDePartida";
 export const TEMPORADAS = ["1", "2", "3", "4", "5", "6", "7"];
 const RESULTADO = { v: "Vitória", d: "Derrota", e: "Empate" } as const;
 const COR_DO_RESULTADO = { v: "var(--vitoria)", d: "var(--derrota)", e: "var(--empate)" } as const;
-/** Faixas mais altas um pouco mais marcadas; o nome de cada uma fica escrito à esquerda. */
-const OPACIDADE_DA_FAIXA = [0.04, 0.08, 0.12, 0.17];
+/** Cada faixa tem uma cor (ver `--faixa-N` no CSS), com a mesma força; o nome fica escrito à esquerda. */
+const OPACIDADE_DA_FAIXA = 0.14;
 
 function onde(p: PontoDaCurva, titulos: Record<string, string>): string {
   const titulo = titulos[`${p.t}-${p.e}`];
@@ -228,11 +228,19 @@ export function GraficoDeRating({
                 y={f.y}
                 width={largura - area.esquerda - area.direita}
                 height={f.altura}
-                fill="var(--destaque)"
-                fillOpacity={OPACIDADE_DA_FAIXA[f.nivel]}
+                fill={`var(--faixa-${f.nivel + 1})`}
+                fillOpacity={OPACIDADE_DA_FAIXA}
+              />
+              <rect
+                x={area.esquerda}
+                y={f.y}
+                width={3}
+                height={f.altura}
+                fill={`var(--faixa-${f.nivel + 1})`}
+                fillOpacity={0.85}
               />
               {f.altura > 18 && (
-                <text x={area.esquerda + 6} y={f.y + 14} fontSize="11" fill="var(--suave)">
+                <text x={area.esquerda + 10} y={f.y + 14} fontSize="11" fontWeight={600} fill={`var(--faixa-${f.nivel + 1})`}>
                   {f.nome}
                 </text>
               )}
@@ -255,7 +263,7 @@ export function GraficoDeRating({
             </g>
           ))}
           {curva.linhas.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke="var(--destaque)" strokeWidth="1.5" strokeOpacity="0.75" />
+            <path key={i} d={d} fill="none" stroke="var(--foreground)" strokeWidth="1.25" strokeOpacity="0.4" />
           ))}
           {circulos}
           {visivel && c && (
