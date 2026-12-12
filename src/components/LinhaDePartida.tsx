@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ItemDaBusca } from "@/lib/indice";
-import type { Cor, Resultado } from "@/lib/resultados";
+import type { Cor, Resultado } from "@/lib/placar";
 import { PecaDaCor, SeloResultado } from "./Selos";
 
 const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
@@ -12,7 +12,14 @@ export function hrefDoEpisodio(item: Pick<ItemDaBusca, "t" | "e" | "rs" | "fs">)
   return item.fs ? `/temporada/${item.t}/` : `/temporada/${item.t}/#episodio-${item.e}`;
 }
 
-export function LinhaDePartida({ item }: { item: ItemDaBusca }) {
+export function LinhaDePartida({
+  item,
+  semEpisodio = false,
+}: {
+  item: ItemDaBusca;
+  /** Na página do próprio episódio, a linha com o nome do episódio é redundante. */
+  semEpisodio?: boolean;
+}) {
   const onde = item.fs ? "Vídeo de outro canal" : `Temporada ${item.t} · Episódio ${item.e}`;
   return (
     <li className="cartao grid gap-x-4 gap-y-1 p-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
@@ -26,12 +33,14 @@ export function LinhaDePartida({ item }: { item: ItemDaBusca }) {
           contra {item.v}
           {item.ra !== null && ` (${item.ra})`} · {item.d}
         </p>
-        <p className="mt-0.5 text-sm text-suave">
-          <Link href={hrefDoEpisodio(item)} className="hover:text-destaque hover:underline">
-            {onde}
-            {item.ti && ` · ${item.ti}`}
-          </Link>
-        </p>
+        {!semEpisodio && (
+          <p className="mt-0.5 text-sm text-suave">
+            <Link href={hrefDoEpisodio(item)} className="hover:text-destaque hover:underline">
+              {onde}
+              {item.ti && ` · ${item.ti}`}
+            </Link>
+          </p>
+        )}
       </div>
       <div className="flex items-center gap-4 text-sm sm:flex-col sm:items-end sm:gap-1">
         <span className="text-suave">

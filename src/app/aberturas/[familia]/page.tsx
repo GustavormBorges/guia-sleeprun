@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { BuscaGeral } from "@/components/BuscaGeral";
+import { descreverPlacar } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 
 export const dynamicParams = false;
@@ -44,8 +45,7 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
         {aproveitamento !== null && (
           <>
             {" "}
-            · {placar.vitorias} vitórias, {placar.empates} empates e {placar.derrotas} derrotas
-            (aproveitamento de {aproveitamento}%)
+            · {descreverPlacar(placar)} (aproveitamento de {aproveitamento}%)
           </>
         )}
       </p>

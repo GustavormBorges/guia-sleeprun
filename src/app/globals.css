@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0d12;
-  --foreground: #eef1f6;
-  --card: #121821;
-  --card-alto: #18202c;
-  --borda: #232c3a;
-  --suave: #8f9bad;
-  --destaque: #f0b84a;
-  --vitoria: #58c98a;
-  --derrota: #ef6b6b;
-  --empate: #9aa6b5;
+  /* Paleta do cavalo: fundo azul-petróleo escuro e dourado. */
+  --background: #08121a;
+  --foreground: #eef3f6;
+  --card: #0e202d;
+  --card-alto: #132a3a;
+  --borda: #1d3a4d;
+  --suave: #8ea7b6;
+  --destaque: #d5ad54;
+  --vitoria: #5fcf9a;
+  --derrota: #e8715f;
+  --empate: #9bb0bd;
 }
 
 @theme inline {

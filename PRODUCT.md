@@ -11,7 +11,9 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
 - Resultado (vitória, empate ou derrota) e cor do Krikor em cada partida, vindos do Chess.com.
-- Busca nas 7 temporadas ao mesmo tempo, com filtros por temporada, família de abertura, resultado e cor, e ordenação por data, rating ou precisão.
+- Busca nas 7 temporadas ao mesmo tempo, com filtros por temporada, família de abertura, resultado e cor, e ordenação por data, rating ou precisão, em ordem crescente ou decrescente.
+- Lista de cada temporada com filtros por família e resultado e a mesma ordenação (por episódio, rating ou precisão, nos dois sentidos).
+- Página do episódio com o vídeo do YouTube embutido (carrega só ao clicar), as partidas, as regras de ouro e as fases do jogo em linha do tempo.
 - Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.
 - Página de créditos.

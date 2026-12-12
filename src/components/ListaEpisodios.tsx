@@ -1,9 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { familiaDaAbertura } from "@/lib/aberturas";
 import { combina, normalizar } from "@/lib/busca";
-import type { Episodio } from "@/lib/dados";
+import type { Episodio, Partida } from "@/lib/dados";
+import { placar } from "@/lib/placar";
+import {
+  Campo,
+  ESTILO_CONTROLE,
+  SeletorDeOrdem,
+  sentidoPadrao,
+  type Ordem,
+  type Sentido,
+} from "./Controles";
 import { TabelaPartidas } from "./TabelaPartidas";
 
 /**
@@ -21,82 +31,165 @@ export type EpisodioNaLista = Pick<Episodio, "numero" | "linkVideo" | "partidas"
 
 type Props = { temporada: number; episodios: EpisodioNaLista[] };
 
+const maximo = (valores: Array<number | null>) =>
+  Math.max(0, ...valores.filter((v): v is number => v !== null));
+
+function filtrarPartidas(
+  partidas: Partida[],
+  tituloCombina: boolean,
+  termo: string,
+  familia: string,
+  resultado: string,
+): Partida[] {
+  return partidas.filter((p) => {
+    if (familia && familiaDaAbertura(p.abertura).slug !== familia) return false;
+    if (resultado && p.resultado !== resultado) return false;
+    return !termo || tituloCombina || combina(`${p.abertura} ${p.adversario}`, termo);
+  });
+}
+
 export function ListaEpisodios({ temporada, episodios }: Props) {
   const [busca, setBusca] = useState("");
+  const [familia, setFamilia] = useState("");
+  const [resultado, setResultado] = useState("");
+  const [ordem, setOrdem] = useState<Ordem>("data");
+  const [sentido, setSentido] = useState<Sentido>("crescente");
   const termo = normalizar(busca.trim());
 
-  const visiveis = episodios
-    .map((ep) => {
-      const tituloCombina = ep.titulo ? combina(ep.titulo, termo) : false;
-      return {
-        ...ep,
-        partidas:
-          !termo || tituloCombina
-            ? ep.partidas
-            : ep.partidas.filter((p) => combina(`${p.abertura} ${p.adversario}`, termo)),
-      };
-    })
-    .filter((ep) => ep.partidas.length > 0);
+  const familiasDaTemporada = useMemo(() => {
+    const mapa = new Map<string, string>();
+    for (const ep of episodios)
+      for (const p of ep.partidas) {
+        const f = familiaDaAbertura(p.abertura);
+        mapa.set(f.slug, f.nome);
+      }
+    return [...mapa.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  }, [episodios]);
+
+  const visiveis = useMemo(() => {
+    const lista = episodios
+      .map((ep, posicao) => {
+        const tituloCombina = ep.titulo ? combina(ep.titulo, termo) : false;
+        return {
+          ...ep,
+          posicao,
+          partidas: filtrarPartidas(ep.partidas, tituloCombina, termo, familia, resultado),
+        };
+      })
+      .filter((ep) => ep.partidas.length > 0);
+    const chave = (ep: (typeof lista)[number]) =>
+      ordem === "data"
+        ? ep.posicao
+        : maximo(ep.partidas.map((p) => (ordem === "rating" ? p.ratingKrikor : p.precisaoKrikor)));
+    const fator = sentido === "crescente" ? 1 : -1;
+    return lista.sort((a, b) => fator * (chave(a) - chave(b)) || a.posicao - b.posicao);
+  }, [episodios, termo, familia, resultado, ordem, sentido]);
 
   return (
     <>
-      <label className="mt-8 block text-sm text-suave" htmlFor="busca">
-        Buscar nesta temporada por abertura, adversário ou título
-      </label>
-      <input
-        id="busca"
-        type="search"
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-        placeholder="Ex.: Siciliana, Ruy Lopez, nome do adversário"
-        className="mt-1 w-full rounded-xl border border-borda bg-card px-4 py-3"
-      />
-      <p className="mt-2 text-sm text-suave" aria-live="polite">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="sm:col-span-2">
+          <Campo rotulo="Buscar nesta temporada por abertura, adversário ou título">
+            <input
+              id="busca"
+              type="search"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Ex.: Siciliana, Ruy Lopez, nome do adversário"
+              className={ESTILO_CONTROLE}
+            />
+          </Campo>
+        </div>
+        <Campo rotulo="Família de abertura">
+          <select value={familia} onChange={(e) => setFamilia(e.target.value)} className={ESTILO_CONTROLE}>
+            <option value="">Todas</option>
+            {familiasDaTemporada.map(([slug, nome]) => (
+              <option key={slug} value={slug}>
+                {nome}
+              </option>
+            ))}
+          </select>
+        </Campo>
+        <Campo rotulo="Resultado do Krikor">
+          <select value={resultado} onChange={(e) => setResultado(e.target.value)} className={ESTILO_CONTROLE}>
+            <option value="">Todos</option>
+            <option value="vitoria">Vitórias</option>
+            <option value="empate">Empates</option>
+            <option value="derrota">Derrotas</option>
+          </select>
+        </Campo>
+        <SeletorDeOrdem
+          ordem={ordem}
+          sentido={sentido}
+          rotuloDaData="Ordem do episódio"
+          aoMudarOrdem={(o) => {
+            setOrdem(o);
+            setSentido(sentidoPadrao(o));
+          }}
+          aoMudarSentido={setSentido}
+        />
+      </div>
+      <p className="mt-4 text-sm text-suave" aria-live="polite">
         {visiveis.length} de {episodios.length} vídeos
       </p>
 
       <ol className="mt-4 space-y-6">
-        {visiveis.map((ep) => (
-          <li
-            key={ep.linkVideo}
-            id={ep.foraDaSerie ? undefined : `episodio-${ep.numero}`}
-            className="cartao scroll-mt-24 p-5"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <h2 className="font-display text-xl font-semibold">
-                  {ep.foraDaSerie
-                    ? `Vídeo de outro canal · ${ep.titulo}`
-                    : ep.titulo
-                      ? `Episódio ${ep.numero} · ${ep.titulo}`
-                      : `Vídeo ${ep.numero}`}
-                </h2>
-                {ep.faixaRating && (
-                  <p className="text-sm text-suave">Rating do Krikor: {ep.faixaRating}</p>
-                )}
-              </div>
-              <div className="flex gap-4 text-sm">
-                {ep.temResumo && (
-                  <Link
-                    href={`/temporada/${temporada}/episodio/${ep.numero}/`}
+        {visiveis.map((ep) => {
+          const pl = placar(ep.partidas);
+          return (
+            <li
+              key={ep.linkVideo}
+              id={ep.foraDaSerie ? undefined : `episodio-${ep.numero}`}
+              className="cartao scroll-mt-24 p-5"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex min-w-0 items-start gap-4">
+                  {!ep.foraDaSerie && (
+                    <span className="font-display text-4xl leading-none font-semibold text-destaque">
+                      {ep.numero}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <h2 className="font-display text-xl font-semibold">
+                      {ep.foraDaSerie
+                        ? `Vídeo de outro canal · ${ep.titulo}`
+                        : (ep.titulo ?? `Vídeo ${ep.numero}`)}
+                    </h2>
+                    <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-suave">
+                      {ep.faixaRating && <span>Rating do Krikor: {ep.faixaRating}</span>}
+                      {pl.total > 0 && (
+                        <span>
+                          <span className="text-vitoria">{pl.vitorias}V</span>{" "}
+                          {pl.empates > 0 && <span className="text-empate">{pl.empates}E </span>}
+                          {pl.derrotas > 0 && <span className="text-derrota">{pl.derrotas}D</span>}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-4 text-sm">
+                  {ep.temResumo && (
+                    <Link
+                      href={`/temporada/${temporada}/episodio/${ep.numero}/`}
+                      className="text-destaque underline"
+                    >
+                      Resumo e lições
+                    </Link>
+                  )}
+                  <a
+                    href={ep.linkVideo}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-destaque underline"
                   >
-                    Resumo e lições
-                  </Link>
-                )}
-                <a
-                  href={ep.linkVideo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-destaque underline"
-                >
-                  Assistir no YouTube
-                </a>
+                    Assistir no YouTube
+                  </a>
+                </div>
               </div>
-            </div>
-            <TabelaPartidas partidas={ep.partidas} />
-          </li>
-        ))}
+              <TabelaPartidas partidas={ep.partidas} />
+            </li>
+          );
+        })}
       </ol>
     </>
   );

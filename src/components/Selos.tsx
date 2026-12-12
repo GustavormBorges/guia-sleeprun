@@ -1,4 +1,4 @@
-import type { Cor, Resultado } from "@/lib/resultados";
+import type { Cor, Resultado } from "@/lib/placar";
 
 const ROTULO: Record<Resultado, { letra: string; texto: string; classe: string }> = {
   vitoria: { letra: "V", texto: "Vitória", classe: "bg-vitoria/15 text-vitoria" },

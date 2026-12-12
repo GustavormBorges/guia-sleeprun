@@ -1,4 +1,4 @@
-import type { Placar } from "@/lib/resultados";
+import type { Placar } from "@/lib/placar";
 
 /** Barra empilhada com vitórias, empates e derrotas do Krikor. */
 export function BarraDoPlacar({ placar }: { placar: Placar }) {

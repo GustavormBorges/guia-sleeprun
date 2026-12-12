@@ -1,0 +1,55 @@
+export type Ordem = "data" | "rating" | "precisao";
+export type Sentido = "crescente" | "decrescente";
+
+export const ESTILO_CONTROLE = "w-full rounded-lg border border-borda bg-card px-3 py-2";
+
+export function Campo({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
+  return (
+    <label className="block text-sm text-suave">
+      {rotulo}
+      <div className="mt-1 text-foreground">{children}</div>
+    </label>
+  );
+}
+
+/** Ao trocar o critério, o sentido volta ao mais comum: data do mais antigo ao mais novo; ratings do maior ao menor. */
+export function sentidoPadrao(ordem: Ordem): Sentido {
+  return ordem === "data" ? "crescente" : "decrescente";
+}
+
+type SeletorProps = {
+  ordem: Ordem;
+  sentido: Sentido;
+  rotuloDaData: string;
+  aoMudarOrdem: (ordem: Ordem) => void;
+  aoMudarSentido: (sentido: Sentido) => void;
+};
+
+/** Dois campos: "Ordenar por" e "Sentido" (crescente ou decrescente). */
+export function SeletorDeOrdem({ ordem, sentido, rotuloDaData, aoMudarOrdem, aoMudarSentido }: SeletorProps) {
+  return (
+    <>
+      <Campo rotulo="Ordenar por">
+        <select
+          value={ordem}
+          onChange={(e) => aoMudarOrdem(e.target.value as Ordem)}
+          className={ESTILO_CONTROLE}
+        >
+          <option value="data">{rotuloDaData}</option>
+          <option value="rating">Rating do Krikor</option>
+          <option value="precisao">Precisão do Krikor</option>
+        </select>
+      </Campo>
+      <Campo rotulo="Sentido">
+        <select
+          value={sentido}
+          onChange={(e) => aoMudarSentido(e.target.value as Sentido)}
+          className={ESTILO_CONTROLE}
+        >
+          <option value="crescente">Crescente (menor para maior)</option>
+          <option value="decrescente">Decrescente (maior para menor)</option>
+        </select>
+      </Campo>
+    </>
+  );
+}

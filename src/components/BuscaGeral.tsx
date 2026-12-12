@@ -4,10 +4,17 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { combina, normalizar } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
+import {
+  Campo,
+  ESTILO_CONTROLE,
+  SeletorDeOrdem,
+  sentidoPadrao,
+  type Ordem,
+  type Sentido,
+} from "./Controles";
 import { LinhaDePartida } from "./LinhaDePartida";
 
 type Familia = { slug: string; nome: string };
-type Ordem = "data" | "rating" | "precisao";
 
 type Props = {
   itens: ItemDaBusca[];
@@ -24,22 +31,12 @@ function chaveData(data: string): number {
   return a * 10000 + m * 100 + d;
 }
 
+/** Comparadores em ordem crescente; o sentido decrescente inverte o sinal. */
 const ORDENS: Record<Ordem, (a: ItemDaBusca, b: ItemDaBusca) => number> = {
   data: (a, b) => chaveData(a.d) - chaveData(b.d) || a.t - b.t || a.e - b.e,
-  rating: (a, b) => (b.rk ?? 0) - (a.rk ?? 0),
-  precisao: (a, b) => (b.pk ?? 0) - (a.pk ?? 0),
+  rating: (a, b) => (a.rk ?? 0) - (b.rk ?? 0),
+  precisao: (a, b) => (a.pk ?? 0) - (b.pk ?? 0),
 };
-
-function Campo({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
-  return (
-    <label className="block text-sm text-suave">
-      {rotulo}
-      <div className="mt-1 text-foreground">{children}</div>
-    </label>
-  );
-}
-
-const ESTILO_CONTROLE = "w-full rounded-lg border border-borda bg-card px-3 py-2";
 
 export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
   const params = useSearchParams();
@@ -49,6 +46,7 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
   const [resultado, setResultado] = useState("");
   const [cor, setCor] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("data");
+  const [sentido, setSentido] = useState<Sentido>("crescente");
   const [limite, setLimite] = useState(POR_PAGINA);
 
   const nomeDaFamilia = useMemo(() => new Map(familias.map((f) => [f.slug, f.nome])), [familias]);
@@ -65,8 +63,8 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
         const texto = `${i.a} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`;
         return termo.split(" ").every((palavra) => combina(texto, palavra));
       })
-      .sort(ORDENS[ordem]);
-  }, [itens, q, temporada, familia, resultado, cor, ordem, nomeDaFamilia]);
+      .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
+  }, [itens, q, temporada, familia, resultado, cor, ordem, sentido, nomeDaFamilia]);
 
   const v = filtrados.filter((i) => i.r === "v").length;
   const d = filtrados.filter((i) => i.r === "d").length;
@@ -83,8 +81,8 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
 
   return (
     <section aria-label="Busca de partidas">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="sm:col-span-2 lg:col-span-2">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="sm:col-span-2">
           <Campo rotulo="Abertura, adversário ou título">
             <input
               type="search"
@@ -148,17 +146,16 @@ export function BuscaGeral({ itens, familias, ocultarFamilia = false }: Props) {
             <option value="p">Pretas</option>
           </select>
         </Campo>
-        <Campo rotulo="Ordenar por">
-          <select
-            value={ordem}
-            onChange={(ev) => mudar(setOrdem)(ev.target.value as Ordem)}
-            className={ESTILO_CONTROLE}
-          >
-            <option value="data">Data</option>
-            <option value="rating">Rating do Krikor</option>
-            <option value="precisao">Precisão do Krikor</option>
-          </select>
-        </Campo>
+        <SeletorDeOrdem
+          ordem={ordem}
+          sentido={sentido}
+          rotuloDaData="Data"
+          aoMudarOrdem={(o) => {
+            mudar(setOrdem)(o);
+            setSentido(sentidoPadrao(o));
+          }}
+          aoMudarSentido={mudar(setSentido)}
+        />
       </div>
 
       <p className="mt-5 text-sm text-suave" aria-live="polite">

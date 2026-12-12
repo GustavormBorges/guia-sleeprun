@@ -6,7 +6,7 @@ import { ListaEpisodios } from "@/components/ListaEpisodios";
 import { Sparkline } from "@/components/Sparkline";
 import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
-import { placar } from "@/lib/resultados";
+import { descreverPlacar, placar } from "@/lib/placar";
 
 export const dynamicParams = false;
 
@@ -45,7 +45,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
         {temporada.ratingMin} a {temporada.ratingMax}
         {pl.total > 0 && (
           <>
-            ; {pl.vitorias} vitórias, {pl.empates} empates e {pl.derrotas} derrotas
+            ; {descreverPlacar(pl)}
           </>
         )}
         .

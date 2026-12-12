@@ -1,8 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import type { Cor, Resultado } from "./placar";
 
-export type Cor = "brancas" | "pretas";
-export type Resultado = "vitoria" | "derrota" | "empate";
+export { aproveitamento, placar } from "./placar";
+export type { Cor, Placar, Resultado } from "./placar";
+
 export type InfoDaPartida = { cor: Cor; resultado: Resultado };
 
 const COR: Record<string, Cor> = { B: "brancas", P: "pretas" };
@@ -31,23 +33,4 @@ export function carregarResultados(): Map<string, InfoDaPartida> {
     if (info) mapa.set(id, info);
   }
   return mapa;
-}
-
-export type Placar = { vitorias: number; derrotas: number; empates: number; total: number };
-
-export function placar(partidas: Array<{ resultado?: Resultado }>): Placar {
-  const p = { vitorias: 0, derrotas: 0, empates: 0, total: 0 };
-  for (const { resultado } of partidas) {
-    if (resultado === "vitoria") p.vitorias++;
-    else if (resultado === "derrota") p.derrotas++;
-    else if (resultado === "empate") p.empates++;
-    else continue;
-    p.total++;
-  }
-  return p;
-}
-
-/** Aproveitamento em % (vitória vale 1, empate 0,5); null se não houver resultados. */
-export function aproveitamento(p: Placar): number | null {
-  return p.total === 0 ? null : Math.round(((p.vitorias + p.empates / 2) / p.total) * 100);
 }

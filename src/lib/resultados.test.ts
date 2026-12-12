@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { carregarTemporadas } from "./dados";
+import { descreverPlacar } from "./placar";
 import { aproveitamento, decodificar, idDaPartida, placar } from "./resultados";
 
 describe("decodificar", () => {
@@ -57,5 +58,13 @@ describe("resultados coletados do Chess.com", () => {
     const brancas = partidas.filter((p) => p.cor === "brancas").length;
     expect(brancas).toBeGreaterThan(700);
     expect(brancas).toBeLessThan(850);
+  });
+});
+
+describe("descreverPlacar", () => {
+  it("usa o singular quando é um só", () => {
+    expect(descreverPlacar({ vitorias: 225, empates: 0, derrotas: 1, total: 226 })).toBe(
+      "225 vitórias, 0 empates e 1 derrota",
+    );
   });
 });
