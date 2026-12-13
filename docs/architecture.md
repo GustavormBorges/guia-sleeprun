@@ -24,7 +24,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem, aproveitamento e legenda das barras |
 | `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Tabuleiro com as linhas da família (`TabuleiroDeAbertura`); Variações (as 12 mais frequentes e um botão para ver todas) e todas as partidas da família; clicar numa variação filtra a lista (`?v=`) |
 | `/temporada/` | `src/app/temporada/page.tsx` | Cartões das 7 temporadas |
-| `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca |
+| `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca; o título abre um menu (`<details>`) para trocar de temporada |
 | `/temporada/[n]/episodio/[e]/` | `src/app/temporada/[n]/episodio/[e]/page.tsx` | Resumo e lições de um episódio (só temporadas com conteúdo) |
 | `/creditos/` | `src/app/creditos/page.tsx` | Créditos |
 
