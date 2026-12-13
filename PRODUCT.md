@@ -1,7 +1,7 @@
 # Produto: Guia SleepReRun do GM Krikor
 
 ## Problema
-As partidas da série SleepRun do GM Krikor (canal SleepReRun) ficam numa planilha grande. Navegar por temporada, achar uma abertura ou um adversário e abrir o vídeo certo é lento.
+As partidas da série SleepReRun do GM Krikor ficam numa planilha grande. Navegar por temporada, achar uma abertura ou um adversário e abrir o vídeo certo é lento.
 
 ## Público
 Fãs e alunos de xadrez que assistem à série e querem localizar partidas e vídeos rapidamente. Idioma: português do Brasil.

@@ -25,7 +25,7 @@ const fraunces = Fraunces({
 
 const TITULO = "Guia SleepReRun do GM Krikor";
 const DESCRICAO =
-  "Todas as partidas da série SleepRun do GM Krikor (SleepReRun), temporadas 1 a 7: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.";
+  "Todas as partidas da série SleepReRun do GM Krikor, temporadas 1 a 7: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gustavormborges.github.io/guia-sleeprun/"),

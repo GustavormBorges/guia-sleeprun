@@ -1,6 +1,6 @@
 # Guia SleepReRun do GM Krikor
 
-Site estático em português com as partidas das temporadas 1 a 7 da série SleepRun do GM Krikor (canal SleepReRun): 1546 partidas, organizadas por temporada e por vídeo, com resultado e cor de cada partida, busca por abertura, adversário ou título (por temporada e nas 7 juntas), famílias de abertura busca nas falas dos vídeos, tema claro e escuro, instalação como app com uso offline e links para o YouTube e para o Chess.com. As temporadas 1 a 7 também têm uma página de resumo e lições para cada episódio (na T2, 4 episódios entram só com título e link, e uma live de outro canal aparece identificada como tal).
+Site estático em português com as partidas das temporadas 1 a 7 da série SleepReRun do GM Krikor: 1546 partidas, organizadas por temporada e por vídeo, com resultado e cor de cada partida, busca por abertura, adversário ou título (por temporada e nas 7 juntas), famílias de abertura busca nas falas dos vídeos, tema claro e escuro, instalação como app com uso offline e links para o YouTube e para o Chess.com. As temporadas 1 a 7 também têm uma página de resumo e lições para cada episódio (na T2, 4 episódios entram só com título e link, e uma live de outro canal aparece identificada como tal).
 
 Site no ar: https://gustavormborges.github.io/guia-sleeprun/
 
