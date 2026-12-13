@@ -62,7 +62,6 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
                   className="block rounded-lg px-3 py-2 hover:bg-card-alto aria-[current=page]:font-semibold aria-[current=page]:text-destaque"
                 >
                   Temporada {t}
-                  {t === numero && " (atual)"}
                 </Link>
               </li>
             ))}
