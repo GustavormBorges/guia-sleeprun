@@ -72,18 +72,15 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
           ← Todas as temporadas
         </Link>
       </header>
-      <p className="mt-2 text-suave">
-        {temporada.totalPartidas} partidas em {contarVideos(temporada.episodios)} vídeos, de{" "}
-        {temporada.primeiraData} a {temporada.ultimaData}. Rating do Krikor de{" "}
-        {temporada.ratingMin} a {temporada.ratingMax}
-        {pl.total > 0 && (
-          <>
-            ; {descreverPlacar(pl)}
-          </>
-        )}
-        .
-      </p>
-      <div className="mt-4 max-w-md">
+      <div className="mt-4 space-y-1 text-suave sm:mt-6">
+        <p>
+          {temporada.totalPartidas} partidas em {contarVideos(temporada.episodios)} vídeos, de{" "}
+          {temporada.primeiraData} a {temporada.ultimaData}. Rating do Krikor de{" "}
+          {temporada.ratingMin} a {temporada.ratingMax}.
+        </p>
+        {pl.total > 0 && <p>{descreverPlacar(pl)}.</p>}
+      </div>
+      <div className="mt-6 max-w-md sm:mt-8">
         <BarraDoPlacar placar={pl} />
       </div>
 

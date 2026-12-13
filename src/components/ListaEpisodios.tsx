@@ -132,7 +132,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
   return (
     <>
-      <div className="mt-8 space-y-3">
+      <div className="mt-10 sm:mt-14 space-y-3">
         <Campo rotulo="Buscar uma partida">
           <input
             id="busca"
