@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { formatarTempo, linkDaPartida } from "@/lib/falas";
 import type { ItemDaBusca } from "@/lib/indice";
 import type { Cor, Resultado } from "@/lib/placar";
@@ -6,6 +7,7 @@ import { PecaDaCor, SeloResultado } from "./Selos";
 
 const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
 const RESULTADO: Record<string, Resultado> = { v: "vitoria", d: "derrota", e: "empate" };
+const LINK_SUAVE = "text-suave transition-colors hover:text-destaque";
 
 /** Onde está o episódio no site: a página de resumo, se houver, ou a lista da temporada. */
 export function hrefDoEpisodio(item: Pick<ItemDaBusca, "t" | "e" | "rs" | "fs">): string {
@@ -13,66 +15,77 @@ export function hrefDoEpisodio(item: Pick<ItemDaBusca, "t" | "e" | "rs" | "fs">)
   return item.fs ? `/temporada/${item.t}/` : `/temporada/${item.t}/#episodio-${item.e}`;
 }
 
+/**
+ * A linha de partida do site: resultado e cor, abertura, e os links do vídeo e do Chess.com à direita.
+ * O adversário não aparece (continua nos dados, para a busca).
+ */
 export function LinhaDePartida({
-  item,
-  semEpisodio = false,
+  resultado,
+  cor,
+  abertura,
+  linkPartida,
+  linkVideo,
+  inicio,
+  children,
 }: {
-  item: ItemDaBusca;
-  /** Na página do próprio episódio, a linha com o nome do episódio é redundante. */
-  semEpisodio?: boolean;
+  resultado?: Resultado;
+  cor?: Cor;
+  abertura: string;
+  linkPartida: string;
+  linkVideo?: string;
+  inicio?: number;
+  /** Linha extra abaixo da abertura (ex.: o episódio, nas buscas). */
+  children?: ReactNode;
 }) {
-  const onde = item.fs ? "Vídeo de outro canal" : `Temporada ${item.t} · Episódio ${item.e}`;
   return (
-    <li className="cartao grid gap-x-4 gap-y-1 p-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-      <div className="flex items-center gap-2.5">
-        <SeloResultado resultado={item.r ? RESULTADO[item.r] : undefined} />
-        <PecaDaCor cor={item.c ? COR[item.c] : undefined} />
-      </div>
+    <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[auto_1fr_auto]">
+      <span className="flex items-center gap-2">
+        <SeloResultado resultado={resultado} />
+        <PecaDaCor cor={cor} />
+      </span>
       <div className="min-w-0">
-        <p className="font-medium">{item.a}</p>
-        <p className="text-sm text-suave">
-          {item.ra !== null && `Adversário ${item.ra} · `}
-          {item.d}
-        </p>
-        {!semEpisodio && (
-          <p className="mt-0.5 text-sm text-suave">
-            <Link href={hrefDoEpisodio(item)} className="hover:text-destaque hover:underline">
-              {onde}
-              {item.ti && ` · ${item.ti}`}
-            </Link>
-          </p>
-        )}
+        <p className="text-sm">{abertura}</p>
+        {children}
       </div>
-      <div className="flex items-center gap-4 text-sm sm:flex-col sm:items-end sm:gap-1">
-        <span className="text-suave">
-          Rating <span className="text-foreground">{item.rk ?? "–"}</span>
-          {item.pk !== null && (
-            <>
-              {" "}
-              · Precisão <span className="text-foreground">{item.pk}</span>
-            </>
-          )}
-        </span>
-        <a
-          href={item.lp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-destaque underline"
-        >
-          Ver no Chess.com
-        </a>
-        {item.vi !== undefined && item.ini !== undefined && (
+      <span className="col-start-2 flex items-center gap-4 text-sm whitespace-nowrap sm:col-start-auto sm:justify-end">
+        {linkVideo && inicio !== undefined && (
           <a
-            href={linkDaPartida(`https://www.youtube.com/watch?v=${item.vi}`, item.ini)}
+            href={linkDaPartida(linkVideo, inicio)}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap text-destaque underline"
+            className="text-destaque hover:underline"
             title="Abre o vídeo no começo desta partida"
           >
-            No vídeo · {formatarTempo(item.ini)}
+            No vídeo · {formatarTempo(inicio)}
           </a>
         )}
-      </div>
+        <a href={linkPartida} target="_blank" rel="noopener noreferrer" className={LINK_SUAVE}>
+          Chess.com
+        </a>
+      </span>
     </li>
+  );
+}
+
+/** A mesma linha a partir de um item da busca, com o link do episódio (exceto na página dele). */
+export function LinhaDaBusca({ item, semEpisodio = false }: { item: ItemDaBusca; semEpisodio?: boolean }) {
+  return (
+    <LinhaDePartida
+      resultado={item.r ? RESULTADO[item.r] : undefined}
+      cor={item.c ? COR[item.c] : undefined}
+      abertura={item.a}
+      linkPartida={item.lp}
+      linkVideo={item.vi && `https://www.youtube.com/watch?v=${item.vi}`}
+      inicio={item.ini}
+    >
+      {!semEpisodio && (
+        <p className="text-xs text-suave">
+          <Link href={hrefDoEpisodio(item)} className="hover:text-destaque hover:underline">
+            {item.fs ? "Vídeo de outro canal" : `Temporada ${item.t} · Episódio ${item.e}`}
+            {item.ti && ` · ${item.ti}`}
+          </Link>
+        </p>
+      )}
+    </LinhaDePartida>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LinhaDePartida } from "@/components/LinhaDePartida";
+import { LinhaDaBusca } from "@/components/LinhaDePartida";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
@@ -120,9 +120,9 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
       <h2 className="mt-12 font-display text-2xl font-semibold">
         {ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}
       </h2>
-      <ol className="mt-4 space-y-3">
+      <ol className="mt-4 divide-y divide-borda/60">
         {partidas.map((item) => (
-          <LinhaDePartida key={item.lp} item={item} semEpisodio />
+          <LinhaDaBusca key={item.lp} item={item} semEpisodio />
         ))}
       </ol>
 

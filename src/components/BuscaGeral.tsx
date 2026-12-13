@@ -13,7 +13,7 @@ import {
   type Ordem,
   type Sentido,
 } from "./Controles";
-import { LinhaDePartida } from "./LinhaDePartida";
+import { LinhaDaBusca } from "./LinhaDePartida";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 
 type Familia = { slug: string; nome: string };
@@ -228,9 +228,9 @@ export function BuscaGeral({
           Nenhuma partida com esses filtros. Tente tirar algum deles.
         </p>
       ) : (
-        <ol className="mt-4 space-y-3">
+        <ol className="mt-4 divide-y divide-borda/60">
           {filtrados.slice(0, limite).map((item) => (
-            <LinhaDePartida key={item.lp} item={item} />
+            <LinhaDaBusca key={item.lp} item={item} />
           ))}
         </ol>
       )}
