@@ -4,7 +4,7 @@
 - Tipografia: Fraunces (títulos, serifada) e Geist (texto), via `next/font/google`; Geist Mono fica disponível.
 - Identidade: o símbolo do cavalo, que o autor do projeto forneceu (imagem recortada, não redesenhada), em `src/components/Logo.tsx` (PNG 64x64 embutido em `logo-dados.ts`, para funcionar com qualquer `basePath`), `src/app/icon.png` (ícone da aba) e `src/app/opengraph-image.png` (imagem de compartilhamento, 1200x630).
 - Topo da home com padrão de tabuleiro que esmaece (`.tabuleiro`), busca em destaque, três números da série e os atalhos "Comece por aqui".
-- Largura máxima de 72rem (`max-w-6xl`), cabeçalho fixo com Temporadas, Aberturas, Busca e Créditos.
+- Largura máxima de 72rem (`max-w-6xl`), cabeçalho fixo com Temporadas, Aberturas, Conceitos, Busca e Falas; Créditos fica no rodapé.
 - Cartões (`.cartao`) em grade de 1, 2 ou 3 colunas; temporadas mostram período, faixa de rating e número de partidas (sem gráfico) e aberturas mostram a barra de vitórias, empates e derrotas (`BarraDoPlacar`).
 - Resultado e cor aparecem como selo V/D/E colorido e bolinha clara ou escura (`Selos.tsx`), sempre com texto alternativo.
 - Listas com filtros (família, resultado) e ordenação por critério e por sentido (crescente ou decrescente), em `Controles.tsx`, usadas na busca geral e na lista de cada temporada. Ao trocar o critério, o sentido volta ao mais comum (data crescente; rating e precisão decrescentes).

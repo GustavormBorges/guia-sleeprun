@@ -50,7 +50,6 @@ const LINKS = [
   { href: "/conceitos/", rotulo: "Conceitos" },
   { href: "/busca/", rotulo: "Busca" },
   { href: "/falas/", rotulo: "Falas" },
-  { href: "/creditos/", rotulo: "Créditos" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
