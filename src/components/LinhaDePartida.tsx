@@ -31,8 +31,8 @@ export function LinhaDePartida({
       <div className="min-w-0">
         <p className="font-medium">{item.a}</p>
         <p className="text-sm text-suave">
-          contra {item.v}
-          {item.ra !== null && ` (${item.ra})`} · {item.d}
+          {item.ra !== null && `Adversário ${item.ra} · `}
+          {item.d}
         </p>
         {!semEpisodio && (
           <p className="mt-0.5 text-sm text-suave">

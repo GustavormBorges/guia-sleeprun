@@ -10,6 +10,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Página inicial com apresentação, busca, números da série (partidas, vídeos, famílias de abertura) e atalhos "Comece por aqui" (temporadas, aberturas, busca).
 - Página Temporadas com um cartão por temporada (partidas, vídeos, faixa de rating, período, pico de rating e abertura mais enfrentada), que leva à página da temporada.
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
+- O nome do adversário não aparece nas linhas de partida; ele continua nos dados e serve para a busca.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
 - Resultado (vitória, empate ou derrota) e cor do Krikor em cada partida, vindos do Chess.com.
 - Busca nas 7 temporadas ao mesmo tempo, com filtros por temporada, família de abertura, resultado e cor, e ordenação por data, rating ou precisão, em ordem crescente ou decrescente.

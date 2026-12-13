@@ -5,7 +5,7 @@ import { PecaDaCor, SeloResultado } from "./Selos";
 
 const LINK_SUAVE = "text-suave transition-colors hover:text-destaque";
 
-/** Uma linha por partida: resultado e cor, abertura e adversário, e os links. */
+/** Uma linha por partida: resultado e cor, abertura e os links (o adversário não aparece). */
 export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
   return (
     <ul className="mt-3 divide-y divide-borda/60">
@@ -18,10 +18,7 @@ export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
             <SeloResultado resultado={p.resultado} />
             <PecaDaCor cor={p.cor} />
           </span>
-          <div className="min-w-0">
-            <p className="text-sm">{traduzirAbertura(p.abertura)}</p>
-            <p className="text-xs text-suave">contra {p.adversario}</p>
-          </div>
+          <p className="min-w-0 text-sm">{traduzirAbertura(p.abertura)}</p>
           <span className="col-start-2 flex items-center gap-4 text-sm whitespace-nowrap sm:col-start-auto sm:justify-end">
             {p.inicio !== undefined && (
               <a
