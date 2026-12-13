@@ -133,13 +133,13 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   return (
     <>
       <div className="mt-8 space-y-3">
-        <Campo rotulo="Buscar nesta temporada por abertura, adversário ou título">
+        <Campo rotulo="Buscar uma partida">
           <input
             id="busca"
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder="Ex.: Siciliana, Ruy Lopez, nome do adversário"
+            placeholder="Ex.: Siciliana, Ruy Lopez"
             className={ESTILO_CONTROLE}
           />
         </Campo>
