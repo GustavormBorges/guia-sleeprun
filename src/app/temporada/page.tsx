@@ -34,7 +34,7 @@ export default function PaginaDeTemporadas() {
                   Rating <span className="text-foreground">{t.ratingMin}–{t.ratingMax}</span> ·{" "}
                   {t.totalPartidas} partidas
                 </p>
-                <p className="mt-1 text-sm text-suave tabular-nums">
+                <p className="mt-1 text-base text-foreground/80 tabular-nums">
                   Pico {t.ratingMax ?? "–"}
                   {maisEnfrentada &&
                     ` · ${maisEnfrentada.familia.nome} ${maisEnfrentada.partidas.length}×`}
