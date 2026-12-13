@@ -24,7 +24,7 @@ export default function Home() {
         <div className="tabuleiro absolute inset-0" aria-hidden="true" />
         <div className="relative">
           <p className="text-sm font-medium tracking-widest text-destaque uppercase">
-            SleepRun · GM Krikor Mekhitarian
+            SleepReRun · GM Krikor Mekhitarian
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-semibold sm:text-6xl">
             Sete subidas do rating 400 a mais de 2000, partida por partida.

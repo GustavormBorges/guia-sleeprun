@@ -7,10 +7,10 @@ const base = process.env.GITHUB_PAGES === "true" ? "/guia-sleeprun" : "";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Guia SleepRun do GM Krikor",
-    short_name: "Guia SleepRun",
+    name: "Guia SleepReRun do GM Krikor",
+    short_name: "Guia SleepReRun",
     description:
-      "Todas as partidas da série SleepRun do GM Krikor: busca por abertura, resultado e fala, e resumos de cada episódio.",
+      "Todas as partidas da série SleepReRun do GM Krikor: busca por abertura, resultado e fala, e resumos de cada episódio.",
     lang: "pt-BR",
     id: `${base}/`,
     start_url: `${base}/`,

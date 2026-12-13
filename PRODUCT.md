@@ -1,4 +1,4 @@
-# Produto: Guia SleepRun do GM Krikor
+# Produto: Guia SleepReRun do GM Krikor
 
 ## Problema
 As partidas da série SleepRun do GM Krikor (canal SleepReRun) ficam numa planilha grande. Navegar por temporada, achar uma abertura ou um adversário e abrir o vídeo certo é lento.

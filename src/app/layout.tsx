@@ -23,13 +23,13 @@ const fraunces = Fraunces({
   subsets: ["latin"],
 });
 
-const TITULO = "Guia SleepRun do GM Krikor";
+const TITULO = "Guia SleepReRun do GM Krikor";
 const DESCRICAO =
   "Todas as partidas da série SleepRun do GM Krikor (SleepReRun), temporadas 1 a 7: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gustavormborges.github.io/guia-sleeprun/"),
-  title: { default: TITULO, template: "%s | Guia SleepRun" },
+  title: { default: TITULO, template: "%s | Guia SleepReRun" },
   description: DESCRICAO,
   openGraph: { title: TITULO, description: DESCRICAO, locale: "pt_BR", type: "website" },
 };
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             <Link href="/" className="flex items-center gap-3 font-display text-2xl font-semibold">
               <Logo tamanho={42} />
-              Guia SleepRun
+              Guia SleepReRun
             </Link>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-suave">
               {LINKS.map((l) => (

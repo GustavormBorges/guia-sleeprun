@@ -1,4 +1,4 @@
-// Service worker do Guia SleepRun: deixa o site instalável e usável sem internet.
+// Service worker do Guia SleepReRun: deixa o site instalável e usável sem internet.
 //
 // - Arquivos de /_next/static/ (com hash no nome, nunca mudam): cache primeiro.
 // - Páginas: rede primeiro; sem rede, usa a cópia guardada.

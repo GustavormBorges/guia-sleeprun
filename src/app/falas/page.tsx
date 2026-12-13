@@ -7,7 +7,7 @@ import { carregarTemporadas } from "@/lib/dados";
 export const metadata: Metadata = {
   title: "Busca nas falas",
   description:
-    "Procure o que o GM Krikor disse nos vídeos do SleepRun e abra o vídeo no minuto exato.",
+    "Procure o que o GM Krikor disse nos vídeos do SleepReRun e abra o vídeo no minuto exato.",
 };
 
 export default function PaginaDeFalas() {

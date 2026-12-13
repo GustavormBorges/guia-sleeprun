@@ -6,7 +6,7 @@ import { plural } from "@/lib/placar";
 
 export const metadata: Metadata = {
   title: "Temporadas",
-  description: "As 7 temporadas do SleepRun do GM Krikor, com período, faixa de rating e número de partidas.",
+  description: "As 7 temporadas do SleepReRun do GM Krikor, com período, faixa de rating e número de partidas.",
 };
 
 export default function PaginaDeTemporadas() {

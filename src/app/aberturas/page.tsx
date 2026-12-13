@@ -8,7 +8,7 @@ import { plural } from "@/lib/placar";
 
 export const metadata: Metadata = {
   title: "Aberturas",
-  description: "As aberturas que o GM Krikor enfrentou no SleepRun, agrupadas por família, com o aproveitamento em cada uma.",
+  description: "As aberturas que o GM Krikor enfrentou no SleepReRun, agrupadas por família, com o aproveitamento em cada uma.",
 };
 
 export default function PaginaDeAberturas() {

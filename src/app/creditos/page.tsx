@@ -9,7 +9,7 @@ export default function Creditos() {
       <ul className="mt-6 max-w-2xl list-disc space-y-3 pl-5">
         <li>
           <strong>GM Krikor Mekhitarian</strong> e o canal SleepReRun, autores
-          dos vídeos e das partidas da série SleepRun. Este site apenas organiza links
+          dos vídeos e das partidas da série SleepReRun. Este site apenas organiza links
           públicos e não hospeda nenhum vídeo.
         </li>
         <li>
