@@ -6,6 +6,7 @@ import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
+import { linkDaPartida, segundoDaPartida } from "@/lib/falas";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { descreverPlacar, placar } from "@/lib/placar";
 
@@ -80,6 +81,9 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
     .filter((p) => p.temporada === Number(n) && p.episodio === ep.numero)
     .map(paraItemDaBusca);
   const idVideo = idDoVideo(ep.linkVideo);
+  // Se a primeira partida só começa depois de uma introdução, o vídeo já abre nela.
+  const inicioDaPrimeira = ep.partidas[0]?.inicio;
+  const linkDoVideo = inicioDaPrimeira === undefined ? ep.linkVideo : linkDaPartida(ep.linkVideo, inicioDaPrimeira);
 
   return (
     <>
@@ -98,14 +102,18 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
         {faixa && <span>Rating do Krikor: {faixa}</span>}
         <span>{ep.partidas[0]?.data}</span>
         {pl.total > 0 && <span>{descreverPlacar(pl)}</span>}
-        <a href={ep.linkVideo} target="_blank" rel="noopener noreferrer" className="text-destaque underline">
+        <a href={linkDoVideo} target="_blank" rel="noopener noreferrer" className="text-destaque underline">
           Abrir no YouTube
         </a>
       </p>
 
       {idVideo && (
         <div className="mt-8 max-w-3xl">
-          <VideoDoYoutube id={idVideo} titulo={c.titulo} />
+          <VideoDoYoutube
+            id={idVideo}
+            titulo={c.titulo}
+            inicio={inicioDaPrimeira === undefined ? 0 : segundoDaPartida(inicioDaPrimeira)}
+          />
         </div>
       )}
 

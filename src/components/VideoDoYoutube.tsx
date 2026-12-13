@@ -7,14 +7,15 @@ import { useState } from "react";
  * até a pessoa querer assistir). Usa youtube.com/embed: o domínio youtube-nocookie deixava o player
  * preto em alguns navegadores e o YouTube exige o Referer (referrerPolicy) para tocar. Sem autoplay=1:
  * com ele o player ficava preto (conferido no navegador); a pessoa toca no play do próprio YouTube.
+ * `inicio` é o segundo em que o vídeo abre (para vídeos que só começam a partida depois de uma introdução).
  */
-export function VideoDoYoutube({ id, titulo }: { id: string; titulo: string }) {
+export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo: string; inicio?: number }) {
   const [tocando, setTocando] = useState(false);
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-borda bg-card">
       {tocando ? (
         <iframe
-          src={`https://www.youtube.com/embed/${id}?rel=0&playsinline=1`}
+          src={`https://www.youtube.com/embed/${id}?rel=0&playsinline=1${inicio > 0 ? `&start=${inicio}` : ""}`}
           title={titulo}
           allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin"

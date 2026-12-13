@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import { filtrarPartidas, normalizar } from "@/lib/busca";
 import type { Episodio } from "@/lib/dados";
-import { placar } from "@/lib/placar";
 import {
   Campo,
   ESTILO_CONTROLE,
@@ -31,6 +30,31 @@ export type EpisodioNaLista = Pick<Episodio, "numero" | "linkVideo" | "partidas"
 };
 
 type Props = { temporada: number; episodios: EpisodioNaLista[] };
+
+/** O título leva ao resumo do episódio; sem resumo, abre o vídeo no YouTube. */
+function TituloDoEpisodio({
+  texto,
+  href,
+  externo,
+}: {
+  texto: string;
+  href: string | null;
+  externo: boolean;
+}) {
+  const estilo = "transition-colors hover:text-destaque hover:underline";
+  if (href === null) return <>{texto}</>;
+  if (externo)
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={estilo}>
+        {texto}
+      </a>
+    );
+  return (
+    <Link href={href} className={estilo}>
+      {texto}
+    </Link>
+  );
+}
 
 const maximo = (valores: Array<number | null>) =>
   Math.max(0, ...valores.filter((v): v is number => v !== null));
@@ -164,64 +188,40 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
       <ol className="mt-4 divide-y divide-borda">
         {visiveis.map((ep) => {
-          const pl = placar(ep.partidas);
           const semVideo = ep.linkVideo === "";
+          const titulo = semVideo
+            ? "Partidas sem vídeo na série"
+            : ep.foraDaSerie
+              ? `Vídeo de outro canal · ${ep.titulo}`
+              : (ep.titulo ?? `Vídeo ${ep.numero}`);
+          const hrefDoTitulo = ep.temResumo
+            ? `/temporada/${temporada}/episodio/${ep.numero}/`
+            : semVideo
+              ? null
+              : ep.linkVideo;
           return (
             <li
               key={ep.linkVideo || "sem-video"}
               id={ep.foraDaSerie || semVideo ? undefined : `episodio-${ep.numero}`}
               className="scroll-mt-24 py-6"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex min-w-0 items-start gap-4">
-                  {!ep.foraDaSerie && !semVideo && (
-                    <span
-                      className="shrink-0 font-display text-4xl leading-none font-semibold text-destaque"
-                      style={{ minWidth: `${digitos * 0.65 + 0.35}em` }}
-                    >
-                      {ep.numero}
-                    </span>
-                  )}
-                  <div className="min-w-0">
-                    <h2 className="font-display text-xl font-semibold">
-                      {semVideo
-                        ? "Partidas sem vídeo na série"
-                        : ep.foraDaSerie
-                          ? `Vídeo de outro canal · ${ep.titulo}`
-                          : (ep.titulo ?? `Vídeo ${ep.numero}`)}
-                    </h2>
-                    <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-suave">
-                      {ep.faixaRating && <span>Rating {ep.faixaRating}</span>}
-                      {pl.total > 0 && (
-                        <span>
-                          <span className="text-vitoria">{pl.vitorias}V</span>{" "}
-                          {pl.empates > 0 && <span className="text-empate">{pl.empates}E </span>}
-                          {pl.derrotas > 0 && <span className="text-derrota">{pl.derrotas}D</span>}
-                        </span>
-                      )}
-                      {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4 text-sm text-suave">
-                  {ep.temResumo && (
-                    <Link
-                      href={`/temporada/${temporada}/episodio/${ep.numero}/`}
-                      className="transition-colors hover:text-destaque"
-                    >
-                      Resumo
-                    </Link>
-                  )}
-                  {!semVideo && (
-                    <a
-                      href={ep.linkVideo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-destaque"
-                    >
-                      YouTube
-                    </a>
-                  )}
+              <div className="flex min-w-0 items-start gap-4">
+                {!ep.foraDaSerie && !semVideo && (
+                  <span
+                    className="shrink-0 font-display text-4xl leading-none font-semibold text-destaque"
+                    style={{ minWidth: `${digitos * 0.65 + 0.35}em` }}
+                  >
+                    {ep.numero}
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <h2 className="font-display text-xl font-semibold">
+                    <TituloDoEpisodio texto={titulo} href={hrefDoTitulo} externo={!ep.temResumo} />
+                  </h2>
+                  <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-suave">
+                    {ep.faixaRating && <span>Rating {ep.faixaRating}</span>}
+                    {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
+                  </p>
                 </div>
               </div>
               <TabelaPartidas partidas={ep.partidas} />

@@ -5,6 +5,7 @@ import {
   formatarTempo,
   indexar,
   linkDaPartida,
+  segundoDaPartida,
   linkNoMinuto,
   padraoDeDestaque,
   partirParaDestaque,
@@ -130,5 +131,10 @@ describe("tempo", () => {
     expect(linkDaPartida("https://www.youtube.com/watch?v=abc", 3)).toBe(
       "https://www.youtube.com/watch?v=abc&t=0s",
     );
+  });
+
+  it("dá o segundo em que o player deve abrir, sem passar de 0", () => {
+    expect(segundoDaPartida(125)).toBe(120);
+    expect(segundoDaPartida(3)).toBe(0);
   });
 });
