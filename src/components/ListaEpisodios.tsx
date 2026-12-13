@@ -43,6 +43,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [ordem, setOrdem] = useState<Ordem>("data");
   const [sentido, setSentido] = useState<Sentido>("crescente");
   const termo = normalizar(busca.trim());
+  // Largura reservada ao número, para os títulos alinharem na coluna.
+  const digitos = String(Math.max(...episodios.map((ep) => ep.numero), 1)).length;
 
   // Filtros vindos do endereço (ao voltar de um episódio). Lidos depois da primeira pintura para a
   // lista completa continuar no HTML estático; antes de useFiltrosNaUrl, que reescreve o endereço.
@@ -106,19 +108,18 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
   return (
     <>
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2">
-          <Campo rotulo="Buscar nesta temporada por abertura, adversário ou título">
-            <input
-              id="busca"
-              type="search"
-              value={busca}
-              onChange={(e) => setBusca(e.target.value)}
-              placeholder="Ex.: Siciliana, Ruy Lopez, nome do adversário"
-              className={ESTILO_CONTROLE}
-            />
-          </Campo>
-        </div>
+      <div className="mt-8 space-y-3">
+        <Campo rotulo="Buscar nesta temporada por abertura, adversário ou título">
+          <input
+            id="busca"
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Ex.: Siciliana, Ruy Lopez, nome do adversário"
+            className={ESTILO_CONTROLE}
+          />
+        </Campo>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Campo rotulo="Família de abertura">
           <select value={familia} onChange={(e) => setFamilia(e.target.value)} className={ESTILO_CONTROLE}>
             <option value="">Todas</option>
@@ -154,13 +155,14 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           }}
           aoMudarSentido={setSentido}
         />
+        </div>
       </div>
       <p className="mt-4 text-sm text-suave" aria-live="polite">
         {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}
         {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
       </p>
 
-      <ol className="mt-4 space-y-6">
+      <ol className="mt-4 divide-y divide-borda">
         {visiveis.map((ep) => {
           const pl = placar(ep.partidas);
           const semVideo = ep.linkVideo === "";
@@ -168,12 +170,15 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             <li
               key={ep.linkVideo || "sem-video"}
               id={ep.foraDaSerie || semVideo ? undefined : `episodio-${ep.numero}`}
-              className="cartao scroll-mt-24 p-5"
+              className="scroll-mt-24 py-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-4">
                   {!ep.foraDaSerie && !semVideo && (
-                    <span className="font-display text-4xl leading-none font-semibold text-destaque">
+                    <span
+                      className="shrink-0 font-display text-4xl leading-none font-semibold text-destaque"
+                      style={{ minWidth: `${digitos * 0.65 + 0.35}em` }}
+                    >
                       {ep.numero}
                     </span>
                   )}
@@ -186,7 +191,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
                           : (ep.titulo ?? `Vídeo ${ep.numero}`)}
                     </h2>
                     <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-suave">
-                      {ep.faixaRating && <span>Rating do Krikor: {ep.faixaRating}</span>}
+                      {ep.faixaRating && <span>Rating {ep.faixaRating}</span>}
                       {pl.total > 0 && (
                         <span>
                           <span className="text-vitoria">{pl.vitorias}V</span>{" "}
@@ -194,16 +199,17 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
                           {pl.derrotas > 0 && <span className="text-derrota">{pl.derrotas}D</span>}
                         </span>
                       )}
+                      {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-4 text-sm">
+                <div className="flex gap-4 text-sm text-suave">
                   {ep.temResumo && (
                     <Link
                       href={`/temporada/${temporada}/episodio/${ep.numero}/`}
-                      className="text-destaque underline"
+                      className="transition-colors hover:text-destaque"
                     >
-                      Resumo e lições
+                      Resumo
                     </Link>
                   )}
                   {!semVideo && (
@@ -211,9 +217,9 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
                       href={ep.linkVideo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-destaque underline"
+                      className="transition-colors hover:text-destaque"
                     >
-                      Assistir no YouTube
+                      YouTube
                     </a>
                   )}
                 </div>

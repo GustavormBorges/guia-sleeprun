@@ -46,8 +46,8 @@ export function SeletorDeOrdem({ ordem, sentido, rotuloDaData, aoMudarOrdem, aoM
           onChange={(e) => aoMudarSentido(e.target.value as Sentido)}
           className={ESTILO_CONTROLE}
         >
-          <option value="crescente">Crescente (menor para maior)</option>
-          <option value="decrescente">Decrescente (maior para menor)</option>
+          <option value="crescente">Crescente</option>
+          <option value="decrescente">Decrescente</option>
         </select>
       </Campo>
     </>
