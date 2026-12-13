@@ -33,43 +33,45 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
 
   return (
     <>
-      <Link href="/temporada/" className="text-sm text-suave hover:text-foreground">
-        ← Todas as temporadas
-      </Link>
-      {/* key: ao trocar de temporada o menu volta fechado. */}
-      <details key={numero} className="group relative mt-2 inline-block">
-        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg [&::-webkit-details-marker]:hidden">
-          <h1 className="font-display text-4xl font-semibold">Temporada {numero}</h1>
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            className="text-destaque transition-transform group-open:rotate-180 motion-reduce:transition-none"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-          <span className="sr-only">(trocar de temporada)</span>
-        </summary>
-        <ul className="absolute left-0 z-10 mt-2 w-56 rounded-xl border border-borda bg-card p-2 shadow-lg">
-          {TEMPORADAS.map((t) => (
-            <li key={t}>
-              <Link
-                href={`/temporada/${t}/`}
-                aria-current={t === numero ? "page" : undefined}
-                className="block rounded-lg px-3 py-2 hover:bg-card-alto aria-[current=page]:font-semibold aria-[current=page]:text-destaque"
-              >
-                Temporada {t}
-                {t === numero && " (atual)"}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        {/* key: ao trocar de temporada o menu volta fechado. */}
+        <details key={numero} className="group relative">
+          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg [&::-webkit-details-marker]:hidden">
+            <h1 className="font-display text-4xl font-semibold">Temporada {numero}</h1>
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="text-destaque transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <span className="sr-only">(trocar de temporada)</span>
+          </summary>
+          <ul className="absolute left-0 z-10 mt-2 w-56 rounded-xl border border-borda bg-card p-2 shadow-lg">
+            {TEMPORADAS.map((t) => (
+              <li key={t}>
+                <Link
+                  href={`/temporada/${t}/`}
+                  aria-current={t === numero ? "page" : undefined}
+                  className="block rounded-lg px-3 py-2 hover:bg-card-alto aria-[current=page]:font-semibold aria-[current=page]:text-destaque"
+                >
+                  Temporada {t}
+                  {t === numero && " (atual)"}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <Link href="/temporada/" className="text-sm text-suave hover:text-foreground">
+          ← Todas as temporadas
+        </Link>
+      </header>
       <p className="mt-2 text-suave">
         {temporada.totalPartidas} partidas em {contarVideos(temporada.episodios)} vídeos, de{" "}
         {temporada.primeiraData} a {temporada.ultimaData}. Rating do Krikor de{" "}
