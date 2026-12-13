@@ -31,17 +31,18 @@ describe.each(Object.entries(COM_CONTEUDO).map(([n, total]) => [Number(n), total
   "conteúdo da temporada %i (%i episódios)",
   (n, total) => {
     const conteudo = carregarConteudo(n);
-    const temporada = carregarTemporada(n);
+    // O grupo das partidas sem vídeo na série (link vazio) não é um episódio.
+    const videos = carregarTemporada(n).episodios.filter((ep) => ep.linkVideo !== "");
 
     it("tem um resumo para cada vídeo da planilha, e nenhum a mais", () => {
-      expect(conteudo.size).toBe(temporada.episodios.length);
-      for (const ep of temporada.episodios) {
+      expect(conteudo.size).toBe(videos.length);
+      for (const ep of videos) {
         expect(ep.conteudo, `vídeo ${ep.linkVideo} sem resumo`).toBeDefined();
       }
     });
 
     it("numera os episódios de 1 ao total, em ordem", () => {
-      const daSerie = temporada.episodios.filter((ep) => !ep.conteudo?.foraDaSerie);
+      const daSerie = videos.filter((ep) => !ep.conteudo?.foraDaSerie);
       expect(daSerie.map((ep) => ep.numero)).toEqual(
         Array.from({ length: total }, (_, i) => i + 1),
       );

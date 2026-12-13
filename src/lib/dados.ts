@@ -101,11 +101,23 @@ export function agruparEpisodios(partidas: Partida[]): Episodio[] {
     lista.push(p);
     porVideo.set(p.linkVideo, lista);
   }
-  return [...porVideo.entries()].map(([linkVideo, lista], i) => ({
+  // As partidas sem vídeo na série (link vazio) formam um grupo à parte, sempre no fim.
+  const semVideo = porVideo.get("");
+  porVideo.delete("");
+  const episodios = [...porVideo.entries()].map(([linkVideo, lista], i) => ({
     numero: i + 1,
     linkVideo,
     partidas: lista,
   }));
+  if (semVideo) {
+    episodios.push({ numero: episodios.length + 1, linkVideo: "", partidas: semVideo });
+  }
+  return episodios;
+}
+
+/** Quantos episódios têm vídeo (o grupo das partidas sem vídeo na série não conta). */
+export function contarVideos(episodios: { linkVideo: string }[]): number {
+  return episodios.filter((ep) => ep.linkVideo !== "").length;
 }
 
 /** Cabeçalho da planilha → campo de `Partida`. A ordem das colunas no CSV não importa. */
@@ -197,7 +209,7 @@ export function faixaDeRating(ep: Episodio): string {
 /**
  * Junta o conteúdo aos episódios pelo id do vídeo e ordena pelo número do episódio.
  * Um vídeo de fora da série (live de outro canal) não tem número: fica logo depois do
- * vídeo que o antecede na planilha.
+ * vídeo que o antecede na planilha. As partidas sem vídeo na série ficam no fim.
  */
 export function juntarConteudo(
   episodios: Episodio[],
@@ -207,6 +219,7 @@ export function juntarConteudo(
   let chaveAnterior = 0;
   return episodios
     .map((ep) => {
+      if (ep.linkVideo === "") return { chave: Infinity, ep };
       const c = conteudo.get(idDoVideo(ep.linkVideo) ?? "");
       const chave = c?.foraDaSerie ? chaveAnterior + 0.5 : (c?.num ?? ep.numero);
       chaveAnterior = chave;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
-import { carregarTemporadas } from "@/lib/dados";
+import { carregarTemporadas, contarVideos } from "@/lib/dados";
 import { estatisticasPorFamilia, resumoDaSerie, todasAsPartidas } from "@/lib/indice";
 
 function Numero({ valor, rotulo }: { valor: string; rotulo: string }) {
@@ -18,7 +18,7 @@ export default function Home() {
   const partidas = todasAsPartidas();
   const serie = resumoDaSerie(partidas);
   const familias = estatisticasPorFamilia(partidas);
-  const episodios = temporadas.reduce((soma, t) => soma + t.episodios.length, 0);
+  const episodios = temporadas.reduce((soma, t) => soma + contarVideos(t.episodios), 0);
 
   return (
     <>
@@ -62,7 +62,7 @@ export default function Home() {
               <Link href={`/temporada/${t.numero}/`} className="cartao block h-full p-5">
                 <div className="flex items-baseline justify-between">
                   <h3 className="font-display text-2xl font-semibold">Temporada {t.numero}</h3>
-                  <span className="text-sm text-suave">{t.episodios.length} vídeos</span>
+                  <span className="text-sm text-suave">{contarVideos(t.episodios)} vídeos</span>
                 </div>
                 <p className="mt-1 text-sm text-suave">
                   {t.primeiraData} a {t.ultimaData}

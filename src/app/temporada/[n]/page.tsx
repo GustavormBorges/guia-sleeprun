@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
 import { temResumo } from "@/lib/conteudo";
-import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
+import { TEMPORADAS, carregarTemporada, contarVideos, faixaDeRating } from "@/lib/dados";
 import { descreverPlacar, placar } from "@/lib/placar";
 
 export const dynamicParams = false;
@@ -38,7 +38,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
       </Link>
       <h1 className="mt-2 font-display text-4xl font-semibold">Temporada {numero}</h1>
       <p className="mt-2 text-suave">
-        {temporada.totalPartidas} partidas em {temporada.episodios.length} vídeos, de{" "}
+        {temporada.totalPartidas} partidas em {contarVideos(temporada.episodios)} vídeos, de{" "}
         {temporada.primeiraData} a {temporada.ultimaData}. Rating do Krikor de{" "}
         {temporada.ratingMin} a {temporada.ratingMax}
         {pl.total > 0 && (

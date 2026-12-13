@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   TEMPORADAS,
   agruparEpisodios,
+  contarVideos,
   carregarTemporada,
   lerPartidas,
   parseCsv,
@@ -60,6 +61,19 @@ describe("lerPartidas e agruparEpisodios", () => {
     expect(episodios.map((e) => e.partidas.length)).toEqual([2, 1]);
     expect(episodios.map((e) => e.numero)).toEqual([1, 2]);
   });
+
+  it("põe as partidas sem vídeo num grupo no fim, que não conta como vídeo", () => {
+    const linhas = [
+      "https://www.chess.com/game/live/1,,A,x,500,400,90,80,3/4/2021",
+      "https://www.chess.com/game/live/2,https://youtu.be/a,A,x,500,400,90,80,3/4/2021",
+      "https://www.chess.com/game/live/3,,A,x,500,400,90,80,3/4/2021",
+    ];
+    const cab = "LINK DA PARTIDA,LINK DO VÍDEO,ABERTURA,NOME ADVERSÁRIO,RATING KRIKOR,RATING ADVERSÁRIO,PRECISÃO KRIKOR,PRECISÃO ADVERSÁRIO,DATA";
+    const episodios = agruparEpisodios(lerPartidas([cab, ...linhas].join("\n")));
+    expect(episodios.map((e) => e.linkVideo)).toEqual(["https://youtu.be/a", ""]);
+    expect(episodios[1].partidas.length).toBe(2);
+    expect(contarVideos(episodios)).toBe(1);
+  });
 });
 
 describe("dados reais", () => {
@@ -78,7 +92,9 @@ describe("dados reais", () => {
     expect(t.totalPartidas).toBe(esperado[n]);
     expect(t.episodios.length).toBeGreaterThan(0);
     for (const ep of t.episodios) {
-      expect(ep.linkVideo).toMatch(/^https:\/\//);
+      // Só o grupo das partidas sem vídeo na série tem o link vazio, e fica no fim.
+      if (ep.linkVideo === "") expect(ep).toBe(t.episodios[t.episodios.length - 1]);
+      else expect(ep.linkVideo).toMatch(/^https:\/\//);
     }
   });
 

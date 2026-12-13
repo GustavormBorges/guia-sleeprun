@@ -145,30 +145,34 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         />
       </div>
       <p className="mt-4 text-sm text-suave" aria-live="polite">
-        {visiveis.length} de {episodios.length} vídeos
+        {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}
+        {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
       </p>
 
       <ol className="mt-4 space-y-6">
         {visiveis.map((ep) => {
           const pl = placar(ep.partidas);
+          const semVideo = ep.linkVideo === "";
           return (
             <li
-              key={ep.linkVideo}
-              id={ep.foraDaSerie ? undefined : `episodio-${ep.numero}`}
+              key={ep.linkVideo || "sem-video"}
+              id={ep.foraDaSerie || semVideo ? undefined : `episodio-${ep.numero}`}
               className="cartao scroll-mt-24 p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-4">
-                  {!ep.foraDaSerie && (
+                  {!ep.foraDaSerie && !semVideo && (
                     <span className="font-display text-4xl leading-none font-semibold text-destaque">
                       {ep.numero}
                     </span>
                   )}
                   <div className="min-w-0">
                     <h2 className="font-display text-xl font-semibold">
-                      {ep.foraDaSerie
-                        ? `Vídeo de outro canal · ${ep.titulo}`
-                        : (ep.titulo ?? `Vídeo ${ep.numero}`)}
+                      {semVideo
+                        ? "Partidas sem vídeo na série"
+                        : ep.foraDaSerie
+                          ? `Vídeo de outro canal · ${ep.titulo}`
+                          : (ep.titulo ?? `Vídeo ${ep.numero}`)}
                     </h2>
                     <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-suave">
                       {ep.faixaRating && <span>Rating do Krikor: {ep.faixaRating}</span>}
@@ -191,14 +195,16 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
                       Resumo e lições
                     </Link>
                   )}
-                  <a
-                    href={ep.linkVideo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-destaque underline"
-                  >
-                    Assistir no YouTube
-                  </a>
+                  {!semVideo && (
+                    <a
+                      href={ep.linkVideo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-destaque underline"
+                    >
+                      Assistir no YouTube
+                    </a>
+                  )}
                 </div>
               </div>
               <TabelaPartidas partidas={ep.partidas} />
