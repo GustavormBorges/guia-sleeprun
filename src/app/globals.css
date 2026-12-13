@@ -108,3 +108,10 @@ a.cartao:hover {
 html {
   scroll-padding-top: 6rem;
 }
+
+/* No celular o menu quebra em duas linhas e o cabeçalho fica mais alto. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+}

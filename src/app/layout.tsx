@@ -76,8 +76,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3"
             aria-label="Principal"
           >
-            <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-semibold">
-              <Logo />
+            <Link href="/" className="flex items-center gap-3 font-display text-2xl font-semibold">
+              <Logo tamanho={42} />
               Guia SleepRun
             </Link>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-suave">
