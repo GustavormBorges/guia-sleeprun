@@ -38,8 +38,8 @@ export function LinhaDePartida({
   children?: ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[auto_1fr_auto]">
-      <span className="flex items-center gap-2">
+    <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[auto_1fr_auto]">
+      <span className="flex items-center gap-2.5">
         <SeloResultado resultado={resultado} />
         <PecaDaCor cor={cor} />
       </span>

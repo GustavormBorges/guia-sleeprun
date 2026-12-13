@@ -14,7 +14,7 @@ export function SeloResultado({ resultado }: { resultado?: Resultado }) {
     <span
       title={r.texto}
       aria-label={r.texto}
-      className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-bold ${r.classe}`}
+      className={`inline-flex size-7 items-center justify-center rounded-md text-sm font-bold ${r.classe}`}
     >
       {r.letra}
     </span>
@@ -30,7 +30,7 @@ export function PecaDaCor({ cor }: { cor?: Cor }) {
       title={texto}
       role="img"
       aria-label={texto}
-      className={`inline-block h-3.5 w-3.5 rounded-full border ${
+      className={`inline-block size-[1.125rem] rounded-full border ${
         cor === "brancas" ? "border-suave bg-peca-branca" : "border-suave bg-peca-preta"
       }`}
     />
