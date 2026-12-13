@@ -119,12 +119,12 @@ export function BuscaGeral({
     <section aria-label="Busca de partidas">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2">
-          <Campo rotulo="Abertura, adversário ou título">
+          <Campo rotulo="Buscar uma partida">
             <input
               type="search"
               value={q}
               onChange={(ev) => mudar(setQ)(ev.target.value)}
-              placeholder="Ex.: caro-kann, Siciliana, nome do adversário"
+              placeholder="Ex.: Siciliana, Ruy Lopez"
               className={ESTILO_CONTROLE}
             />
           </Campo>
