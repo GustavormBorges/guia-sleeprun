@@ -19,6 +19,7 @@ export function caminhosDoSite(): string[] {
     "/aberturas/",
     "/conceitos/",
     "/creditos/",
+    "/temporada/",
     ...TEMPORADAS.map((n) => `/temporada/${n}/`),
     ...FAMILIAS.map((f) => `/aberturas/${f.slug}/`),
     ...CONCEITOS.map((c) => `/conceitos/${c.slug}/`),

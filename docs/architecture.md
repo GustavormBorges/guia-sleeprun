@@ -14,15 +14,16 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 ## Rotas
 | Rota | Arquivo | Conteúdo |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Apresentação, busca, números da série, temporadas e aberturas mais enfrentadas |
+| `/` | `src/app/page.tsx` | Apresentação, busca, números da série e atalhos "Comece por aqui" |
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
 | `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
 | `/curva/` | `src/app/curva/page.tsx` | Só redireciona para a página inicial (a curva saiu do site; o endereço antigo não dá 404) |
 | `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | Gerados no build a partir de `src/lib/enderecos.ts` (todas as páginas do site) |
 | `/conceitos/` | `src/app/conceitos/page.tsx` | Temas que o Krikor ensina, com filtro por faixa de rating (`?faixa=`) |
 | `/conceitos/[conceito]/` | `src/app/conceitos/[conceito]/page.tsx` | Por faixa: lições em destaque (no máximo 2 por temporada) e chips de todos os episódios |
-| `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem e aproveitamento |
+| `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem, aproveitamento e legenda das barras |
 | `/aberturas/[familia]/` | `src/app/aberturas/[familia]/page.tsx` | Tabuleiro com as linhas da família (`TabuleiroDeAbertura`); Variações (as 12 mais frequentes e um botão para ver todas) e todas as partidas da família; clicar numa variação filtra a lista (`?v=`) |
+| `/temporada/` | `src/app/temporada/page.tsx` | Cartões das 7 temporadas |
 | `/temporada/[n]/` | `src/app/temporada/[n]/page.tsx` | Vídeos e partidas, com busca |
 | `/temporada/[n]/episodio/[e]/` | `src/app/temporada/[n]/episodio/[e]/page.tsx` | Resumo e lições de um episódio (só temporadas com conteúdo) |
 | `/creditos/` | `src/app/creditos/page.tsx` | Créditos |

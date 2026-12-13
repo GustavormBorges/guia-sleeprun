@@ -33,7 +33,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
 
   return (
     <>
-      <Link href="/" className="text-sm text-suave hover:text-foreground">
+      <Link href="/temporada/" className="text-sm text-suave hover:text-foreground">
         ← Todas as temporadas
       </Link>
       <h1 className="mt-2 font-display text-4xl font-semibold">Temporada {numero}</h1>

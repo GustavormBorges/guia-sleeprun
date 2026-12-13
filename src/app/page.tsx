@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
 import { ComeceAqui } from "@/components/ComeceAqui";
 import { carregarTemporadas, contarVideos } from "@/lib/dados";
@@ -53,41 +52,6 @@ export default function Home() {
         <ComeceAqui />
       </section>
 
-      <section className="mt-14" aria-labelledby="temporadas">
-        <h2 id="temporadas" className="font-display text-3xl font-semibold">
-          Temporadas
-        </h2>
-        <p className="mt-2 text-suave">Escolha uma temporada para ver os episódios, as partidas e os resumos.</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {temporadas.map((t) => {
-            const maisEnfrentada = estatisticasPorFamilia(
-              partidas.filter((p) => p.temporada === t.numero),
-            )[0];
-            return (
-              <li key={t.numero}>
-                <Link href={`/temporada/${t.numero}/`} className="cartao block h-full p-5">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="font-display text-2xl font-semibold">Temporada {t.numero}</h3>
-                    <span className="text-sm text-suave">{contarVideos(t.episodios)} vídeos</span>
-                  </div>
-                  <p className="mt-1 text-base text-foreground/80">
-                    {t.primeiraData} a {t.ultimaData}
-                  </p>
-                  <p className="mt-4 text-base text-foreground/80">
-                    Rating <span className="text-foreground">{t.ratingMin}–{t.ratingMax}</span> ·{" "}
-                    {t.totalPartidas} partidas
-                  </p>
-                  <p className="mt-1 text-sm text-suave tabular-nums">
-                    Pico {t.ratingMax ?? "–"}
-                    {maisEnfrentada &&
-                      ` · ${maisEnfrentada.familia.nome} ${maisEnfrentada.partidas.length}×`}
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
     </>
   );
 }

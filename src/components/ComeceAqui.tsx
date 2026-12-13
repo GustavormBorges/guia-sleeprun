@@ -40,7 +40,7 @@ export function ComeceAqui() {
   return (
     <ul className="mt-6 grid gap-4 sm:grid-cols-3">
       <li>
-        <a href="#temporadas" className={CARTAO}>
+        <Link href="/temporada/" className={CARTAO}>
           <Conteudo
             icone={
               <Icone>
@@ -51,7 +51,7 @@ export function ComeceAqui() {
             titulo="Por temporada"
             frase="As 7 subidas, episódio por episódio."
           />
-        </a>
+        </Link>
       </li>
       <li>
         <Link href="/aberturas/" className={CARTAO}>
