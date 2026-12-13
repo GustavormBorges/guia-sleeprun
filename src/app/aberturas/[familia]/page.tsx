@@ -6,7 +6,7 @@ import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
 import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
-import { descreverPlacar } from "@/lib/placar";
+import { descreverPlacar, plural } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 
 export const dynamicParams = false;
@@ -26,7 +26,7 @@ export async function generateMetadata(
   const e = acharFamilia(familia);
   return {
     title: e?.familia.nome ?? "Aberturas",
-    description: e ? `${e.partidas.length} partidas do GM Krikor na família ${e.familia.nome}.` : undefined,
+    description: e ? `${plural(e.partidas.length, "partida", "partidas")} do GM Krikor na família ${e.familia.nome}.` : undefined,
   };
 }
 
@@ -43,7 +43,7 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
       </Link>
       <h1 className="mt-2 font-display text-4xl font-semibold">{e.familia.nome}</h1>
       <p className="mt-3 text-suave">
-        {e.partidas.length} partidas
+        {plural(e.partidas.length, "partida", "partidas")}
         {aproveitamento !== null && (
           <>
             {" "}

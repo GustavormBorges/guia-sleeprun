@@ -211,7 +211,8 @@ export function BuscaGeral({
       )}
 
       <p className="mt-5 text-sm text-suave" aria-live="polite">
-        <strong className="text-foreground">{filtrados.length}</strong> partidas
+        <strong className="text-foreground">{filtrados.length}</strong>{" "}
+        {filtrados.length === 1 ? "partida" : "partidas"}
         {aproveitamento !== null && (
           <>
             {" "}

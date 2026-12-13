@@ -4,6 +4,7 @@ import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { TabuleiroSvg } from "@/components/TabuleiroSvg";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
+import { plural } from "@/lib/placar";
 
 export const metadata: Metadata = {
   title: "Aberturas",
@@ -31,7 +32,7 @@ export default function PaginaDeAberturas() {
               <div className="min-w-0 flex-1">
                 <h2 className="font-display text-xl font-semibold">{familia.nome}</h2>
                 <p className="mt-1 text-sm text-suave">
-                  {partidas.length} partidas
+                  {plural(partidas.length, "partida", "partidas")}
                   {aproveitamento !== null && <> · aproveitamento de {aproveitamento}%</>}
                 </p>
                 <div className="mt-3">

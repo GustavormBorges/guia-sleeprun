@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { carregarTemporadas, contarVideos } from "@/lib/dados";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
+import { plural } from "@/lib/placar";
 
 export const metadata: Metadata = {
   title: "Temporadas",
@@ -32,7 +33,7 @@ export default function PaginaDeTemporadas() {
                 </p>
                 <p className="mt-4 text-base text-foreground/80">
                   Rating <span className="text-foreground">{t.ratingMin}–{t.ratingMax}</span> ·{" "}
-                  {t.totalPartidas} partidas
+                  {plural(t.totalPartidas, "partida", "partidas")}
                 </p>
                 <p className="mt-1 text-base text-foreground/80 tabular-nums">
                   Pico {t.ratingMax ?? "–"}
