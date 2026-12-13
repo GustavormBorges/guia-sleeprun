@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
 import { ComeceAqui } from "@/components/ComeceAqui";
 import { carregarTemporadas, contarVideos } from "@/lib/dados";
@@ -94,39 +93,6 @@ export default function Home() {
               </li>
             );
           })}
-        </ul>
-      </section>
-
-      <section className="mt-14" aria-labelledby="aberturas">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="aberturas" className="font-display text-3xl font-semibold">
-            Aberturas mais enfrentadas
-          </h2>
-          <Link href="/aberturas/" className="text-sm text-destaque underline">
-            Ver todas as famílias
-          </Link>
-        </div>
-        <p className="mt-2 text-sm text-suave">
-          Barra = resultados do Krikor: <span className="text-vitoria">verde vitórias</span>, cinza
-          empates, <span className="text-derrota">vermelho derrotas</span>. O % é o aproveitamento.
-        </p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {familias.slice(0, 8).map(({ familia, partidas: lista, placar, aproveitamento }) => (
-            <li key={familia.slug}>
-              <Link href={`/aberturas/${familia.slug}/`} className="cartao block p-4">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-medium">{familia.nome}</h3>
-                  <span className="shrink-0 text-sm text-suave">
-                    {lista.length} partidas
-                    {aproveitamento !== null && ` · ${aproveitamento}%`}
-                  </span>
-                </div>
-                <div className="mt-3">
-                  <BarraDoPlacar placar={placar} />
-                </div>
-              </Link>
-            </li>
-          ))}
         </ul>
       </section>
     </>

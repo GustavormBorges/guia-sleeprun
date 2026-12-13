@@ -20,6 +20,10 @@ export default function PaginaDeAberturas() {
         aproveitamento do Krikor, as variações mais frequentes e todas as partidas, com o link do
         episódio.
       </p>
+      <p className="mt-3 text-sm text-suave">
+        Barra = resultados do Krikor: <span className="text-vitoria">verde vitórias</span>, cinza
+        empates, <span className="text-derrota">vermelho derrotas</span>.
+      </p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {familias.map(({ familia, partidas, placar, aproveitamento, variacoes }) => (
           <li key={familia.slug}>
