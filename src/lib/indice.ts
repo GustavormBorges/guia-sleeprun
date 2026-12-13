@@ -142,16 +142,3 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
     .filter((e) => e.partidas.length > 0)
     .sort((a, b) => b.partidas.length - a.partidas.length);
 }
-
-export function resumoDaSerie(partidas: PartidaNoGuia[]) {
-  const ratings = partidas.map((p) => p.ratingKrikor).filter((r): r is number => r !== null);
-  const pl = placar(partidas);
-  return {
-    partidas: partidas.length,
-    ratingInicial: ratings[0] ?? null,
-    ratingFinal: ratings[ratings.length - 1] ?? null,
-    ratingMaximo: ratings.length ? Math.max(...ratings) : null,
-    placar: pl,
-    aproveitamento: aproveitamento(pl),
-  };
-}

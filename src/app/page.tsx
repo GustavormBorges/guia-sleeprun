@@ -2,14 +2,13 @@ import Link from "next/link";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
 import { ComeceAqui } from "@/components/ComeceAqui";
 import { carregarTemporadas, contarVideos } from "@/lib/dados";
-import { estatisticasPorFamilia, resumoDaSerie, todasAsPartidas } from "@/lib/indice";
+import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
 
-function Numero({ valor, rotulo, nota }: { valor: string; rotulo: string; nota?: string }) {
+function Numero({ valor, rotulo }: { valor: string; rotulo: string }) {
   return (
     <div>
       <dd className="font-display text-3xl font-semibold text-destaque sm:text-4xl">{valor}</dd>
       <dt className="mt-1 text-sm text-suave">{rotulo}</dt>
-      {nota && <dd className="mt-1 text-xs text-suave">{nota}</dd>}
     </div>
   );
 }
@@ -17,7 +16,6 @@ function Numero({ valor, rotulo, nota }: { valor: string; rotulo: string; nota?:
 export default function Home() {
   const temporadas = carregarTemporadas();
   const partidas = todasAsPartidas();
-  const serie = resumoDaSerie(partidas);
   const familias = estatisticasPorFamilia(partidas);
   const episodios = temporadas.reduce((soma, t) => soma + contarVideos(t.episodios), 0);
 
@@ -42,15 +40,10 @@ export default function Home() {
         </div>
       </section>
 
-      <dl className="grid grid-cols-2 gap-6 border-y border-borda py-8 sm:grid-cols-4">
-        <Numero valor={String(serie.partidas)} rotulo="partidas" />
+      <dl className="grid grid-cols-3 gap-6 border-y border-borda py-8">
+        <Numero valor={String(partidas.length)} rotulo="partidas" />
         <Numero valor={String(episodios)} rotulo="vídeos" />
         <Numero valor={String(familias.length)} rotulo="famílias de abertura" />
-        <Numero
-          valor={serie.aproveitamento === null ? "–" : `${serie.aproveitamento}%`}
-          rotulo="de aproveitamento"
-          nota={`Pontos do Krikor nas ${serie.placar.total} partidas com resultado: vitória vale 1, empate vale meio.`}
-        />
       </dl>
 
       <section className="mt-14" aria-labelledby="comece">
