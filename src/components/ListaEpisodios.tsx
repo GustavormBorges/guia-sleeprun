@@ -39,6 +39,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [busca, setBusca] = useState("");
   const [familia, setFamilia] = useState("");
   const [resultado, setResultado] = useState("");
+  const [cor, setCor] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("data");
   const [sentido, setSentido] = useState<Sentido>("crescente");
   const termo = normalizar(busca.trim());
@@ -60,6 +61,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     setFamilia(temFamilia ? f : "");
     const r = params.get("r") ?? "";
     setResultado(["vitoria", "empate", "derrota"].includes(r) ? r : "");
+    const c = params.get("c") ?? "";
+    setCor(["brancas", "pretas"].includes(c) ? c : "");
     setOrdem(ordemDoEndereco);
     setSentido(s === "crescente" || s === "decrescente" ? s : sentidoPadrao(ordemDoEndereco));
   }, [episodios]);
@@ -68,6 +71,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     q: busca.trim(),
     f: familia,
     r: resultado,
+    c: cor,
     o: ordem === "data" ? "" : ordem,
     s: sentido === sentidoPadrao(ordem) ? "" : sentido,
   });
@@ -88,7 +92,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         return {
           ...ep,
           posicao,
-          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado),
+          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado, cor),
         };
       })
       .filter((ep) => ep.partidas.length > 0);
@@ -98,7 +102,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         : maximo(ep.partidas.map((p) => (ordem === "rating" ? p.ratingKrikor : p.precisaoKrikor)));
     const fator = sentido === "crescente" ? 1 : -1;
     return lista.sort((a, b) => fator * (chave(a) - chave(b)) || a.posicao - b.posicao);
-  }, [episodios, termo, familia, resultado, ordem, sentido]);
+  }, [episodios, termo, familia, resultado, cor, ordem, sentido]);
 
   return (
     <>
@@ -131,6 +135,13 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             <option value="vitoria">Vitórias</option>
             <option value="empate">Empates</option>
             <option value="derrota">Derrotas</option>
+          </select>
+        </Campo>
+        <Campo rotulo="Cor do Krikor">
+          <select value={cor} onChange={(e) => setCor(e.target.value)} className={ESTILO_CONTROLE}>
+            <option value="">Qualquer</option>
+            <option value="brancas">Brancas</option>
+            <option value="pretas">Pretas</option>
           </select>
         </Campo>
         <SeletorDeOrdem

@@ -30,4 +30,16 @@ describe("filtrarPartidas (busca da temporada)", () => {
   it("palavras do título valem para as partidas do episódio", () => {
     expect(buscar("mate ruy", "Um MATE incrível")).toEqual(["Ruy Lopez Opening Berlin Defense"]);
   });
+
+  it("filtra pela cor do Krikor", () => {
+    const comCor = [
+      { ...partida("Sicilian Defense"), cor: "brancas" as const },
+      { ...partida("Ruy Lopez Opening"), cor: "pretas" as const },
+      partida("Italian Game"),
+    ];
+    const cores = (cor: string) => filtrarPartidas(comCor, "", "", "", "", cor).map((p) => p.abertura);
+    expect(cores("brancas")).toEqual(["Sicilian Defense"]);
+    expect(cores("pretas")).toEqual(["Ruy Lopez Opening"]);
+    expect(cores("")).toHaveLength(3);
+  });
 });

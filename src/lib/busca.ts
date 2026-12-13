@@ -42,11 +42,13 @@ export function filtrarPartidas(
   termo: string,
   familia: string,
   resultado: string,
+  cor = "",
 ): Partida[] {
   return partidas.filter((p) => {
     const fam = familiaDaAbertura(p.abertura);
     if (familia && fam.slug !== familia) return false;
     if (resultado && p.resultado !== resultado) return false;
+    if (cor && p.cor !== cor) return false;
     return !termo || combinaTodas(`${titulo} ${p.abertura} ${traduzirAbertura(p.abertura)} ${p.adversario} ${fam.nome}`, termo);
   });
 }
