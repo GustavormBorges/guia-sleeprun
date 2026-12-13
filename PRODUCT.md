@@ -7,7 +7,7 @@ As partidas da série SleepRun do GM Krikor (canal SleepReRun) ficam numa planil
 Fãs e alunos de xadrez que assistem à série e querem localizar partidas e vídeos rapidamente. Idioma: português do Brasil.
 
 ## MVP (feito)
-- Página inicial com apresentação, busca, números da série, as temporadas 1 a 7 (partidas, vídeos, faixa de rating, período, pico de rating e abertura mais enfrentada) e as aberturas mais enfrentadas, com legenda das cores da barra e a explicação do aproveitamento.
+- Página inicial com apresentação, busca, números da série, atalhos "Comece por aqui" (temporadas, aberturas, busca), as temporadas 1 a 7 (partidas, vídeos, faixa de rating, período, pico de rating e abertura mais enfrentada) e as aberturas mais enfrentadas, com legenda das cores da barra e a explicação do aproveitamento.
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - Link para o vídeo no YouTube e para a partida no Chess.com.
 - Resultado (vitória, empate ou derrota) e cor do Krikor em cada partida, vindos do Chess.com.

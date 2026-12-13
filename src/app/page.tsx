@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { CaixaDeBusca } from "@/components/CaixaDeBusca";
+import { ComeceAqui } from "@/components/ComeceAqui";
 import { carregarTemporadas, contarVideos } from "@/lib/dados";
 import { estatisticasPorFamilia, resumoDaSerie, todasAsPartidas } from "@/lib/indice";
 
@@ -52,6 +53,13 @@ export default function Home() {
           nota={`Pontos do Krikor nas ${serie.placar.total} partidas com resultado: vitória vale 1, empate vale meio.`}
         />
       </dl>
+
+      <section className="mt-14" aria-labelledby="comece">
+        <h2 id="comece" className="font-display text-3xl font-semibold">
+          Comece por aqui
+        </h2>
+        <ComeceAqui />
+      </section>
 
       <section className="mt-14" aria-labelledby="temporadas">
         <h2 id="temporadas" className="font-display text-3xl font-semibold">
