@@ -20,7 +20,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Tema claro e escuro, com a escolha lembrada.
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.
-- Tabuleiro nas aberturas: cada família mostra 1 a 4 linhas principais (ex.: Najdorf, Dragão e Alapin na Siciliana) com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
+- Tabuleiro nas aberturas: cada família mostra de 4 a 9 linhas principais, na ordem das mais jogadas pelo Krikor (ex.: Alapin, Dragão e Najdorf na Siciliana) com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
 - Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.
 - Página de créditos.

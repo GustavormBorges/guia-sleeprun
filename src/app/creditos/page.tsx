@@ -43,6 +43,40 @@ export default function Creditos() {
           >Chess.com</a>.
         </li>
       </ul>
+
+      <h2 className="mt-12 font-display text-2xl font-semibold">Sobre este projeto</h2>
+      <div className="mt-4 max-w-2xl space-y-3">
+        <p>
+          Este site foi feito por <strong>Gustavo Borges</strong>. As partidas da série ficam numa
+          planilha grande, e achar uma abertura ou abrir o vídeo certo era lento. O objetivo do guia
+          é facilitar isso: buscar por temporada, abertura ou título e ir direto ao vídeo e à
+          partida.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <a
+              className="text-destaque underline"
+              href="https://docs.google.com/spreadsheets/d/1mwx8qUnzEAgUCR_7CNAGpaCUVPFIyFPcXFJawwWsrEk/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Base de dados (planilha)
+            </a>
+            : a cópia da planilha de onde saem os dados deste site, aberta para leitura.
+          </li>
+          <li>
+            <a
+              className="text-destaque underline"
+              href="https://github.com/GustavormBorges"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            : perfil do autor.
+          </li>
+        </ul>
+      </div>
     </>
   );
 }
