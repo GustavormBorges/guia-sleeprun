@@ -4,11 +4,12 @@ import { CaixaDeBusca } from "@/components/CaixaDeBusca";
 import { carregarTemporadas, contarVideos } from "@/lib/dados";
 import { estatisticasPorFamilia, resumoDaSerie, todasAsPartidas } from "@/lib/indice";
 
-function Numero({ valor, rotulo }: { valor: string; rotulo: string }) {
+function Numero({ valor, rotulo, nota }: { valor: string; rotulo: string; nota?: string }) {
   return (
     <div>
       <dd className="font-display text-3xl font-semibold text-destaque sm:text-4xl">{valor}</dd>
       <dt className="mt-1 text-sm text-suave">{rotulo}</dt>
+      {nota && <dd className="mt-1 text-xs text-suave">{nota}</dd>}
     </div>
   );
 }
@@ -48,6 +49,7 @@ export default function Home() {
         <Numero
           valor={serie.aproveitamento === null ? "–" : `${serie.aproveitamento}%`}
           rotulo="de aproveitamento"
+          nota={`Pontos do Krikor nas ${serie.placar.total} partidas com resultado: vitória vale 1, empate vale meio.`}
         />
       </dl>
 
@@ -57,24 +59,33 @@ export default function Home() {
         </h2>
         <p className="mt-2 text-suave">Escolha uma temporada para ver os episódios, as partidas e os resumos.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {temporadas.map((t) => (
-            <li key={t.numero}>
-              <Link href={`/temporada/${t.numero}/`} className="cartao block h-full p-5">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-2xl font-semibold">Temporada {t.numero}</h3>
-                  <span className="text-sm text-suave">{contarVideos(t.episodios)} vídeos</span>
-                </div>
-                <p className="mt-1 text-sm text-suave">
-                  {t.primeiraData} a {t.ultimaData}
-                </p>
-                <p className="mt-4 text-sm">
-                  <span className="text-suave">Rating </span>
-                  {t.ratingMin}–{t.ratingMax}
-                  <span className="text-suave"> · {t.totalPartidas} partidas</span>
-                </p>
-              </Link>
-            </li>
-          ))}
+          {temporadas.map((t) => {
+            const maisEnfrentada = estatisticasPorFamilia(
+              partidas.filter((p) => p.temporada === t.numero),
+            )[0];
+            return (
+              <li key={t.numero}>
+                <Link href={`/temporada/${t.numero}/`} className="cartao block h-full p-5">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="font-display text-2xl font-semibold">Temporada {t.numero}</h3>
+                    <span className="text-sm text-suave">{contarVideos(t.episodios)} vídeos</span>
+                  </div>
+                  <p className="mt-1 text-base text-foreground/80">
+                    {t.primeiraData} a {t.ultimaData}
+                  </p>
+                  <p className="mt-4 text-base text-foreground/80">
+                    Rating <span className="text-foreground">{t.ratingMin}–{t.ratingMax}</span> ·{" "}
+                    {t.totalPartidas} partidas
+                  </p>
+                  <p className="mt-1 text-sm text-suave tabular-nums">
+                    Pico {t.ratingMax ?? "–"}
+                    {maisEnfrentada &&
+                      ` · ${maisEnfrentada.familia.nome} ${maisEnfrentada.partidas.length}×`}
+                  </p>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -87,6 +98,10 @@ export default function Home() {
             Ver todas as famílias
           </Link>
         </div>
+        <p className="mt-2 text-sm text-suave">
+          Barra = resultados do Krikor: <span className="text-vitoria">verde vitórias</span>, cinza
+          empates, <span className="text-derrota">vermelho derrotas</span>. O % é o aproveitamento.
+        </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {familias.slice(0, 8).map(({ familia, partidas: lista, placar, aproveitamento }) => (
             <li key={familia.slug}>
