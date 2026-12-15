@@ -1,9 +1,22 @@
 import { lerPosicao } from "@/lib/tabuleiro";
 
-const GLIFOS: Record<string, string> = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
-/** U+FE0E pede o desenho de texto, não o emoji (o peão preto vira emoji em alguns sistemas). */
-const TEXTO = "︎";
+/** Peças em SVG (conjunto "cburnett"), num arquivo só em public/, referenciadas por <use>. */
+const SPRITE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/pecas.svg`;
 const TAMANHO = 10;
+
+/** As 32 casas escuras num caminho só: um elemento em vez de 32 retângulos. */
+function casasEscuras(invertido: boolean): string {
+  const partes: string[] = [];
+  for (let i = 0; i < 64; i++) {
+    const coluna = i % 8;
+    const fileira = Math.floor(i / 8);
+    if ((coluna + fileira) % 2 === 0) continue;
+    const x = (invertido ? 7 - coluna : coluna) * TAMANHO;
+    const y = (invertido ? 7 - fileira : fileira) * TAMANHO;
+    partes.push(`M${x} ${y}h${TAMANHO}v${TAMANHO}h-${TAMANHO}z`);
+  }
+  return partes.join("");
+}
 
 type Props = {
   /** Primeiro campo do FEN. */
@@ -32,26 +45,12 @@ export function TabuleiroSvg({ posicao, destaque = [], invertido = false, coorde
     const letra = coordenadas && (invertido ? fileira === 0 : fileira === 7) ? "abcdefgh"[coluna] : null;
     const numero = coordenadas && (invertido ? coluna === 7 : coluna === 0) ? String(8 - fileira) : null;
     const corDoTexto = clara ? "var(--casa-escura)" : "var(--casa-clara)";
+    if (!peca && !letra && !numero && !marcadas.has(i)) return null;
+    const id = `${peca === peca?.toLowerCase() ? "b" : "w"}${peca?.toLowerCase()}`;
     return (
       <g key={i}>
-        <rect x={x} y={y} width={TAMANHO} height={TAMANHO} fill={clara ? "var(--casa-clara)" : "var(--casa-escura)"} />
-        {marcadas.has(i) && <rect x={x} y={y} width={TAMANHO} height={TAMANHO} fill="var(--destaque)" opacity={0.7} />}
-        {peca && (
-          <text
-            x={x + TAMANHO / 2}
-            y={y + TAMANHO * 0.78}
-            textAnchor="middle"
-            fontSize={TAMANHO * 0.82}
-            fill={peca === peca.toLowerCase() ? "var(--peca-preta)" : "var(--peca-branca)"}
-            stroke={peca === peca.toLowerCase() ? "var(--peca-branca)" : "var(--peca-preta)"}
-            strokeWidth={0.35}
-            paintOrder="stroke"
-            style={{ fontFamily: '"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans","Apple Symbols",sans-serif' }}
-          >
-            {GLIFOS[peca.toLowerCase()]}
-            {TEXTO}
-          </text>
-        )}
+        {marcadas.has(i) && <rect x={x} y={y} width={TAMANHO} height={TAMANHO} fill="var(--destaque)" opacity={0.55} />}
+        {peca && <use href={`${SPRITE}#${id}`} x={x} y={y} width={TAMANHO} height={TAMANHO} />}
         {letra && (
           <text x={x + TAMANHO - 0.7} y={y + TAMANHO - 0.8} textAnchor="end" fontSize={2.2} fontWeight={700} fill={corDoTexto}>
             {letra}
@@ -73,6 +72,8 @@ export function TabuleiroSvg({ posicao, destaque = [], invertido = false, coorde
       aria-label={rotulo}
       aria-hidden={rotulo ? undefined : true}
     >
+      <rect width={TAMANHO * 8} height={TAMANHO * 8} fill="var(--casa-clara)" />
+      <path d={casasEscuras(invertido)} fill="var(--casa-escura)" />
       {nodos}
     </svg>
   );

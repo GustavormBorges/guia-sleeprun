@@ -42,6 +42,9 @@ export default function Creditos() {
             rel="noopener noreferrer"
           >Chess.com</a>.
         </li>
+        <li>
+          Peças do tabuleiro: conjunto <em>cburnett</em>, de Colin M. L. Burnett (licença BSD).
+        </li>
       </ul>
 
       <h2 className="mt-12 font-display text-2xl font-semibold">Sobre este projeto</h2>

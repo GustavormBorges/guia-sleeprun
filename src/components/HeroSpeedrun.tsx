@@ -1,0 +1,199 @@
+"use client";
+
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMemo, useRef, useState } from "react";
+import { rolarPara } from "@/lib/rolagem";
+import type { Split } from "@/lib/splits";
+import { formatarTimer } from "@/lib/timer";
+import { TabuleiroSvg } from "./TabuleiroSvg";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+/** Altura de rolagem (em telas) que cada split ocupa enquanto o hero fica preso. */
+const TELAS_POR_SPLIT = 0.8;
+/** Parte do trecho de cada split em que os lances andam; no resto a posição final fica parada. */
+const PARTE_DOS_LANCES = 0.85;
+const POSICAO_INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+
+const ultimoPasso = (s: Split | undefined) => Math.max(0, (s?.linha?.posicoes.length ?? 1) - 1);
+
+/** Hero da home: timer de speedrun com as horas de vídeo, splits das 7 temporadas e o tabuleiro. */
+export function HeroSpeedrun({ splits }: { splits: Split[] }) {
+  const raiz = useRef<HTMLElement>(null);
+  const timer = useRef<HTMLSpanElement>(null);
+  const gatilho = useRef<ScrollTrigger | null>(null);
+  const [ativo, setAtivo] = useState(0);
+  const [passo, setPasso] = useState(0);
+  // No HTML estático o run já aparece completo; a abertura animada zera e conta de novo.
+  const [feitos, setFeitos] = useState(splits.length);
+
+  const total = splits.reduce((soma, s) => soma + s.segundos, 0);
+  // Tempo acumulado no fim de cada split (como os splits de um speedrun).
+  const acumulados = useMemo(
+    () => splits.map((_, k) => splits.slice(0, k + 1).reduce((soma, s) => soma + s.segundos, 0)),
+    [splits],
+  );
+  const ratings = splits.flatMap((s) => [s.ratingMin, s.ratingMax]).filter((r): r is number => r !== null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const relogio = { s: 0 };
+        const mostrar = () => {
+          if (timer.current) timer.current.textContent = formatarTimer(relogio.s);
+          setFeitos(acumulados.filter((a) => a <= relogio.s).length);
+        };
+        mostrar();
+        gsap.set("[data-intro]", { opacity: 1 });
+        const abertura = gsap.timeline({ defaults: { ease: "expo.out" } });
+        abertura
+          .fromTo("[data-palavra]", { yPercent: 110 }, { yPercent: 0, duration: 1.5, stagger: 0.14 })
+          .fromTo(".tabuleiro-hero use", { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.025 }, 0.3)
+          .to(relogio, { s: total, duration: 5.6, ease: "power2.inOut", onUpdate: mostrar }, 0.4)
+          .fromTo("[data-surge]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.8);
+
+        gatilho.current = ScrollTrigger.create({
+          trigger: raiz.current,
+          // Prende logo abaixo do cabeçalho fixo.
+          start: () => `top ${document.querySelector("header")?.offsetHeight ?? 0}px`,
+          end: () => `+=${window.innerHeight * TELAS_POR_SPLIT * splits.length}`,
+          pin: true,
+          onUpdate: (self) => {
+            const posicao = self.progress * splits.length;
+            const k = Math.min(splits.length - 1, Math.floor(posicao));
+            const fim = ultimoPasso(splits[k]);
+            const dentro = (posicao - k) / PARTE_DOS_LANCES;
+            setAtivo(k);
+            setPasso(Math.min(fim, Math.floor(dentro * (fim + 1))));
+          },
+        });
+        return () => {
+          abertura.kill();
+          gatilho.current = null;
+        };
+      });
+    },
+    { scope: raiz },
+  );
+
+  /** Clique num split: rola até o fim do trecho dele (ou só mostra, sem a seção presa). */
+  function irPara(k: number) {
+    const g = gatilho.current;
+    if (g) return rolarPara(g.start + (g.end - g.start) * ((k + PARTE_DOS_LANCES) / splits.length));
+    setAtivo(k);
+    setPasso(ultimoPasso(splits[k]));
+  }
+
+  const split = splits[ativo];
+  const linha = split?.linha;
+  const posicao = linha?.posicoes[passo] ?? POSICAO_INICIAL;
+  const lance = passo > 0 ? linha?.lances[passo - 1] : undefined;
+
+  return (
+    // Largura total da tela; o que fica preso na rolagem é a <section> de dentro.
+    <div className="-mt-10 mx-[calc(50%-50vw)]">
+      <section
+        ref={raiz}
+        aria-labelledby="titulo-hero"
+        className="relative flex min-h-[calc(100svh-4.5rem)] w-full flex-col overflow-hidden bg-background px-4 pt-5 pb-4 sm:px-8 lg:px-12 [&>*]:mx-auto [&>*]:w-full [&>*]:max-w-[1440px]"
+      >
+        <h1 id="titulo-hero" className="sr-only">
+          Sete subidas. Do rating 400 a mais de 2000.
+        </h1>
+        <div data-intro className="flex items-center justify-between font-mono text-xs tracking-widest text-suave uppercase">
+          <span data-surge>SleepReRun · GM Krikor<span className="hidden sm:inline"> Mekhitarian</span></span>
+          <span data-surge className="text-destaque">▶ Run completo</span>
+        </div>
+
+        {/* No celular o título vem inteiro em cima; no desktop ele se divide em volta do tabuleiro. */}
+        <div data-intro aria-hidden="true" className="pt-4 lg:hidden">
+          <p className="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.85] uppercase">
+            <span className="block overflow-hidden">
+              <span data-palavra className="block">Sete subidas.</span>
+            </span>
+          </p>
+        </div>
+
+        <div className="grid flex-1 grid-cols-2 items-center gap-x-4 gap-y-4 py-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:py-6">
+          <div data-intro aria-hidden="true" className="order-2 lg:order-1 lg:text-right">
+            <p className="hidden font-display text-[clamp(3.5rem,6.6vw,7.5rem)] leading-[0.82] uppercase lg:block">
+              <span className="block overflow-hidden">
+                <span data-palavra className="block">Sete</span>
+              </span>
+            </p>
+            <p data-surge className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
+              Tempo de vídeo
+            </p>
+            <p data-surge className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none text-destaque">
+              <span ref={timer}>{formatarTimer(total)}</span>
+            </p>
+          </div>
+
+          <figure data-intro className="order-1 col-span-2 mx-auto w-[min(88vw,50svh,520px)] lg:order-2 lg:col-span-1">
+            <TabuleiroSvg
+              posicao={posicao}
+              destaque={linha?.destaques[passo] ?? []}
+              className="tabuleiro-hero block w-full"
+              rotulo={linha ? `Tabuleiro: ${linha.nome}, lance ${passo} de ${ultimoPasso(split)}` : "Tabuleiro"}
+            />
+            <figcaption data-surge className="mt-3 flex items-baseline justify-between gap-3 font-mono text-xs text-suave">
+              <span className="truncate">
+                <span className="text-destaque">T{split?.temporada}</span> · {linha?.familia ?? "—"}
+                {linha && <> · {linha.nome}</>}
+              </span>
+              <span className="shrink-0 text-foreground">{lance ?? "início"}</span>
+            </figcaption>
+          </figure>
+
+          <div data-intro aria-hidden="true" className="order-3">
+            <p className="hidden font-display text-[clamp(3.5rem,6.6vw,7.5rem)] leading-[0.82] uppercase lg:block">
+              <span className="block overflow-hidden">
+                <span data-palavra className="block">Subidas.</span>
+              </span>
+            </p>
+            <p data-surge className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
+              Rating
+            </p>
+            <p data-surge className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none">
+              {Math.min(...ratings)} → {Math.max(...ratings)}
+            </p>
+          </div>
+        </div>
+
+        <div data-intro>
+          <ol data-surge className="grid grid-cols-7 border-t border-borda" aria-label="Splits: uma temporada por split">
+            {splits.map((s, k) => {
+              const feito = k < feitos;
+              const atual = k === ativo;
+              return (
+                <li key={s.temporada}>
+                  <button
+                    type="button"
+                    onClick={() => irPara(k)}
+                    aria-current={atual ? "step" : undefined}
+                    aria-label={`Temporada ${s.temporada}: ${formatarTimer(s.segundos)} de vídeo, rating ${s.ratingMin} a ${s.ratingMax}`}
+                    className={`flex w-full flex-col items-start gap-0.5 border-r border-borda px-2 py-2.5 text-left font-mono transition-colors duration-150 last:border-r-0 sm:px-3 ${
+                      atual ? "bg-destaque text-sobre-destaque" : "hover:bg-card-alto"
+                    }`}
+                  >
+                    <span className="text-[11px] tracking-widest uppercase opacity-70">T{s.temporada}</span>
+                    <span className="text-xs sm:text-base">{feito ? formatarTimer(s.segundos).slice(0, -3) : "--:--"}</span>
+                    <span className="hidden text-[11px] opacity-70 sm:block">
+                      {s.ratingMin}→{s.ratingMax}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <p data-surge className="mt-3 text-center font-mono text-[11px] tracking-widest text-suave uppercase">
+            Role para rever cada run ↓
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

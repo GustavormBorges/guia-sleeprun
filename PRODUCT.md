@@ -7,7 +7,7 @@ As partidas da série SleepReRun do GM Krikor ficam numa planilha grande. Navega
 Fãs e alunos de xadrez que assistem à série e querem localizar partidas e vídeos rapidamente. Idioma: português do Brasil.
 
 ## MVP (feito)
-- Página inicial com apresentação, busca, números da série (partidas, vídeos, famílias de abertura) e atalhos "Comece por aqui" (temporadas, aberturas, busca).
+- Página inicial com hero de speedrun (timer com as horas de vídeo, um split por temporada e tabuleiro jogando a abertura mais enfrentada), as 7 temporadas em capítulos e chamada para a busca; busca no cabeçalho de todas as páginas (tecla "/").
 - Página Temporadas com um cartão por temporada (partidas, vídeos, faixa de rating, período, pico de rating e abertura mais enfrentada), que leva à página da temporada.
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
 - O nome do adversário não aparece nas linhas de partida; ele continua nos dados e serve para a busca.
@@ -17,7 +17,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Lista de cada temporada com filtros por família e resultado e a mesma ordenação (por episódio, rating ou precisão, nos dois sentidos).
 - Página do episódio com o vídeo do YouTube embutido (carrega só ao clicar), as partidas, as regras de ouro e as fases do jogo em linha do tempo.
 - Busca nas falas do Krikor (legendas automáticas dos vídeos) nas 7 temporadas, com palavras ou frase exata e link para o minuto do vídeo.
-- Tema claro e escuro, com a escolha lembrada.
+- Visual escuro único (direção "Speedrun", ver `docs/design.md`).
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.
 - Tabuleiro nas aberturas: cada família mostra de 4 a 9 linhas principais, na ordem das mais jogadas pelo Krikor (ex.: Alapin, Dragão e Najdorf na Siciliana) com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
@@ -40,7 +40,7 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 ## Premissas (reversíveis)
 - Um "vídeo" agrupa as partidas que apontam para o mesmo link de vídeo. Onde há resumo, o número é o do episódio no YouTube; onde não há, segue a ordem da planilha.
 - O rating do episódio vem da planilha, nunca do guia de referência (nele os episódios 48 e 49 da T6 têm rating errado).
-- Tema escuro por padrão (claro opcional), sem login, sem analytics.
+- Só tema escuro, sem login, sem analytics.
 - Hospedagem: GitHub Pages, publicado a cada push na `main` (ver `docs/setup.md`). Qualquer host estático serviria; a pasta é `out/`.
 
 ## Pendências externas

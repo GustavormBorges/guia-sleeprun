@@ -203,7 +203,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             <li
               key={ep.linkVideo || "sem-video"}
               id={ep.foraDaSerie || semVideo ? undefined : `episodio-${ep.numero}`}
-              className="scroll-mt-24 py-6"
+              className="adiado scroll-mt-24 py-6"
             >
               <div className="flex min-w-0 items-start gap-4">
                 {!ep.foraDaSerie && !semVideo && (

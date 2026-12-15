@@ -27,7 +27,7 @@ export default function PaginaDeAberturas() {
       </p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {familias.map(({ familia, partidas, placar, aproveitamento, variacoes }) => (
-          <li key={familia.slug}>
+          <li key={familia.slug} className="adiado">
             <Link href={`/aberturas/${familia.slug}/`} className="cartao flex h-full gap-4 p-5">
               <div className="min-w-0 flex-1">
                 <h2 className="font-display text-xl font-semibold">{familia.nome}</h2>

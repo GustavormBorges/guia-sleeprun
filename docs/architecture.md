@@ -14,7 +14,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 ## Rotas
 | Rota | Arquivo | Conteúdo |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Apresentação, busca, números da série e atalhos "Comece por aqui" |
+| `/` | `src/app/page.tsx` | Hero com timer, splits e tabuleiro, e as 7 temporadas em capítulos |
 | `/busca/` | `src/app/busca/page.tsx` | Busca nas 7 temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` |
 | `/falas/` | `src/app/falas/page.tsx` | Busca nas falas do Krikor (legendas dos vídeos), com link para o minuto do vídeo |
 | `/curva/` | `src/app/curva/page.tsx` | Só redireciona para a página inicial (a curva saiu do site; o endereço antigo não dá 404) |
@@ -31,8 +31,11 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 A página do episódio só é gerada para temporadas com conteúdo (hoje as temporadas 1 a 7) e só para episódios que têm resumo (`temResumo` em `src/lib/conteudo.ts`). Entradas sem resumo (T2: 54, 57, 178, 179) aparecem só na lista; a live de outro canal (`foraDaSerie`) fica logo depois do vídeo anterior na planilha, sem número. Esses itens vêm de `scripts/extras/temporada_2.json`, passado como terceiro argumento do `importar-conteudo.mjs`. `/temporada/[n]` usa `generateStaticParams` com `dynamicParams = false`: só existem as temporadas 1 a 7.
 
 ## Falas, tema e uso offline
-- **Falas:** `public/transcricoes/temporada_N.json` guarda as legendas automáticas de cada vídeo (`{ idDoVideo: [[segundo, texto], ...] }`, 25 MB no total). `BuscaNasFalas` baixa só as temporadas necessárias, indexa o texto sem acento na memória e busca por palavras (que precisam começar uma palavra do texto) ou por frase exata. A lógica pura fica em `src/lib/falas.ts` (testada) e o link do minuto é `...watch?v=ID&t=NNs`.
-- **Tema:** `data-tema="claro|escuro"` no `<html>`. Um script no `<head>` (`SCRIPT_DO_TEMA` em `layout.tsx`) lê a escolha salva (`localStorage`, chave `tema-guia-sleeprun`) ou a preferência do sistema antes da primeira pintura, sem piscar. As cores são variáveis CSS em `globals.css`.
+- **Falas:** `public/transcricoes/temporada_N.json` guarda as legendas automáticas de cada vídeo (`{ idDoVideo: [[segundo, texto], ...] }`, 25 MB no total). `BuscaNasFalas` repassa a busca a um Web Worker (`src/lib/falas.worker.ts`, via `src/lib/buscadorDeFalas.ts`), que baixa em paralelo só as temporadas necessárias, indexa o texto sem acento e busca, sem travar a página, por palavras (que precisam começar uma palavra do texto) ou por frase exata. A lógica pura fica em `src/lib/falas.ts` (testada) e o link do minuto é `...watch?v=ID&t=NNs`.
+- **Tema:** só escuro. As cores, as fontes (Archivo e JetBrains Mono) e o easing são variáveis CSS em `globals.css`, descritas em `docs/design.md`.
+- **Hero da home:** `src/lib/splits.ts` (só no build) monta os 7 splits a partir dos CSVs, das linhas de abertura e da duração das legendas; `HeroSpeedrun` anima com GSAP (`@gsap/react`) e ScrollTrigger. A rolagem suave (Lenis) fica em `RolagemSuave`, no `layout.tsx`, e `src/lib/rolagem.ts` expõe `rolarPara`. Os elementos com `data-intro` ficam escondidos até o JS animar (classe `js` no `<html>`), com uma reserva em CSS que os mostra após 2,5 s.
+- **Capítulos da home:** `src/lib/capitulos.ts` (só no build) junta temporada, placar e o split do hero; `CapitulosTemporadas` prende a seção e move o trilho na horizontal com ScrollTrigger.
+- **Tabuleiro:** `TabuleiroSvg` desenha as casas escuras num caminho só e as peças com `<use>` apontando para `public/pecas.svg` (conjunto cburnett), para as páginas com muitas miniaturas ficarem leves.
 - **PWA:** `src/app/manifest.ts` (com o `basePath` do GitHub Pages) e `public/sw.js`. O service worker guarda as páginas principais e seus arquivos na instalação; depois guarda cada página visitada. Arquivos `_next/static/` usam cache primeiro, páginas usam rede primeiro com cópia como reserva, e as falas usam a cópia enquanto atualizam. O registro só acontece no site publicado (`RegistrarServiceWorker`). Para forçar a atualização do cache, mude `VERSAO` em `public/sw.js`.
 
 ## Voltar para onde estava

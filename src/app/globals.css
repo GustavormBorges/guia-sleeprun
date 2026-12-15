@@ -2,42 +2,24 @@
 
 :root {
   color-scheme: dark;
-  /* Paleta do cavalo: fundo azul-petróleo escuro e dourado. */
-  --background: #08121a;
-  --foreground: #eef3f6;
-  --card: #0e202d;
-  --card-alto: #132a3a;
-  --borda: #1d3a4d;
-  --suave: #8ea7b6;
-  --destaque: #d5ad54;
-  --sobre-destaque: #08121a;
-  --vitoria: #5fcf9a;
-  --derrota: #e8715f;
-  --empate: #9bb0bd;
-  --tabuleiro: rgba(255, 255, 255, 0.045);
-  --peca-branca: #f4f1e8;
-  --peca-preta: #0b161e;
-  --casa-clara: #d9c9a3;
-  --casa-escura: #8a6f4a;
-}
-
-/* Tema claro: papel quente com o petróleo do cavalo no texto e o dourado escurecido para ter contraste. */
-:root[data-tema="claro"] {
-  color-scheme: light;
-  --background: #f7f4ed;
-  --foreground: #0f2330;
-  --card: #ffffff;
-  --card-alto: #efe9dc;
-  --borda: #ddd4c1;
-  --suave: #566b7a;
-  --destaque: #8a6516;
-  --sobre-destaque: #ffffff;
-  --vitoria: #1b7f53;
-  --derrota: #b93b29;
-  --empate: #566b7a;
-  --tabuleiro: rgba(15, 35, 48, 0.05);
-  --casa-clara: #eadfc2;
-  --casa-escura: #b99a6b;
+  /* Direção Speedrun (ver docs/design.md): preto, uma cor elétrica e números grandes. */
+  --background: #0a0a0a;
+  --foreground: #f2f2f0;
+  --card: #131313;
+  --card-alto: #1b1b1b;
+  --borda: #262626;
+  --suave: #9a9a96;
+  --destaque: #ffd60a;
+  --sobre-destaque: #0a0a0a;
+  --vitoria: #3ddc84;
+  --derrota: #ff4d4d;
+  --empate: #9a9a96;
+  --tabuleiro: rgba(255, 255, 255, 0.035);
+  --peca-branca: #f2f2f0;
+  --peca-preta: #0a0a0a;
+  --casa-clara: #e8e6df;
+  --casa-escura: #5c5c58;
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out */
 }
 
 @theme inline {
@@ -54,14 +36,50 @@
   --color-sobre-destaque: var(--sobre-destaque);
   --color-peca-branca: var(--peca-branca);
   --color-peca-preta: var(--peca-preta);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-archivo);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  /* Seções de largura total (ex.: hero) não criam rolagem lateral. */
+  overflow-x: clip;
+}
+
+/* Títulos: Archivo condensada e pesada (eixo de largura). */
+.font-display {
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Números sempre alinhados (timer, ratings, contagens). */
+.font-mono,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elementos da abertura animada: escondidos até o JS animar (com JS e movimento liberado).
+   Se o JS falhar, aparecem sozinhos depois de 2,5 s. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-intro] {
+    opacity: 0;
+    animation: revelar 0s 2.5s forwards;
+  }
+}
+
+@keyframes revelar {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Itens de listas longas: o navegador só desenha o que está perto da tela. */
+.adiado {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
 }
 
 /* Tabuleiro discreto no fundo dos destaques, esmaecendo para baixo. */
@@ -76,10 +94,10 @@ body {
 .cartao {
   background: var(--card);
   border: 1px solid var(--borda);
-  border-radius: 1rem;
+  border-radius: 0.25rem;
   transition:
     border-color 0.15s,
-    transform 0.15s;
+    transform 0.3s var(--ease-saida);
 }
 
 a.cartao:hover {

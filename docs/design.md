@@ -1,16 +1,67 @@
-# Design
+# Design: direção Speedrun
 
-- Dois temas, escuro (padrão) e claro, com botão no cabeçalho; a escolha vem do sistema na primeira visita e depois fica salva. O escuro usa a paleta do símbolo do cavalo (azul-petróleo escuro e dourado); o claro usa papel quente (`#f7f4ed`), texto petróleo (`#0f2330`) e o dourado escurecido (`#8a6516`) para ter contraste. Peças brancas e pretas (`--peca-branca`, `--peca-preta`) e o texto sobre o dourado (`--sobre-destaque`) têm variáveis próprias. Cores em variáveis CSS em `src/app/globals.css`: fundo `#08121a`, cartão `#0e202d`, borda `#1d3a4d`, texto suave `#8ea7b6`, destaque dourado `#d5ad54`. Vitória, empate e derrota têm verde `#5fcf9a`, cinza `#9bb0bd` e vermelho `#e8715f`.
-- Tipografia: Fraunces (títulos, serifada) e Geist (texto), via `next/font/google`; Geist Mono fica disponível.
-- Identidade: o símbolo do cavalo, que o autor do projeto forneceu (imagem recortada, não redesenhada), em `src/components/Logo.tsx` (PNG 64x64 embutido em `logo-dados.ts`, para funcionar com qualquer `basePath`), `src/app/icon.png` (ícone da aba) e `src/app/opengraph-image.png` (imagem de compartilhamento, 1200x630).
-- Topo da home com padrão de tabuleiro que esmaece (`.tabuleiro`), busca em destaque, três números da série e os atalhos "Comece por aqui".
-- Largura máxima de 72rem (`max-w-6xl`), cabeçalho fixo com Temporadas, Aberturas, Conceitos, Busca e Falas; Créditos fica no rodapé.
-- Cartões (`.cartao`) em grade de 1, 2 ou 3 colunas; temporadas mostram período, faixa de rating e número de partidas (sem gráfico) e aberturas mostram a barra de vitórias, empates e derrotas (`BarraDoPlacar`).
-- Resultado e cor aparecem como selo V/D/E colorido e bolinha clara ou escura (`Selos.tsx`), sempre com texto alternativo.
-- Listas com filtros (família, resultado) e ordenação por critério e por sentido (crescente ou decrescente), em `Controles.tsx`, usadas na busca geral e na lista de cada temporada. Ao trocar o critério, o sentido volta ao mais comum (data crescente; rating e precisão decrescentes).
-- Página do episódio: título grande, vídeo do YouTube que só carrega o player depois do clique (`VideoDoYoutube`, `youtube.com/embed`, sem autoplay), partidas em cartões, regras de ouro numeradas, erros e padrões lado a lado, fases do jogo em linha do tempo e navegação com o título do episódio vizinho.
-- Toda lista de partidas (temporada, episódio, busca, família de abertura) usa a mesma linha (`LinhaDePartida`): selo do resultado, bolinha da cor, abertura e, à direita, "No vídeo · mm:ss" e "Chess.com". Nas buscas, uma linha menor abaixo da abertura leva ao episódio.
-- Acessibilidade: `lang="pt-BR"`, rótulos associados aos campos, contagem de resultados em `aria-live`, foco visível (sem ficar sob o cabeçalho fixo), link "Pular para o conteúdo", `prefers-reduced-motion` respeitado e links externos com `rel="noopener noreferrer"`.
+O SleepReRun é um speedrun de xadrez: sete subidas do rating 400 a mais de 2000. O site se veste como um timer de speedrun. É preto, tem uma cor elétrica e mostra números grandes, com cortes secos e energia de jogo. Todo elemento novo tem de passar no teste: "isso parece um run sendo cronometrado?"
 
-## Logo e ícones
-O símbolo é o cavalo dourado (`#d5ad54`) da imagem do usuário sobre um círculo azul-petróleo (`#143646` a `#0b202d`). A imagem original tem só 138 px; por isso o contorno foi vetorizado (curvas, não pixels) e o fundo é gerado limpo, o que mantém a nitidez em qualquer tamanho. O vetor está em `src/app/icon.svg`; os PNG (`src/app/icon.png`, `apple-icon.png`, `opengraph-image.png`, `public/icone-*.png` e `src/components/logo-dados.ts`) saem dele. Uma versão maior da imagem original, se existir, permite refinar o traço.
+## Princípios
+1. **Números são protagonistas.** Partidas, horas, ratings e splits aparecem grandes, em mono e alinhados.
+2. **Uma cor só.** O amarelo cronômetro marca o que importa agora (o ativo, o atual, o clicável). Se tudo é amarelo, nada é.
+3. **Contraste de escala.** Títulos enormes e condensados contra texto pequeno e calmo. Sem tamanhos médios.
+4. **Movimento com propósito.** Tudo que entra, entra rápido e em sequência, como splits aparecendo. Listas e buscas não esperam animação.
+5. **O xadrez é o material visual.** Tabuleiro, casas e notação no lugar de ícones genéricos. Nada de "cartão com ícone num quadradinho".
+
+## Regras do projeto (não mudam com o redesign)
+- O nome visível é **SleepReRun**. "guia-sleeprun" fica só na URL e no repositório.
+- O nome do adversário não aparece na tela (a busca por adversário continua funcionando).
+- Nenhuma curva ou gráfico de rating em lugar nenhum. Ratings e splits aparecem só como números.
+- Créditos ao GM Krikor / SleepReRun, a `lucascmrg` e à planilha original continuam.
+
+## Cor (só tema escuro)
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--background` | `#0a0a0a` | fundo |
+| `--card` | `#131313` | superfície |
+| `--card-alto` | `#1b1b1b` | superfície em hover ou ativa |
+| `--borda` | `#262626` | linhas e divisórias |
+| `--foreground` | `#f2f2f0` | texto principal |
+| `--suave` | `#9a9a96` | texto secundário (contraste de 7:1 no fundo) |
+| `--destaque` | `#ffd60a` | amarelo cronômetro: ativo, atual, CTA, foco |
+| `--sobre-destaque` | `#0a0a0a` | texto sobre o amarelo |
+| `--vitoria` | `#3ddc84` | V |
+| `--empate` | `#9a9a96` | E |
+| `--derrota` | `#ff4d4d` | D |
+| `--casa-clara` / `--casa-escura` | `#e8e6df` / `#5c5c58` | tabuleiro (cinza neutro; peças pretas continuam legíveis) |
+
+Textura opcional: grão de filme a 3–4% de opacidade sobre o fundo, só no hero.
+
+## Tipografia
+- **Archivo** (variável, eixos `wght` e `wdth`), via `next/font/google`.
+  - Display: `wdth` 62–75, `wght` 800–900, caixa alta, `letter-spacing: -0.02em`, `line-height: 0.9`.
+  - Texto: `wdth` 100, `wght` 400–500, 16 px de base.
+- **JetBrains Mono**: timer, ratings, contagens, datas, minutagem e notação de lances. Sempre com `font-variant-numeric: tabular-nums`.
+- Escala: 12 · 14 · 16 · 20 · 28 · 40 · 64 · 96 · 160 (px). No celular, o display máximo é 64.
+
+## Espaço e grade
+- Base de 4 px; seções separadas por 96–160 px no desktop e 64 px no celular.
+- Grade de 12 colunas, com largura máxima de 1280 px e margens de 24 px (celular) ou 48 px (desktop).
+- Cantos: 0 nos blocos grandes, 4 px em botões e campos. O visual é reto, de placar, não arredondado de app.
+
+## Movimento
+Muito movimento na apresentação, nenhum atraso no uso.
+- Bibliotecas: **GSAP + ScrollTrigger** (animações e scroll) e **Lenis** (rolagem suave).
+- Easing: entradas com `expo.out` (0.6 s) e saídas com `power2.in` (0.3 s). Cortes secos (`steps`) nos números do timer.
+- Entradas em sequência (stagger) de 0.04–0.06 s, como splits aparecendo.
+- Números contam ao entrar na tela (uma vez só).
+- Transição entre páginas: cortina amarela rápida (≤ 0.5 s no total).
+- Hover: deslocamento de 2–4 px e troca de cor seca, sem sombra difusa.
+- **`prefers-reduced-motion`**: sem rolagem suave, sem contagem, sem cortina; tudo aparece direto.
+- Listas, filtros e buscas respondem na hora. Animação nunca bloqueia clique nem rolagem.
+
+## Componentes-chave
+- **Hero: timer + tabuleiro.** Um timer gigante conta as horas de vídeo da série (~546 h). Cada temporada é um split (T1 43:42 … T7 56:54) e, a cada split, o tabuleiro joga a abertura mais enfrentada daquela temporada.
+- **Split.** Uma linha em mono: temporada, horas, rating inicial→final e partidas. Fica amarela quando ativa.
+- **Linha de partida.** Selo V/E/D, cor do Krikor, abertura e, à direita, minutagem em mono e Chess.com.
+- **Tabuleiro.** Peças em SVG (não em caracteres de texto) e casas nas cores do tema.
+- **Logo.** O cavalo do canal do Krikor, estilizado sem perder a identidade: o mesmo contorno vetorizado, com traço mais encorpado (contorno de 18 unidades na mesma cor), amarelo dentro de um selo redondo preto com anel amarelo, como o avatar do canal. O vetor está em `src/app/icon.svg`; os PNG (`icon.png`, `apple-icon.png` com fundo quadrado, `public/icone-*.png`, o mascarável com o selo a 78% para a zona segura, e `logo-dados.ts`) saem dele. A imagem de compartilhamento (`opengraph-image.png`, 1200x630) repete o hero: "SETE SUBIDAS.", o timer e o selo. No cabeçalho, o nome vai em Archivo condensada, caixa alta.
+
+## Acessibilidade (mantém o que já existe)
+`lang="pt-BR"`, link "Pular para o conteúdo", foco visível em amarelo, rótulos nos campos, `aria-live` nas contagens, contraste AA e `prefers-reduced-motion` respeitado.

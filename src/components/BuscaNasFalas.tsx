@@ -3,18 +3,15 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { criarBuscadorDeFalas } from "@/lib/buscadorDeFalas";
 import {
-  buscarNoEpisodio,
   formatarTempo,
-  indexar,
   consultaDaBusca,
   linkNoMinuto,
   padraoDeDestaque,
   partirParaDestaque,
   recortar,
   type Achado,
-  type EpisodioIndexado,
-  type Trecho,
 } from "@/lib/falas";
 import { Campo, ESTILO_CONTROLE } from "./Controles";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
@@ -52,9 +49,10 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
   const [buscado, setBuscado] = useState("");
   const [palavrasBuscadas, setPalavrasBuscadas] = useState<string[]>([]);
   const [limite, setLimite] = useState(POR_PAGINA);
-  // Transcrições por temporada (o download em andamento conta, para não baixar duas vezes);
-  // ficam na memória enquanto a página estiver aberta.
-  const carregadas = useRef(new Map<number, Promise<Map<string, EpisodioIndexado>>>());
+  // O download e a busca rodam num worker (ver lib/falas.worker.ts); as temporadas baixadas
+  // ficam guardadas nele enquanto a página estiver aberta.
+  const buscador = useRef<ReturnType<typeof criarBuscadorDeFalas> | null>(null);
+  useEffect(() => () => buscador.current?.encerrar(), []);
   // Só a busca mais recente mostra resultado: uma anterior que termine depois é descartada.
   const ultimaBusca = useRef(0);
 
@@ -62,42 +60,28 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
 
   const porId = useMemo(() => new Map(episodios.map((e) => [e.id, e])), [episodios]);
 
-  function garantir(t: number): Promise<Map<string, EpisodioIndexado>> {
-    let carga = carregadas.current.get(t);
-    if (!carga) {
-      setProgresso(`Baixando as falas da temporada ${t}…`);
-      carga = (async () => {
-        const resposta = await fetch(`${base}/transcricoes/temporada_${t}.json`);
-        if (!resposta.ok) throw new Error(`temporada ${t}`);
-        const dados = (await resposta.json()) as Record<string, Trecho[]>;
-        return new Map(Object.entries(dados).map(([id, trechos]) => [id, indexar(trechos)]));
-      })();
-      // Se falhar, a próxima busca tenta baixar de novo.
-      carga.catch(() => carregadas.current.delete(t));
-      carregadas.current.set(t, carga);
-    }
-    return carga;
-  }
-
   async function buscar(texto: string) {
     const consulta = consultaDaBusca(texto, exata);
     if (consulta.palavras.length === 0) return;
     const esta = ++ultimaBusca.current;
     setEstado("carregando");
+    setProgresso("");
     setLimite(POR_PAGINA);
     try {
       const temporadas = temporada ? [Number(temporada)] : [1, 2, 3, 4, 5, 6, 7];
-      const porTemporada = [];
-      for (const t of temporadas) porTemporada.push(await garantir(t));
+      buscador.current ??= criarBuscadorDeFalas(base);
+      const porVideo = await buscador.current.buscar(temporadas, consulta, (faltam) =>
+        setProgresso(
+          faltam.length === 1
+            ? `Baixando as falas da temporada ${faltam[0]}…`
+            : `Baixando as falas de ${faltam.length} temporadas…`,
+        ),
+      );
       if (esta !== ultimaBusca.current) return;
       const achados: Resultado[] = [];
-      for (const indexados of porTemporada) {
-        for (const [id, indexado] of indexados) {
-          const ep = porId.get(id);
-          if (!ep) continue;
-          const lista = buscarNoEpisodio(indexado, consulta);
-          if (lista.length > 0) achados.push({ ep, achados: lista });
-        }
+      for (const [id, lista] of porVideo) {
+        const ep = porId.get(id);
+        if (ep) achados.push({ ep, achados: lista });
       }
       achados.sort((a, b) => a.ep.t - b.ep.t || a.ep.e - b.ep.e);
       setResultados(achados);

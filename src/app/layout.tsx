@@ -1,25 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
-import { BotaoDeTema } from "@/components/BotaoDeTema";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
+import { BuscaDoTopo } from "@/components/BuscaDoTopo";
 import { Logo } from "@/components/Logo";
 import { RastreadorDeRota } from "@/components/RastreadorDeRota";
 import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
+import { RolagemSuave } from "@/components/RolagemSuave";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Archivo com o eixo de largura: condensada nos títulos, normal no texto.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -34,14 +32,8 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESCRICAO, locale: "pt_BR", type: "website" },
 };
 
-/** Define o tema antes da primeira pintura (escolha salva ou preferência do sistema), sem piscar. */
-const SCRIPT_DO_TEMA = `try{var t=localStorage.getItem("tema-guia-sleeprun");if(t!=="claro"&&t!=="escuro"){t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro"}document.documentElement.dataset.tema=t}catch(e){}`;
-
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ed" },
-    { media: "(prefers-color-scheme: dark)", color: "#08121a" },
-  ],
+  themeColor: "#0a0a0a",
 };
 
 const LINKS = [
@@ -57,10 +49,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_TEMA }} />
+        {/* Marca que o JS está ativo antes da primeira pintura (ver [data-intro] em globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
       </head>
       <body className="flex min-h-full flex-col">
         <a
@@ -73,14 +66,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RastreadorDeRota />
         <header className="sticky top-0 z-20 border-b border-borda bg-background/85 backdrop-blur">
           <nav
-            className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3"
+            className="mx-auto flex w-full max-w-6xl items-center gap-x-6 px-4 py-3"
             aria-label="Principal"
           >
-            <Link href="/" className="flex items-center gap-3 font-display text-2xl font-semibold">
-              <Logo tamanho={42} />
-              Guia SleepReRun
+            <Link href="/" className="flex shrink-0 items-center gap-3 font-display text-2xl">
+              <Logo tamanho={40} />
+              <span className="hidden uppercase sm:inline">Guia SleepReRun</span>
             </Link>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-suave">
+            <ul className="-my-2 flex min-w-0 flex-1 items-center gap-x-5 overflow-x-auto py-2 text-sm whitespace-nowrap text-suave sm:justify-end">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-foreground">
@@ -88,10 +81,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   </Link>
                 </li>
               ))}
-              <li>
-                <BotaoDeTema />
-              </li>
             </ul>
+            <div className="hidden shrink-0 md:block">
+              <BuscaDoTopo />
+            </div>
           </nav>
         </header>
         <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
@@ -108,6 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <RegistrarServiceWorker />
+        <RolagemSuave />
       </body>
     </html>
   );
