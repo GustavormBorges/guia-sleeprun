@@ -65,6 +65,7 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - **Tabuleiro.** Peças em SVG (não em caracteres de texto) e casas nas cores do tema. Ao avançar um lance, a peça desliza da origem ao destino (0,28 s, `expo.out`). Nomes de linhas e lances nunca em caixa alta (a notação muda de sentido).
 - **Aberturas.** Lista como ranking de speedrun (#01…), página da família com nome gigante, ficha e o tabuleiro como protagonista, linhas em abas retas.
 - **Página do episódio.** Título enorme em caixa alta, vídeo e ficha lado a lado, regras de ouro com números grandes em mono, fases como três splits; setas ← → trocam de episódio.
+- **Páginas internas.** Topo com `TituloDePagina` (título gigante e texto de apoio ao lado); filtros recolhidos atrás da busca; listas em linhas com bordas, sem cartões arredondados; rótulos de campos em mono e caixa alta.
 - **Logo.** O cavalo do canal do Krikor, estilizado sem perder a identidade: o mesmo contorno vetorizado, com traço mais encorpado (contorno de 18 unidades na mesma cor), amarelo dentro de um selo redondo preto com anel amarelo, como o avatar do canal. O vetor está em `src/app/icon.svg`; os PNG (`icon.png`, `apple-icon.png` com fundo quadrado, `public/icone-*.png`, o mascarável com o selo a 78% para a zona segura, e `logo-dados.ts`) saem dele. A imagem de compartilhamento (`opengraph-image.png`, 1200x630) repete o hero: "SETE SUBIDAS.", o timer e o selo. No cabeçalho, o nome vai em Archivo condensada, caixa alta.
 
 ## Acessibilidade (mantém o que já existe)

@@ -22,8 +22,8 @@ function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => voi
       type="button"
       onClick={onClick}
       aria-pressed={ativo}
-      className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-        ativo ? "border-destaque bg-destaque text-sobre-destaque" : "border-borda text-suave hover:border-destaque hover:text-foreground"
+      className={`border-r border-borda px-3 py-2.5 text-center font-mono text-xs transition-colors last:border-r-0 sm:text-sm ${
+        ativo ? "bg-destaque text-sobre-destaque" : "text-suave hover:bg-card-alto hover:text-foreground"
       }`}
     >
       {children}
@@ -48,9 +48,9 @@ export function GradeDeConceitos({ conceitos, faixas }: { conceitos: ConceitoPar
 
   return (
     <>
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Faixa de rating">
+      <div className="mt-10 grid grid-cols-5 border-y border-borda" role="group" aria-label="Faixa de rating">
         <Chip ativo={faixa === ""} onClick={() => setFaixa("")}>
-          Todas as faixas
+          Todas
         </Chip>
         {faixas.map((f) => (
           <Chip key={f.id} ativo={faixa === f.id} onClick={() => setFaixa(f.id)}>
@@ -58,21 +58,21 @@ export function GradeDeConceitos({ conceitos, faixas }: { conceitos: ConceitoPar
           </Chip>
         ))}
       </div>
-      <p className="mt-3 min-h-6 text-suave">
+      <p className="mt-3 min-h-6 text-sm text-suave">
         {atual ? `Rating do Krikor de ${atual.nome}: ${atual.resumo}` : "Escolha uma faixa para ver o que ele ensina em cada fase."}
       </p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visiveis.map((c) => (
           <li key={c.slug}>
             <Link href={`/conceitos/${c.slug}/${faixa ? `#faixa-${faixa}` : ""}`} className="cartao block h-full p-5">
-              <h2 className="font-display text-xl font-semibold">{c.nome}</h2>
+              <h2 className="font-display text-2xl leading-tight uppercase">{c.nome}</h2>
               <p className="mt-2 text-sm text-suave">{c.resumo}</p>
               {faixa ? (
-                <p className="mt-4 text-sm text-destaque">{c.episodios[faixa]} episódios nesta faixa</p>
+                <p className="mt-4 font-mono text-sm text-destaque">{c.episodios[faixa]} episódios nesta faixa</p>
               ) : (
-                <ul className="mt-4 flex flex-wrap gap-1.5 text-xs" aria-label="Episódios por faixa">
+                <ul className="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]" aria-label="Episódios por faixa">
                   {faixas.map((f) => (
-                    <li key={f.id} className="rounded-md border border-borda px-2 py-1 text-suave">
+                    <li key={f.id} className="rounded-sm border border-borda px-2 py-1 text-suave">
                       {f.nome}: <span className="text-foreground">{c.episodios[f.id]}</span>
                     </li>
                   ))}

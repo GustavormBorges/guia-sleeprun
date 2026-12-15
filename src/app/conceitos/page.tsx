@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { TituloDePagina } from "@/components/TituloDePagina";
 import { GradeDeConceitos, type ConceitoParaGrade } from "@/components/GradeDeConceitos";
 import { CONCEITOS, FAIXAS, type FaixaId } from "@/lib/conceitos";
 import { indiceDeConceitos } from "@/lib/indiceDeConceitos";
@@ -22,12 +23,13 @@ export default function PaginaDeConceitos() {
   }));
   return (
     <>
-      <h1 className="font-display text-4xl font-semibold">Conceitos por faixa de rating</h1>
-      <p className="mt-3 max-w-3xl text-suave">
-        O que o Krikor ensina muda conforme o rating: aos 600 o assunto é parar de entregar peças, aos 1700 é calcular e
-        escolher planos. Aqui as lições dos resumos estão agrupadas por tema, e cada tema mostra, faixa por faixa, os
-        episódios onde ele aparece.
-      </p>
+      <TituloDePagina titulo="Conceitos">
+        <p>
+          O que o Krikor ensina muda conforme o rating: aos 600 o assunto é parar de entregar peças, aos 1700 é
+          calcular e escolher planos. As lições dos resumos estão agrupadas por tema, e cada tema mostra, faixa por
+          faixa, os episódios onde ele aparece.
+        </p>
+      </TituloDePagina>
       <Suspense fallback={<p className="mt-8 text-suave">Carregando…</p>}>
         <GradeDeConceitos conceitos={conceitos} faixas={FAIXAS} />
       </Suspense>

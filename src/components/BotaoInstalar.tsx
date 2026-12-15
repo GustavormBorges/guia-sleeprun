@@ -29,7 +29,7 @@ export function BotaoInstalar() {
       onClick={() => {
         void evento.prompt().then(() => setEvento(null));
       }}
-      className="rounded-full border border-borda px-4 py-1.5 text-foreground hover:border-destaque"
+      className="rounded-sm border border-borda px-4 py-1.5 font-mono text-xs text-foreground hover:border-destaque"
     >
       Instalar como app
     </button>

@@ -136,16 +136,16 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
         </Campo>
         <button
           type="submit"
-          className="rounded-lg bg-destaque px-6 py-2 font-semibold text-sobre-destaque hover:brightness-110"
+          className="rounded-sm bg-destaque px-6 py-2 font-display text-lg text-sobre-destaque uppercase hover:brightness-110"
         >
           Buscar
         </button>
       </form>
-      <label className="mt-3 flex items-center gap-2 text-sm text-suave">
+      <label className="mt-3 flex items-center gap-2 text-sm text-suave accent-[var(--destaque)]">
         <input type="checkbox" checked={exata} onChange={(e) => setExata(e.target.checked)} />
         Frase exata (as palavras juntas e nessa ordem)
       </label>
-      <p className="mt-2 text-sm text-suave">
+      <p className="mt-2 font-mono text-xs text-suave">
         Na primeira busca o navegador baixa as falas (cerca de 7 MB comprimidas para todas as
         temporadas, menos se escolher uma). Depois disso as buscas são instantâneas e funcionam offline.
       </p>
@@ -164,17 +164,17 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
       </div>
 
       {estado === "pronto" && resultados.length === 0 && (
-        <p className="mt-4 rounded-xl border border-borda p-6 text-suave">
+        <p className="mt-4 rounded-sm border border-borda p-6 text-suave">
           Nada encontrado. As legendas são automáticas, então a grafia pode variar: tente menos
           palavras ou uma forma diferente da palavra.
         </p>
       )}
 
-      <ol className="mt-4 space-y-4">
+      <ol className="mt-4 border-t border-borda">
         {resultados.slice(0, limite).map(({ ep, achados }) => (
-          <li key={ep.id} className="cartao p-5">
-            <h2 className="font-display text-xl font-semibold">
-              <span className="text-destaque">
+          <li key={ep.id} className="border-b border-borda py-5">
+            <h2 className="font-display text-xl leading-tight sm:text-2xl">
+              <span className="mr-2 font-mono text-sm text-destaque">
                 T{ep.t} · Ep {ep.e}
               </span>{" "}
               {ep.rs ? (
@@ -193,7 +193,7 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Abrir o vídeo neste minuto"
-                    className="mt-0.5 h-6 shrink-0 rounded-md bg-destaque/15 px-2 font-mono text-xs leading-6 text-destaque hover:bg-destaque/25"
+                    className="mt-0.5 h-6 shrink-0 rounded-sm bg-destaque/15 px-2 font-mono text-xs leading-6 text-destaque hover:bg-destaque/25"
                   >
                     ▶ {formatarTempo(a.segundos)}
                   </a>
@@ -224,7 +224,7 @@ export function BuscaNasFalas({ episodios }: { episodios: EpisodioParaFalas[] })
         <button
           type="button"
           onClick={() => setLimite((l) => l + POR_PAGINA)}
-          className="mt-6 w-full rounded-xl border border-borda py-3 text-sm hover:border-destaque"
+          className="mt-6 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
         >
           Mostrar mais ({resultados.length - limite} episódios)
         </button>

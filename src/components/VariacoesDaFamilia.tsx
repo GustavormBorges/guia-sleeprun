@@ -95,7 +95,7 @@ export function TabelaDeVariacoes({
 /** Título da lista; fica também no HTML gerado, antes de o filtro carregar. */
 export function TituloDasPartidas({ ref }: { ref?: Ref<HTMLHeadingElement> }) {
   return (
-    <h2 ref={ref} id="partidas" tabIndex={-1} className="mt-10 scroll-mt-24 font-display text-2xl font-semibold">
+    <h2 ref={ref} id="partidas" tabIndex={-1} className="mt-16 scroll-mt-24 font-display text-3xl uppercase sm:text-4xl">
       Todas as partidas
     </h2>
   );

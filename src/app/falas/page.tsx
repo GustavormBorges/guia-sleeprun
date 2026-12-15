@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BuscaNasFalas, type EpisodioParaFalas } from "@/components/BuscaNasFalas";
+import { TituloDePagina } from "@/components/TituloDePagina";
 import { temResumo } from "@/lib/conteudo";
 import { carregarTemporadas } from "@/lib/dados";
 
@@ -20,14 +21,17 @@ export default function PaginaDeFalas() {
   );
   return (
     <>
-      <h1 className="font-display text-4xl font-semibold">Busca nas falas</h1>
-      <p className="mt-3 max-w-2xl text-suave">
-        Procure um lance, uma expressão ou um conceito (“garfo de cavalo”, “mate do pastor”) e veja em
-        quais episódios o Krikor falou disso, com o link para o minuto do vídeo. O texto vem das
-        legendas automáticas do YouTube, então pode ter palavras trocadas; aqui aparecem só pequenos
-        trechos.
-      </p>
-      <div className="mt-8">
+      <TituloDePagina titulo="Falas">
+        <p>
+          Procure um lance, uma expressão ou um conceito (“garfo de cavalo”, “mate do pastor”) e veja em quais
+          episódios o Krikor falou disso, com o link para o minuto do vídeo.
+        </p>
+        <p className="text-sm">
+          O texto vem das legendas automáticas do YouTube, então pode ter palavras trocadas; aqui aparecem só
+          pequenos trechos.
+        </p>
+      </TituloDePagina>
+      <div className="mt-10">
         <Suspense fallback={null}>
           <BuscaNasFalas episodios={episodios} />
         </Suspense>

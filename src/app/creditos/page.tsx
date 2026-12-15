@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { TituloDePagina } from "@/components/TituloDePagina";
 
 export const metadata: Metadata = { title: "Créditos" };
 
 export default function Creditos() {
   return (
     <>
-      <h1 className="font-display text-4xl font-semibold">Créditos</h1>
-      <ul className="mt-6 max-w-2xl list-disc space-y-3 pl-5">
-        <li>
+      <TituloDePagina titulo="Créditos" />
+      <ul className="mt-10 max-w-3xl border-t border-borda">
+        <li className="border-b border-borda py-4">
           <strong>GM Krikor Mekhitarian</strong> e o canal SleepReRun, autores
           dos vídeos e das partidas da série SleepReRun. Este site apenas organiza links
           públicos e não hospeda nenhum vídeo.
         </li>
-        <li>
+        <li className="border-b border-borda py-4">
           <strong>lucascmrg</strong>, autor do{" "}
           <a
             className="text-destaque underline"
@@ -25,16 +26,16 @@ export default function Creditos() {
           , que serviu de referência de organização e de experiência. O autor deu
           permissão para este projeto, inclusive para usar os resumos dos episódios.
         </li>
-        <li>
+        <li className="border-b border-borda py-4">
           As <strong>falas</strong> da busca nas falas vêm das legendas automáticas do YouTube dos
           vídeos do GM Krikor, reunidas no guia de <strong>lucascmrg</strong>. O site mostra só
           pequenos trechos, sempre com o link para o vídeo no minuto correspondente.
         </li>
-        <li>
+        <li className="border-b border-borda py-4">
           A planilha original <em>sleeprerun_games</em>, que reúne as partidas e os links
           dos vídeos. Os dados deste site vêm de uma cópia mantida pelo autor do projeto.
         </li>
-        <li>
+        <li className="border-b border-borda py-4">
           Dados de partidas: <a
             className="text-destaque underline"
             href="https://www.chess.com"
@@ -42,12 +43,12 @@ export default function Creditos() {
             rel="noopener noreferrer"
           >Chess.com</a>.
         </li>
-        <li>
+        <li className="border-b border-borda py-4">
           Peças do tabuleiro: conjunto <em>cburnett</em>, de Colin M. L. Burnett (licença BSD).
         </li>
       </ul>
 
-      <h2 className="mt-12 font-display text-2xl font-semibold">Sobre este projeto</h2>
+      <h2 className="mt-16 font-display text-3xl uppercase sm:text-4xl">Sobre este projeto</h2>
       <div className="mt-4 max-w-2xl space-y-3">
         <p>
           Este site foi feito por <strong>Gustavo Borges</strong>. As partidas da série ficam numa
@@ -55,8 +56,8 @@ export default function Creditos() {
           é facilitar isso: buscar por temporada, abertura ou título e ir direto ao vídeo e à
           partida.
         </p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
+        <ul className="border-t border-borda">
+          <li className="border-b border-borda py-4">
             <a
               className="text-destaque underline"
               href="https://docs.google.com/spreadsheets/d/1mwx8qUnzEAgUCR_7CNAGpaCUVPFIyFPcXFJawwWsrEk/edit"
@@ -67,7 +68,7 @@ export default function Creditos() {
             </a>
             : a cópia da planilha de onde saem os dados deste site, aberta para leitura.
           </li>
-          <li>
+          <li className="border-b border-borda py-4">
             <a
               className="text-destaque underline"
               href="https://github.com/GustavormBorges"

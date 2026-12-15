@@ -61,6 +61,7 @@ export function BuscaGeral({
   const [sentido, setSentido] = useState<Sentido>(
     () => (escolha(params.get("s"), ["crescente", "decrescente"]) || sentidoPadrao(ordem)) as Sentido,
   );
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [limite, setLimite] = useState(() => {
     const n = Number(params.get("n"));
     return Number.isInteger(n) && n > POR_PAGINA ? Math.min(n, 5000) : POR_PAGINA;
@@ -108,6 +109,12 @@ export function BuscaGeral({
   const comResultado = v + d + e;
   const aproveitamento = comResultado ? Math.round(((v + e / 2) / comResultado) * 100) : null;
 
+  // Quantos filtros fogem do padrão (a busca por texto fica sempre à vista, então não conta).
+  const filtrosAtivos =
+    [temporada, ocultarFamilia ? "" : familia, resultado, cor].filter(Boolean).length +
+    (ordem !== "data" ? 1 : 0) +
+    (sentido !== sentidoPadrao(ordem) ? 1 : 0);
+
   function mudar<T>(definir: (valor: T) => void) {
     return (valor: T) => {
       definir(valor);
@@ -117,8 +124,8 @@ export function BuscaGeral({
 
   return (
     <section aria-label="Busca de partidas">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2">
+      <div className="flex items-end gap-2">
+        <div className="min-w-0 flex-1">
           <Campo rotulo="Buscar uma partida">
             <input
               type="search"
@@ -129,6 +136,19 @@ export function BuscaGeral({
             />
           </Campo>
         </div>
+        <button
+          type="button"
+          onClick={() => setFiltrosAbertos((a) => !a)}
+          aria-expanded={filtrosAbertos}
+          aria-controls="filtros-busca"
+          className={`shrink-0 rounded-sm border px-4 py-2 font-mono text-sm transition-colors ${
+            filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-borda hover:border-suave"
+          }`}
+        >
+          Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} {filtrosAbertos ? "▴" : "▾"}
+        </button>
+      </div>
+      <div id="filtros-busca" hidden={!filtrosAbertos} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Campo rotulo="Temporada">
           <select
             value={temporada}
@@ -196,13 +216,13 @@ export function BuscaGeral({
 
       {nomeDaVariacao && (
         <p className="mt-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-destaque py-1 pr-1 pl-3 text-sm">
+          <span className="inline-flex items-center gap-2 rounded-sm border border-destaque py-1 pr-1 pl-3 text-sm">
             Variação: {nomeDaVariacao}
             <button
               type="button"
               onClick={() => aoMudarVariacao("")}
               aria-label={`Limpar o filtro de variação (${nomeDaVariacao})`}
-              className="rounded-full px-2 leading-6 hover:bg-destaque/15"
+              className="rounded-sm px-2 leading-6 hover:bg-destaque/15"
             >
               ×
             </button>
@@ -210,7 +230,7 @@ export function BuscaGeral({
         </p>
       )}
 
-      <p className="mt-5 text-sm text-suave" aria-live="polite">
+      <p className="mt-5 font-mono text-xs text-suave" aria-live="polite">
         <strong className="text-foreground">{filtrados.length}</strong>{" "}
         {filtrados.length === 1 ? "partida" : "partidas"}
         {aproveitamento !== null && (
@@ -225,11 +245,11 @@ export function BuscaGeral({
       </p>
 
       {filtrados.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-borda p-6 text-suave">
+        <p className="mt-6 rounded-sm border border-borda p-6 text-suave">
           Nenhuma partida com esses filtros. Tente tirar algum deles.
         </p>
       ) : (
-        <ol className="mt-4 divide-y divide-borda/60">
+        <ol className="mt-4 divide-y divide-borda/60 border-t border-borda">
           {filtrados.slice(0, limite).map((item) => (
             <LinhaDaBusca key={item.lp} item={item} />
           ))}
@@ -240,7 +260,7 @@ export function BuscaGeral({
         <button
           type="button"
           onClick={() => setLimite((l) => l + POR_PAGINA)}
-          className="mt-6 w-full rounded-xl border border-borda py-3 text-sm hover:border-destaque"
+          className="mt-6 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
         >
           Mostrar mais ({filtrados.length - limite} restantes)
         </button>
