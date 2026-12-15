@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
+import { Ficha } from "@/components/Ficha";
 import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
 import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
-import { descreverPlacar, plural } from "@/lib/placar";
+import { plural } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 
 export const dynamicParams = false;
@@ -38,26 +39,29 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
   const { placar, aproveitamento, variacoes } = e;
   return (
     <>
-      <Link href="/aberturas/" className="text-sm text-suave hover:text-foreground">
-        ← Todas as aberturas
-      </Link>
-      <h1 className="mt-2 font-display text-4xl font-semibold">{e.familia.nome}</h1>
-      <p className="mt-3 text-suave">
-        {plural(e.partidas.length, "partida", "partidas")}
-        {aproveitamento !== null && (
-          <>
-            {" "}
-            · {descreverPlacar(placar)} (aproveitamento de {aproveitamento}%)
-          </>
-        )}
-      </p>
-      <div className="mt-3 max-w-md">
-        <BarraDoPlacar placar={placar} />
-      </div>
+      <header className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <div>
+          <Link href="/aberturas/" className="font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
+            ← Todas as aberturas
+          </Link>
+          <h1 className="mt-4 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.85] uppercase">{e.familia.nome}</h1>
+        </div>
+        <div>
+          <dl className="font-mono">
+            <Ficha rotulo="Partidas" valor={String(e.partidas.length)} />
+            {placar.total > 0 && <Ficha rotulo="Placar" valor={`${placar.vitorias}V ${placar.empates}E ${placar.derrotas}D`} />}
+            {aproveitamento !== null && <Ficha rotulo="Aproveitamento" valor={`${aproveitamento}%`} />}
+            {variacoes[0] && <Ficha rotulo="Mais frequente" valor={variacoes[0].nome} />}
+          </dl>
+          <div className="mt-4">
+            <BarraDoPlacar placar={placar} />
+          </div>
+        </div>
+      </header>
 
       {linhasDaFamilia(familia).length > 0 && <TabuleiroDeAbertura linhas={linhasDaFamilia(familia)} />}
 
-      <h2 className="mt-10 font-display text-2xl font-semibold">Variações mais frequentes</h2>
+      <h2 className="mt-16 font-display text-3xl uppercase sm:text-4xl">Variações mais frequentes</h2>
       <p className="mt-1 text-sm text-suave">Clique numa variação para ver só as partidas dela.</p>
       <Suspense
         fallback={

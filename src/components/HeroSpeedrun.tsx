@@ -26,6 +26,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
   const gatilho = useRef<ScrollTrigger | null>(null);
   const [ativo, setAtivo] = useState(0);
   const [passo, setPasso] = useState(0);
+  const [deslize, setDeslize] = useState<{ de: number; para: number; id: number } | null>(null);
   // No HTML estático o run já aparece completo; a abertura animada zera e conta de novo.
   const [feitos, setFeitos] = useState(splits.length);
 
@@ -55,6 +56,8 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
           .to(relogio, { s: total, duration: 5.6, ease: "power2.inOut", onUpdate: mostrar }, 0.4)
           .fromTo("[data-surge]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.8);
 
+        // Último split e passo mostrados, para a peça deslizar quando a rolagem avança um lance.
+        let ultimo = { k: -1, passo: -1 };
         gatilho.current = ScrollTrigger.create({
           trigger: raiz.current,
           // Prende logo abaixo do cabeçalho fixo.
@@ -66,8 +69,14 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
             const k = Math.min(splits.length - 1, Math.floor(posicao));
             const fim = ultimoPasso(splits[k]);
             const dentro = (posicao - k) / PARTE_DOS_LANCES;
+            const novo = Math.min(fim, Math.floor(dentro * (fim + 1)));
+            if (k === ultimo.k && novo === ultimo.passo) return;
+            const casas = splits[k]?.linha?.destaques[novo] ?? [];
+            const avancou = k === ultimo.k && novo === ultimo.passo + 1 && casas.length === 2;
+            setDeslize(avancou ? { de: casas[0], para: casas[1], id: k * 1000 + novo } : null);
+            ultimo = { k, passo: novo };
             setAtivo(k);
-            setPasso(Math.min(fim, Math.floor(dentro * (fim + 1))));
+            setPasso(novo);
           },
         });
         return () => {
@@ -84,6 +93,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
     const g = gatilho.current;
     if (g) return rolarPara(g.start + (g.end - g.start) * ((k + PARTE_DOS_LANCES) / splits.length));
     setAtivo(k);
+    setDeslize(null);
     setPasso(ultimoPasso(splits[k]));
   }
 
@@ -136,6 +146,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
             <TabuleiroSvg
               posicao={posicao}
               destaque={linha?.destaques[passo] ?? []}
+            deslize={deslize}
               className="tabuleiro-hero block w-full"
               rotulo={linha ? `Tabuleiro: ${linha.nome}, lance ${passo} de ${ultimoPasso(split)}` : "Tabuleiro"}
             />

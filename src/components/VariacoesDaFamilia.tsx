@@ -28,7 +28,7 @@ export function TabelaDeVariacoes({
     <>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[28rem] text-left text-sm">
-          <thead className="text-suave">
+          <thead className="font-mono text-[11px] tracking-widest text-suave uppercase">
             <tr>
               <th className="py-2 pr-3 font-normal">Abertura</th>
               <th className="py-2 pr-3 font-normal">Partidas</th>
@@ -59,8 +59,8 @@ export function TabelaDeVariacoes({
                     v.nome
                   )}
                 </td>
-                <td className="py-2 pr-3">{v.partidas}</td>
-                <td className="py-2 whitespace-nowrap">
+                <td className="py-2 pr-3 font-mono">{v.partidas}</td>
+                <td className="py-2 font-mono whitespace-nowrap">
                   {v.placar.total === 0 ? (
                     "–"
                   ) : (
@@ -81,7 +81,7 @@ export function TabelaDeVariacoes({
           type="button"
           onClick={() => setMostrarTodas((m) => !m)}
           aria-expanded={mostrarTodas}
-          className="mt-3 w-full rounded-xl border border-borda py-3 text-sm hover:border-destaque"
+          className="mt-3 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
         >
           {mostrarTodas
             ? `Mostrar só as ${MAIS_FREQUENTES} mais frequentes`

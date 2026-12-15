@@ -4,7 +4,6 @@ import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { TabuleiroSvg } from "@/components/TabuleiroSvg";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
-import { plural } from "@/lib/placar";
 
 export const metadata: Metadata = {
   title: "Aberturas",
@@ -15,43 +14,64 @@ export default function PaginaDeAberturas() {
   const familias = estatisticasPorFamilia(todasAsPartidas());
   return (
     <>
-      <h1 className="font-display text-4xl font-semibold">Aberturas</h1>
-      <p className="mt-3 max-w-2xl text-suave">
-        As partidas das 7 temporadas agrupadas por família de abertura. Em cada uma você vê o
-        aproveitamento do Krikor, as variações mais frequentes e todas as partidas, com o link do
-        episódio.
-      </p>
-      <p className="mt-3 text-sm text-suave">
-        Barra = resultados do Krikor: <span className="text-vitoria">verde vitórias</span>, cinza
-        empates, <span className="text-derrota">vermelho derrotas</span>.
-      </p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {familias.map(({ familia, partidas, placar, aproveitamento, variacoes }) => (
-          <li key={familia.slug} className="adiado">
-            <Link href={`/aberturas/${familia.slug}/`} className="cartao flex h-full gap-4 p-5">
-              <div className="min-w-0 flex-1">
-                <h2 className="font-display text-xl font-semibold">{familia.nome}</h2>
-                <p className="mt-1 text-sm text-suave">
-                  {plural(partidas.length, "partida", "partidas")}
-                  {aproveitamento !== null && <> · aproveitamento de {aproveitamento}%</>}
-                </p>
-                <div className="mt-3">
+      <header className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
+        <h1 className="font-display text-[clamp(4rem,12vw,9rem)] leading-[0.8] uppercase">Aberturas</h1>
+        <p className="max-w-xl text-suave">
+          As partidas das 7 temporadas agrupadas em {familias.length} famílias, da mais enfrentada para a
+          menos. Em cada uma: o aproveitamento do Krikor, as variações mais frequentes e todas as partidas.
+        </p>
+      </header>
+
+      <div className="mt-10 hidden grid-cols-[3.5rem_3rem_1fr_6rem_6rem_10rem] gap-4 border-b border-borda pb-2 font-mono text-[11px] tracking-widest text-suave uppercase md:grid">
+        <span>#</span>
+        <span />
+        <span>Família</span>
+        <span className="text-right">Partidas</span>
+        <span className="text-right">Aprov.</span>
+        <span>
+          <span className="text-vitoria">V</span> · E · <span className="text-derrota">D</span>
+        </span>
+      </div>
+      <ol className="mt-2 border-t border-borda md:mt-0 md:border-t-0">
+        {familias.map(({ familia, partidas, placar, aproveitamento, variacoes }, i) => {
+          const linha = linhasDaFamilia(familia.slug)[0];
+          return (
+            <li key={familia.slug} data-revela>
+              <Link
+                href={`/aberturas/${familia.slug}/`}
+                className="group grid grid-cols-[2.5rem_3rem_1fr_auto] items-center gap-x-4 gap-y-1 border-b border-borda py-4 transition-colors hover:bg-card-alto md:grid-cols-[3.5rem_3rem_1fr_6rem_6rem_10rem]"
+              >
+                <span className="font-mono text-sm text-suave transition-colors group-hover:text-destaque">
+                  #{String(i + 1).padStart(2, "0")}
+                </span>
+                {linha ? (
+                  <TabuleiroSvg posicao={linha.posicoes.at(-1) ?? ""} className="w-12" />
+                ) : (
+                  <span className="block aspect-square w-12 border border-borda" aria-hidden="true" />
+                )}
+                <span className="min-w-0">
+                  <span className="block font-display text-xl leading-tight uppercase transition-colors group-hover:text-destaque sm:text-2xl">
+                    {familia.nome}
+                  </span>
+                  {variacoes[0] && (
+                    <span className="mt-0.5 block truncate text-xs text-suave">Mais frequente: {variacoes[0].nome}</span>
+                  )}
+                </span>
+                <span className="text-right font-mono text-sm">
+                  {partidas.length}
+                  <span className="text-suave md:hidden"> · {aproveitamento ?? "–"}%</span>
+                </span>
+                <span className="hidden text-right font-mono text-sm md:block">
+                  {aproveitamento === null ? "–" : `${aproveitamento}%`}
+                </span>
+                <span className="hidden md:block">
                   <BarraDoPlacar placar={placar} />
-                </div>
-                <p className="mt-4 text-sm text-suave">
-                  Mais frequente: <span className="text-foreground">{variacoes[0]?.nome}</span>
-                </p>
-              </div>
-              {linhasDaFamilia(familia.slug)[0] && (
-                <TabuleiroSvg
-                  posicao={linhasDaFamilia(familia.slug)[0].posicoes.at(-1) ?? ""}
-                  className="h-24 w-24 shrink-0 self-start rounded-md"
-                />
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
     </>
   );
 }

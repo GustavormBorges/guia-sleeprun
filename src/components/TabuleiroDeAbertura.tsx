@@ -12,7 +12,7 @@ import {
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
 const BOTAO =
-  "rounded-lg border border-borda px-3 py-1.5 text-sm text-suave transition-colors hover:border-destaque hover:text-foreground disabled:opacity-40 disabled:hover:border-borda disabled:hover:text-suave";
+  "rounded-sm border border-borda px-3 py-1.5 font-mono text-sm text-suave transition-colors hover:border-destaque hover:text-foreground disabled:opacity-40 disabled:hover:border-borda disabled:hover:text-suave";
 
 /**
  * Tabuleiro de uma família de abertura: escolha a linha, ande lance a lance (botões ou setas
@@ -22,22 +22,31 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
   const [indice, setIndice] = useState(0);
   const [passo, setPasso] = useState(linhas[0]?.lances.length ?? 0);
   const [invertido, setInvertido] = useState(false);
+  // Peça que desliza no último avanço de um lance (recuar ou pular troca a posição direto).
+  const [deslize, setDeslize] = useState<{ de: number; para: number; id: number } | null>(null);
   const linha = linhas[indice];
   if (!linha) return null;
   const total = linha.lances.length;
 
+  const irPara = (novo: number) => {
+    const alvo = andar(novo, 0, total);
+    const [de, para] = casasDoLance(linha, alvo);
+    setDeslize(alvo === passo + 1 && de !== undefined ? { de, para, id: alvo } : null);
+    setPasso(alvo);
+  };
   const escolher = (i: number) => {
     setIndice(i);
+    setDeslize(null);
     setPasso(linhas[i].lances.length);
   };
-  const ir = (delta: number) => setPasso((p) => andar(p, delta, total));
+  const ir = (delta: number) => irPara(passo + delta);
 
   const aoTeclar = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target instanceof HTMLElement && e.target.tagName === "BUTTON" && e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     if (e.key === "ArrowRight") ir(1);
     else if (e.key === "ArrowLeft") ir(-1);
-    else if (e.key === "Home") setPasso(0);
-    else if (e.key === "End") setPasso(total);
+    else if (e.key === "Home") irPara(0);
+    else if (e.key === "End") irPara(total);
     else if (e.key === "f" || e.key === "F") setInvertido((v) => !v);
     else return;
     e.preventDefault();
@@ -45,24 +54,24 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
 
   return (
     <section aria-labelledby="titulo-tabuleiro" className="mt-10">
-      <h2 id="titulo-tabuleiro" className="font-display text-2xl font-semibold">
+      <h2 id="titulo-tabuleiro" className="font-display text-3xl uppercase sm:text-4xl">
         Como é a posição
       </h2>
       <p className="mt-1 text-sm text-suave">
         Veja os primeiros lances e como as peças ficam. Use as setas do teclado para andar e a tecla F para girar.
       </p>
       {linhas.length > 1 && (
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Linha da abertura">
+        <div className="mt-4 flex flex-wrap border-b border-borda" role="group" aria-label="Linha da abertura">
           {linhas.map((l, i) => (
             <button
               key={l.nome}
               type="button"
               onClick={() => escolher(i)}
               aria-pressed={i === indice}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              className={`-mb-px border-b-2 px-4 py-2.5 font-mono text-xs transition-colors ${
                 i === indice
-                  ? "border-destaque bg-destaque text-sobre-destaque"
-                  : "border-borda text-suave hover:border-destaque hover:text-foreground"
+                  ? "border-destaque text-destaque"
+                  : "border-transparent text-suave hover:text-foreground"
               }`}
             >
               {l.nome}
@@ -71,7 +80,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
         </div>
       )}
       <div
-        className="cartao mt-4 grid gap-5 p-4 outline-offset-4 sm:grid-cols-[minmax(0,22rem)_1fr] sm:p-5"
+        className="mt-6 grid gap-8 outline-offset-4 md:grid-cols-[minmax(0,32rem)_1fr]"
         tabIndex={0}
         onKeyDown={aoTeclar}
         aria-label={`Tabuleiro: ${linha.nome}`}
@@ -80,13 +89,14 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
           <TabuleiroSvg
             posicao={linha.posicoes[passo]}
             destaque={casasDoLance(linha, passo)}
+            deslize={deslize}
             invertido={invertido}
             coordenadas
-            className="w-full rounded-lg"
+            className="w-full"
             rotulo={`Posição depois de ${rotuloDoLance(linha, passo)}`}
           />
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" className={BOTAO} onClick={() => setPasso(0)} disabled={passo === 0} aria-label="Ir para o início">
+            <button type="button" className={BOTAO} onClick={() => irPara(0)} disabled={passo === 0} aria-label="Ir para o início">
               «
             </button>
             <button type="button" className={BOTAO} onClick={() => ir(-1)} disabled={passo === 0} aria-label="Lance anterior">
@@ -95,21 +105,22 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
             <button type="button" className={BOTAO} onClick={() => ir(1)} disabled={passo === total} aria-label="Próximo lance">
               ›
             </button>
-            <button type="button" className={BOTAO} onClick={() => setPasso(total)} disabled={passo === total} aria-label="Ir para o último lance">
+            <button type="button" className={BOTAO} onClick={() => irPara(total)} disabled={passo === total} aria-label="Ir para o último lance">
               »
             </button>
             <button type="button" className={`${BOTAO} ml-auto`} onClick={() => setInvertido((v) => !v)} aria-pressed={invertido}>
               Girar (F)
             </button>
           </div>
-          <p className="mt-2 text-sm text-suave" aria-live="polite">
+          <p className="mt-2 font-mono text-xs text-suave" aria-live="polite">
             {rotuloDoLance(linha, passo)} · {passo}/{total}
           </p>
         </div>
         <div>
-          <h3 className="font-display text-xl font-semibold">{linha.nome}</h3>
+          {/* Sem caixa alta: a notação dos lances ("2.c3", "3.Bc4") muda de sentido em maiúsculas. */}
+          <h3 className="font-display text-3xl">{linha.nome}</h3>
           <p className="mt-1 text-sm text-suave">{linha.descricao}</p>
-          <ol className="mt-4 grid w-fit grid-cols-[auto_6rem_6rem] gap-x-3 gap-y-1 text-sm">
+          <ol className="mt-6 grid w-fit grid-cols-[auto_6rem_6rem] gap-x-3 gap-y-1 font-mono text-sm">
             {paresDeLances(linha.lances).map((par) => (
               <li key={par.numero} className="contents">
                 <span className="py-1 text-suave">{par.numero}.</span>
@@ -118,9 +129,9 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
                     <button
                       key={l.passo}
                       type="button"
-                      onClick={() => setPasso(l.passo)}
+                      onClick={() => irPara(l.passo)}
                       aria-current={passo === l.passo ? "step" : undefined}
-                      className={`rounded-md px-2 py-1 text-left transition-colors ${
+                      className={`rounded-sm px-2 py-1 text-left transition-colors ${
                         passo === l.passo ? "bg-destaque text-sobre-destaque" : "hover:bg-card-alto"
                       }`}
                     >

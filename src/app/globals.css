@@ -76,6 +76,23 @@ body {
   }
 }
 
+/* Peça andando no tabuleiro: sai da casa de origem e desliza até a de destino. */
+@keyframes deslizar {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+.peca-desliza {
+  animation: deslizar 0.28s var(--ease-saida);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peca-desliza {
+    animation: none;
+  }
+}
+
 /* Itens de listas longas: o navegador só desenha o que está perto da tela. */
 .adiado {
   content-visibility: auto;

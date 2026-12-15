@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { lerPosicao } from "@/lib/tabuleiro";
 
 /** Peças em SVG (conjunto "cburnett"), num arquivo só em public/, referenciadas por <use>. */
@@ -21,6 +22,8 @@ function casasEscuras(invertido: boolean): string {
 type Props = {
   /** Primeiro campo do FEN. */
   posicao: string;
+  /** Peça que desliza da casa `de` até `para` (índices 0 = a8 … 63 = h1); `id` muda a cada lance. */
+  deslize?: { de: number; para: number; id: number } | null;
   /** Índices (0 = a8 … 63 = h1) das casas do último lance, para destacar. */
   destaque?: number[];
   /** Vira o tabuleiro: pretas embaixo. */
@@ -33,7 +36,14 @@ type Props = {
 };
 
 /** Tabuleiro em SVG, sem estado: serve para a miniatura do cartão e para o tabuleiro com controles. */
-export function TabuleiroSvg({ posicao, destaque = [], invertido = false, coordenadas = false, className, rotulo }: Props) {
+/** Canto superior esquerdo da casa `i` no desenho (já considerando o tabuleiro girado). */
+function canto(i: number, invertido: boolean): [number, number] {
+  const coluna = i % 8;
+  const fileira = Math.floor(i / 8);
+  return [(invertido ? 7 - coluna : coluna) * TAMANHO, (invertido ? 7 - fileira : fileira) * TAMANHO];
+}
+
+export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido = false, coordenadas = false, className, rotulo }: Props) {
   const casas = lerPosicao(posicao);
   const marcadas = new Set(destaque);
   const nodos = casas.map((peca, i) => {
@@ -50,7 +60,20 @@ export function TabuleiroSvg({ posicao, destaque = [], invertido = false, coorde
     return (
       <g key={i}>
         {marcadas.has(i) && <rect x={x} y={y} width={TAMANHO} height={TAMANHO} fill="var(--destaque)" opacity={0.55} />}
-        {peca && <use href={`${SPRITE}#${id}`} x={x} y={y} width={TAMANHO} height={TAMANHO} />}
+        {peca && deslize?.para === i ? (
+          <use
+            key={deslize.id}
+            href={`${SPRITE}#${id}`}
+            x={x}
+            y={y}
+            width={TAMANHO}
+            height={TAMANHO}
+            className="peca-desliza"
+            style={{ "--dx": `${canto(deslize.de, invertido)[0] - x}px`, "--dy": `${canto(deslize.de, invertido)[1] - y}px` } as CSSProperties}
+          />
+        ) : (
+          peca && <use href={`${SPRITE}#${id}`} x={x} y={y} width={TAMANHO} height={TAMANHO} />
+        )}
         {letra && (
           <text x={x + TAMANHO - 0.7} y={y + TAMANHO - 0.8} textAnchor="end" fontSize={2.2} fontWeight={700} fill={corDoTexto}>
             {letra}
