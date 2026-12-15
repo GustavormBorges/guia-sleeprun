@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { pularPara } from "@/lib/rolagem";
 import { guardarRolagem, registrarRota, rolagemParaRestaurar } from "@/lib/rotas";
 
 /** Não mostra nada: lembra por onde a pessoa passou e devolve a rolagem quando ela volta a uma lista. */
@@ -21,7 +22,7 @@ export function RastreadorDeRota() {
     let tentativas = 0;
     let quadro = 0;
     const tentar = () => {
-      window.scrollTo(0, y);
+      pularPara(y);
       tentativas += 1;
       if (Math.abs(window.scrollY - y) > 2 && tentativas < 30) quadro = requestAnimationFrame(tentar);
     };

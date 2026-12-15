@@ -38,7 +38,7 @@ export function LinhaDePartida({
   children?: ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[auto_1fr_auto]">
+    <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[auto_1fr_auto]">
       <span className="flex items-center gap-2.5">
         <SeloResultado resultado={resultado} />
         <PecaDaCor cor={cor} />
@@ -47,7 +47,7 @@ export function LinhaDePartida({
         <p className="text-sm">{abertura}</p>
         {children}
       </div>
-      <span className="col-start-2 flex items-center gap-4 text-sm whitespace-nowrap sm:col-start-auto sm:justify-end">
+      <span className="col-start-2 flex items-center gap-4 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
         {linkVideo && inicio !== undefined && (
           <a
             href={linkDaPartida(linkVideo, inicio)}
@@ -55,8 +55,9 @@ export function LinhaDePartida({
             rel="noopener noreferrer"
             className="text-destaque hover:underline"
             title="Abre o vídeo no começo desta partida"
+            aria-label={`No vídeo, a partir de ${formatarTempo(inicio)}`}
           >
-            No vídeo · {formatarTempo(inicio)}
+            ▶ {formatarTempo(inicio)}
           </a>
         )}
         <a href={linkPartida} target="_blank" rel="noopener noreferrer" className={LINK_SUAVE}>

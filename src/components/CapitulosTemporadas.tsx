@@ -8,18 +8,10 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type { Capitulo } from "@/lib/capitulos";
 import { formatarTimer } from "@/lib/timer";
+import { Ficha } from "./Ficha";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-function Ficha({ rotulo, valor }: { rotulo: string; valor: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-borda py-1.5 lg:py-2">
-      <dt className="text-[11px] tracking-widest text-suave uppercase">{rotulo}</dt>
-      <dd className="text-right text-sm sm:text-base">{valor}</dd>
-    </div>
-  );
-}
 
 function NumeroDaTemporada({ n, className }: { n: number; className: string }) {
   return (

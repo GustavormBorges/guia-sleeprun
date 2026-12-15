@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
+import { Ficha } from "@/components/Ficha";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
 import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, contarVideos, faixaDeRating } from "@/lib/dados";
-import { descreverPlacar, placar, plural } from "@/lib/placar";
+import { placar, plural } from "@/lib/placar";
+import { duracaoDaTemporada } from "@/lib/splits";
+import { formatarTimer } from "@/lib/timer";
 
 export const dynamicParams = false;
 
@@ -33,55 +36,51 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
 
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        {/* key: ao trocar de temporada o menu volta fechado. */}
-        <details key={numero} className="group relative">
-          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg [&::-webkit-details-marker]:hidden">
-            <h1 className="font-display text-4xl font-semibold">Temporada {numero}</h1>
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              className="text-destaque transition-transform group-open:rotate-180 motion-reduce:transition-none"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-            <span className="sr-only">(trocar de temporada)</span>
-          </summary>
-          <ul className="absolute left-0 z-10 mt-2 w-56 rounded-xl border border-borda bg-card p-2 shadow-lg">
-            {TEMPORADAS.map((t) => (
-              <li key={t}>
-                <Link
-                  href={`/temporada/${t}/`}
-                  aria-current={t === numero ? "page" : undefined}
-                  className="block rounded-lg px-3 py-2 hover:bg-card-alto aria-[current=page]:font-semibold aria-[current=page]:text-destaque"
-                >
-                  Temporada {t}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <Link href="/temporada/" className="text-sm text-suave hover:text-foreground">
-          ← Todas as temporadas
-        </Link>
+      <header className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
+        <div>
+          <Link href="/temporada/" className="font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
+            ← Todas as temporadas
+          </Link>
+          <h1 className="mt-4 font-display text-[clamp(6rem,22vw,14rem)] leading-[0.78] uppercase">
+            <span className="sr-only">Temporada </span>
+            <span aria-hidden="true">T</span>
+            {numero}
+            <span className="ml-3 align-top font-mono text-base font-normal tracking-widest text-suave">/ 7</span>
+          </h1>
+        </div>
+        <div>
+          <dl className="font-mono">
+            <Ficha rotulo="Período" valor={`${temporada.primeiraData} → ${temporada.ultimaData}`} />
+            <Ficha rotulo="Tempo de vídeo" valor={formatarTimer(duracaoDaTemporada(numero))} />
+            <Ficha
+              rotulo="Partidas"
+              valor={`${plural(temporada.totalPartidas, "partida", "partidas")} em ${contarVideos(temporada.episodios)} vídeos`}
+            />
+            <Ficha rotulo="Rating" valor={`${temporada.ratingMin} → ${temporada.ratingMax}`} />
+            {pl.total > 0 && <Ficha rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
+          </dl>
+          <div className="mt-4">
+            <BarraDoPlacar placar={pl} />
+          </div>
+        </div>
       </header>
-      <div className="mt-4 space-y-1 text-suave sm:mt-6">
-        <p>
-          {plural(temporada.totalPartidas, "partida", "partidas")} em {contarVideos(temporada.episodios)} vídeos, de{" "}
-          {temporada.primeiraData} a {temporada.ultimaData}. Rating do Krikor de{" "}
-          {temporada.ratingMin} a {temporada.ratingMax}.
-        </p>
-        {pl.total > 0 && <p>{descreverPlacar(pl)}.</p>}
-      </div>
-      <div className="mt-6 max-w-md sm:mt-8">
-        <BarraDoPlacar placar={pl} />
-      </div>
+
+      {/* Troca de temporada como a faixa de splits do hero. */}
+      <nav aria-label="Trocar de temporada" className="mt-10">
+        <ul className="grid grid-cols-7 border-y border-borda font-mono text-sm">
+          {TEMPORADAS.map((t) => (
+            <li key={t} className="border-r border-borda last:border-r-0">
+              <Link
+                href={`/temporada/${t}/`}
+                aria-current={t === numero ? "page" : undefined}
+                className="block py-2.5 text-center transition-colors hover:bg-card-alto aria-[current=page]:bg-destaque aria-[current=page]:text-sobre-destaque"
+              >
+                T{t}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <ListaEpisodios
         temporada={numero}
@@ -96,16 +95,16 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
         }))}
       />
 
-      <nav className="mt-10 flex justify-between text-sm" aria-label="Temporadas">
+      <nav className="mt-16 flex justify-between border-t border-borda pt-6" aria-label="Temporadas">
         {anterior ? (
-          <Link href={`/temporada/${anterior}/`} className="text-destaque underline">
+          <Link href={`/temporada/${anterior}/`} className="font-display text-2xl uppercase hover:text-destaque">
             ← Temporada {anterior}
           </Link>
         ) : (
           <span />
         )}
         {proxima ? (
-          <Link href={`/temporada/${proxima}/`} className="text-destaque underline">
+          <Link href={`/temporada/${proxima}/`} className="font-display text-2xl uppercase hover:text-destaque">
             Temporada {proxima} →
           </Link>
         ) : (

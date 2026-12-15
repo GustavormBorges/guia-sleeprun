@@ -51,7 +51,7 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - Easing: entradas com `expo.out` (0.6 s) e saídas com `power2.in` (0.3 s). Cortes secos (`steps`) nos números do timer.
 - Entradas em sequência (stagger) de 0.04–0.06 s, como splits aparecendo.
 - Números contam ao entrar na tela (uma vez só).
-- Transição entre páginas: cortina amarela rápida (≤ 0.5 s no total).
+- Transição entre páginas: cortina amarela com o nome do destino em Archivo condensada, que cobre a tela e sobe (≤ 0.6 s no total).
 - Hover: deslocamento de 2–4 px e troca de cor seca, sem sombra difusa.
 - **`prefers-reduced-motion`**: sem rolagem suave, sem contagem, sem cortina; tudo aparece direto.
 - Listas, filtros e buscas respondem na hora. Animação nunca bloqueia clique nem rolagem.
@@ -59,7 +59,9 @@ Muito movimento na apresentação, nenhum atraso no uso.
 ## Componentes-chave
 - **Hero: timer + tabuleiro.** Um timer gigante conta as horas de vídeo da série (~546 h). Cada temporada é um split (T1 43:42 … T7 56:54) e, a cada split, o tabuleiro joga a abertura mais enfrentada daquela temporada.
 - **Split.** Uma linha em mono: temporada, horas, rating inicial→final e partidas. Fica amarela quando ativa.
-- **Linha de partida.** Selo V/E/D, cor do Krikor, abertura e, à direita, minutagem em mono e Chess.com.
+- **Linha de partida.** Selo V/E/D quadrado em mono, cor do Krikor, abertura e, à direita, "▶ 1:50" (começo da partida no vídeo) e Chess.com em mono.
+- **Ficha de run.** Rótulo em caixa alta à esquerda e valor em mono à direita, uma linha por dado (`Ficha.tsx`): nos capítulos da home e no topo da temporada.
+- **Página da temporada.** "T4" gigante com a ficha ao lado; faixa T1…T7 para trocar; filtros recolhidos num botão com a contagem dos ativos; episódios como linhas de split.
 - **Tabuleiro.** Peças em SVG (não em caracteres de texto) e casas nas cores do tema.
 - **Logo.** O cavalo do canal do Krikor, estilizado sem perder a identidade: o mesmo contorno vetorizado, com traço mais encorpado (contorno de 18 unidades na mesma cor), amarelo dentro de um selo redondo preto com anel amarelo, como o avatar do canal. O vetor está em `src/app/icon.svg`; os PNG (`icon.png`, `apple-icon.png` com fundo quadrado, `public/icone-*.png`, o mascarável com o selo a 78% para a zona segura, e `logo-dados.ts`) saem dele. A imagem de compartilhamento (`opengraph-image.png`, 1200x630) repete o hero: "SETE SUBIDAS.", o timer e o selo. No cabeçalho, o nome vai em Archivo condensada, caixa alta.
 

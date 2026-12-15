@@ -14,7 +14,7 @@ export function SeloResultado({ resultado }: { resultado?: Resultado }) {
     <span
       title={r.texto}
       aria-label={r.texto}
-      className={`inline-flex size-7 items-center justify-center rounded-md text-sm font-bold ${r.classe}`}
+      className={`inline-flex size-6 items-center justify-center rounded-sm font-mono text-xs font-bold ${r.classe}`}
     >
       {r.letra}
     </span>

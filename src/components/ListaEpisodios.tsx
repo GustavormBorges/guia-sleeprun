@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import { filtrarPartidas, normalizar } from "@/lib/busca";
 import type { Episodio } from "@/lib/dados";
@@ -66,6 +66,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [cor, setCor] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("data");
   const [sentido, setSentido] = useState<Sentido>("crescente");
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const termo = normalizar(busca.trim());
   // Largura reservada ao número, para os títulos alinharem na coluna.
   const digitos = String(Math.max(...episodios.map((ep) => ep.numero), 1)).length;
@@ -102,6 +103,12 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     s: sentido === sentidoPadrao(ordem) ? "" : sentido,
   });
 
+  // Quantos filtros fogem do padrão (a busca fica sempre à vista, então não conta).
+  const filtrosAtivos =
+    [familia, resultado, cor].filter(Boolean).length +
+    (ordem !== "data" ? 1 : 0) +
+    (sentido !== sentidoPadrao(ordem) ? 1 : 0);
+
   const familiasDaTemporada = useMemo(() => {
     const mapa = new Map<string, string>();
     for (const ep of episodios)
@@ -132,18 +139,33 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
   return (
     <>
-      <div className="mt-10 sm:mt-14 space-y-3">
-        <Campo rotulo="Buscar uma partida">
-          <input
-            id="busca"
-            type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Ex.: Siciliana, Ruy Lopez"
-            className={ESTILO_CONTROLE}
-          />
-        </Campo>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-8 space-y-3">
+        <div className="flex items-end gap-2">
+          <div className="min-w-0 flex-1">
+            <Campo rotulo="Buscar uma partida">
+              <input
+                id="busca"
+                type="search"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                placeholder="Ex.: Siciliana, Ruy Lopez"
+                className={ESTILO_CONTROLE}
+              />
+            </Campo>
+          </div>
+          <button
+            type="button"
+            onClick={() => setFiltrosAbertos((a) => !a)}
+            aria-expanded={filtrosAbertos}
+            aria-controls="filtros-temporada"
+            className={`shrink-0 rounded border px-4 py-2 font-mono text-sm transition-colors ${
+              filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-borda hover:border-suave"
+            }`}
+          >
+            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} {filtrosAbertos ? "▴" : "▾"}
+          </button>
+        </div>
+        <div id="filtros-temporada" hidden={!filtrosAbertos} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Campo rotulo="Família de abertura">
           <select value={familia} onChange={(e) => setFamilia(e.target.value)} className={ESTILO_CONTROLE}>
             <option value="">Todas</option>
@@ -181,12 +203,12 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         />
         </div>
       </div>
-      <p className="mt-4 text-sm text-suave" aria-live="polite">
+      <p className="mt-4 font-mono text-xs text-suave" aria-live="polite">
         {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}
         {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
       </p>
 
-      <ol className="mt-4 divide-y divide-borda">
+      <ol className="mt-4 divide-y divide-borda border-t border-borda">
         {visiveis.map((ep) => {
           const semVideo = ep.linkVideo === "";
           const titulo = semVideo
@@ -203,28 +225,26 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             <li
               key={ep.linkVideo || "sem-video"}
               id={ep.foraDaSerie || semVideo ? undefined : `episodio-${ep.numero}`}
-              className="adiado scroll-mt-24 py-6"
+              className="scroll-mt-24 py-5"
             >
-              <div className="flex min-w-0 items-start gap-4">
-                {!ep.foraDaSerie && !semVideo && (
-                  <span
-                    className="shrink-0 font-display text-4xl leading-none font-semibold text-destaque"
-                    style={{ minWidth: `${digitos * 0.65 + 0.35}em` }}
-                  >
-                    {ep.numero}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <h2 className="font-display text-xl font-semibold">
-                    <TituloDoEpisodio texto={titulo} href={hrefDoTitulo} externo={!ep.temResumo} />
-                  </h2>
-                  <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-suave">
-                    {ep.faixaRating && <span>Rating {ep.faixaRating}</span>}
-                    {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
-                  </p>
-                </div>
+              <div className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr_auto]">
+                <span
+                  className="font-mono text-sm text-destaque tabular-nums"
+                  style={{ minWidth: `${digitos}ch` }}
+                >
+                  {!ep.foraDaSerie && !semVideo ? String(ep.numero).padStart(digitos, "0") : "—"}
+                </span>
+                <h2 className="min-w-0 font-display text-xl leading-tight sm:text-2xl">
+                  <TituloDoEpisodio texto={titulo} href={hrefDoTitulo} externo={!ep.temResumo} />
+                </h2>
+                <p className="col-start-2 flex gap-x-3 font-mono text-xs text-suave sm:col-start-auto sm:justify-end">
+                  {ep.faixaRating && <span>{ep.faixaRating}</span>}
+                  {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
+                </p>
               </div>
-              <TabelaPartidas partidas={ep.partidas} />
+              <div className="sm:pl-[calc(var(--digitos)*1ch+1rem)]" style={{ "--digitos": digitos } as CSSProperties}>
+                <TabelaPartidas partidas={ep.partidas} />
+              </div>
             </li>
           );
         })}

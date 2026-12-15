@@ -4,6 +4,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { BuscaDoTopo } from "@/components/BuscaDoTopo";
 import { Logo } from "@/components/Logo";
+import { MovimentoGlobal } from "@/components/MovimentoGlobal";
 import { RastreadorDeRota } from "@/components/RastreadorDeRota";
 import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import { RolagemSuave } from "@/components/RolagemSuave";
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </footer>
         <RegistrarServiceWorker />
         <RolagemSuave />
+        <MovimentoGlobal />
       </body>
     </html>
   );
