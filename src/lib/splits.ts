@@ -28,7 +28,11 @@ type Trecho = [number, string];
  * Duração aproximada dos vídeos de uma temporada: o começo do último trecho de legenda de cada
  * vídeo, mais uma folga. Lido só no build, a partir de `public/transcricoes/`.
  */
+const duracoes = new Map<number, number>();
+
 export function duracaoDaTemporada(temporada: number): number {
+  const guardada = duracoes.get(temporada);
+  if (guardada !== undefined) return guardada;
   const arquivo = path.join(process.cwd(), "public", "transcricoes", `temporada_${temporada}.json`);
   const dados = JSON.parse(readFileSync(arquivo, "utf-8")) as Record<string, Trecho[]>;
   let soma = 0;
@@ -36,7 +40,13 @@ export function duracaoDaTemporada(temporada: number): number {
     const ultimo = trechos.at(-1);
     if (ultimo) soma += ultimo[0] + FOLGA_DO_FIM;
   }
+  duracoes.set(temporada, soma);
   return soma;
+}
+
+/** Tempo de vídeo somado das 7 temporadas, em segundos. */
+export function duracaoTotal(): number {
+  return [1, 2, 3, 4, 5, 6, 7].reduce((soma, t) => soma + duracaoDaTemporada(t), 0);
 }
 
 function paraOTabuleiro(familia: string, linha: LinhaDeAbertura): LinhaDoSplit {

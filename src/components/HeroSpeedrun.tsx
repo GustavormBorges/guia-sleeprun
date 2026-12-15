@@ -185,14 +185,17 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
                     type="button"
                     onClick={() => irPara(k)}
                     aria-current={atual ? "step" : undefined}
-                    aria-label={`Temporada ${s.temporada}: ${formatarTimer(s.segundos)} de vídeo, rating ${s.ratingMin} a ${s.ratingMax}`}
                     className={`flex w-full flex-col items-start gap-0.5 border-r border-borda px-2 py-2.5 text-left font-mono transition-colors duration-150 last:border-r-0 sm:px-3 ${
                       atual ? "bg-destaque text-sobre-destaque" : "hover:bg-card-alto"
                     }`}
                   >
-                    <span className="text-[11px] tracking-widest uppercase opacity-70">T{s.temporada}</span>
+                    <span className="text-[11px] tracking-widest uppercase opacity-70">
+                      <span className="sr-only">Temporada </span>T{s.temporada}
+                      <span className="sr-only">, tempo de vídeo</span>
+                    </span>
                     <span className="text-xs sm:text-base">{feito ? formatarTimer(s.segundos).slice(0, -3) : "--:--"}</span>
-                    <span className="hidden text-[11px] opacity-70 sm:block">
+                    <span className="text-[11px] opacity-70 max-sm:sr-only">
+                      <span className="sr-only">, rating </span>
                       {s.ratingMin}→{s.ratingMax}
                     </span>
                   </button>

@@ -3,13 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-/** Campo de busca do cabeçalho: leva à busca geral; a tecla "/" põe o foco nele. */
-export function BuscaDoTopo() {
+/** Campo de busca do cabeçalho: leva à busca geral; a tecla "/" põe o foco nele (se `atalho`). */
+export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
   const roteador = useRouter();
   const campo = useRef<HTMLInputElement>(null);
   const [termo, setTermo] = useState("");
 
   useEffect(() => {
+    if (!atalho) return;
     function aoTeclar(e: KeyboardEvent) {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
       const alvo = e.target as HTMLElement | null;
@@ -19,7 +20,7 @@ export function BuscaDoTopo() {
     }
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
-  }, []);
+  }, [atalho]);
 
   return (
     <form
@@ -30,7 +31,7 @@ export function BuscaDoTopo() {
         roteador.push(q ? `/busca/?q=${encodeURIComponent(q)}` : "/busca/");
         campo.current?.blur();
       }}
-      className="relative w-full sm:w-56 lg:w-64"
+      className="relative w-full md:w-56 lg:w-64"
     >
       <label htmlFor="busca-topo" className="sr-only">
         Buscar abertura, adversário ou título
@@ -46,6 +47,7 @@ export function BuscaDoTopo() {
       />
       <kbd
         aria-hidden="true"
+        hidden={!atalho}
         className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-borda px-1.5 font-mono text-[11px] text-suave"
       >
         /

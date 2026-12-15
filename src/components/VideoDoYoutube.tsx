@@ -33,7 +33,8 @@ export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo:
           <img
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
             alt=""
-            loading="lazy"
+            // É o maior elemento do topo do episódio: carrega já, com prioridade.
+            fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-90"
           />
           <span className="relative flex h-16 w-16 items-center justify-center rounded-sm bg-destaque text-sobre-destaque transition-transform duration-300 group-hover:scale-110">
