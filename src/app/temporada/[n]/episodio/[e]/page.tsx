@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AtalhosDeEpisodio } from "@/components/AtalhosDeEpisodio";
+import { Ficha } from "@/components/Ficha";
 import { LinhaDaBusca } from "@/components/LinhaDePartida";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
@@ -8,7 +10,7 @@ import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 import { linkDaPartida, segundoDaPartida } from "@/lib/falas";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
-import { descreverPlacar, placar } from "@/lib/placar";
+import { placar } from "@/lib/placar";
 
 export const dynamicParams = false;
 
@@ -29,24 +31,36 @@ export async function generateMetadata(
   return { title: `Episódio ${e} da temporada ${n}: ${ep?.conteudo?.titulo ?? ""}` };
 }
 
-function Lista({ titulo, itens, numerada = false }: { titulo: string; itens: string[]; numerada?: boolean }) {
+/** Regras de ouro: lista editorial com números grandes em mono (01, 02…). */
+function RegrasDeOuro({ itens }: { itens: string[] }) {
   return (
-    <section className="cartao p-6">
-      <h2 className="font-display text-2xl font-semibold">{titulo}</h2>
-      <ul className="mt-4 space-y-3">
+    <section aria-labelledby="regras" className="mt-16">
+      <h2 id="regras" className="font-display text-3xl uppercase sm:text-4xl">
+        Regras de ouro
+      </h2>
+      <ol className="mt-6 border-t border-borda">
         {itens.map((item, i) => (
-          <li key={item} className="flex gap-3">
-            <span
-              aria-hidden="true"
-              className={
-                numerada
-                  ? "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-destaque/15 text-sm font-semibold text-destaque"
-                  : "mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-destaque"
-              }
-            >
-              {numerada ? i + 1 : ""}
+          <li key={item} data-revela className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-borda py-5 sm:grid-cols-[5rem_1fr]">
+            <span aria-hidden="true" className="font-mono text-2xl text-destaque sm:text-3xl">
+              {String(i + 1).padStart(2, "0")}
             </span>
-            <span>{item}</span>
+            <p className="max-w-3xl text-base leading-relaxed sm:text-lg">{item}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function ListaDeTopicos({ titulo, itens }: { titulo: string; itens: string[] }) {
+  return (
+    <section>
+      <h2 className="font-display text-2xl uppercase">{titulo}</h2>
+      <ul className="mt-4 border-t border-borda">
+        {itens.map((item) => (
+          <li key={item} className="flex gap-3 border-b border-borda py-3 text-suave">
+            <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-destaque" />
+            <span className="text-foreground/90">{item}</span>
           </li>
         ))}
       </ul>
@@ -54,14 +68,29 @@ function Lista({ titulo, itens, numerada = false }: { titulo: string; itens: str
   );
 }
 
-function Fase({ nome, texto, ultima }: { nome: string; texto: string; ultima: boolean }) {
+/** As três fases como splits lado a lado: Abertura → Meio-jogo → Final. */
+function Fases({ fases }: { fases: { abertura: string; meioJogo: string; final: string } }) {
+  const lista = [
+    { nome: "Abertura", texto: fases.abertura },
+    { nome: "Meio-jogo", texto: fases.meioJogo },
+    { nome: "Final", texto: fases.final },
+  ];
   return (
-    <li className="relative pl-8">
-      <span aria-hidden="true" className="absolute top-1.5 left-0 h-3 w-3 rounded-full bg-destaque" />
-      {!ultima && <span aria-hidden="true" className="absolute top-5 bottom-[-1.5rem] left-[5px] w-px bg-borda" />}
-      <h3 className="font-medium">{nome}</h3>
-      <p className="mt-1 text-suave">{texto}</p>
-    </li>
+    <section aria-labelledby="fases" className="mt-16">
+      <h2 id="fases" className="font-display text-3xl uppercase sm:text-4xl">
+        Fases do jogo
+      </h2>
+      <ol className="mt-6 grid border-y border-borda md:grid-cols-3">
+        {lista.map((f, i) => (
+          <li key={f.nome} data-revela className="border-borda py-5 md:border-r md:px-5 md:last:border-r-0 md:first:pl-0 max-md:border-b max-md:last:border-b-0">
+            <p className="font-mono text-[11px] tracking-widest text-destaque uppercase">
+              Split {i + 1} · {f.nome}
+            </p>
+            <p className="mt-3 leading-relaxed text-foreground/90">{f.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -85,62 +114,62 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
   const inicioDaPrimeira = ep.partidas[0]?.inicio;
   const linkDoVideo = inicioDaPrimeira === undefined ? ep.linkVideo : linkDaPartida(ep.linkVideo, inicioDaPrimeira);
 
+  const hrefAnterior = anterior ? `/temporada/${n}/episodio/${anterior.numero}/` : null;
+  const hrefProximo = proximo ? `/temporada/${n}/episodio/${proximo.numero}/` : null;
+  const digitos = String(temporada.episodios.length).length;
+
   return (
     <>
+      <AtalhosDeEpisodio anterior={hrefAnterior} proximo={hrefProximo} />
       <VoltarDoEpisodio
         temporada={Number(n)}
         rota={`/temporada/${n}/episodio/${ep.numero}/`}
         hrefDaTemporada={`/temporada/${n}/#episodio-${ep.numero}`}
       />
-      <p className="mt-4 text-sm font-medium tracking-widest text-destaque uppercase">
-        Temporada {n} · Episódio {ep.numero}
+      <p className="mt-6 font-mono text-sm tracking-widest text-destaque uppercase">
+        T{n} · Ep {String(ep.numero).padStart(Math.max(3, digitos), "0")}
       </p>
-      <h1 className="mt-2 max-w-4xl font-display text-4xl leading-tight font-semibold sm:text-5xl">
+      <h1 className="mt-2 max-w-5xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] uppercase">
         {c.titulo}
       </h1>
-      <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-suave">
-        {faixa && <span>Rating do Krikor: {faixa}</span>}
-        <span>{ep.partidas[0]?.data}</span>
-        {pl.total > 0 && <span>{descreverPlacar(pl)}</span>}
-        <a href={linkDoVideo} target="_blank" rel="noopener noreferrer" className="text-destaque underline">
-          Abrir no YouTube
-        </a>
-      </p>
 
-      {idVideo && (
-        <div className="mt-8 max-w-3xl">
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
+        {idVideo && (
           <VideoDoYoutube
             id={idVideo}
             titulo={c.titulo}
             inicio={inicioDaPrimeira === undefined ? 0 : segundoDaPartida(inicioDaPrimeira)}
           />
-        </div>
-      )}
-
-      <h2 className="mt-12 font-display text-2xl font-semibold">
-        {ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}
-      </h2>
-      <ol className="mt-4 divide-y divide-borda/60">
-        {partidas.map((item) => (
-          <LinhaDaBusca key={item.lp} item={item} semEpisodio />
-        ))}
-      </ol>
-
-      <div className="mt-12 space-y-6">
-        <Lista titulo="Regras de ouro" itens={c.regrasDeOuro} numerada />
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Lista titulo="Erros comuns do adversário" itens={c.errosDoAdversario} />
-          <Lista titulo="Padrões táticos e estratégicos" itens={c.padroes} />
-        </div>
-        <section className="cartao p-6">
-          <h2 className="font-display text-2xl font-semibold">Fases do jogo</h2>
-          <ol className="mt-5 space-y-6">
-            <Fase nome="Abertura" texto={c.fases.abertura} ultima={false} />
-            <Fase nome="Meio-jogo" texto={c.fases.meioJogo} ultima={false} />
-            <Fase nome="Final" texto={c.fases.final} ultima />
+        )}
+        <div>
+          <dl className="font-mono">
+            {faixa && <Ficha rotulo="Rating" valor={faixa.replace("–", " → ")} />}
+            {ep.partidas[0] && <Ficha rotulo="Data" valor={ep.partidas[0].data} />}
+            {pl.total > 0 && <Ficha rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
+            <Ficha rotulo="Partidas" valor={String(ep.partidas.length)} />
+          </dl>
+          <ol className="mt-2 divide-y divide-borda/60" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>
+            {partidas.map((item) => (
+              <LinhaDaBusca key={item.lp} item={item} semEpisodio />
+            ))}
           </ol>
-        </section>
+          <a
+            href={linkDoVideo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block font-mono text-xs tracking-widest text-suave uppercase hover:text-destaque"
+          >
+            Abrir no YouTube ↗
+          </a>
+        </div>
       </div>
+
+      <RegrasDeOuro itens={c.regrasDeOuro} />
+      <div className="mt-16 grid gap-10 lg:grid-cols-2">
+        <ListaDeTopicos titulo="Erros comuns do adversário" itens={c.errosDoAdversario} />
+        <ListaDeTopicos titulo="Padrões táticos e estratégicos" itens={c.padroes} />
+      </div>
+      <Fases fases={c.fases} />
 
       <p className="mt-8 text-sm text-suave">
         Resumo baseado no guia de lucascmrg, usado com permissão. Veja os{" "}
@@ -150,24 +179,31 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
         .
       </p>
 
-      <nav className="mt-10 grid gap-4 sm:grid-cols-2" aria-label="Episódios">
-        {anterior ? (
-          <Link href={`/temporada/${n}/episodio/${anterior.numero}/`} className="cartao block p-4">
-            <span className="text-sm text-suave">← Episódio {anterior.numero}</span>
-            <span className="mt-1 block font-medium">{anterior.conteudo?.titulo}</span>
+      <nav className="mt-16 grid border-y border-borda sm:grid-cols-2" aria-label="Episódios">
+        {anterior && hrefAnterior ? (
+          <Link href={hrefAnterior} className="group block py-6 transition-colors hover:bg-card-alto sm:border-r sm:border-borda sm:pr-6">
+            <span className="font-mono text-xs tracking-widest text-suave uppercase">← Ep {anterior.numero}</span>
+            <span className="mt-2 block font-display text-xl uppercase group-hover:text-destaque sm:text-2xl">
+              {anterior.conteudo?.titulo}
+            </span>
           </Link>
         ) : (
           <span />
         )}
-        {proximo ? (
-          <Link href={`/temporada/${n}/episodio/${proximo.numero}/`} className="cartao block p-4 sm:text-right">
-            <span className="text-sm text-suave">Episódio {proximo.numero} →</span>
-            <span className="mt-1 block font-medium">{proximo.conteudo?.titulo}</span>
+        {proximo && hrefProximo ? (
+          <Link href={hrefProximo} className="group block border-t border-borda py-6 transition-colors hover:bg-card-alto sm:border-t-0 sm:pl-6 sm:text-right">
+            <span className="font-mono text-xs tracking-widest text-suave uppercase">Ep {proximo.numero} →</span>
+            <span className="mt-2 block font-display text-xl uppercase group-hover:text-destaque sm:text-2xl">
+              {proximo.conteudo?.titulo}
+            </span>
           </Link>
         ) : (
           <span />
         )}
       </nav>
+      <p className="mt-3 hidden text-center font-mono text-[11px] tracking-widest text-suave uppercase sm:block">
+        Use as setas ← → do teclado para trocar de episódio
+      </p>
     </>
   );
 }

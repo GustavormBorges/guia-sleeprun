@@ -63,6 +63,7 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - **Ficha de run.** Rótulo em caixa alta à esquerda e valor em mono à direita, uma linha por dado (`Ficha.tsx`): nos capítulos da home e no topo da temporada.
 - **Página da temporada.** "T4" gigante com a ficha ao lado; faixa T1…T7 para trocar; filtros recolhidos num botão com a contagem dos ativos; episódios como linhas de split.
 - **Tabuleiro.** Peças em SVG (não em caracteres de texto) e casas nas cores do tema.
+- **Página do episódio.** Título enorme em caixa alta, vídeo e ficha lado a lado, regras de ouro com números grandes em mono, fases como três splits; setas ← → trocam de episódio.
 - **Logo.** O cavalo do canal do Krikor, estilizado sem perder a identidade: o mesmo contorno vetorizado, com traço mais encorpado (contorno de 18 unidades na mesma cor), amarelo dentro de um selo redondo preto com anel amarelo, como o avatar do canal. O vetor está em `src/app/icon.svg`; os PNG (`icon.png`, `apple-icon.png` com fundo quadrado, `public/icone-*.png`, o mascarável com o selo a 78% para a zona segura, e `logo-dados.ts`) saem dele. A imagem de compartilhamento (`opengraph-image.png`, 1200x630) repete o hero: "SETE SUBIDAS.", o timer e o selo. No cabeçalho, o nome vai em Archivo condensada, caixa alta.
 
 ## Acessibilidade (mantém o que já existe)

@@ -12,7 +12,7 @@ import { useState } from "react";
 export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo: string; inicio?: number }) {
   const [tocando, setTocando] = useState(false);
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-borda bg-card">
+    <div className="relative aspect-video w-full overflow-hidden rounded border border-borda bg-card">
       {tocando ? (
         <iframe
           src={`https://www.youtube.com/embed/${id}?rel=0&playsinline=1${inicio > 0 ? `&start=${inicio}` : ""}`}
@@ -26,7 +26,7 @@ export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo:
         <button
           type="button"
           onClick={() => setTocando(true)}
-          className="group absolute inset-0 flex items-center justify-center rounded-2xl focus-visible:-outline-offset-4"
+          className="group absolute inset-0 flex items-center justify-center rounded focus-visible:-outline-offset-4"
           aria-label={`Assistir: ${titulo}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- miniatura externa do YouTube */}
@@ -36,7 +36,7 @@ export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo:
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-90"
           />
-          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-destaque text-sobre-destaque shadow-lg">
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-sm bg-destaque text-sobre-destaque transition-transform duration-300 group-hover:scale-110">
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
               <path d="M8 5v14l11-7z" fill="currentColor" />
             </svg>
