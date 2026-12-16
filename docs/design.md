@@ -56,6 +56,12 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - **`prefers-reduced-motion`**: sem rolagem suave, sem contagem, sem cortina; tudo aparece direto.
 - Listas, filtros e buscas respondem na hora. Animação nunca bloqueia clique nem rolagem.
 
+## Som
+- Gerado no navegador (Web Audio), sem arquivos. **Começa desligado**; o botão "SOM OFF/ON" no cabeçalho liga e a escolha fica salva.
+- Peça andando: "toc" de madeira curto; captura: toque duplo mais forte e grave.
+- Interface: clique curto (onda quadrada filtrada, ~1,1 kHz) em links e botões; toque quase inaudível no hover; "whoosh" (ruído com filtro varrendo do grave ao agudo) na cortina.
+- Volume geral baixo; nunca som em loop nem música; nada toca sem o usuário ligar.
+
 ## Componentes-chave
 - **Hero: timer + tabuleiro.** Um timer gigante conta as horas de vídeo da série (~546 h). Cada temporada é um split (T1 43:42 … T7 56:54) e, a cada split, o tabuleiro joga a abertura mais enfrentada daquela temporada.
 - **Split.** Uma linha em mono: temporada, horas, rating inicial→final e partidas. Fica amarela quando ativa.

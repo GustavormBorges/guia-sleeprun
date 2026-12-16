@@ -3,12 +3,14 @@
 import { useState, type KeyboardEvent } from "react";
 import {
   andar,
+  capturou,
   casasDoLance,
   lanceEmPortugues,
   paresDeLances,
   rotuloDoLance,
   type LinhaDeAbertura,
 } from "@/lib/tabuleiro";
+import { tocar } from "@/lib/som";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
 const BOTAO =
@@ -32,6 +34,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
     const alvo = andar(novo, 0, total);
     const [de, para] = casasDoLance(linha, alvo);
     setDeslize(alvo === passo + 1 && de !== undefined ? { de, para, id: alvo } : null);
+    if (alvo !== passo) tocar(alvo > 0 && capturou(linha.posicoes, alvo, para) ? "captura" : "lance");
     setPasso(alvo);
   };
   const escolher = (i: number) => {
@@ -95,7 +98,8 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
             className="w-full"
             rotulo={`Posição depois de ${rotuloDoLance(linha, passo)}`}
           />
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          {/* Os botões de lance têm o som da peça; o clique genérico fica de fora. */}
+          <div data-som-silencio className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" className={BOTAO} onClick={() => irPara(0)} disabled={passo === 0} aria-label="Ir para o início">
               «
             </button>
@@ -108,7 +112,10 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
             <button type="button" className={BOTAO} onClick={() => irPara(total)} disabled={passo === total} aria-label="Ir para o último lance">
               »
             </button>
-            <button type="button" className={`${BOTAO} ml-auto`} onClick={() => setInvertido((v) => !v)} aria-pressed={invertido}>
+            <button type="button" className={`${BOTAO} ml-auto`} onClick={() => {
+                tocar("clique");
+                setInvertido((v) => !v);
+              }} aria-pressed={invertido}>
               Girar (F)
             </button>
           </div>
@@ -120,7 +127,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
           {/* Sem caixa alta: a notação dos lances ("2.c3", "3.Bc4") muda de sentido em maiúsculas. */}
           <h3 className="font-display text-3xl">{linha.nome}</h3>
           <p className="mt-1 text-sm text-suave">{linha.descricao}</p>
-          <ol className="mt-6 grid w-fit grid-cols-[auto_6rem_6rem] gap-x-3 gap-y-1 font-mono text-sm">
+          <ol data-som-silencio className="mt-6 grid w-fit grid-cols-[auto_6rem_6rem] gap-x-3 gap-y-1 font-mono text-sm">
             {paresDeLances(linha.lances).map((par) => (
               <li key={par.numero} className="contents">
                 <span className="py-1 text-suave">{par.numero}.</span>

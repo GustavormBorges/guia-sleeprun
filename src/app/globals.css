@@ -93,6 +93,28 @@ body {
   }
 }
 
+/* Barrinhas do botão de som (equalizador) quando o som está ligado. */
+@keyframes barra-som {
+  0%,
+  100% {
+    height: 3px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+.barra-som {
+  animation: barra-som 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-som {
+    animation: none;
+    height: 8px;
+  }
+}
+
 /* Itens de listas longas: o navegador só desenha o que está perto da tela. */
 .adiado {
   content-visibility: auto;

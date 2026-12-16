@@ -5,7 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMemo, useRef, useState } from "react";
 import { rolarPara } from "@/lib/rolagem";
+import { tocar } from "@/lib/som";
 import type { Split } from "@/lib/splits";
+import { capturou } from "@/lib/tabuleiro";
 import { formatarTimer } from "@/lib/timer";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
@@ -74,6 +76,10 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
             const casas = splits[k]?.linha?.destaques[novo] ?? [];
             const avancou = k === ultimo.k && novo === ultimo.passo + 1 && casas.length === 2;
             setDeslize(avancou ? { de: casas[0], para: casas[1], id: k * 1000 + novo } : null);
+            if (avancou) {
+              const posicoes = splits[k]?.linha?.posicoes ?? [];
+              tocar(capturou(posicoes, novo, casas[1]) ? "captura" : "lance");
+            }
             ultimo = { k, passo: novo };
             setAtivo(k);
             setPasso(novo);

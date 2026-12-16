@@ -47,7 +47,7 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
         onClick={() => setAberto((a) => !a)}
         aria-expanded={aberto}
         aria-controls="menu-celular"
-        className="flex h-10 items-center gap-2 rounded-sm border border-borda px-3 font-mono text-xs tracking-widest uppercase"
+        className="flex h-10 items-center gap-2 rounded-sm border border-borda px-2.5 font-mono text-xs tracking-widest uppercase sm:px-3"
       >
         Menu ☰
       </button>

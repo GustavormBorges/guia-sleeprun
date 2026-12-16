@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { tocar } from "@/lib/som";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,6 +48,7 @@ export function MovimentoGlobal() {
     const el = cortina.current;
     if (!el || !movimentoLiberado()) return;
     if (rotulo.current) rotulo.current.textContent = rotuloDa(rota);
+    tocar("cortina");
     const tl = gsap.timeline();
     tl.set(el, { display: "flex", yPercent: 0 })
       .fromTo(rotulo.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.15 })

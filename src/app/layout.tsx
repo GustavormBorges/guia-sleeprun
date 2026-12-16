@@ -2,12 +2,14 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Archivo, JetBrains_Mono } from "next/font/google";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
+import { BotaoDeSom } from "@/components/BotaoDeSom";
 import { BuscaDoTopo } from "@/components/BuscaDoTopo";
 import { Logo } from "@/components/Logo";
 import { MovimentoGlobal } from "@/components/MovimentoGlobal";
 import { RastreadorDeRota } from "@/components/RastreadorDeRota";
 import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import { RolagemSuave } from "@/components/RolagemSuave";
+import { SomGlobal } from "@/components/SomGlobal";
 import { MenuCelular } from "@/components/MenuCelular";
 import { duracaoTotal } from "@/lib/splits";
 import { formatarTimer } from "@/lib/timer";
@@ -70,11 +72,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RastreadorDeRota />
         <header className="sticky top-0 z-20 border-b border-borda bg-background/85 backdrop-blur">
           <nav
-            className="mx-auto flex w-full max-w-6xl items-center gap-x-6 px-4 py-3"
+            className="mx-auto flex w-full max-w-6xl items-center gap-x-3 px-4 py-3 md:gap-x-6"
             aria-label="Principal"
           >
-            <Link href="/" className="flex shrink-0 items-center gap-3 font-display text-2xl">
-              <Logo tamanho={40} />
+            <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-xl sm:text-2xl">
+              <Logo tamanho={36} />
               <span className="uppercase">Guia SleepReRun</span>
             </Link>
             <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-5 text-sm whitespace-nowrap text-suave md:flex">
@@ -89,7 +91,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="hidden shrink-0 md:block">
               <BuscaDoTopo />
             </div>
-            <div className="ml-auto md:hidden">
+            <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+              <BotaoDeSom />
               <MenuCelular links={LINKS} />
             </div>
           </nav>
@@ -133,6 +136,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RegistrarServiceWorker />
         <RolagemSuave />
         <MovimentoGlobal />
+        <SomGlobal />
       </body>
     </html>
   );

@@ -3,6 +3,7 @@ import { FAMILIAS } from "./aberturas";
 import { carregarLinhas } from "./linhasDeAbertura";
 import {
   andar,
+  capturou,
   casasDoLance,
   indiceDaCasa,
   lanceEmPortugues,
@@ -135,5 +136,19 @@ describe("linhas de abertura (dados/linhas-de-abertura.json)", () => {
         });
       }
     }
+  });
+});
+
+describe("capturou", () => {
+  const inicial = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+  const depoisDeE4 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR";
+  it("é falso quando a casa de destino estava vazia", () => {
+    expect(capturou([inicial, depoisDeE4], 1, indiceDaCasa("e4"))).toBe(false);
+  });
+  it("é verdadeiro quando havia peça no destino", () => {
+    expect(capturou([inicial, depoisDeE4], 1, indiceDaCasa("e2"))).toBe(true);
+  });
+  it("é falso sem lance (posição inicial)", () => {
+    expect(capturou([inicial], 0, indiceDaCasa("e4"))).toBe(false);
   });
 });

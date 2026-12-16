@@ -43,6 +43,13 @@ export function casasDoLance(linha: LinhaDeAbertura, passo: number): number[] {
   return m ? [indiceDaCasa(m.slice(0, 2)), indiceDaCasa(m.slice(2, 4))] : [];
 }
 
+/** O lance que leva à posição `passo` capturou uma peça? (a casa de destino estava ocupada antes) */
+export function capturou(posicoes: string[], passo: number, destino: number | undefined): boolean {
+  const antes = posicoes[passo - 1];
+  if (destino === undefined || antes === undefined) return false;
+  return lerPosicao(antes)[destino] !== null;
+}
+
 /** Anda `delta` passos sem sair de 0 (posição inicial) e `total` (último lance). */
 export function andar(atual: number, delta: number, total: number): number {
   return Math.min(total, Math.max(0, atual + delta));
