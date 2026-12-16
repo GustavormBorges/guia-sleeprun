@@ -61,7 +61,8 @@ export function GradeDeConceitos({ conceitos, faixas }: { conceitos: ConceitoPar
       <p className="mt-3 min-h-6 text-sm text-suave">
         {atual ? `Rating do Krikor de ${atual.nome}: ${atual.resumo}` : "Escolha uma faixa para ver o que ele ensina em cada fase."}
       </p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Muda com o filtro de faixa: fora das entradas ao rolar (ver MovimentoGlobal). */}
+      <ul data-sem-revelar className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visiveis.map((c) => (
           <li key={c.slug}>
             <Link href={`/conceitos/${c.slug}/${faixa ? `#faixa-${faixa}` : ""}`} className="cartao block h-full p-5">

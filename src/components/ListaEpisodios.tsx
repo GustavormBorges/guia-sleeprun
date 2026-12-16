@@ -209,7 +209,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
       </p>
 
-      <ol className="mt-4 divide-y divide-borda border-t border-borda">
+      {/* Lista que muda com busca, filtros e ordem: fora das entradas ao rolar (ver MovimentoGlobal). */}
+      <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
         {visiveis.map((ep) => {
           const semVideo = ep.linkVideo === "";
           const titulo = semVideo

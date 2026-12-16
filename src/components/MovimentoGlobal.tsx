@@ -8,7 +8,10 @@ import { useEffect } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 /** O que aparece subindo ao entrar na tela, em qualquer página (o hero tem a própria animação). */
-const ALVOS = "main :is(h1, h2, .cartao, [data-revela]):not([data-intro] *, .sr-only)";
+// Fora: a abertura da home e as listas que mudam com busca, filtros ou ordem ([data-sem-revelar]).
+// Nessas, os gatilhos calculados no carregamento ficam velhos quando a lista se reordena, e os títulos
+// que estavam escondidos esperando a rolagem não voltavam mais.
+const ALVOS = "main :is(h1, h2, .cartao, [data-revela]):not([data-intro] *, [data-sem-revelar] *, .sr-only)";
 
 const movimentoLiberado = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
