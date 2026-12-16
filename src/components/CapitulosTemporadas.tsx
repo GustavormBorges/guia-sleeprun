@@ -22,7 +22,7 @@ function NumeroDaTemporada({ n, className }: { n: number; className: string }) {
 
 function PainelDoCapitulo({ c }: { c: Capitulo }) {
   return (
-    <article className="flex h-full w-[86vw] shrink-0 flex-col justify-center gap-5 border-r border-borda px-5 sm:px-10 lg:w-[62vw] lg:flex-row lg:items-center lg:gap-12">
+    <article className="flex h-full w-[86vw] shrink-0 flex-col justify-center gap-5 border-r border-borda px-5 sm:px-10 lg:w-auto lg:flex-row lg:items-center lg:gap-12 lg:px-14">
       {/* No celular, tabuleiro pequeno e número lado a lado; no desktop, o número vai para a ficha. */}
       <div className="flex items-end gap-4 lg:block">
         <div className="w-[min(40vw,24svh)] shrink-0 lg:w-[min(42svh,420px)]">
@@ -33,7 +33,8 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
         </div>
         <NumeroDaTemporada n={c.temporada} className="text-[clamp(4rem,20vw,6rem)] lg:hidden" />
       </div>
-      <div className="min-w-0 flex-1">
+      {/* Ficha estreita: rótulo e valor perto um do outro, e os painéis mais juntos. */}
+      <div className="min-w-0 flex-1 lg:w-[min(30rem,36vw)] lg:flex-none">
         <NumeroDaTemporada n={c.temporada} className="hidden text-[clamp(4rem,9vw,8rem)] lg:block" />
         <dl className="font-mono lg:mt-5">
           <Ficha rotulo="Período" valor={`${c.primeiraData} → ${c.ultimaData}`} />
@@ -59,7 +60,7 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
 
 /** As 7 temporadas como capítulos que passam na horizontal enquanto a página rola. */
 /** Velocidade do giro sozinho, em px por segundo. */
-const VELOCIDADE = 45;
+const VELOCIDADE = 60;
 
 /**
  * As 7 temporadas como capítulos num carrossel infinito: giram sozinhas e, quando a seção chega
