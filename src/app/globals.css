@@ -17,7 +17,7 @@
   --empate: #a3b1c8;
   --tabuleiro: rgba(255, 255, 255, 0.035);
   --peca-branca: #f3eedf;
-  --peca-preta: #0b1b32;
+  --peca-preta: #000000; /* preto de verdade na bolinha de "Krikor de pretas" */
   --casa-clara: #e9e1c9;
   --casa-escura: #4a74b4;
   --ease-saida: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out */
