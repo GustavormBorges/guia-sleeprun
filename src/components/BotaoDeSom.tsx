@@ -12,7 +12,6 @@ export function BotaoDeSom() {
       type="button"
       onClick={() => definirSom(!ligado)}
       aria-pressed={ligado}
-      aria-label={ligado ? "Som ligado (clique para desligar)" : "Som desligado (clique para ligar)"}
       data-som-silencio
       className={`flex h-10 shrink-0 items-center gap-2 rounded-sm border px-2.5 font-mono text-xs tracking-widest uppercase transition-colors sm:px-3 ${
         ligado ? "border-destaque text-destaque" : "border-borda text-suave hover:text-foreground"
@@ -27,10 +26,14 @@ export function BotaoDeSom() {
           />
         ))}
       </span>
-      <span aria-hidden="true" className="whitespace-nowrap">
-        <span className="hidden sm:inline">Som </span>
-        <Peao emPe={ligado} />
-        {ligado ? "N" : "FF"}
+      {/* Nome acessível "Som ON"/"Som OFF", igual ao texto visível (o "O" é o peão). */}
+      <span className="whitespace-nowrap">
+        <span className="sr-only sm:not-sr-only">Som </span>
+        <span className="sr-only">{ligado ? "ON" : "OFF"}</span>
+        <span aria-hidden="true">
+          <Peao emPe={ligado} />
+          {ligado ? "N" : "FF"}
+        </span>
       </span>
     </button>
   );

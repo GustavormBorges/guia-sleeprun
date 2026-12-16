@@ -4,6 +4,7 @@ import { Newsreader, Playfair_Display, Special_Elite } from "next/font/google";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { BotaoDeSom } from "@/components/BotaoDeSom";
 import { BuscaDoTopo } from "@/components/BuscaDoTopo";
+import { LinkDaAba } from "@/components/LinkDaAba";
 import { Logo } from "@/components/Logo";
 import { MovimentoGlobal } from "@/components/MovimentoGlobal";
 import { TrocaDePagina } from "@/components/TrocaDePagina";
@@ -39,10 +40,12 @@ const DESCRICAO =
   "Todas as partidas da série SleepReRun do GM Krikor, temporadas 1 a 7: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gustavormborges.github.io/guia-sleeprun/"),
+  // Só a origem: os caminhos das imagens já trazem o basePath (/guia-sleeprun).
+  metadataBase: new URL("https://gustavormborges.github.io"),
   title: { default: TITULO, template: "%s | Guia SleepReRun" },
   description: DESCRICAO,
-  openGraph: { title: TITULO, description: DESCRICAO, locale: "pt_BR", type: "website" },
+  // Sem título e descrição fixos: cada página usa os seus no compartilhamento.
+  openGraph: { locale: "pt_BR", type: "website" },
 };
 
 export const viewport: Viewport = {
@@ -63,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${playfair.variable} ${newsreader.variable} ${specialElite.variable} h-full antialiased`}
     >
       <head>
-        {/* Marca que o JS está ativo antes da primeira pintura (ver [data-intro] em globals.css). */}
+        {/* Marca que o JS está ativo antes da primeira pintura (ver [data-espera-js] em globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
       </head>
       <body className="flex min-h-full flex-col">
@@ -75,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {/* Antes de tudo: seus efeitos precisam rodar antes dos das páginas (ver VoltarDoEpisodio). */}
         <RastreadorDeRota />
-        <header className="sticky top-0 z-20 border-b border-borda bg-background/85 backdrop-blur">
+        <header className="sticky top-0 z-20 border-b-4 border-double border-borda bg-background/85 backdrop-blur">
           <nav
             className="mx-auto flex w-full max-w-6xl items-center gap-x-3 px-4 py-3 md:gap-x-6"
             aria-label="Principal"
@@ -89,9 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-5 text-sm whitespace-nowrap text-suave lg:flex">
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-foreground">
-                    {l.rotulo}
-                  </Link>
+                  <LinkDaAba href={l.href}>{l.rotulo}</LinkDaAba>
                 </li>
               ))}
             </ul>
@@ -105,7 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
-        <footer className="mt-16 border-t border-borda">
+        <footer className="mt-16 border-t-4 border-double border-borda">
           <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-8">
             <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
               <div>

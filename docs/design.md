@@ -79,3 +79,10 @@ Muito movimento na apresentação, nenhum atraso no uso.
 ## Acessibilidade (mantém o que já existe)
 `lang="pt-BR"`, link "Pular para o conteúdo", foco visível em dourado, rótulos nos campos, `aria-live` nas contagens, contraste AA e `prefers-reduced-motion` respeitado.
 - Nos cartões de conceito, cada retângulo de faixa de rating ganha contorno dourado ao passar o mouse (o cartão inteiro cresce, como os outros clicáveis).
+- Abertura da home em CSS (`palavra-sobe`, `surgir` em `globals.css`), para aparecer na primeira pintura; o relógio conta com GSAP.
+- No cabeçalho, a aba da página atual fica clara com sublinhado dourado.
+- Página 404: "Lance ilegal." em manchete, com atalhos para início, temporadas e busca.
+- **Conceito: Gazeta do xadrez.** O site é um jornal esportivo antigo sobre a série: cada página abre com uma linha de edição (`LinhaDeEdicao`: régua grossa em cima, fina embaixo, "Guia SleepReRun · Caderno de …"), cartões são boxes de jornal (cantos retos, régua dupla em cima), cabeçalho e rodapé têm régua dupla. O timer e os splits continuam, como placar de primeira página.
+- **Página da temporada como capa de jornal** (`CapaDaTemporada`): linha de edição com nº e período, "T3" gigante, manchete com a subida de rating ("De 410 a 2222."), linha fina em duas colunas com capitular dourada e faixa de colunas (tempo de vídeo, partidas, placar, abertura mais jogada).
+- **Imagens de compartilhamento por temporada** em `public/og/temporada-N.png` (1200×630, mesmo visual da capa), usadas também nos episódios da temporada.
+

@@ -11,6 +11,7 @@ import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 import { linkDaPartida, segundoDaPartida } from "@/lib/tempoNoVideo";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { placar } from "@/lib/placar";
+import { imagemDaTemporada } from "@/lib/enderecos";
 
 export const dynamicParams = false;
 
@@ -28,7 +29,14 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { n, e } = await props.params;
   const ep = carregarTemporada(Number(n)).episodios.find((x) => String(x.numero) === e);
-  return { title: `Episódio ${e} da temporada ${n}: ${ep?.conteudo?.titulo ?? ""}` };
+  const regra = ep?.conteudo?.regrasDeOuro[0];
+  return {
+    title: `Episódio ${e} da temporada ${n}: ${ep?.conteudo?.titulo ?? ""}`,
+    description: regra
+      ? `Resumo do episódio ${e} da temporada ${n} do SleepReRun. Regra de ouro: ${regra}`.slice(0, 158)
+      : `Partidas do episódio ${e} da temporada ${n} do SleepReRun do GM Krikor, com abertura, rating e o minuto no vídeo.`,
+    openGraph: { locale: "pt_BR", type: "website", images: [imagemDaTemporada(Number(n))] },
+  };
 }
 
 /** Regras de ouro: lista editorial com números grandes em mono (01, 02…). */

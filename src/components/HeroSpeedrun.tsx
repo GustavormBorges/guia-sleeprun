@@ -50,13 +50,11 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
           setFeitos(acumulados.filter((a) => a <= relogio.s).length);
         };
         mostrar();
-        gsap.set("[data-intro]", { opacity: 1 });
+        gsap.set("[data-espera-js]", { opacity: 1 });
         const abertura = gsap.timeline({ defaults: { ease: "expo.out" } });
         abertura
-          .fromTo("[data-palavra]", { yPercent: 110 }, { yPercent: 0, duration: 1.5, stagger: 0.14 })
-          .fromTo(".tabuleiro-hero use", { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.025 }, 0.3)
-          .to(relogio, { s: total, duration: 2.6, ease: "power3.out", onUpdate: mostrar }, 0.3)
-          .fromTo("[data-surge]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.8);
+          // Título, peças e textos entram por CSS (globals.css); aqui só o relógio conta.
+          .to(relogio, { s: total, duration: 2.6, ease: "power3.out", onUpdate: mostrar }, 0.3);
 
         // Último split e passo mostrados, para a peça deslizar quando a rolagem avança um lance.
         let ultimo = { k: -1, passo: -1 };
@@ -119,8 +117,16 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         <h1 id="titulo-hero" className="sr-only">
           Sete subidas. Do rating 400 a mais de 2000.
         </h1>
-        <div data-intro className="flex items-center justify-between font-mono text-xs tracking-widest text-suave uppercase">
-          <span data-surge>SleepReRun · GM Krikor<span className="hidden sm:inline"> Mekhitarian</span></span>
+        {/* Linha de edição da primeira página (Gazeta do xadrez). */}
+        <div
+          data-intro
+          data-surge
+          className="flex items-baseline justify-between gap-4 border-t-[3px] border-b border-foreground/80 py-1.5 font-mono text-[11px] tracking-widest text-suave uppercase sm:text-xs"
+        >
+          <span>
+            Guia SleepReRun<span className="hidden sm:inline"> · GM Krikor Mekhitarian</span>
+          </span>
+          <span className="hidden sm:inline">Edição especial · 7 temporadas</span>
         </div>
 
         {/* No celular o título vem inteiro em cima; no desktop ele se divide em volta do tabuleiro. */}
@@ -143,7 +149,9 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
               Tempo de vídeo
             </p>
             <p data-surge className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none text-destaque">
-              <span ref={timer}>{formatarTimer(total)}</span>
+              <span ref={timer} data-espera-js>
+                {formatarTimer(total)}
+              </span>
             </p>
           </div>
 
@@ -167,7 +175,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
           <div data-intro aria-hidden="true" className="order-3">
             <p className="hidden font-display text-[clamp(3rem,5.8vw,6.6rem)] leading-[0.82] uppercase lg:block">
               <span className="block overflow-hidden">
-                <span data-palavra className="block">Subidas.</span>
+                <span data-palavra className="block [animation-delay:0.14s]">Subidas.</span>
               </span>
             </p>
             <p data-surge className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
@@ -180,7 +188,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         </div>
 
         <div data-intro>
-          <ol data-surge className="grid grid-cols-7 border-t border-borda" aria-label="Splits: uma temporada por split">
+          <ol data-surge className="grid grid-cols-7 border-t-4 border-double border-borda" aria-label="Splits: uma temporada por split">
             {splits.map((s, k) => {
               const feito = k < feitos;
               const atual = k === ativo;

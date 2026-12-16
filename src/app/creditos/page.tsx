@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { TituloDePagina } from "@/components/TituloDePagina";
 
-export const metadata: Metadata = { title: "Créditos" };
+export const metadata: Metadata = {
+  title: "Créditos",
+  description: "De onde vêm os vídeos, as partidas, os dados, as peças e os sons do Guia SleepReRun, e quem fez o projeto.",
+};
 
 export default function Creditos() {
   return (
     <>
-      <TituloDePagina titulo="Créditos" />
+      <TituloDePagina caderno="créditos" titulo="Créditos" />
       <ul className="mt-10 max-w-3xl border-t border-borda">
         <li className="border-b border-borda py-4">
           <strong>GM Krikor Mekhitarian</strong> e o canal SleepReRun, autores

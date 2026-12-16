@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
+import { LinhaDeEdicao } from "@/components/LinhaDeEdicao";
 import { TabuleiroSvg } from "@/components/TabuleiroSvg";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
@@ -14,6 +15,7 @@ export default function PaginaDeAberturas() {
   const familias = estatisticasPorFamilia(todasAsPartidas());
   return (
     <>
+      <LinhaDeEdicao esquerda="Guia SleepReRun · Caderno de aberturas" direita="Edição especial · 7 temporadas" />
       <header className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
         <h1 className="font-display text-[clamp(2.75rem,10vw,8rem)] leading-[0.85] uppercase">Aberturas</h1>
         <p className="max-w-xl text-suave">

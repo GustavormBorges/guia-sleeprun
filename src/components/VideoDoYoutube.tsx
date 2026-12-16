@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { preconnect } from "react-dom";
 
 /**
  * Vídeo do YouTube que só carrega o player depois do clique (mais leve e sem rastreio
@@ -11,6 +12,8 @@ import { useState } from "react";
  */
 export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo: string; inicio?: number }) {
   const [tocando, setTocando] = useState(false);
+  // Abre a conexão com o servidor das miniaturas cedo (a miniatura é o maior elemento da página).
+  preconnect("https://i.ytimg.com");
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded border border-borda bg-card">
       {tocando ? (

@@ -25,3 +25,13 @@ export function caminhosDoSite(): string[] {
     ...episodios,
   ];
 }
+
+/** Imagem de compartilhamento de uma temporada (public/og/temporada-N.png), com o basePath. */
+export function imagemDaTemporada(numero: number) {
+  return {
+    url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/og/temporada-${numero}.png`,
+    width: 1200,
+    height: 630,
+    alt: `Temporada ${numero} do SleepReRun do GM Krikor`,
+  };
+}

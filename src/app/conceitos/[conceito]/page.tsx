@@ -54,7 +54,7 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
 
   return (
     <>
-      <TituloDePagina titulo={conceito.nome} voltar={{ href: "/conceitos/", rotulo: "Todos os conceitos" }}>
+      <TituloDePagina caderno="conceitos" titulo={conceito.nome} voltar={{ href: "/conceitos/", rotulo: "Todos os conceitos" }}>
         <p>{conceito.resumo}</p>
       </TituloDePagina>
       <nav aria-label="Faixas de rating" className="mt-10 grid grid-cols-2 border-y border-borda sm:grid-cols-4">
@@ -89,7 +89,7 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
                     <li key={`${l.temporada}-${l.episodio}-${l.texto.slice(0, 20)}`} className="border-b border-borda py-4">
                       <p>{l.texto}</p>
                       <p className="mt-2 font-mono text-xs text-suave">
-                        <Link href={href(l)} className="text-destaque hover:underline">
+                        <Link href={href(l)} className="text-destaque underline decoration-destaque/40 underline-offset-2 hover:decoration-destaque">
                           {rotulo(l)}
                         </Link>{" "}
                         · {l.titulo} · rating {l.rating}

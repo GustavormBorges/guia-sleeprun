@@ -24,7 +24,7 @@ export default function PaginaDeTemporadas() {
   const capitulos = montarCapitulos(montarSplits());
   return (
     <>
-      <TituloDePagina titulo="Temporadas">
+      <TituloDePagina caderno="temporadas" titulo="Temporadas">
         <p>As 7 runs do 400 a mais de 2000. Escolha uma para ver os episódios, as partidas e os resumos.</p>
       </TituloDePagina>
       <ol className="mt-12 border-t border-borda">

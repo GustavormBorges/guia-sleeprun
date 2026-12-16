@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { Ficha } from "@/components/Ficha";
+import { LinhaDeEdicao } from "@/components/LinhaDeEdicao";
 import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
 import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
@@ -39,6 +40,7 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
   const { placar, aproveitamento, variacoes } = e;
   return (
     <>
+      <LinhaDeEdicao esquerda="Guia SleepReRun · Caderno de aberturas" direita="Edição especial · 7 temporadas" />
       <header className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
         <div>
           <Link href="/aberturas/" className="font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
