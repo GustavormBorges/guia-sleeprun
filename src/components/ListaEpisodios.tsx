@@ -15,6 +15,7 @@ import {
 } from "./Controles";
 import { TabelaPartidas } from "./TabelaPartidas";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
+import { Peao } from "./Peao";
 
 /**
  * O que a lista precisa de cada episódio. O resumo completo fica só na página do
@@ -162,7 +163,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
               filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-borda hover:border-suave"
             }`}
           >
-            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} {filtrosAbertos ? "▴" : "▾"}
+            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
           </button>
         </div>
         <div id="filtros-temporada" hidden={!filtrosAbertos} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

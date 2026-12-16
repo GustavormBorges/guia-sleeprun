@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** Topo das páginas internas: título gigante em Archivo condensada e o texto de apoio ao lado. */
+/** Topo das páginas internas: título gigante em Playfair (manchete) e o texto de apoio ao lado. */
 export function TituloDePagina({
   titulo,
   children,
@@ -26,7 +26,7 @@ export function TituloDePagina({
         )}
         <h1
           className={`font-display leading-[0.85] uppercase ${
-            longo ? "max-w-5xl text-[clamp(2.75rem,7vw,6rem)]" : "text-[clamp(3.5rem,11vw,9rem)] leading-[0.8]"
+            longo ? "max-w-5xl text-[clamp(2.25rem,6vw,5rem)]" : "text-[clamp(2.75rem,10vw,8rem)] leading-[0.85]"
           }`}
         >
           {titulo}

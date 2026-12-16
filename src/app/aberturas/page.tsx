@@ -15,7 +15,7 @@ export default function PaginaDeAberturas() {
   return (
     <>
       <header className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
-        <h1 className="font-display text-[clamp(4rem,12vw,9rem)] leading-[0.8] uppercase">Aberturas</h1>
+        <h1 className="font-display text-[clamp(2.75rem,10vw,8rem)] leading-[0.85] uppercase">Aberturas</h1>
         <p className="max-w-xl text-suave">
           As partidas das 7 temporadas agrupadas em {familias.length} famílias, da mais enfrentada para a
           menos. Em cada uma: o aproveitamento do Krikor, as variações mais frequentes e todas as partidas.

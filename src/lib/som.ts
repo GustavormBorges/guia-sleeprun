@@ -1,4 +1,4 @@
-// Sons do site, gerados na hora com a Web Audio do navegador: nenhum arquivo para baixar.
+// Sons do site: arquivos curtos gerados para ele (public/sons), com versões sintetizadas de reserva.
 // Começa desligado; a escolha fica salva no navegador.
 
 export type Som = "lance" | "captura" | "xeque" | "promocao" | "clique" | "cortina" | "ligar";
@@ -10,20 +10,29 @@ let ligado = false;
 let contexto: AudioContext | null = null;
 let saida: GainNode | null = null;
 let ruido: AudioBuffer | null = null;
-/** Sons das peças: arquivos curtos gerados para o site (public/sons), decodificados uma vez. */
-type Amostra = "lance" | "captura" | "xeque" | "promocao";
+/** Arquivos curtos gerados para o site (public/sons), decodificados uma vez. */
+type Amostra = "lance" | "captura" | "xeque" | "promocao" | "clique" | "cortina";
 const amostras: Partial<Record<Amostra, AudioBuffer>> = {};
-const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1 };
+const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1, clique: 0.55, cortina: 0.7 };
+/** Clique = tecla de máquina de escrever; cortina = folha de jornal virando. */
+const ARQUIVOS: Record<Amostra, string> = {
+  lance: "lance",
+  captura: "captura",
+  xeque: "xeque",
+  promocao: "promocao",
+  clique: "datilografia",
+  cortina: "jornal",
+};
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 async function carregarAmostras(ctx: AudioContext) {
   await Promise.all(
-    (["lance", "captura", "xeque", "promocao"] as const).map(async (nome) => {
+    (Object.keys(ARQUIVOS) as Amostra[]).map(async (nome) => {
       try {
-        const resposta = await fetch(`${BASE}/sons/${nome}.wav`);
+        const resposta = await fetch(`${BASE}/sons/${ARQUIVOS[nome]}.wav`);
         amostras[nome] = await ctx.decodeAudioData(await resposta.arrayBuffer());
       } catch {
-        // Sem o arquivo, a peça usa o som sintetizado (madeira()).
+        // Sem o arquivo, fica o som sintetizado (madeira(), bip(), sopro()).
       }
     }),
   );
@@ -191,8 +200,13 @@ export function tocar(som: Som): void {
       if (buffer) amostra(contexto, saida, buffer, VOLUMES[som]);
       else madeira(contexto, saida, som !== "lance");
     }
-    else if (som === "clique") bip(contexto, saida, 1150, 0.12, 0.03);
-    else if (som === "cortina") sopro(contexto, saida);
+    else if (som === "clique") {
+      if (amostras.clique) amostra(contexto, saida, amostras.clique, VOLUMES.clique);
+      else bip(contexto, saida, 1150, 0.12, 0.03);
+    } else if (som === "cortina") {
+      if (amostras.cortina) amostra(contexto, saida, amostras.cortina, VOLUMES.cortina);
+      else sopro(contexto, saida);
+    }
     else {
       bip(contexto, saida, 660, 0.15, 0.06);
       bip(contexto, saida, 990, 0.15, 0.08, 0.07);

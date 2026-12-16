@@ -15,6 +15,7 @@ import {
 } from "./Controles";
 import { LinhaDaBusca } from "./LinhaDePartida";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
+import { Peao } from "./Peao";
 
 type Familia = { slug: string; nome: string };
 
@@ -145,7 +146,7 @@ export function BuscaGeral({
             filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-borda hover:border-suave"
           }`}
         >
-          Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} {filtrosAbertos ? "▴" : "▾"}
+          Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
         </button>
       </div>
       <div id="filtros-busca" hidden={!filtrosAbertos} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

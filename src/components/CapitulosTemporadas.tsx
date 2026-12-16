@@ -62,8 +62,8 @@ function PainelDaBusca({ id }: { id: string }) {
   const roteador = useRouter();
   const [termo, setTermo] = useState("");
   return (
-    <div className="flex h-full w-[86vw] shrink-0 flex-col justify-center px-5 sm:px-10 lg:w-[56vw]">
-      <h3 className="font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.85] uppercase">
+    <div className="flex h-full w-[86vw] shrink-0 flex-col justify-center border-r border-borda px-5 sm:px-10 lg:w-[56vw]">
+      <h3 className="font-display text-[clamp(2.3rem,5.6vw,5.4rem)] leading-[0.85] uppercase">
         Procurando
         <br />
         uma partida?
@@ -119,7 +119,6 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
         const el = trilho.current;
         if (!el) return;
         let x = 0;
-        let parado = false;
         let visivel = false;
         let rolagemAnterior = 0;
         // Largura de uma volta (uma cópia dos painéis): ao passar dela, o carrossel recomeça sem emenda.
@@ -130,7 +129,7 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
           gsap.set(el, { x: -x });
         };
         const aCadaQuadro = (_t: number, dt: number) => {
-          if (visivel && !parado) mover((VELOCIDADE * dt) / 1000);
+          if (visivel) mover((VELOCIDADE * dt) / 1000);
         };
         gsap.ticker.add(aCadaQuadro);
 
@@ -159,16 +158,9 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
             rolagemAnterior = gatilho.scroll();
           },
         });
-        // Mouse em cima pausa o giro, para dar tempo de ler e clicar.
-        const pausar = () => (parado = true);
-        const seguir = () => (parado = false);
-        el.addEventListener("pointerenter", pausar);
-        el.addEventListener("pointerleave", seguir);
         return () => {
           gsap.ticker.remove(aCadaQuadro);
           vigia.kill();
-          el.removeEventListener("pointerenter", pausar);
-          el.removeEventListener("pointerleave", seguir);
         };
       });
     },

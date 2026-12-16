@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Newsreader, Playfair_Display, Special_Elite } from "next/font/google";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { BotaoDeSom } from "@/components/BotaoDeSom";
 import { BuscaDoTopo } from "@/components/BuscaDoTopo";
 import { Logo } from "@/components/Logo";
 import { MovimentoGlobal } from "@/components/MovimentoGlobal";
+import { TrocaDePagina } from "@/components/TrocaDePagina";
 import { RastreadorDeRota } from "@/components/RastreadorDeRota";
 import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import { RolagemSuave } from "@/components/RolagemSuave";
@@ -15,16 +16,22 @@ import { duracaoTotal } from "@/lib/splits";
 import { formatarTimer } from "@/lib/timer";
 import "./globals.css";
 
-// Archivo com o eixo de largura: condensada nos títulos, normal no texto.
-const archivo = Archivo({
-  variable: "--font-archivo",
+// Cara de jornal antigo: manchete em Playfair, texto em Newsreader, números de máquina de escrever.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["900"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+});
+
+const specialElite = Special_Elite({
+  variable: "--font-special-elite",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const TITULO = "Guia SleepReRun do GM Krikor";
@@ -39,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1a3d",
+  themeColor: "#0b1b32",
 };
 
 const LINKS = [
@@ -54,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${playfair.variable} ${newsreader.variable} ${specialElite.variable} h-full antialiased`}
     >
       <head>
         {/* Marca que o JS está ativo antes da primeira pintura (ver [data-intro] em globals.css). */}
@@ -74,9 +81,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="mx-auto flex w-full max-w-6xl items-center gap-x-3 px-4 py-3 md:gap-x-6"
             aria-label="Principal"
           >
-            <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-xl sm:text-2xl">
+            <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-lg sm:text-2xl">
               <Logo tamanho={36} />
-              <span className="uppercase">Guia SleepReRun</span>
+              <span className="uppercase">
+                <span className="hidden lg:inline">Guia </span>SleepReRun
+              </span>
             </Link>
             <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-5 text-sm whitespace-nowrap text-suave md:flex">
               {LINKS.map((l) => (
@@ -87,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </li>
               ))}
             </ul>
-            <div className="hidden shrink-0 md:block">
+            <div className="hidden shrink-0 lg:block">
               <BuscaDoTopo />
             </div>
             <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
@@ -116,7 +125,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <p
               aria-hidden="true"
-              className="mt-12 font-display text-[min(12vw,9.5rem)] leading-[0.8] whitespace-nowrap uppercase"
+              className="mt-12 font-display text-[min(9vw,7.4rem)] leading-[0.8] whitespace-nowrap uppercase"
             >
               Guia SleepReRun
             </p>
@@ -135,6 +144,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RegistrarServiceWorker />
         <RolagemSuave />
         <MovimentoGlobal />
+        <TrocaDePagina />
         <SomGlobal />
       </body>
     </html>

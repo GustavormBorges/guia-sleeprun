@@ -55,7 +55,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         abertura
           .fromTo("[data-palavra]", { yPercent: 110 }, { yPercent: 0, duration: 1.5, stagger: 0.14 })
           .fromTo(".tabuleiro-hero use", { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.025 }, 0.3)
-          .to(relogio, { s: total, duration: 5.6, ease: "power2.inOut", onUpdate: mostrar }, 0.4)
+          .to(relogio, { s: total, duration: 5.6, ease: "expo.out", onUpdate: mostrar }, 0.4)
           .fromTo("[data-surge]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.8);
 
         // Último split e passo mostrados, para a peça deslizar quando a rolagem avança um lance.
@@ -121,7 +121,6 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         </h1>
         <div data-intro className="flex items-center justify-between font-mono text-xs tracking-widest text-suave uppercase">
           <span data-surge>SleepReRun · GM Krikor<span className="hidden sm:inline"> Mekhitarian</span></span>
-          <span data-surge className="text-destaque">▶ Run completo</span>
         </div>
 
         {/* No celular o título vem inteiro em cima; no desktop ele se divide em volta do tabuleiro. */}
@@ -135,7 +134,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
 
         <div className="grid flex-1 grid-cols-2 items-center gap-x-4 gap-y-4 py-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:py-6">
           <div data-intro aria-hidden="true" className="order-2 lg:order-1 lg:text-right">
-            <p className="hidden font-display text-[clamp(3.5rem,6.6vw,7.5rem)] leading-[0.82] uppercase lg:block">
+            <p className="hidden font-display text-[clamp(3rem,5.8vw,6.6rem)] leading-[0.82] uppercase lg:block">
               <span className="block overflow-hidden">
                 <span data-palavra className="block">Sete</span>
               </span>
@@ -166,7 +165,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
           </figure>
 
           <div data-intro aria-hidden="true" className="order-3">
-            <p className="hidden font-display text-[clamp(3.5rem,6.6vw,7.5rem)] leading-[0.82] uppercase lg:block">
+            <p className="hidden font-display text-[clamp(3rem,5.8vw,6.6rem)] leading-[0.82] uppercase lg:block">
               <span className="block overflow-hidden">
                 <span data-palavra className="block">Subidas.</span>
               </span>

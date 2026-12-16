@@ -2,24 +2,24 @@
 
 :root {
   color-scheme: dark;
-  /* Azul royal escuro e fosco com dourado (ver docs/design.md). */
-  --background: #0e1a3d;
+  /* Azul-marinho fosco com dourado (ver docs/design.md). */
+  --background: #0b1b32;
   --foreground: #f3eedf;
-  --card: #16275a;
-  --card-alto: #1c3170;
-  --borda: #22366f;
-  --royal: #2b4699;
-  --suave: #a3aecb;
+  --card: #12284a;
+  --card-alto: #183259;
+  --borda: #1f3a62;
+  --royal: #2f5a9e;
+  --suave: #a3b1c8;
   --destaque: #d4af37;
-  --sobre-destaque: #0e1a3d;
+  --sobre-destaque: #0b1b32;
   --vitoria: #3ddc84;
   --derrota: #ff6b6b;
-  --empate: #a3aecb;
+  --empate: #a3b1c8;
   --tabuleiro: rgba(255, 255, 255, 0.035);
   --peca-branca: #f3eedf;
-  --peca-preta: #0e1a3d;
+  --peca-preta: #0b1b32;
   --casa-clara: #e9e1c9;
-  --casa-escura: #4762b0;
+  --casa-escura: #4a74b4;
   --ease-saida: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out */
 }
 
@@ -38,9 +38,9 @@
   --color-sobre-destaque: var(--sobre-destaque);
   --color-peca-branca: var(--peca-branca);
   --color-peca-preta: var(--peca-preta);
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-display: var(--font-archivo);
+  --font-sans: var(--font-newsreader);
+  --font-mono: var(--font-special-elite);
+  --font-display: var(--font-playfair);
 }
 
 body {
@@ -50,11 +50,11 @@ body {
   overflow-x: clip;
 }
 
-/* Títulos: Archivo condensada e pesada (eixo de largura). */
+/* Títulos: Playfair Display preta, manchete de jornal antigo. */
 .font-display {
-  font-stretch: 72%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums; /* sem números de estilo antigo descendo da linha */
 }
 
 /* Números sempre alinhados (timer, ratings, contagens). */
