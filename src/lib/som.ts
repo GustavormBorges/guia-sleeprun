@@ -13,8 +13,8 @@ let ruido: AudioBuffer | null = null;
 /** Arquivos curtos gerados para o site (public/sons), decodificados uma vez. */
 type Amostra = "lance" | "captura" | "xeque" | "promocao" | "clique" | "cortina";
 const amostras: Partial<Record<Amostra, AudioBuffer>> = {};
-const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1, clique: 0.55, cortina: 0.7 };
-/** Clique = tecla de máquina de escrever; cortina = folha de jornal virando. */
+const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1, clique: 0.55, cortina: 0.25 };
+/** Clique = tecla de máquina de escrever; cortina = folha virando, bem baixinha (não cobre o clique). */
 const ARQUIVOS: Record<Amostra, string> = {
   lance: "lance",
   captura: "captura",

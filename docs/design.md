@@ -50,16 +50,16 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - Easing: entradas com `expo.out` (0.6 s) e saídas com `power2.in` (0.3 s). O timer do hero conta com `expo.out`: rápido no começo e devagar no fim.
 - Entradas em sequência (stagger) de 0.04–0.06 s, como splits aparecendo.
 - Números contam ao entrar na tela (uma vez só).
-- Transição entre páginas (`TrocaDePagina`): uma folha de jornal creme, com cabeçalho de edição, o nome do destino em manchete e colunas de texto como textura, entra pela direita (0,45 s, levemente inclinada) e cobre a tela; só então a página troca por baixo, e a folha sai pela esquerda (0,6 s). Voltar/avançar do navegador chega com a folha já cobrindo e só a saída.
+- Transição entre páginas (`TrocaDePagina`): a própria página vira como folha de livro, presa pela borda esquerda (`rotateY` até -96°, 0,8 s, escurecendo), e a página nova aparece por baixo saindo da sombra. Feita com a View Transitions API (`::view-transition-old/new(root)` em `globals.css`); onde ela não existe, a página troca direto.
 - Hover: tudo que é clicável cresce levemente (4%; linhas largas de lista 1,2%) e troca de cor seca, sem sombra difusa. Links de texto corrido não mudam de tamanho.
-- **`prefers-reduced-motion`**: sem rolagem suave, sem contagem, sem folha de jornal; tudo aparece direto.
+- **`prefers-reduced-motion`**: sem rolagem suave, sem contagem, sem virada de página; tudo aparece direto.
 - Listas, filtros e buscas respondem na hora. Animação nunca bloqueia clique nem rolagem.
 
 ## Som
 - Arquivos curtos gerados para o site (`public/sons/`), com versões sintetizadas na Web Audio de reserva. **Começa desligado**; o botão "SOM OFF/ON" no cabeçalho liga e a escolha fica salva.
 - Peça andando: "tok" de madeira curto, seco e estalado (`public/sons/lance.wav`, gerado para o site); captura: "clack" mais forte e brilhante, com um segundo toque logo depois (`public/sons/captura.wav`).
 - Xeque e promoção também têm som próprio (`public/sons/xeque.wav` e `promocao.wav`), escolhidos pela notação do lance ("+", "#" ou "=").
-- Interface: tecla de máquina de escrever no clique de links e botões (`datilografia.wav`: tique da tecla, golpe metálico da haste e a catraca do carro), sem som no hover; folha de jornal virando na troca de página (`jornal.wav`: ar da folha, papel amassando e a aba batendo).
+- Interface: tecla de máquina de escrever no clique de links e botões (`datilografia.wav`: estalo curto e encorpado, com o baque grave da tecla e a soltura baixinha depois), sem som no hover; folha virando na troca de página (`jornal.wav`: só o ar do papel, bem baixo e 70 ms depois do clique, para não cobrir a tecla).
 - Botão: "SOM ON/OFF" com o "O" desenhado como um peão, em pé com o som ligado e de cabeça para baixo desligado (gira 180° na troca), e as barrinhas de equalizador animadas quando ligado.
 - Volume geral baixo; nunca som em loop nem música; nada toca sem o usuário ligar.
 
