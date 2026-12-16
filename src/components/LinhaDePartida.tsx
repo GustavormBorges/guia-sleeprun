@@ -2,11 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
 import type { ItemDaBusca } from "@/lib/indice";
-import type { Cor, Resultado } from "@/lib/placar";
-import { PecaDaCor, SeloResultado } from "./Selos";
+import type { Cor } from "@/lib/placar";
+import { PecaDaCor } from "./Selos";
 
 const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
-const RESULTADO: Record<string, Resultado> = { v: "vitoria", d: "derrota", e: "empate" };
 const LINK_SUAVE = "text-suave transition-colors hover:text-destaque";
 
 /** Onde está o episódio no site: a página de resumo, se houver, ou a lista da temporada. */
@@ -16,11 +15,10 @@ export function hrefDoEpisodio(item: Pick<ItemDaBusca, "t" | "e" | "rs" | "fs">)
 }
 
 /**
- * A linha de partida do site: resultado e cor, abertura, e os links do vídeo e do Chess.com à direita.
+ * A linha de partida do site: cor do Krikor, abertura, e os links do vídeo e do Chess.com à direita.
  * O adversário não aparece (continua nos dados, para a busca).
  */
 export function LinhaDePartida({
-  resultado,
   cor,
   abertura,
   linkPartida,
@@ -28,7 +26,6 @@ export function LinhaDePartida({
   inicio,
   children,
 }: {
-  resultado?: Resultado;
   cor?: Cor;
   abertura: string;
   linkPartida: string;
@@ -39,8 +36,7 @@ export function LinhaDePartida({
 }) {
   return (
     <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[auto_1fr_auto]">
-      <span className="flex items-center gap-2.5">
-        <SeloResultado resultado={resultado} />
+      <span className="flex items-center">
         <PecaDaCor cor={cor} />
       </span>
       <div className="min-w-0">
@@ -72,7 +68,6 @@ export function LinhaDePartida({
 export function LinhaDaBusca({ item, semEpisodio = false }: { item: ItemDaBusca; semEpisodio?: boolean }) {
   return (
     <LinhaDePartida
-      resultado={item.r ? RESULTADO[item.r] : undefined}
       cor={item.c ? COR[item.c] : undefined}
       abertura={item.a}
       linkPartida={item.lp}

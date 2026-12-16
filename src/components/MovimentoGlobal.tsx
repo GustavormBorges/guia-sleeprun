@@ -27,11 +27,13 @@ export function MovimentoGlobal() {
       .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.95);
     if (alvos.length === 0) return;
     gsap.set(alvos, { opacity: 0, y: 28 });
+    // Descendo, sobem e aparecem; subindo de volta, somem de novo (e reaparecem na próxima descida).
     const lotes = ScrollTrigger.batch(alvos, {
       start: "top 92%",
-      once: true,
       onEnter: (lote) =>
         gsap.to(lote, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.06, overwrite: true }),
+      onLeaveBack: (lote) =>
+        gsap.to(lote, { opacity: 0, y: 28, duration: 0.4, ease: "power2.in", stagger: 0.03, overwrite: true }),
     });
     return () => {
       lotes.forEach((t) => t.kill());

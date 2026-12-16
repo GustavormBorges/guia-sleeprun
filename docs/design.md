@@ -49,7 +49,7 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - Bibliotecas: **GSAP + ScrollTrigger** (animações e scroll) e **Lenis** (rolagem suave).
 - Easing: entradas com `expo.out` (0.6 s) e saídas com `power2.in` (0.3 s). O timer do hero conta com `expo.out`: rápido no começo e devagar no fim.
 - Entradas em sequência (stagger) de 0.04–0.06 s, como splits aparecendo.
-- Números contam ao entrar na tela (uma vez só).
+- Números contam ao entrar na tela (uma vez só). Títulos e cartões sobem ao descer e somem de novo ao subir de volta.
 - Transição entre páginas (`TrocaDePagina`): a própria página vira como folha de livro, presa pela borda esquerda (`rotateY` até -96°, 0,8 s, escurecendo), e a página nova aparece por baixo saindo da sombra. Feita com a View Transitions API (`::view-transition-old/new(root)` em `globals.css`); onde ela não existe, a página troca direto.
 - Hover: tudo que é clicável cresce levemente (4%; linhas largas de lista 1,2%) e troca de cor seca, sem sombra difusa. Links de texto corrido não mudam de tamanho.
 - **`prefers-reduced-motion`**: sem rolagem suave, sem contagem, sem virada de página; tudo aparece direto.
@@ -66,9 +66,9 @@ Muito movimento na apresentação, nenhum atraso no uso.
 ## Componentes-chave
 - **Hero: timer + tabuleiro.** Um timer gigante conta as horas de vídeo da série (~546 h). Cada temporada é um split (T1 43:42 … T7 56:54) e, a cada split, o tabuleiro joga a abertura mais enfrentada daquela temporada.
 - **Split.** Uma linha em mono: temporada, horas, rating inicial→final e partidas. Fica dourada quando ativa.
-- **Linha de partida.** Selo V/E/D quadrado em mono, cor do Krikor, abertura e, à direita, "▶ 1:50" (começo da partida no vídeo) e Chess.com em mono.
+- **Linha de partida.** Bolinha com a cor do Krikor (sem selo V/E/D), abertura e, à direita, "▶ 1:50" (começo da partida no vídeo) e Chess.com em mono.
 - **Ficha de run.** Rótulo em caixa alta à esquerda e valor em mono à direita, uma linha por dado (`Ficha.tsx`): nos capítulos da home e no topo da temporada.
-- **Capítulos da home.** As 7 temporadas num carrossel infinito que gira sozinho (não pausa com o mouse); quando a seção chega ao topo, ela prende e a rolagem empurra o carrossel.
+- **Capítulos da home.** As 7 temporadas (sem painel de busca) num carrossel infinito que gira sozinho (não pausa com o mouse); quando a seção chega ao topo, ela prende e a rolagem empurra o carrossel.
 - **Página da temporada.** "T4" gigante (sem "/ 7") com a ficha ao lado; faixa T1…T7 para trocar; filtros recolhidos num botão com a contagem dos ativos e um peão no lugar da setinha (de cabeça para baixo fechado, em pé aberto); episódios como linhas de split.
 - **Tabuleiro.** Peças em SVG (não em caracteres de texto) e casas nas cores do tema. Ao avançar um lance, a peça desliza da origem ao destino (0,28 s, `expo.out`). Nomes de linhas e lances nunca em caixa alta (a notação muda de sentido).
 - **Aberturas.** Lista como ranking de speedrun (#01…), página da família com nome gigante, ficha e o tabuleiro como protagonista, linhas em abas retas.

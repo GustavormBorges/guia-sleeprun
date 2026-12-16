@@ -4,8 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import type { Capitulo } from "@/lib/capitulos";
 import { formatarTimer } from "@/lib/timer";
 import { Ficha } from "./Ficha";
@@ -55,47 +54,6 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
         </Link>
       </div>
     </article>
-  );
-}
-
-function PainelDaBusca({ id }: { id: string }) {
-  const roteador = useRouter();
-  const [termo, setTermo] = useState("");
-  return (
-    <div className="flex h-full w-[86vw] shrink-0 flex-col justify-center border-r border-borda px-5 sm:px-10 lg:w-[56vw]">
-      <h3 className="font-display text-[clamp(2.3rem,5.6vw,5.4rem)] leading-[0.85] uppercase">
-        Procurando
-        <br />
-        uma partida?
-      </h3>
-      <form
-        role="search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const q = termo.trim();
-          roteador.push(q ? `/busca/?q=${encodeURIComponent(q)}` : "/busca/");
-        }}
-        className="mt-8 flex max-w-xl gap-2"
-      >
-        <label htmlFor={id} className="sr-only">
-          Buscar abertura, adversário ou título
-        </label>
-        <input
-          id={id}
-          type="search"
-          value={termo}
-          onChange={(e) => setTermo(e.target.value)}
-          placeholder="Abertura, adversário ou título"
-          className="min-w-0 flex-1 rounded border border-borda bg-card px-4 py-3 placeholder:text-suave focus:border-destaque"
-        />
-        <button type="submit" className="rounded bg-destaque px-5 font-display text-lg text-sobre-destaque uppercase">
-          Buscar
-        </button>
-      </form>
-      <p className="mt-4 font-mono text-xs text-suave">
-        Nas 7 temporadas, com filtros por abertura, resultado e cor.
-      </p>
-    </div>
   );
 }
 
@@ -187,14 +145,12 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
               {capitulos.map((c) => (
                 <PainelDoCapitulo key={c.temporada} c={c} />
               ))}
-              <PainelDaBusca id="busca-capitulos" />
             </div>
             {/* Segunda cópia só para o loop sem emenda: invisível para leitor de tela e teclado. */}
             <div aria-hidden="true" inert className="flex h-full motion-reduce:hidden">
               {capitulos.map((c) => (
                 <PainelDoCapitulo key={c.temporada} c={c} />
               ))}
-              <PainelDaBusca id="busca-capitulos-copia" />
             </div>
           </div>
         </div>

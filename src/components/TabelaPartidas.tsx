@@ -9,7 +9,6 @@ export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
       {partidas.map((p) => (
         <LinhaDePartida
           key={p.linkPartida}
-          resultado={p.resultado}
           cor={p.cor}
           abertura={traduzirAbertura(p.abertura)}
           linkPartida={p.linkPartida}
