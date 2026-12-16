@@ -72,7 +72,9 @@ body {
   [data-surge] {
     animation: surgir 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
   }
-  .tabuleiro-hero use {
+  /* Peças surgindo só na posição inicial (abertura da home e troca de temporada); no meio da
+     linha elas deslizam (.peca-desliza) e esta animação não pode passar por cima. */
+  .tabuleiro-entrando use {
     animation: surgir 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
   }
   .js [data-espera-js] {

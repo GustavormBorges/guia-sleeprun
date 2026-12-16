@@ -160,7 +160,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
               posicao={posicao}
               destaque={linha?.destaques[passo] ?? []}
             deslize={deslize}
-              className="tabuleiro-hero block w-full"
+              className={`tabuleiro-hero block w-full ${passo === 0 ? "tabuleiro-entrando" : ""}`}
               rotulo={linha ? `Tabuleiro: ${linha.nome}, lance ${passo} de ${ultimoPasso(split)}` : "Tabuleiro"}
             />
             <figcaption data-surge className="mt-3 flex items-baseline justify-between gap-3 font-mono text-xs text-suave">
