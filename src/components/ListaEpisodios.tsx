@@ -13,9 +13,12 @@ import {
   type Ordem,
   type Sentido,
 } from "./Controles";
+import { idDoLink } from "@/lib/vistos";
+import { CarimboVisto } from "./CarimboVisto";
 import { TabelaPartidas } from "./TabelaPartidas";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
+import { useVistos } from "./useVistos";
 
 /**
  * O que a lista precisa de cada episódio. O resumo completo fica só na página do
@@ -68,6 +71,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [ordem, setOrdem] = useState<Ordem>("data");
   const [sentido, setSentido] = useState<Sentido>("crescente");
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
+  const [soNaoVistos, setSoNaoVistos] = useState(false);
+  const vistos = useVistos();
   const termo = normalizar(busca.trim());
   // Largura reservada ao número, para os títulos alinharem na coluna.
   const digitos = String(Math.max(...episodios.map((ep) => ep.numero), 1)).length;
@@ -93,6 +98,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     setCor(["brancas", "pretas"].includes(c) ? c : "");
     setOrdem(ordemDoEndereco);
     setSentido(s === "crescente" || s === "decrescente" ? s : sentidoPadrao(ordemDoEndereco));
+    setSoNaoVistos(params.get("nv") === "1");
   }, [episodios]);
 
   useFiltrosNaUrl({
@@ -102,6 +108,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     c: cor,
     o: ordem === "data" ? "" : ordem,
     s: sentido === sentidoPadrao(ordem) ? "" : sentido,
+    nv: soNaoVistos ? "1" : "",
   });
 
   // Quantos filtros fogem do padrão (a busca fica sempre à vista, então não conta).
@@ -129,14 +136,15 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado, cor),
         };
       })
-      .filter((ep) => ep.partidas.length > 0);
+      .filter((ep) => ep.partidas.length > 0)
+      .filter((ep) => !soNaoVistos || !vistos.has(idDoLink(ep.linkVideo) ?? ""));
     const chave = (ep: (typeof lista)[number]) =>
       ordem === "data"
         ? ep.posicao
         : maximo(ep.partidas.map((p) => (ordem === "rating" ? p.ratingKrikor : p.precisaoKrikor)));
     const fator = sentido === "crescente" ? 1 : -1;
     return lista.sort((a, b) => fator * (chave(a) - chave(b)) || a.posicao - b.posicao);
-  }, [episodios, termo, familia, resultado, cor, ordem, sentido]);
+  }, [episodios, termo, familia, resultado, cor, ordem, sentido, soNaoVistos, vistos]);
 
   return (
     <>
@@ -204,15 +212,30 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         />
         </div>
       </div>
-      <p className="mt-4 font-mono text-xs text-suave" aria-live="polite">
-        {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}
-        {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
-      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-suave">
+        <p aria-live="polite">
+          {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}
+          {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
+        </p>
+        <button
+          type="button"
+          onClick={() => setSoNaoVistos((v) => !v)}
+          aria-pressed={soNaoVistos}
+          className="border border-borda px-2.5 py-1 transition-colors hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
+        >
+          Só os que não vi
+        </button>
+        <Link href="/progresso/" className="underline decoration-suave/50 underline-offset-2 hover:text-foreground">
+          Seu progresso
+        </Link>
+      </div>
 
       {/* Lista que muda com busca, filtros e ordem: fora das entradas ao rolar (ver MovimentoGlobal). */}
       <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
         {visiveis.map((ep) => {
           const semVideo = ep.linkVideo === "";
+          const idVideo = idDoLink(ep.linkVideo);
+          const visto = idVideo !== null && vistos.has(idVideo);
           const titulo = semVideo
             ? "Partidas sem vídeo na série"
             : ep.foraDaSerie
@@ -236,12 +259,13 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
                 >
                   {!ep.foraDaSerie && !semVideo ? String(ep.numero).padStart(digitos, "0") : "—"}
                 </span>
-                <h2 className="min-w-0 font-display text-xl leading-tight sm:text-2xl">
+                <h2 className={`min-w-0 font-display text-xl leading-tight sm:text-2xl ${visto ? "opacity-55" : ""}`}>
                   <TituloDoEpisodio texto={titulo} href={hrefDoTitulo} externo={!ep.temResumo} />
                 </h2>
-                <p className="col-start-2 flex gap-x-3 font-mono text-xs text-suave sm:col-start-auto sm:justify-end">
+                <p className="col-start-2 flex items-center gap-x-3 font-mono text-xs text-suave sm:col-start-auto sm:justify-end">
                   {ep.faixaRating && <span>{ep.faixaRating}</span>}
                   {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
+                  {idVideo && <CarimboVisto id={idVideo} className="ml-1" />}
                 </p>
               </div>
               <div className="sm:pl-[calc(var(--digitos)*1ch+1rem)]" style={{ "--digitos": digitos } as CSSProperties}>

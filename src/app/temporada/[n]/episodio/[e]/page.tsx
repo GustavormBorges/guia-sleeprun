@@ -5,6 +5,7 @@ import { AtalhosDeEpisodio } from "@/components/AtalhosDeEpisodio";
 import { Ficha } from "@/components/Ficha";
 import { LinhaDaBusca } from "@/components/LinhaDePartida";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
+import { CarimboVisto } from "@/components/CarimboVisto";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
@@ -134,9 +135,12 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
         rota={`/temporada/${n}/episodio/${ep.numero}/`}
         hrefDaTemporada={`/temporada/${n}/#episodio-${ep.numero}`}
       />
-      <p className="mt-6 font-mono text-sm tracking-widest text-destaque uppercase">
-        T{n} · Ep {String(ep.numero).padStart(Math.max(3, digitos), "0")}
-      </p>
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <p className="font-mono text-sm tracking-widest text-destaque uppercase">
+          T{n} · Ep {String(ep.numero).padStart(Math.max(3, digitos), "0")}
+        </p>
+        {idVideo && <CarimboVisto id={idVideo} />}
+      </div>
       <h1 className="mt-2 max-w-5xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] uppercase">
         {c.titulo}
       </h1>

@@ -6,6 +6,7 @@ import { placar, plural } from "@/lib/placar";
 import { formatarTimer } from "@/lib/timer";
 import { BarraDoPlacar } from "./BarraDoPlacar";
 import { LinhaDeEdicao } from "./LinhaDeEdicao";
+import { ProgressoDaTemporada } from "./ProgressoDaTemporada";
 
 /** Família de abertura que mais apareceu na temporada. */
 function familiaMaisJogada(t: Temporada) {
@@ -112,6 +113,9 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
           </dd>
         </div>
       </dl>
+      <div className="mt-5">
+        <ProgressoDaTemporada temporada={n} comLink />
+      </div>
     </header>
   );
 }

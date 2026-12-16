@@ -56,3 +56,11 @@ Na página de cada família, as variações são excludentes: cada partida perte
 - **Conceitos por palavra-chave:** `src/lib/conceitos.ts` (puro) liga cada regra de ouro a temas por expressões sem acento, olhando só os primeiros 150 caracteres (é onde a regra diz o assunto); uma regra pode ter vários temas e bordões ficam de fora. A faixa de um episódio é a mediana do rating do Krikor nas partidas dele. `src/lib/indiceDeConceitos.ts` (só no build, lê os arquivos) monta o índice tema × faixa.
 - **Famílias por regra:** a classificação é uma lista ordenada de expressões em `src/lib/aberturas.ts`; um teste exige que no máximo 3 partidas fiquem em "Outras aberturas".
 - **Colunas por nome:** o CSV vem de uma planilha que pode ter as colunas reordenadas. Ler por posição trocaria dados em silêncio, então o leitor usa o cabeçalho e falha se faltar coluna.
+
+## Vídeos vistos e código de transferência
+
+- `src/lib/vistos.ts` guarda os ids dos vídeos vistos no `localStorage` (`guia-vistos`), sem login nem servidor; `useVistos()` (em `src/components/useVistos.ts`) lê com `useSyncExternalStore` e acompanha outras abas.
+- `src/app/videos.json/route.ts` gera, no build, `videos.json`: todos os vídeos numa ordem fixa (temporada a temporada, na ordem da planilha), com número do episódio e se há resumo. O navegador busca esse arquivo uma vez por visita (o service worker o guarda, rede primeiro).
+- `src/lib/codigoDeProgresso.ts` transforma a lista "visto / não visto" nessa ordem num código curto (trechos alternados, Crockford base32, versão no primeiro caractere) e de volta; testes em `codigoDeProgresso.test.ts`. Vídeos novos no fim da lista não invalidam códigos antigos.
+- O QR da página `/progresso/` é gerado no navegador com a biblioteca `uqr`.
+

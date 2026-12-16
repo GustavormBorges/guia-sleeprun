@@ -10,6 +10,7 @@ import type { Split } from "@/lib/splits";
 import { somDoLance } from "@/lib/tabuleiro";
 import { formatarTimer } from "@/lib/timer";
 import { TabuleiroSvg } from "./TabuleiroSvg";
+import { ContinuarAssistindo } from "./ContinuarAssistindo";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -126,7 +127,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
           <span>
             Guia SleepReRun<span className="hidden sm:inline"> · GM Krikor Mekhitarian</span>
           </span>
-          <span className="hidden sm:inline">Edição especial · 7 temporadas</span>
+          <ContinuarAssistindo senao={<span className="hidden sm:inline">Edição especial · 7 temporadas</span>} />
         </div>
 
         {/* No celular o título vem inteiro em cima; no desktop ele se divide em volta do tabuleiro. */}
