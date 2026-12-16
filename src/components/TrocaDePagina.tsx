@@ -12,7 +12,9 @@ const movimentoLiberado = () => matchMedia("(prefers-reduced-motion: no-preferen
 function destinoDoClique(e: MouseEvent): string | null {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
   const a = (e.target as Element | null)?.closest("a[href]");
-  if (!(a instanceof HTMLAnchorElement) || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
+  // Só as abas do site (cabeçalho e menu do celular) viram a página; os outros links trocam direto.
+  if (!(a instanceof HTMLAnchorElement) || !a.closest("header, #menu-celular")) return null;
+  if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin || !url.pathname.startsWith(`${BASE}/`)) return null;
   // Mesma página (âncora ou só filtros no endereço): sem virada.
@@ -21,7 +23,7 @@ function destinoDoClique(e: MouseEvent): string | null {
 }
 
 /**
- * Troca de página como uma folha de livro virando: a própria página atual vira para a esquerda,
+ * Troca de página pelas abas (cabeçalho e menu) como uma folha de livro virando: a própria página atual vira para a esquerda,
  * presa pela borda esquerda, e revela a página nova por baixo. Usa a View Transitions API do
  * navegador (a animação está em globals.css, nos seletores ::view-transition); onde ela não existe
  * ou com menos movimento, a página troca direto.
@@ -43,7 +45,7 @@ export function TrocaDePagina() {
       if (destino === null || !movimentoLiberado() || !document.startViewTransition) return;
       e.preventDefault();
       if (terminar.current) return; // já virando
-      // O som da folha entra logo depois do clique, baixinho, para não cobrir a tecla.
+      // O som do jornal entra logo depois do clique, baixinho, para não cobrir a tecla.
       window.setTimeout(() => tocar("cortina"), 70);
       document.startViewTransition(
         () =>

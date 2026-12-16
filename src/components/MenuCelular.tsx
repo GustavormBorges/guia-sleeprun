@@ -40,7 +40,7 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
   }, [aberto]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={botao}
         type="button"

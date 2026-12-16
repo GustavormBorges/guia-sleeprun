@@ -14,19 +14,6 @@ export default function Creditos() {
           públicos e não hospeda nenhum vídeo.
         </li>
         <li className="border-b border-borda py-4">
-          <strong>lucascmrg</strong>, autor do{" "}
-          <a
-            className="text-destaque underline"
-            href="https://github.com/lucascmrg/guia-sleeprun-xadrez-gm-krikor"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            guia da temporada 7
-          </a>
-          , que serviu de referência de organização e de experiência. O autor deu
-          permissão para este projeto, inclusive para usar os resumos dos episódios.
-        </li>
-        <li className="border-b border-borda py-4">
           A planilha original <em>sleeprerun_games</em>, que reúne as partidas e os links
           dos vídeos. Os dados deste site vêm de uma cópia mantida pelo autor do projeto.
         </li>
@@ -40,6 +27,13 @@ export default function Creditos() {
         </li>
         <li className="border-b border-borda py-4">
           Peças do tabuleiro: conjunto <em>cburnett</em>, de Colin M. L. Burnett (licença BSD).
+        </li>
+        <li className="border-b border-borda py-4">
+          Sons de máquina de escrever (ninari) e de jornal (freesound_community), do{" "}
+          <a className="text-destaque underline" href="https://pixabay.com/sound-effects/">
+            Pixabay
+          </a>{" "}
+          (licença de conteúdo do Pixabay).
         </li>
       </ul>
 

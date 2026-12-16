@@ -72,7 +72,10 @@ export function GradeDeConceitos({ conceitos, faixas }: { conceitos: ConceitoPar
               ) : (
                 <ul className="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]" aria-label="Episódios por faixa">
                   {faixas.map((f) => (
-                    <li key={f.id} className="rounded-sm border border-borda px-2 py-1 text-suave">
+                    <li
+                      key={f.id}
+                      className="rounded-sm border border-borda px-2 py-1 text-suave transition-[border-color,box-shadow] duration-200 hover:border-destaque hover:shadow-[0_0_0_1px_var(--destaque)]"
+                    >
                       {f.nome}: <span className="text-foreground">{c.episodios[f.id]}</span>
                     </li>
                   ))}

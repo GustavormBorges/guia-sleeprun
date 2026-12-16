@@ -15,11 +15,12 @@ export function hrefDoEpisodio(item: Pick<ItemDaBusca, "t" | "e" | "rs" | "fs">)
 }
 
 /**
- * A linha de partida do site: cor do Krikor, abertura, e os links do vídeo e do Chess.com à direita.
+ * A linha de partida do site: cor do Krikor, abertura, rating do Krikor (quando vier), e os links do vídeo e do Chess.com à direita.
  * O adversário não aparece (continua nos dados, para a busca).
  */
 export function LinhaDePartida({
   cor,
+  rating,
   abertura,
   linkPartida,
   linkVideo,
@@ -27,6 +28,8 @@ export function LinhaDePartida({
   children,
 }: {
   cor?: Cor;
+  /** Rating do Krikor nesta partida. */
+  rating?: number | null;
   abertura: string;
   linkPartida: string;
   linkVideo?: string;
@@ -44,6 +47,12 @@ export function LinhaDePartida({
         {children}
       </div>
       <span className="col-start-2 flex items-center gap-4 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
+        {rating != null && (
+          <span title="Rating do Krikor nesta partida" className="text-foreground">
+            <span className="text-suave">Rating </span>
+            {rating}
+          </span>
+        )}
         {linkVideo && inicio !== undefined && (
           <a
             href={linkDaPartida(linkVideo, inicio)}
@@ -69,6 +78,7 @@ export function LinhaDaBusca({ item, semEpisodio = false }: { item: ItemDaBusca;
   return (
     <LinhaDePartida
       cor={item.c ? COR[item.c] : undefined}
+      rating={item.rk}
       abertura={item.a}
       linkPartida={item.lp}
       linkVideo={item.vi && `https://www.youtube.com/watch?v=${item.vi}`}

@@ -13,8 +13,8 @@ let ruido: AudioBuffer | null = null;
 /** Arquivos curtos gerados para o site (public/sons), decodificados uma vez. */
 type Amostra = "lance" | "captura" | "xeque" | "promocao" | "clique" | "cortina";
 const amostras: Partial<Record<Amostra, AudioBuffer>> = {};
-const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1, clique: 0.55, cortina: 0.25 };
-/** Clique = tecla de máquina de escrever; cortina = folha virando, bem baixinha (não cobre o clique). */
+const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1, clique: 0.55, cortina: 0.3 };
+/** Clique = teclas de máquina de escrever; cortina = folha de jornal, baixinha (não cobre o clique). */
 const ARQUIVOS: Record<Amostra, string> = {
   lance: "lance",
   captura: "captura",
@@ -36,7 +36,23 @@ async function carregarAmostras(ctx: AudioContext) {
       }
     }),
   );
+  // Teclas extras do clique: alternam em ciclo, para soar como alguém datilografando.
+  const extras = await Promise.all(
+    ["datilografia-2", "datilografia-3", "datilografia-4"].map(async (arquivo) => {
+      try {
+        const resposta = await fetch(`${BASE}/sons/${arquivo}.wav`);
+        return await ctx.decodeAudioData(await resposta.arrayBuffer());
+      } catch {
+        return null;
+      }
+    }),
+  );
+  teclas = [amostras.clique, ...extras].filter((b): b is AudioBuffer => b != null);
 }
+
+/** As teclas de máquina de escrever do clique, tocadas uma depois da outra em ciclo. */
+let teclas: AudioBuffer[] = [];
+let proximaTecla = 0;
 
 /** Toca uma amostra com uma variação mínima de afinação, para dois lances seguidos não soarem idênticos. */
 function amostra(ctx: AudioContext, destino: AudioNode, buffer: AudioBuffer, volume: number) {
@@ -201,7 +217,10 @@ export function tocar(som: Som): void {
       else madeira(contexto, saida, som !== "lance");
     }
     else if (som === "clique") {
-      if (amostras.clique) amostra(contexto, saida, amostras.clique, VOLUMES.clique);
+      if (teclas.length > 0) {
+        amostra(contexto, saida, teclas[proximaTecla % teclas.length], VOLUMES.clique);
+        proximaTecla += 1;
+      } else if (amostras.clique) amostra(contexto, saida, amostras.clique, VOLUMES.clique);
       else bip(contexto, saida, 1150, 0.12, 0.03);
     } else if (som === "cortina") {
       if (amostras.cortina) amostra(contexto, saida, amostras.cortina, VOLUMES.cortina);

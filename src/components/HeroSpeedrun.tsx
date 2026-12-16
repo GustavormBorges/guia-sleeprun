@@ -55,7 +55,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         abertura
           .fromTo("[data-palavra]", { yPercent: 110 }, { yPercent: 0, duration: 1.5, stagger: 0.14 })
           .fromTo(".tabuleiro-hero use", { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.025 }, 0.3)
-          .to(relogio, { s: total, duration: 5.6, ease: "expo.out", onUpdate: mostrar }, 0.4)
+          .to(relogio, { s: total, duration: 2.6, ease: "power3.out", onUpdate: mostrar }, 0.3)
           .fromTo("[data-surge]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.8);
 
         // Último split e passo mostrados, para a peça deslizar quando a rolagem avança um lance.

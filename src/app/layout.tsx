@@ -53,7 +53,6 @@ const LINKS = [
   { href: "/temporada/", rotulo: "Temporadas" },
   { href: "/aberturas/", rotulo: "Aberturas" },
   { href: "/conceitos/", rotulo: "Conceitos" },
-  { href: "/busca/", rotulo: "Busca" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -87,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <span className="hidden lg:inline">Guia </span>SleepReRun
               </span>
             </Link>
-            <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-5 text-sm whitespace-nowrap text-suave md:flex">
+            <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-5 text-sm whitespace-nowrap text-suave lg:flex">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-foreground">
