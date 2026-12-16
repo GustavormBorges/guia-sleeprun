@@ -2,23 +2,24 @@
 
 :root {
   color-scheme: dark;
-  /* Direção Speedrun (ver docs/design.md): preto, uma cor elétrica e números grandes. */
-  --background: #0a0a0a;
-  --foreground: #f2f2f0;
-  --card: #131313;
-  --card-alto: #1b1b1b;
-  --borda: #262626;
-  --suave: #9a9a96;
-  --destaque: #ffd60a;
-  --sobre-destaque: #0a0a0a;
+  /* Azul royal escuro e fosco com dourado (ver docs/design.md). */
+  --background: #0e1a3d;
+  --foreground: #f3eedf;
+  --card: #16275a;
+  --card-alto: #1c3170;
+  --borda: #22366f;
+  --royal: #2b4699;
+  --suave: #a3aecb;
+  --destaque: #d4af37;
+  --sobre-destaque: #0e1a3d;
   --vitoria: #3ddc84;
-  --derrota: #ff4d4d;
-  --empate: #9a9a96;
+  --derrota: #ff6b6b;
+  --empate: #a3aecb;
   --tabuleiro: rgba(255, 255, 255, 0.035);
-  --peca-branca: #f2f2f0;
-  --peca-preta: #0a0a0a;
-  --casa-clara: #e8e6df;
-  --casa-escura: #5c5c58;
+  --peca-branca: #f3eedf;
+  --peca-preta: #0e1a3d;
+  --casa-clara: #e9e1c9;
+  --casa-escura: #4762b0;
   --ease-saida: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out */
 }
 
@@ -28,6 +29,7 @@
   --color-card: var(--card);
   --color-card-alto: var(--card-alto);
   --color-borda: var(--borda);
+  --color-royal: var(--royal);
   --color-suave: var(--suave);
   --color-destaque: var(--destaque);
   --color-vitoria: var(--vitoria);
@@ -115,6 +117,26 @@ body {
   }
 }
 
+/* Clicáveis crescem um pouco ao passar o mouse (links de texto, que são inline, não mudam). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(button, a[href], summary, [role="button"]) {
+    transition:
+      transform 0.3s var(--ease-saida),
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  :is(button:not(:disabled), a[href], summary, [role="button"]):hover {
+    transform: scale(1.04);
+  }
+
+  /* Linhas largas (listas e rankings): crescer 4% passaria da tela. */
+  :is(a[href], button).linha-clicavel:hover {
+    transform: scale(1.012);
+  }
+}
+
 /* Itens de listas longas: o navegador só desenha o que está perto da tela. */
 .adiado {
   content-visibility: auto;
@@ -140,14 +162,7 @@ body {
 }
 
 a.cartao:hover {
-  border-color: var(--destaque);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  a.cartao:hover {
-    transform: none;
-  }
+  border-color: var(--royal);
 }
 
 /* Em camada base para que utilitários (ex.: -outline-offset-4) possam ajustar caso a caso. */

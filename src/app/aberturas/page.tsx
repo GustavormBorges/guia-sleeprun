@@ -39,7 +39,7 @@ export default function PaginaDeAberturas() {
             <li key={familia.slug} data-revela>
               <Link
                 href={`/aberturas/${familia.slug}/`}
-                className="group grid grid-cols-[2.5rem_3rem_1fr_auto] items-center gap-x-4 gap-y-1 border-b border-borda py-4 transition-colors hover:bg-card-alto md:grid-cols-[3.5rem_3rem_1fr_6rem_6rem_10rem]"
+                className="linha-clicavel group grid grid-cols-[2.5rem_3rem_1fr_auto] items-center gap-x-4 gap-y-1 border-b border-borda py-4 transition-colors hover:bg-card-alto md:grid-cols-[3.5rem_3rem_1fr_6rem_6rem_10rem]"
               >
                 <span className="font-mono text-sm text-suave transition-colors group-hover:text-destaque">
                   #{String(i + 1).padStart(2, "0")}

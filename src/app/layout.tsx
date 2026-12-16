@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#0e1a3d",
 };
 
 const LINKS = [
@@ -47,7 +47,6 @@ const LINKS = [
   { href: "/aberturas/", rotulo: "Aberturas" },
   { href: "/conceitos/", rotulo: "Conceitos" },
   { href: "/busca/", rotulo: "Busca" },
-  { href: "/falas/", rotulo: "Falas" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

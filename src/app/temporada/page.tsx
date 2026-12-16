@@ -32,7 +32,7 @@ export default function PaginaDeTemporadas() {
           <li key={c.temporada} data-revela>
             <Link
               href={`/temporada/${c.temporada}/`}
-              className="group grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4 border-b border-borda py-6 transition-colors hover:bg-card-alto sm:grid-cols-[auto_auto_1fr_auto]"
+              className="linha-clicavel group grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4 border-b border-borda py-6 transition-colors hover:bg-card-alto sm:grid-cols-[auto_auto_1fr_auto]"
             >
               <span className="font-display text-[clamp(3.5rem,8vw,6rem)] leading-[0.8] uppercase transition-colors group-hover:text-destaque">
                 T{c.temporada}

@@ -16,7 +16,6 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Busca nas 7 temporadas ao mesmo tempo, com filtros por temporada, família de abertura, resultado e cor, e ordenação por data, rating ou precisão, em ordem crescente ou decrescente.
 - Lista de cada temporada com filtros por família e resultado e a mesma ordenação (por episódio, rating ou precisão, nos dois sentidos).
 - Página do episódio com o vídeo do YouTube embutido (carrega só ao clicar), as partidas, as regras de ouro e as fases do jogo em linha do tempo.
-- Busca nas falas do Krikor (legendas automáticas dos vídeos) nas 7 temporadas, com palavras ou frase exata e link para o minuto do vídeo.
 - Visual escuro único (direção "Speedrun", ver `docs/design.md`).
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.

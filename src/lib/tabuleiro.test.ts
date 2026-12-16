@@ -4,6 +4,7 @@ import { carregarLinhas } from "./linhasDeAbertura";
 import {
   andar,
   capturou,
+  somDoLance,
   casasDoLance,
   indiceDaCasa,
   lanceEmPortugues,
@@ -150,5 +151,18 @@ describe("capturou", () => {
   });
   it("é falso sem lance (posição inicial)", () => {
     expect(capturou([inicial], 0, indiceDaCasa("e4"))).toBe(false);
+  });
+});
+
+describe("somDoLance", () => {
+  const inicial = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+  const depoisDeE4 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR";
+  it("dá prioridade à promoção, depois ao xeque", () => {
+    expect(somDoLance(["e8=Q+"], [inicial, depoisDeE4], 1, 0)).toBe("promocao");
+    expect(somDoLance(["Bb5+"], [inicial, depoisDeE4], 1, indiceDaCasa("e4"))).toBe("xeque");
+  });
+  it("captura quando o destino estava ocupado, senão lance comum", () => {
+    expect(somDoLance(["e4"], [inicial, depoisDeE4], 1, indiceDaCasa("e4"))).toBe("lance");
+    expect(somDoLance(["exd7"], [inicial, depoisDeE4], 1, indiceDaCasa("e2"))).toBe("captura");
   });
 });

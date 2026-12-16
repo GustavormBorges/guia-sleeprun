@@ -23,7 +23,6 @@ function rotuloDa(rota: string): string {
     aberturas: "Aberturas",
     conceitos: "Conceitos",
     busca: "Busca",
-    falas: "Falas",
     creditos: "Créditos",
   };
   return nomes[partes[0]] ?? partes[0];
@@ -50,9 +49,10 @@ export function MovimentoGlobal() {
     if (rotulo.current) rotulo.current.textContent = rotuloDa(rota);
     tocar("cortina");
     const tl = gsap.timeline();
+    // ~1 s no total: o nome aparece, fica à vista por um instante e a cortina sobe.
     tl.set(el, { display: "flex", yPercent: 0 })
-      .fromTo(rotulo.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.15 })
-      .to(el, { yPercent: -100, duration: 0.45, ease: "expo.inOut" }, 0.12)
+      .fromTo(rotulo.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" })
+      .to(el, { yPercent: -100, duration: 0.6, ease: "expo.inOut" }, 0.45)
       .set(el, { display: "none" });
     return () => {
       tl.kill();

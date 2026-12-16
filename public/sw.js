@@ -2,13 +2,13 @@
 //
 // - Arquivos de /_next/static/ (com hash no nome, nunca mudam): cache primeiro.
 // - Páginas: rede primeiro; sem rede, usa a cópia guardada.
-// - Demais arquivos do próprio site (ícones, transcrições): usa a cópia e atualiza em segundo plano.
+// - Demais arquivos do próprio site (ícones, sons): usa a cópia e atualiza em segundo plano.
 // - Vídeos e miniaturas do YouTube não passam por aqui (outro domínio).
 //
 // Ao instalar, guarda as páginas principais e os arquivos que elas usam, para a primeira
 // visita offline já funcionar. As outras páginas ficam guardadas conforme a pessoa as abre.
 
-const VERSAO = "v16";
+const VERSAO = "v17";
 const CACHE_ESTATICO = `guia-estatico-${VERSAO}`;
 const CACHE_PAGINAS = `guia-paginas-${VERSAO}`;
 const CACHE_ARQUIVOS = `guia-arquivos-${VERSAO}`;
@@ -16,7 +16,6 @@ const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const PAGINAS_PRINCIPAIS = [
   "/",
   "/busca/",
-  "/falas/",
   "/aberturas/",
   "/conceitos/",
   "/creditos/",

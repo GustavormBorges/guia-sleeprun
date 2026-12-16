@@ -19,29 +19,14 @@ export type Split = {
   linha: LinhaDoSplit | null;
 };
 
-/** Segundos somados depois do começo do último trecho de legenda de cada vídeo. */
-const FOLGA_DO_FIM = 5;
-
-type Trecho = [number, string];
-
 /**
- * Duração aproximada dos vídeos de uma temporada: o começo do último trecho de legenda de cada
- * vídeo, mais uma folga. Lido só no build, a partir de `public/transcricoes/`.
+ * Duração aproximada dos vídeos de cada temporada, em segundos (`dados/duracao-dos-videos.json`):
+ * o começo do último trecho de legenda de cada vídeo mais 5 s, somado por temporada.
  */
-const duracoes = new Map<number, number>();
+const DURACOES = JSON.parse(readFileSync(path.join(process.cwd(), "dados", "duracao-dos-videos.json"), "utf-8")) as Record<string, number>;
 
 export function duracaoDaTemporada(temporada: number): number {
-  const guardada = duracoes.get(temporada);
-  if (guardada !== undefined) return guardada;
-  const arquivo = path.join(process.cwd(), "public", "transcricoes", `temporada_${temporada}.json`);
-  const dados = JSON.parse(readFileSync(arquivo, "utf-8")) as Record<string, Trecho[]>;
-  let soma = 0;
-  for (const trechos of Object.values(dados)) {
-    const ultimo = trechos.at(-1);
-    if (ultimo) soma += ultimo[0] + FOLGA_DO_FIM;
-  }
-  duracoes.set(temporada, soma);
-  return soma;
+  return DURACOES[String(temporada)] ?? 0;
 }
 
 /** Tempo de vídeo somado das 7 temporadas, em segundos. */

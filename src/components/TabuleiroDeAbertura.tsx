@@ -3,7 +3,7 @@
 import { useState, type KeyboardEvent } from "react";
 import {
   andar,
-  capturou,
+  somDoLance,
   casasDoLance,
   lanceEmPortugues,
   paresDeLances,
@@ -34,7 +34,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
     const alvo = andar(novo, 0, total);
     const [de, para] = casasDoLance(linha, alvo);
     setDeslize(alvo === passo + 1 && de !== undefined ? { de, para, id: alvo } : null);
-    if (alvo !== passo) tocar(alvo > 0 && capturou(linha.posicoes, alvo, para) ? "captura" : "lance");
+    if (alvo !== passo) tocar(alvo > 0 ? somDoLance(linha.lances, linha.posicoes, alvo, para) : "lance");
     setPasso(alvo);
   };
   const escolher = (i: number) => {

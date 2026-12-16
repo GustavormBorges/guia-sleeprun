@@ -1,7 +1,7 @@
 // Sons do site, gerados na hora com a Web Audio do navegador: nenhum arquivo para baixar.
 // Começa desligado; a escolha fica salva no navegador.
 
-export type Som = "lance" | "captura" | "clique" | "hover" | "cortina" | "ligar";
+export type Som = "lance" | "captura" | "xeque" | "promocao" | "clique" | "cortina" | "ligar";
 
 const CHAVE = "som-guia-sleeprun";
 const VOLUME = 0.55;
@@ -10,10 +10,39 @@ let ligado = false;
 let contexto: AudioContext | null = null;
 let saida: GainNode | null = null;
 let ruido: AudioBuffer | null = null;
+/** Sons das peças: arquivos curtos gerados para o site (public/sons), decodificados uma vez. */
+type Amostra = "lance" | "captura" | "xeque" | "promocao";
+const amostras: Partial<Record<Amostra, AudioBuffer>> = {};
+const VOLUMES: Record<Amostra, number> = { lance: 0.8, captura: 1, xeque: 0.9, promocao: 1 };
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+async function carregarAmostras(ctx: AudioContext) {
+  await Promise.all(
+    (["lance", "captura", "xeque", "promocao"] as const).map(async (nome) => {
+      try {
+        const resposta = await fetch(`${BASE}/sons/${nome}.wav`);
+        amostras[nome] = await ctx.decodeAudioData(await resposta.arrayBuffer());
+      } catch {
+        // Sem o arquivo, a peça usa o som sintetizado (madeira()).
+      }
+    }),
+  );
+}
+
+/** Toca uma amostra com uma variação mínima de afinação, para dois lances seguidos não soarem idênticos. */
+function amostra(ctx: AudioContext, destino: AudioNode, buffer: AudioBuffer, volume: number) {
+  const fonte = ctx.createBufferSource();
+  fonte.buffer = buffer;
+  fonte.playbackRate.value = 0.97 + Math.random() * 0.06;
+  const g = ctx.createGain();
+  g.gain.value = volume;
+  fonte.connect(g).connect(destino);
+  fonte.start();
+}
 const ouvintes = new Set<() => void>();
 const ultimaVez = new Map<Som, number>();
 /** Intervalo mínimo entre dois sons iguais (ms): evita "metralhadora" ao rolar rápido. */
-const INTERVALO: Partial<Record<Som, number>> = { lance: 70, captura: 70, hover: 45, clique: 30 };
+const INTERVALO: Partial<Record<Som, number>> = { lance: 70, captura: 70, xeque: 70, promocao: 70, clique: 30 };
 
 function avisar() {
   ouvintes.forEach((f) => f());
@@ -50,6 +79,7 @@ function garantirContexto(): AudioContext | null {
   ruido = contexto.createBuffer(1, contexto.sampleRate, contexto.sampleRate);
   const dados = ruido.getChannelData(0);
   for (let i = 0; i < dados.length; i++) dados[i] = Math.random() * 2 - 1;
+  void carregarAmostras(contexto);
   return contexto;
 }
 
@@ -156,10 +186,12 @@ export function tocar(som: Som): void {
   if (agora - (ultimaVez.get(som) ?? -Infinity) < minimo) return;
   ultimaVez.set(som, agora);
   try {
-    if (som === "lance") madeira(contexto, saida, false);
-    else if (som === "captura") madeira(contexto, saida, true);
+    if (som === "lance" || som === "captura" || som === "xeque" || som === "promocao") {
+      const buffer = amostras[som];
+      if (buffer) amostra(contexto, saida, buffer, VOLUMES[som]);
+      else madeira(contexto, saida, som !== "lance");
+    }
     else if (som === "clique") bip(contexto, saida, 1150, 0.12, 0.03);
-    else if (som === "hover") bip(contexto, saida, 2200, 0.035, 0.018);
     else if (som === "cortina") sopro(contexto, saida);
     else {
       bip(contexto, saida, 660, 0.15, 0.06);

@@ -8,7 +8,7 @@ import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
-import { linkDaPartida, segundoDaPartida } from "@/lib/falas";
+import { linkDaPartida, segundoDaPartida } from "@/lib/tempoNoVideo";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { placar } from "@/lib/placar";
 
@@ -181,7 +181,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
 
       <nav className="mt-16 grid border-y border-borda sm:grid-cols-2" aria-label="Episódios">
         {anterior && hrefAnterior ? (
-          <Link href={hrefAnterior} className="group block py-6 transition-colors hover:bg-card-alto sm:border-r sm:border-borda sm:pr-6">
+          <Link href={hrefAnterior} className="linha-clicavel group block py-6 transition-colors hover:bg-card-alto sm:border-r sm:border-borda sm:pr-6">
             <span className="font-mono text-xs tracking-widest text-suave uppercase">← Ep {anterior.numero}</span>
             <span className="mt-2 block font-display text-xl uppercase group-hover:text-destaque sm:text-2xl">
               {anterior.conteudo?.titulo}
@@ -191,7 +191,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           <span />
         )}
         {proximo && hrefProximo ? (
-          <Link href={hrefProximo} className="group block border-t border-borda py-6 transition-colors hover:bg-card-alto sm:border-t-0 sm:pl-6 sm:text-right">
+          <Link href={hrefProximo} className="linha-clicavel group block border-t border-borda py-6 transition-colors hover:bg-card-alto sm:border-t-0 sm:pl-6 sm:text-right">
             <span className="font-mono text-xs tracking-widest text-suave uppercase">Ep {proximo.numero} →</span>
             <span className="mt-2 block font-display text-xl uppercase group-hover:text-destaque sm:text-2xl">
               {proximo.conteudo?.titulo}

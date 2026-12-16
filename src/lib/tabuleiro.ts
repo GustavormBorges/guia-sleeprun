@@ -50,6 +50,16 @@ export function capturou(posicoes: string[], passo: number, destino: number | un
   return lerPosicao(antes)[destino] !== null;
 }
 
+export type SomDoLance = "lance" | "captura" | "xeque" | "promocao";
+
+/** Qual som toca no lance que leva ao passo `passo`: promoção, xeque, captura ou lance comum. */
+export function somDoLance(lances: string[], posicoes: string[], passo: number, destino: number | undefined): SomDoLance {
+  const san = lances[passo - 1] ?? "";
+  if (san.includes("=")) return "promocao";
+  if (san.includes("+") || san.includes("#")) return "xeque";
+  return capturou(posicoes, passo, destino) ? "captura" : "lance";
+}
+
 /** Anda `delta` passos sem sair de 0 (posição inicial) e `total` (último lance). */
 export function andar(atual: number, delta: number, total: number): number {
   return Math.min(total, Math.max(0, atual + delta));

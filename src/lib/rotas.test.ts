@@ -47,11 +47,11 @@ describe("origemDe", () => {
   });
 
   it("ignora a página de créditos e a própria página", () => {
-    registrarRota("/falas/", false);
+    registrarRota("/aberturas/", false);
     registrarRota("/creditos/", false);
     registrarRota(EP, false);
     registrarRota(EP, false);
-    expect(origemDe(EP)?.rota).toBe("/falas/");
+    expect(origemDe(EP)?.rota).toBe("/aberturas/");
   });
 
   it("não há origem quando a pessoa chegou direto no episódio", () => {
@@ -75,7 +75,6 @@ describe("rotuloDaOrigem", () => {
     expect(rotuloDaOrigem("/busca/")).toBe("a busca");
     expect(rotuloDaOrigem("/aberturas/")).toBe("as aberturas");
     expect(rotuloDaOrigem("/aberturas/siciliana/")).toBe("a abertura");
-    expect(rotuloDaOrigem("/falas/")).toBe("a busca nas falas");
     expect(rotuloDaOrigem("/temporada/4/")).toBe("a temporada 4");
     expect(rotuloDaOrigem("/")).toBe("o início");
   });

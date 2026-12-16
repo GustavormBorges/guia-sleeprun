@@ -45,7 +45,6 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
             <span className="sr-only">Temporada </span>
             <span aria-hidden="true">T</span>
             {numero}
-            <span className="ml-3 align-top font-mono text-base font-normal tracking-widest text-suave">/ 7</span>
           </h1>
         </div>
         <div>

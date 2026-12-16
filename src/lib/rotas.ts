@@ -68,7 +68,7 @@ export function rolagemParaRestaurar(rota: string): number | null {
 export type Origem = { rota: string; href: string };
 
 /**
- * A última página de lista (busca, aberturas, falas, temporada...) que a pessoa viu antes de chegar
+ * A última página de lista (busca, aberturas, temporada...) que a pessoa viu antes de chegar
  * ao episódio atual, com os filtros que ela tinha. Pular entre episódios não apaga a origem.
  */
 export function origemDe(atual: string): Origem | null {
@@ -87,7 +87,6 @@ export function rotuloDaOrigem(rota: string): string {
   if (rota.startsWith("/busca")) return "a busca";
   if (/^\/aberturas\/?$/.test(rota)) return "as aberturas";
   if (rota.startsWith("/aberturas/")) return "a abertura";
-  if (rota.startsWith("/falas")) return "a busca nas falas";
   const t = /^\/temporada\/(\d+)\/?$/.exec(rota);
   return t ? `a temporada ${t[1]}` : "a página anterior";
 }

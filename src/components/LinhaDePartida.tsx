@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { formatarTempo, linkDaPartida } from "@/lib/falas";
+import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
 import type { ItemDaBusca } from "@/lib/indice";
 import type { Cor, Resultado } from "@/lib/placar";
 import { PecaDaCor, SeloResultado } from "./Selos";

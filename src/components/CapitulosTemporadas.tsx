@@ -17,7 +17,6 @@ function NumeroDaTemporada({ n, className }: { n: number; className: string }) {
   return (
     <h3 className={`font-display leading-[0.8] uppercase ${className}`}>
       T{n}
-      <span className="ml-2 align-top font-mono text-sm font-normal tracking-widest text-suave">/ 7</span>
     </h3>
   );
 }
@@ -59,7 +58,7 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
   );
 }
 
-function PainelDaBusca() {
+function PainelDaBusca({ id }: { id: string }) {
   const roteador = useRouter();
   const [termo, setTermo] = useState("");
   return (
@@ -78,11 +77,11 @@ function PainelDaBusca() {
         }}
         className="mt-8 flex max-w-xl gap-2"
       >
-        <label htmlFor="busca-capitulos" className="sr-only">
+        <label htmlFor={id} className="sr-only">
           Buscar abertura, adversário ou título
         </label>
         <input
-          id="busca-capitulos"
+          id={id}
           type="search"
           value={termo}
           onChange={(e) => setTermo(e.target.value)}
@@ -101,35 +100,84 @@ function PainelDaBusca() {
 }
 
 /** As 7 temporadas como capítulos que passam na horizontal enquanto a página rola. */
+/** Velocidade do giro sozinho, em px por segundo. */
+const VELOCIDADE = 45;
+
+/**
+ * As 7 temporadas como capítulos num carrossel infinito: giram sozinhas e, quando a seção chega
+ * ao topo, ela fica presa e a rolagem da página empurra o carrossel (para frente e para trás).
+ */
 export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
   const raiz = useRef<HTMLElement>(null);
   const trilho = useRef<HTMLDivElement>(null);
+  const copia = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const distancia = () => Math.max(0, (trilho.current?.scrollWidth ?? 0) - window.innerWidth);
-        gsap.to(trilho.current, {
-          x: () => -distancia(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: raiz.current,
-            start: () => `top ${document.querySelector("header")?.offsetHeight ?? 0}px`,
-            end: () => `+=${distancia()}`,
-            pin: true,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
+        const el = trilho.current;
+        if (!el) return;
+        let x = 0;
+        let parado = false;
+        let visivel = false;
+        let rolagemAnterior = 0;
+        // Largura de uma volta (uma cópia dos painéis): ao passar dela, o carrossel recomeça sem emenda.
+        const volta = () => copia.current?.offsetWidth ?? 1;
+        const mover = (dx: number) => {
+          const v = volta();
+          x = (((x + dx) % v) + v) % v;
+          gsap.set(el, { x: -x });
+        };
+        const aCadaQuadro = (_t: number, dt: number) => {
+          if (visivel && !parado) mover((VELOCIDADE * dt) / 1000);
+        };
+        gsap.ticker.add(aCadaQuadro);
+
+        const gatilho = ScrollTrigger.create({
+          trigger: raiz.current,
+          start: () => `top ${document.querySelector("header")?.offsetHeight ?? 0}px`,
+          end: () => `+=${Math.max(window.innerHeight, volta() - window.innerWidth)}`,
+          pin: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const rolagem = self.scroll();
+            mover(rolagem - rolagemAnterior);
+            rolagemAnterior = rolagem;
+          },
+          onRefresh: (self) => {
+            rolagemAnterior = self.scroll();
           },
         });
+        // Só gira quando a seção aparece na tela.
+        const vigia = ScrollTrigger.create({
+          trigger: raiz.current,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (self) => {
+            visivel = self.isActive;
+            rolagemAnterior = gatilho.scroll();
+          },
+        });
+        // Mouse em cima pausa o giro, para dar tempo de ler e clicar.
+        const pausar = () => (parado = true);
+        const seguir = () => (parado = false);
+        el.addEventListener("pointerenter", pausar);
+        el.addEventListener("pointerleave", seguir);
+        return () => {
+          gsap.ticker.remove(aCadaQuadro);
+          vigia.kill();
+          el.removeEventListener("pointerenter", pausar);
+          el.removeEventListener("pointerleave", seguir);
+        };
       });
     },
     { scope: raiz },
   );
 
   return (
-    // Largura total da tela; sem animação, o trilho vira uma faixa com rolagem lateral nativa.
-    <div className="mx-[calc(50%-50vw)] mt-24">
+    // Largura total da tela; sem animação, vira uma faixa com rolagem lateral nativa (uma cópia só).
+    <div className="mx-[calc(50%-50vw)] mt-24 overflow-x-clip">
       <section
         ref={raiz}
         aria-labelledby="titulo-capitulos"
@@ -139,14 +187,23 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
           <h2 id="titulo-capitulos" className="font-display text-3xl uppercase sm:text-5xl">
             As 7 runs
           </h2>
-          <p className="font-mono text-[11px] tracking-widest text-suave uppercase">Role →</p>
+          <p className="font-mono text-[11px] tracking-widest text-suave uppercase">Role ou espere →</p>
         </div>
-        <div className="min-h-0 flex-1 motion-reduce:overflow-x-auto motion-reduce:py-8">
+        <div className="min-h-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto motion-reduce:py-8">
           <div ref={trilho} className="flex h-full w-max">
-            {capitulos.map((c) => (
-              <PainelDoCapitulo key={c.temporada} c={c} />
-            ))}
-            <PainelDaBusca />
+            <div ref={copia} className="flex h-full">
+              {capitulos.map((c) => (
+                <PainelDoCapitulo key={c.temporada} c={c} />
+              ))}
+              <PainelDaBusca id="busca-capitulos" />
+            </div>
+            {/* Segunda cópia só para o loop sem emenda: invisível para leitor de tela e teclado. */}
+            <div aria-hidden="true" inert className="flex h-full motion-reduce:hidden">
+              {capitulos.map((c) => (
+                <PainelDoCapitulo key={c.temporada} c={c} />
+              ))}
+              <PainelDaBusca id="busca-capitulos-copia" />
+            </div>
           </div>
         </div>
       </section>

@@ -15,7 +15,6 @@ export function caminhosDoSite(): string[] {
   return [
     "/",
     "/busca/",
-    "/falas/",
     "/aberturas/",
     "/conceitos/",
     "/creditos/",
