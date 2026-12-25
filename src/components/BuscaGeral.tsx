@@ -17,6 +17,7 @@ import { guardarEstudo } from "@/lib/estudo";
 import type { ItemDaBusca } from "@/lib/indice";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
+import { POR_PAGINA, videosDosItens } from "@/lib/videosDaLista";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
 import {
@@ -52,8 +53,6 @@ type Props = {
   sistema?: string;
   aoMudarVariacao?: (id: string) => void;
 };
-
-const POR_PAGINA = 20; // vídeos
 
 /** O valor do endereço, se for uma das opções válidas; senão vazio (filtro desligado). */
 function escolha(valor: string | null, validos: string[]): string {
@@ -339,7 +338,7 @@ export function BuscaGeral({
       {fora && <ForaDaContagem key={normalizar(q)} fora={fora} abrirSozinha={filtrados.length === 0} />}
 
       {filtrados.length > 0 && (
-        <ListaDeVideos itens={filtrados} limite={limite} aoMostrarMais={() => setLimite((l) => l + POR_PAGINA)} />
+        <ListaDeVideos videos={videosDosItens(filtrados)} limite={limite} aoMostrarMais={() => setLimite((l) => l + POR_PAGINA)} />
       )}
     </section>
   );

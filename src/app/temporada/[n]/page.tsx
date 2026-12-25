@@ -60,10 +60,13 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
       <ListaEpisodios
         temporada={numero}
         episodios={temporada.episodios.map((ep) => ({
+          temporada: numero,
           numero: ep.numero,
           linkVideo: ep.linkVideo,
           partidas: ep.partidas,
-          titulo: ep.conteudo?.titulo,
+          total: ep.partidas.length,
+          data: ep.partidas[0]?.data ?? "",
+          titulo: ep.conteudo?.titulo ?? "",
           temResumo: temResumo(ep.conteudo),
           foraDaSerie: ep.conteudo?.foraDaSerie ?? "",
           faixaRating: faixaDeRating(ep),

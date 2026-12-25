@@ -26,7 +26,7 @@ export function NomeClicavel({ nome, ativo, aoClicar }: { nome: string; ativo: b
 
 export function CelulaDoPlacar({ placar }: { placar: Placar }) {
   return (
-    <td data-resultado className="py-2 font-mono whitespace-nowrap">
+    <td className="py-2 font-mono whitespace-nowrap">
       {placar.total === 0 ? (
         "–"
       ) : (

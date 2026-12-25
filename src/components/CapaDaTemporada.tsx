@@ -68,7 +68,7 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
         {temRating ? ` vai do rating ${temporada.ratingMin} ao ${temporada.ratingMax}` : " segue a subida"}, de{" "}
         {temporada.primeiraData} a {temporada.ultimaData}.
         {pl.total > 0 && (
-          <span data-resultado>
+          <span>
             {` O placar da temporada fecha em ${plural(pl.vitorias, "vitória", "vitórias")}, ${plural(pl.empates, "empate", "empates")} e ${plural(pl.derrotas, "derrota", "derrotas")}.`}
           </span>
         )}
@@ -90,7 +90,7 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
         </div>
         <div className="border-r border-borda p-4">
           <dt className="text-[11px] tracking-widest text-suave uppercase">Placar</dt>
-          <dd data-resultado className="mt-1 text-xl sm:text-2xl">
+          <dd className="mt-1 text-xl sm:text-2xl">
             {pl.total > 0 ? (
               <>
                 <span className="text-vitoria">{pl.vitorias}V</span> <span className="text-empate">{pl.empates}E</span>{" "}

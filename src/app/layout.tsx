@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Newsreader, Playfair_Display, Special_Elite } from "next/font/google";
-import { BotaoDosResultados, SCRIPT_DOS_RESULTADOS } from "@/components/BotaoDosResultados";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { BotaoDeSom } from "@/components/BotaoDeSom";
 import { BuscaDoTopo } from "@/components/BuscaDoTopo";
@@ -63,11 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      suppressHydrationWarning
       className={`${playfair.variable} ${newsreader.variable} ${specialElite.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_DOS_RESULTADOS }} />
         <a
           href="#conteudo"
           className="sr-only rounded-sm bg-destaque font-semibold text-sobre-destaque focus:not-sr-only focus:px-4 focus:py-2 focus:fixed focus:top-3 focus:left-3 focus:z-30"
@@ -119,7 +116,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     {l.rotulo}
                   </Link>
                 ))}
-                <BotaoDosResultados className="text-left text-suave" />
                 <a
                   href="https://github.com/GustavormBorges/guia-sleeprun/issues/new"
                   target="_blank"

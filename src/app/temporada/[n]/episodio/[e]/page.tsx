@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtalhosDeEpisodio } from "@/components/AtalhosDeEpisodio";
 import { Ficha } from "@/components/Ficha";
-import { LinhaDaBusca } from "@/components/LinhaDePartida";
+import { LinhaDePartida } from "@/components/LinhaDePartida";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
@@ -11,6 +11,7 @@ import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 import { linkDaPartida, segundoDaPartida } from "@/lib/tempoNoVideo";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { placar } from "@/lib/placar";
+import { partidaDoItem } from "@/lib/videosDaLista";
 import { imagemDaTemporada } from "@/lib/enderecos";
 
 export const dynamicParams = false;
@@ -155,12 +156,12 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           <dl className="font-mono">
             {faixa && <Ficha rotulo="Rating" valor={faixa.replace("–", " → ")} />}
             {ep.partidas[0] && <Ficha rotulo="Data" valor={ep.partidas[0].data} />}
-            {pl.total > 0 && <Ficha resultado rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
+            {pl.total > 0 && <Ficha rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
             <Ficha rotulo="Partidas" valor={String(ep.partidas.length)} />
           </dl>
           <ol className="mt-2 divide-y divide-borda/60" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>
             {partidas.map((item) => (
-              <LinhaDaBusca key={item.lp} item={item} />
+              <LinhaDePartida key={item.lp} partida={partidaDoItem(item)} />
             ))}
           </ol>
           <a

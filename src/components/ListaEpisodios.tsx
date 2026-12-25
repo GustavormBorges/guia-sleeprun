@@ -5,8 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
 import { corDoEndereco, filtrarPartidas, normalizar, passaNosFiltros, type CorCurta } from "@/lib/busca";
+import type { Partida } from "@/lib/dados";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
+import { traduzirAbertura } from "@/lib/traduzirAbertura";
+import { POR_PAGINA, type VideoDaLista } from "@/lib/videosDaLista";
 import {
   Campo, focarNaBusca,
   ESTILO_CONTROLE,
@@ -16,9 +19,9 @@ import {
   type Sentido,
 } from "./Controles";
 import { chaveDaPartida } from "@/lib/vistos";
-import { EpisodioDaLista, type EpisodioNaLista } from "./EpisodioDaLista";
 import { CaminhoNaTemporada, NadaNaTemporada, useBuscaDaTemporada } from "./BuscaDaTemporada";
 import { ForaDaContagem } from "./ForaDaContagem";
+import { ListaDeVideos } from "./ListaDeVideos";
 import { SeletorDeCor } from "./SeletorDeCor";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
@@ -26,9 +29,10 @@ import { Peao } from "./Peao";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { useVistos } from "./useVistos";
 
-type Props = { temporada: number; episodios: EpisodioNaLista[] };
+/** O episódio como a página o envia: a partida inteira, para os filtros. O resumo fica só na página dele. */
+type EpisodioDaTemporada = Omit<VideoDaLista, "partidas"> & { partidas: Partida[] };
 
-const POR_PAGINA = 30;
+type Props = { temporada: number; episodios: EpisodioDaTemporada[] };
 
 const COR_CURTA = { brancas: "b", pretas: "p" } as const;
 
@@ -52,8 +56,6 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const achado = useBuscaDaTemporada(temporada, busca, textoLivre);
   const { daTemporada, resultado: resultadoDaBusca } = achado;
   const termoSemIndice = achado.estado === "erro" ? normalizar(busca) : "";
-  // Largura reservada ao número, para os títulos alinharem na coluna.
-  const digitos = String(Math.max(...episodios.map((ep) => ep.numero), 1)).length;
 
   // Filtros vindos do endereço (ao voltar de um episódio). Lidos depois da primeira pintura para a
   // lista completa continuar no HTML estático; antes de useFiltrosNaUrl, que reescreve o endereço.
@@ -121,7 +123,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         return {
           ...ep,
           posicao,
-          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termoSemIndice, familia, resultado).filter((p) => {
+          partidas: filtrarPartidas(ep.partidas, ep.titulo, termoSemIndice, familia, resultado).filter((p) => {
             if (daTemporada && !daTemporada.has(p.linkPartida)) return false;
             if (soNaoVistos && vistos.has(chaveDaPartida(p.linkPartida))) return false;
             // Cada opção de cor conta com todos os filtros, menos o da própria cor.
@@ -275,28 +277,13 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
       {/* A chave fecha a seção de novo quando o termo muda. */}
       {fora && <ForaDaContagem key={normalizar(busca)} fora={fora} abrirSozinha={false} />}
 
-      {/* Lista que muda com busca, filtros e ordem: fora das entradas ao rolar (ver MovimentoGlobal). */}
-      <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
-        {visiveis.slice(0, limite).map((ep) => (
-          <EpisodioDaLista
-            key={ep.linkVideo || "sem-video"}
-            temporada={temporada}
-            ep={ep}
-            digitos={digitos}
-            // Sobre o vídeo inteiro, não só sobre as partidas que o filtro deixou.
-            visto={ep.linkVideo !== "" && episodios[ep.posicao].partidas.every((p) => vistos.has(chaveDaPartida(p.linkPartida)))}
-          />
-        ))}
-      </ol>
-      {visiveis.length > limite && (
-        <button
-          type="button"
-          onClick={() => setLimite((l) => l + POR_PAGINA)}
-          className="mt-6 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
-        >
-          Mostrar mais ({visiveis.length - limite} vídeos restantes)
-        </button>
-      )}
+      <h2 className="sr-only">Episódios</h2>
+      <ListaDeVideos
+        comTemporada={false}
+        videos={visiveis.map((ep) => ({ ...ep, partidas: ep.partidas.map((p) => ({ ...p, abertura: traduzirAbertura(p.abertura) })) }))}
+        limite={limite}
+        aoMostrarMais={() => setLimite((l) => l + POR_PAGINA)}
+      />
     </>
   );
 }

@@ -6,7 +6,7 @@ import { agruparPor } from "@/lib/busca";
 import type { ForaDaContagem as Grupos } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
-import { ListaDeVideos } from "./ListaDeVideos";
+import { ListaDeItens } from "./ListaDeVideos";
 import { Peao } from "./Peao";
 
 const MOTIVOS: Array<[keyof Grupos, string]> = [
@@ -41,7 +41,7 @@ export function ForaDaContagem({ fora, abrirSozinha }: { fora: Grupos; abrirSozi
         onClick={() => setEscolha(!aberta)}
         aria-expanded={aberta}
         aria-controls="fora-da-contagem"
-        className="w-full cursor-pointer text-left hover:text-destaque"
+        className="min-h-11 w-full cursor-pointer text-left hover:text-destaque"
       >
         <Peao emPe={aberta} /> Fora da contagem: {plural(total, "partida", "partidas")}
       </button>
@@ -60,7 +60,7 @@ export function ForaDaContagem({ fora, abrirSozinha }: { fora: Grupos; abrirSozi
               <h3 className="font-mono text-xs tracking-widest text-suave uppercase">
                 {rotulo} ({fora[motivo].length})
               </h3>
-              <ListaDeVideos itens={fora[motivo]} />
+              <ListaDeItens itens={fora[motivo]} />
             </section>
           ))}
       </div>

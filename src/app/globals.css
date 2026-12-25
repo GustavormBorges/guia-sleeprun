@@ -163,11 +163,6 @@ a.cartao:hover {
   }
 }
 
-/* Quem pediu "Esconder resultados": some o placar, mas o lugar dele fica, para nada pular. */
-html[data-sem-resultado] [data-resultado] {
-  visibility: hidden;
-}
-
 /* Âncoras e foco pelo teclado não ficam escondidos sob o cabeçalho fixo. */
 html {
   scroll-padding-top: 6rem;

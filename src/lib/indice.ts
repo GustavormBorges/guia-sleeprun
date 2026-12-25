@@ -2,7 +2,7 @@ import { FAMILIAS, familiaDaAbertura, nomeSemLances, type FamiliaDeAbertura } fr
 import { idDaVariacao } from "./busca";
 import { idDoVideo, temResumo } from "./conteudo";
 import { traduzirAbertura } from "./traduzirAbertura";
-import { carregarTemporadas, type Partida, type SituacaoNoVideo, type Temporada } from "./dados";
+import { carregarTemporadas, faixaDeRating, type Partida, type SituacaoNoVideo, type Temporada } from "./dados";
 import { aproveitamento, placar, type Placar } from "./resultados";
 import { SISTEMAS, nomeGenerico, sistemaDaAbertura } from "./sistemas";
 
@@ -14,6 +14,8 @@ export type PartidaNoGuia = Partida & {
   episodioTemResumo: boolean;
   foraDaSerie: string;
   partidasNoEpisodio: number;
+  /** Rating do Krikor no vídeo inteiro ("1049–1057"). */
+  faixaDoEpisodio: string;
   aberturaLimpa: string;
   /** Nome em português, só para exibição. */
   aberturaTraduzida: string;
@@ -40,6 +42,7 @@ function montarPartidas(temporadas: Temporada[]): PartidaNoGuia[] {
         episodioTemResumo: temResumo(ep.conteudo),
         foraDaSerie: ep.conteudo?.foraDaSerie ?? "",
         partidasNoEpisodio: ep.partidas.length,
+        faixaDoEpisodio: faixaDeRating(ep),
         aberturaLimpa: nomeSemLances(p.abertura),
         aberturaTraduzida: traduzirAbertura(p.abertura),
         familia: familiaDaAbertura(p.abertura),
@@ -55,6 +58,8 @@ export type ItemDaBusca = {
   ti: string;
   /** Total de partidas do vídeo, mesmo as que o filtro esconde. */
   n: number;
+  /** Faixa de rating do Krikor no vídeo inteiro. */
+  fx: string;
   rs: boolean;
   /** O que o vídeo é, quando não é um episódio numerado; vazio nos episódios. */
   fs: string;
@@ -92,6 +97,7 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
     e: p.episodio,
     ti: p.tituloDoEpisodio,
     n: p.partidasNoEpisodio,
+    fx: p.faixaDoEpisodio,
     rs: p.episodioTemResumo,
     fs: p.foraDaSerie,
     a: p.aberturaTraduzida,

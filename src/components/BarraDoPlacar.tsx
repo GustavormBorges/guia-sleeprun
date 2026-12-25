@@ -6,7 +6,6 @@ export function BarraDoPlacar({ placar }: { placar: Placar }) {
   const pct = (n: number) => `${(n / placar.total) * 100}%`;
   return (
     <div
-      data-resultado
       className="flex h-1.5 w-full overflow-hidden bg-borda"
       role="img"
       aria-label={descreverPlacar(placar)}
