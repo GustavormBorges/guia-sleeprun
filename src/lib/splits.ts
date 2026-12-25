@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { carregarTemporadas } from "./dados";
+import { duracaoDaTemporada } from "./duracao";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
 import { linhasDaFamilia } from "./linhasDeAbertura";
 import { casasDoLance, type LinhaDeAbertura } from "./tabuleiro";
@@ -11,28 +10,13 @@ export type LinhaDoSplit = { familia: string; nome: string; lances: string[]; po
 /** Um "split" do speedrun: uma temporada, com o tempo de vídeo e o que o Krikor mais enfrentou. */
 export type Split = {
   temporada: number;
-  /** Duração aproximada dos vídeos da temporada, em segundos. */
+  /** Duração dos vídeos da temporada, em segundos. */
   segundos: number;
   ratingMin: number | null;
   ratingMax: number | null;
   partidas: number;
   linha: LinhaDoSplit | null;
 };
-
-/**
- * Duração aproximada dos vídeos de cada temporada, em segundos (`dados/duracao-dos-videos.json`):
- * o começo do último trecho de legenda de cada vídeo mais 5 s, somado por temporada.
- */
-const DURACOES = JSON.parse(readFileSync(path.join(process.cwd(), "dados", "duracao-dos-videos.json"), "utf-8")) as Record<string, number>;
-
-export function duracaoDaTemporada(temporada: number): number {
-  return DURACOES[String(temporada)] ?? 0;
-}
-
-/** Tempo de vídeo somado das 7 temporadas, em segundos. */
-export function duracaoTotal(): number {
-  return [1, 2, 3, 4, 5, 6, 7].reduce((soma, t) => soma + duracaoDaTemporada(t), 0);
-}
 
 function paraOTabuleiro(familia: string, linha: LinhaDeAbertura): LinhaDoSplit {
   return {

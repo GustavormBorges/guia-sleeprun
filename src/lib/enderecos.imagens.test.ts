@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { FAMILIAS } from "./aberturas";
 import { carregarTemporadas, contarVideos } from "./dados";
 import { placar } from "./placar";
-import { duracaoDaTemporada, duracaoTotal } from "./splits";
+import { duracaoDaTemporada, duracaoTotal } from "./duracao";
 import { formatarTimer } from "./timer";
 
 it("toda abertura tem imagem de compartilhamento", () => {
@@ -27,12 +27,12 @@ it("as imagens das temporadas mostram os números atuais", () => {
     return `T${t.numero} ${t.primeiraData} a ${t.ultimaData}, de ${t.ratingMin} a ${t.ratingMax}, ${formatarTimer(duracaoDaTemporada(t.numero))}, ${t.totalPartidas} em ${contarVideos(t.episodios)} vídeos, ${p.vitorias}V ${p.empates}E ${p.derrotas}D`;
   });
   expect(linhas).toEqual([
-    "T1 3/4/2021 a 27/7/2021, de 590 a 2204, 43:54:17, 120 em 112 vídeos, 117V 0E 3D",
-    "T2 2/8/2021 a 7/6/2022, de 409 a 2207, 59:30:26, 226 em 194 vídeos, 221V 1E 4D",
-    "T3 20/6/2022 a 15/4/2023, de 410 a 2222, 75:39:41, 219 em 206 vídeos, 218V 0E 1D",
-    "T4 19/4/2023 a 5/3/2024, de 408 a 2539, 141:14:46, 304 em 271 vídeos, 286V 8E 10D",
-    "T5 6/3/2024 a 15/8/2024, de 408 a 2364, 91:17:41, 247 em 158 vídeos, 246V 0E 1D",
-    "T6 20/8/2024 a 21/7/2025, de 408 a 2200, 79:43:44, 226 em 169 vídeos, 225V 0E 1D",
-    "T7 23/7/2025 a 21/10/2026, de 408 a 2118, 57:02:11, 204 em 104 vídeos, 202V 0E 2D",
+    "T1 3/4/2021 a 27/7/2021, de 590 a 2204, 44:44:13, 120 em 112 vídeos, 117V 0E 3D",
+    "T2 2/8/2021 a 7/6/2022, de 409 a 2207, 62:45:13, 226 em 194 vídeos, 221V 1E 4D",
+    "T3 20/6/2022 a 15/4/2023, de 410 a 2222, 76:56:38, 219 em 206 vídeos, 218V 0E 1D",
+    "T4 19/4/2023 a 5/3/2024, de 408 a 2539, 142:37:48, 304 em 271 vídeos, 286V 8E 10D",
+    "T5 6/3/2024 a 15/8/2024, de 408 a 2364, 93:20:20, 247 em 160 vídeos, 246V 0E 1D",
+    "T6 20/8/2024 a 21/7/2025, de 408 a 2200, 80:37:49, 226 em 169 vídeos, 225V 0E 1D",
+    "T7 23/7/2025 a 21/10/2026, de 408 a 2118, 57:12:37, 204 em 104 vídeos, 202V 0E 2D",
   ]);
 });
