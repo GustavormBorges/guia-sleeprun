@@ -32,6 +32,11 @@ O que foi procurado:
   temporadas (um quadro a cada 5 ou 10 s). As coincidências com 2 ou mais lances foram abertas: em todas é
   a partida do próprio vídeo na mesma abertura, ou o Krikor explicando a abertura (o Stafford, em
   `hppcuO73xxU` e `bQbnMZTThD0`). Duas eram de verdade e entraram na T5: boringdefense e MUSHIBA44.
+- A planilha original dá um vídeo para 25 delas, mas a ligação está errada: comparados lance a lance com os
+  quadros, os 16 vídeos indicados mostram outra partida (de 8 a 44 lances reconhecidos) e no máximo 2
+  posições de abertura, comuns a muitas, da partida procurada.
+- A mesma comparação foi feita em 167 envios do canal fora da série, publicados perto das datas delas
+  (incluída a única live pública de 2022, `x1cKu0yzJl4`): nenhuma coincidência.
 - As playlists oficiais das sete temporadas, os títulos de 4853 envios e as 463 lives públicas do canal:
   nenhum título ou data aponta para elas. As descrições da época mandam para as lives na Twitch, que não
   guarda as gravações desse tempo.
