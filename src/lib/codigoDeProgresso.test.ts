@@ -34,9 +34,14 @@ describe("código de progresso", () => {
   });
 
   it("recusa código inválido", () => {
-    expect(decodificarProgresso("2ABC", 10)).toBeNull();
-    expect(decodificarProgresso("1U", 10)).toBeNull();
-    expect(decodificarProgresso("1Z", 10)).toBeNull();
+    expect(decodificarProgresso("3ABC", 10)).toBeNull();
+    expect(decodificarProgresso("2U", 10)).toBeNull();
+    expect(decodificarProgresso("2Z", 10)).toBeNull();
+  });
+
+  it("ainda lê o código antigo, de vídeos", () => {
+    expect(decodificarProgresso("102", 3, "1")).toEqual([true, true, false]);
+    expect(decodificarProgresso("102", 3)).toBeNull();
   });
 
   it("vídeos novos no fim não quebram códigos antigos", () => {

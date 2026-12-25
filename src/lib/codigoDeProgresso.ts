@@ -1,16 +1,16 @@
 /**
- * Código curto para levar a lista de vídeos vistos de um aparelho para outro, sem login.
+ * Código curto para levar a lista de partidas vistas de um aparelho para outro, sem login.
  *
- * Os vídeos do site têm uma ordem fixa (temporada por temporada, episódio por episódio). O progresso
+ * As partidas do site têm uma ordem fixa (temporada por temporada, episódio por episódio). O progresso
  * vira uma sequência de "visto / não visto" nessa ordem e é guardado como tamanhos de trechos
  * alternados (começando por "não visto"), o que fica curtíssimo para quem assiste em ordem:
  * "vi a T1 inteira e a T2 até o 40" são só dois números. Cada número vai em blocos de 4 bits com um
  * bit de "continua", e cada bloco de 5 bits vira um caractere Crockford base32 (sem I, L, O, U).
- * O primeiro caractere é a versão do formato.
+ * O primeiro caractere é a versão do formato: "2" conta partidas; "1" (antigo) contava vídeos.
  */
 
 const ALFABETO = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const VERSAO = "1";
+const VERSAO = "2";
 
 function trechos(vistos: boolean[]): number[] {
   const tamanhos: number[] = [];
@@ -50,13 +50,14 @@ export function codificarProgresso(vistos: boolean[]): string {
 export function decodificarProgresso(
   codigo: string,
   total: number,
+  versao = VERSAO,
 ): boolean[] | null {
   const limpo = codigo
     .toUpperCase()
     .replace(/[\s-]/g, "")
     .replace(/[IL]/g, "1")
     .replace(/O/g, "0");
-  if (!limpo.startsWith(VERSAO)) return null;
+  if (!limpo.startsWith(versao)) return null;
   const tamanhos: number[] = [];
   let valor = 0;
   let peso = 1;

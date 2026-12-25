@@ -5,7 +5,6 @@ import { AtalhosDeEpisodio } from "@/components/AtalhosDeEpisodio";
 import { Ficha } from "@/components/Ficha";
 import { LinhaDaBusca } from "@/components/LinhaDePartida";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
-import { CarimboVisto } from "@/components/CarimboVisto";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
@@ -139,7 +138,6 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
         <p className="font-mono text-sm tracking-widest text-destaque uppercase">
           T{n} · Ep {String(ep.numero).padStart(Math.max(3, digitos), "0")}
         </p>
-        {idVideo && <CarimboVisto id={idVideo} />}
       </div>
       <h1 className="mt-2 max-w-5xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] uppercase">
         {c.titulo}
@@ -162,7 +160,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           </dl>
           <ol className="mt-2 divide-y divide-borda/60" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>
             {partidas.map((item) => (
-              <LinhaDaBusca key={item.lp} item={item} semEpisodio />
+              <LinhaDaBusca key={item.lp} item={item} />
             ))}
           </ol>
           <a

@@ -57,10 +57,10 @@ Na página de cada família, as variações são excludentes: cada partida perte
 - **Famílias por regra:** a classificação é uma lista ordenada de expressões em `src/lib/aberturas.ts`; um teste exige que no máximo 3 partidas fiquem em "Outras aberturas".
 - **Colunas por nome:** o CSV vem de uma planilha que pode ter as colunas reordenadas. Ler por posição trocaria dados em silêncio, então o leitor usa o cabeçalho e falha se faltar coluna.
 
-## Vídeos vistos e código de transferência
+## Partidas vistas e código de transferência
 
-- `src/lib/vistos.ts` guarda os ids dos vídeos vistos no `localStorage` (`guia-vistos`), sem login nem servidor; `useVistos()` (em `src/components/useVistos.ts`) lê com `useSyncExternalStore` e acompanha outras abas.
-- `src/app/videos.json/route.ts` gera, no build, `videos.json`: todos os vídeos numa ordem fixa (temporada a temporada, na ordem da planilha), com número do episódio e se há resumo. O navegador busca esse arquivo uma vez por visita (o service worker o guarda, rede primeiro).
+- `src/lib/vistos.ts` guarda os ids (do Chess.com) das partidas vistas no `localStorage` (`guia-partidas-vistas`; o antigo `guia-vistos`, por vídeo, é convertido na primeira visita), sem login nem servidor; `useVistos()` (em `src/components/useVistos.ts`) lê com `useSyncExternalStore` e acompanha outras abas.
+- `src/app/videos.json/route.ts` gera, no build, `videos.json`: todos os vídeos numa ordem fixa (temporada a temporada, na ordem da planilha), com número do episódio, se há resumo e as partidas de cada um. O navegador busca esse arquivo uma vez por visita (o service worker o guarda, rede primeiro).
 - `src/lib/codigoDeProgresso.ts` transforma a lista "visto / não visto" nessa ordem num código curto (trechos alternados, Crockford base32, versão no primeiro caractere) e de volta; testes em `codigoDeProgresso.test.ts`. Vídeos novos no fim da lista não invalidam códigos antigos.
 - O QR da página `/progresso/` é gerado no navegador com a biblioteca `uqr`.
 

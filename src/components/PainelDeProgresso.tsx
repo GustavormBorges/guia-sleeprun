@@ -6,7 +6,7 @@ import {
   codificarProgresso,
   decodificarProgresso,
 } from "@/lib/codigoDeProgresso";
-import { idsEmOrdem, trazerVistos } from "@/lib/vistos";
+import { idsEmOrdem, partidasDosVideos, trazerVistos } from "@/lib/vistos";
 import { ProgressoDaTemporada } from "./ProgressoDaTemporada";
 import { useOrdemDosVideos, useVistos } from "./useVistos";
 
@@ -45,15 +45,26 @@ export function PainelDeProgresso() {
   const lido = digitado.trim()
     ? decodificarProgresso(digitado, ids.length)
     : null;
-  const vindos = lido ? ids.filter((_, i) => lido[i]) : [];
+  // Código antigo (versão 1): conta vídeos inteiros.
+  const videos = ordem.temporadas.flatMap((t) => t.videos.map((v) => v[0]));
+  const antigo =
+    !lido && digitado.trim()
+      ? decodificarProgresso(digitado, videos.length, "1")
+      : null;
+  const valido = lido !== null || antigo !== null;
+  const vindos = lido
+    ? ids.filter((_, i) => lido[i])
+    : antigo
+      ? partidasDosVideos(ordem, new Set(videos.filter((_, i) => antigo[i])))
+      : [];
 
   const aplicar = (modo: "juntar" | "substituir") => {
-    if (!lido) return;
+    if (!valido) return;
     trazerVistos(vindos, modo);
     setAviso(
       modo === "juntar"
-        ? `Pronto: ${vindos.length} vídeos somados aos daqui.`
-        : `Pronto: agora valem os ${vindos.length} vídeos do código.`,
+        ? `Pronto: ${vindos.length} partidas somadas às daqui.`
+        : `Pronto: agora valem as ${vindos.length} partidas do código.`,
     );
     setDigitado("");
     history.replaceState(null, "", window.location.pathname);
@@ -84,15 +95,15 @@ export function PainelDeProgresso() {
       />
       {digitado.trim() !== "" && (
         <p className="mt-2 text-sm" aria-live="polite">
-          {lido
-            ? `Esse código traz ${vindos.length} vídeos vistos.`
+          {valido
+            ? `Esse código traz ${vindos.length} partidas vistas.`
             : "Esse código não é válido. Confira as letras e os números."}
         </p>
       )}
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
-          disabled={!lido}
+          disabled={!valido}
           onClick={() => aplicar("juntar")}
           className={`${BOTAO} bg-destaque text-sobre-destaque disabled:opacity-40`}
         >
@@ -100,7 +111,7 @@ export function PainelDeProgresso() {
         </button>
         <button
           type="button"
-          disabled={!lido}
+          disabled={!valido}
           onClick={() => aplicar("substituir")}
           className={`${BOTAO} border border-borda hover:border-suave disabled:opacity-40`}
         >
@@ -122,7 +133,7 @@ export function PainelDeProgresso() {
       <div className="mt-12 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="por-temporada">
           <h2 id="por-temporada" className="font-display text-3xl uppercase">
-            {total} de {ids.length} vídeos
+            {total} de {ids.length} partidas
           </h2>
           <div className="mt-6 space-y-5">
             {ordem.temporadas.map((t) => (
@@ -188,7 +199,7 @@ export function PainelDeProgresso() {
             <p className="text-sm text-suave">
               {apagando ? (
                 <>
-                  Apagar os {total} vídeos marcados neste navegador?{" "}
+                  Apagar as {total} partidas marcadas neste navegador?{" "}
                   <button
                     type="button"
                     onClick={() => {

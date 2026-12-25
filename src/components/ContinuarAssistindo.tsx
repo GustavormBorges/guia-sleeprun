@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { useOrdemDosVideos, useVistos } from "./useVistos";
 
 /**
- * "Continuar: T3 · Ep 43": o primeiro vídeo não visto depois do último visto (na ordem da série).
- * Só aparece para quem já marcou algum vídeo neste navegador; antes disso mostra `senao`.
+ * "Continuar: T3 · Ep 43": o primeiro vídeo com partida não vista depois da última vista (na ordem da série).
+ * Só aparece para quem já marcou alguma partida neste navegador; antes disso mostra `senao`.
  */
 export function ContinuarAssistindo({
   className = "",
@@ -19,7 +19,7 @@ export function ContinuarAssistindo({
   const vistos = useVistos();
   if (!ordem || vistos.size === 0) return senao;
   const todos = ordem.temporadas.flatMap((t) =>
-    t.videos.map(([id, ep, resumo]) => ({ id, t: t.n, ep, resumo })),
+    t.videos.flatMap(([, ep, resumo, ids]) => ids.map((id) => ({ id, t: t.n, ep, resumo }))),
   );
   let ultimo = -1;
   todos.forEach((v, i) => {

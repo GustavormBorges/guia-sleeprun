@@ -1,8 +1,8 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
 import type { ItemDaBusca } from "@/lib/indice";
 import type { Cor } from "@/lib/placar";
+import { chaveDaPartida } from "@/lib/vistos";
+import { CarimboVisto } from "./CarimboVisto";
 import { PecaDaCor } from "./Selos";
 
 const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
@@ -25,7 +25,7 @@ export function LinhaDePartida({
   linkPartida,
   linkVideo,
   inicio,
-  children,
+  marcavel = false,
 }: {
   cor?: Cor;
   /** Rating do Krikor nesta partida. */
@@ -34,8 +34,8 @@ export function LinhaDePartida({
   linkPartida: string;
   linkVideo?: string;
   inicio?: number;
-  /** Linha extra abaixo da abertura (ex.: o episódio, nas buscas). */
-  children?: ReactNode;
+  /** Mostra o carimbo "visto" (partidas que têm vídeo). */
+  marcavel?: boolean;
 }) {
   return (
     <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[auto_1fr_auto]">
@@ -44,7 +44,6 @@ export function LinhaDePartida({
       </span>
       <div className="min-w-0">
         <p className="text-sm">{abertura}</p>
-        {children}
       </div>
       <span className="col-start-2 flex items-center gap-4 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
         {rating != null && (
@@ -68,13 +67,14 @@ export function LinhaDePartida({
         <a href={linkPartida} target="_blank" rel="noopener noreferrer" className={LINK_SUAVE}>
           Chess.com
         </a>
+        {marcavel && <CarimboVisto id={chaveDaPartida(linkPartida)} />}
       </span>
     </li>
   );
 }
 
-/** A mesma linha a partir de um item da busca, com o link do episódio (exceto na página dele). */
-export function LinhaDaBusca({ item, semEpisodio = false }: { item: ItemDaBusca; semEpisodio?: boolean }) {
+/** A partida sem o nome do vídeo: ele vem no cabeçalho do grupo ou na própria página. */
+export function LinhaDaBusca({ item }: { item: ItemDaBusca }) {
   return (
     <LinhaDePartida
       cor={item.c ? COR[item.c] : undefined}
@@ -83,15 +83,7 @@ export function LinhaDaBusca({ item, semEpisodio = false }: { item: ItemDaBusca;
       linkPartida={item.lp}
       linkVideo={item.vi && `https://www.youtube.com/watch?v=${item.vi}`}
       inicio={item.ini}
-    >
-      {!semEpisodio && (
-        <p className="text-xs text-suave">
-          <Link href={hrefDoEpisodio(item)} className="hover:text-destaque hover:underline">
-            {item.fs ? "Vídeo de outro canal" : `Temporada ${item.t} · Episódio ${item.e}`}
-            {item.ti && ` · ${item.ti}`}
-          </Link>
-        </p>
-      )}
-    </LinhaDePartida>
+      marcavel={!item.sv}
+    />
   );
 }

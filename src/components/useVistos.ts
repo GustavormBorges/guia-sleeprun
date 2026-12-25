@@ -5,12 +5,14 @@ import type { OrdemDosVideos } from "@/lib/ordemDosVideos";
 import {
   aoMudarVistos,
   carregarOrdem,
+  migrarVideos,
   vistosAgora,
   vistosNoServidor,
 } from "@/lib/vistos";
 
-/** Vídeos vistos neste navegador (vazio no HTML estático). */
+/** Partidas vistas neste navegador (vazio no HTML estático). */
 export function useVistos(): ReadonlySet<string> {
+  useEffect(migrarVideos, []);
   return useSyncExternalStore(aoMudarVistos, vistosAgora, vistosNoServidor);
 }
 

@@ -12,6 +12,7 @@ export type PartidaNoGuia = Partida & {
   tituloDoEpisodio: string;
   episodioTemResumo: boolean;
   foraDaSerie: boolean;
+  partidasNoEpisodio: number;
   aberturaLimpa: string;
   /** Nome em português, só para exibição. */
   aberturaTraduzida: string;
@@ -37,6 +38,7 @@ function montarPartidas(temporadas: Temporada[]): PartidaNoGuia[] {
         tituloDoEpisodio: ep.conteudo?.titulo ?? "",
         episodioTemResumo: temResumo(ep.conteudo),
         foraDaSerie: ep.conteudo?.foraDaSerie ?? false,
+        partidasNoEpisodio: ep.partidas.length,
         aberturaLimpa: nomeSemLances(p.abertura),
         aberturaTraduzida: traduzirAbertura(p.abertura),
         familia: familiaDaAbertura(p.abertura),
@@ -50,6 +52,8 @@ export type ItemDaBusca = {
   t: number;
   e: number;
   ti: string;
+  /** Total de partidas do vídeo, mesmo as que o filtro esconde. */
+  n: number;
   rs: boolean;
   fs: boolean;
   a: string;
@@ -68,6 +72,8 @@ export type ItemDaBusca = {
   /** Id do vídeo e segundo em que a partida começa; só nas partidas cujo começo foi achado. */
   vi?: string;
   ini?: number;
+  /** Partida sem vídeo na série: não tem o que marcar como visto. */
+  sv?: true;
 };
 
 const COR_CURTA = { brancas: "b", pretas: "p" } as const;
@@ -78,6 +84,7 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
     t: p.temporada,
     e: p.episodio,
     ti: p.tituloDoEpisodio,
+    n: p.partidasNoEpisodio,
     rs: p.episodioTemResumo,
     fs: p.foraDaSerie,
     a: p.aberturaTraduzida,
@@ -94,6 +101,7 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
   if (p.cor) item.c = COR_CURTA[p.cor];
   if (p.resultado) item.r = RESULTADO_CURTO[p.resultado];
   const video = idDoVideo(p.linkVideo);
+  if (!video) item.sv = true;
   if (p.inicio !== undefined && video) {
     item.vi = video;
     item.ini = p.inicio;

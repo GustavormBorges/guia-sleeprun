@@ -1,9 +1,11 @@
-// Vídeos que a pessoa marcou como vistos, guardados só no navegador dela (localStorage).
+// Partidas que a pessoa marcou como vistas, guardadas só no navegador dela (localStorage).
 // Sem login e sem servidor: para levar a outro aparelho existe o código de transferência.
 
 import type { OrdemDosVideos } from "./ordemDosVideos";
 
-const CHAVE = "guia-vistos";
+const CHAVE = "guia-partidas-vistas";
+/** Formato antigo: ids de vídeos inteiros. É convertido em partidas e apagado (ver `migrarVideos`). */
+const CHAVE_DE_VIDEOS = "guia-vistos";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const VAZIO: ReadonlySet<string> = new Set();
 
@@ -59,7 +61,41 @@ export function alternarVisto(id: string) {
   gravar(novo);
 }
 
-/** Traz vídeos vistos de outro aparelho: junta com os daqui ou troca tudo. */
+/** Id da partida no Chess.com (o link inteiro, se o formato mudar). */
+export const chaveDaPartida = (link: string) =>
+  /\/game\/\w+\/(\d+)/.exec(link)?.[1] ?? link;
+
+/** As partidas dos vídeos dados. */
+export const partidasDosVideos = (o: OrdemDosVideos, videos: ReadonlySet<string>) =>
+  o.temporadas.flatMap((t) =>
+    t.videos.flatMap((v) => (videos.has(v[0]) ? v[3] : [])),
+  );
+
+let migrando = false;
+
+/** Quem marcou vídeos inteiros antes continua com todas as partidas deles marcadas. */
+export function migrarVideos() {
+  let antigos: string | null = null;
+  try {
+    antigos = localStorage.getItem(CHAVE_DE_VIDEOS);
+  } catch {
+    return;
+  }
+  // Cada carimbo na tela chama esta função: converte uma vez só.
+  if (!antigos || migrando) return;
+  migrando = true;
+  carregarOrdem()
+    .then((o) => {
+      const videos = new Set(JSON.parse(antigos) as string[]);
+      trazerVistos(partidasDosVideos(o, videos), "juntar");
+      // Só apaga o antigo se o novo foi mesmo gravado.
+      if (localStorage.getItem(CHAVE) !== null)
+        localStorage.removeItem(CHAVE_DE_VIDEOS);
+    })
+    .catch(() => (migrando = false)); // sem rede: tenta de novo depois
+}
+
+/** Traz partidas vistas de outro aparelho: junta com os daqui ou troca tudo. */
 export function trazerVistos(
   ids: Iterable<string>,
   modo: "juntar" | "substituir",
@@ -81,9 +117,9 @@ export function carregarOrdem(): Promise<OrdemDosVideos> {
   return ordem;
 }
 
-/** Os ids em ordem, de todas as temporadas. */
+/** Os ids das partidas em ordem, de todas as temporadas. */
 export const idsEmOrdem = (o: OrdemDosVideos) =>
-  o.temporadas.flatMap((t) => t.videos.map((v) => v[0]));
+  o.temporadas.flatMap((t) => t.videos.flatMap((v) => v[3]));
 
 /** Id de 11 caracteres de um link do YouTube (versão sem dependências do servidor). */
 export function idDoLink(link: string): string | null {

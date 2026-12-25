@@ -1,10 +1,13 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { chaveData, combinaTodas, idDaVariacao, normalizar } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
+import { chaveDaPartida } from "@/lib/vistos";
+import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
 import {
   Campo,
   ESTILO_CONTROLE,
@@ -13,9 +16,10 @@ import {
   type Ordem,
   type Sentido,
 } from "./Controles";
-import { LinhaDaBusca } from "./LinhaDePartida";
+import { hrefDoEpisodio, LinhaDaBusca } from "./LinhaDePartida";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
+import { useVistos } from "./useVistos";
 
 type Familia = { slug: string; nome: string };
 
@@ -30,7 +34,7 @@ type Props = {
   aoMudarVariacao?: (id: string) => void;
 };
 
-const POR_PAGINA = 40;
+const POR_PAGINA = 20; // vídeos
 
 /** O valor do endereço, se for uma das opções válidas; senão vazio (filtro desligado). */
 function escolha(valor: string | null, validos: string[]): string {
@@ -95,6 +99,19 @@ export function BuscaGeral({
       })
       .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
   }, [itens, q, temporada, familia, variacao, resultado, cor, ordem, sentido, nomeDaFamilia]);
+
+  const vistos = useVistos();
+  // Um grupo por vídeo, na ordem em que a primeira partida dele aparece.
+  const videos = useMemo(() => {
+    const grupos = new Map<string, ItemDaBusca[]>();
+    for (const i of filtrados) {
+      const chave = `${i.t}-${i.e}`;
+      const grupo = grupos.get(chave);
+      if (grupo) grupo.push(i);
+      else grupos.set(chave, [i]);
+    }
+    return [...grupos.entries()];
+  }, [filtrados]);
 
   const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
   // A troca de variação vem da tabela, fora deste componente: volta à primeira página da lista.
@@ -250,20 +267,45 @@ export function BuscaGeral({
           Nenhuma partida com esses filtros. Tente tirar algum deles.
         </p>
       ) : (
-        <ol className="mt-4 divide-y divide-borda/60 border-t border-borda">
-          {filtrados.slice(0, limite).map((item) => (
-            <LinhaDaBusca key={item.lp} item={item} />
-          ))}
+        <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
+          {videos.slice(0, limite).map(([chave, partidas]) => {
+            const [primeira] = partidas;
+            const titulo = primeira.ti || `Vídeo ${primeira.e}`;
+            return (
+              <li key={chave} className="py-5">
+                <CabecalhoDoVideo
+                  numero={primeira.fs || primeira.sv ? "—" : String(primeira.e).padStart(3, "0")}
+                  digitos={3}
+                  apagado={!primeira.sv && partidas.length === primeira.n && partidas.every((p) => vistos.has(chaveDaPartida(p.lp)))}
+                  detalhes={
+                    <>
+                      <span>Temporada {primeira.t}</span>
+                      <span>{primeira.d}</span>
+                    </>
+                  }
+                >
+                  <Link href={hrefDoEpisodio(primeira)} className="transition-colors hover:text-destaque hover:underline">
+                    {primeira.sv ? "Partidas sem vídeo na série" : primeira.fs ? `Vídeo de outro canal · ${titulo}` : titulo}
+                  </Link>
+                </CabecalhoDoVideo>
+                <ul className="mt-3 divide-y divide-borda/60 sm:pl-[calc(3ch+1rem)]">
+                  {partidas.map((item) => (
+                    <LinhaDaBusca key={item.lp} item={item} />
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </ol>
       )}
 
-      {filtrados.length > limite && (
+      {videos.length > limite && (
         <button
           type="button"
           onClick={() => setLimite((l) => l + POR_PAGINA)}
           className="mt-6 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
         >
-          Mostrar mais ({filtrados.length - limite} restantes)
+          Mostrar mais ({videos.length - limite} vídeos restantes)
         </button>
       )}
     </section>
