@@ -8,7 +8,8 @@ export type FamiliaDeAbertura = { slug: string; nome: string };
 
 const REGRAS: Array<[RegExp, FamiliaDeAbertura]> = [
   [/london system/, { slug: "londres", nome: "Sistema Londres" }],
-  [/sicilian/, { slug: "siciliana", nome: "Defesa Siciliana" }],
+  // Siciliana é só 1.e4 c5: a "Siciliana Invertida" (1.c4 e5) é Inglesa e a "Sicilian Invitation" é Réti.
+  [/^(?!english opening|reti opening).*sicilian/, { slug: "siciliana", nome: "Defesa Siciliana" }],
   [/caro kann/, { slug: "caro-kann", nome: "Defesa Caro-Kann" }],
   [/scandinavian|center counter/, { slug: "escandinava", nome: "Defesa Escandinava" }],
   [/alekhine/, { slug: "alekhine", nome: "Defesa Alekhine" }],
@@ -30,7 +31,8 @@ const REGRAS: Array<[RegExp, FamiliaDeAbertura]> = [
   [/kings indian attack/, { slug: "ataque-india-do-rei", nome: "Ataque Índia do Rei" }],
   [/kings indian|indian game|old indian/, { slug: "india-do-rei", nome: "Defesa Índia do Rei e jogos índios" }],
   [/dutch|englund|elephant|latvian|staunton/, { slug: "gambitos-raros", nome: "Holandesa e gambitos de defesa" }],
-  [/english|reti|bird|larsen|zukertort|polish|sokolsky|anglo|fianchetto|ware opening|kadas|anderssen/, { slug: "flancos", nome: "Inglesa, Réti e aberturas de flanco" }],
+  // "Queens Pawn Opening" é 1.d4, mesmo com English Defense ou Zukertort no nome: fica no Peão da Dama.
+  [/^(?!queens pawn opening).*(?:english|reti|bird|larsen|zukertort|polish|sokolsky|anglo|fianchetto|ware opening|kadas|anderssen)/, { slug: "flancos", nome: "Inglesa, Réti e aberturas de flanco" }],
   [/trompowsky|veresov|torre|colle|blackmar|queens pawn|vant kruijs|van t kruijs|mieses|nimzowitsch|owen|st george|hungarian|grob|dunst|amar|clemenz|benko|saragossa/, { slug: "peao-da-dama", nome: "Peão da Dama e aberturas irregulares" }],
   [/kings pawn|wayward|ponziani|king s pawn|napoleon|portuguese|damiano|lopez|hippopotamus|leonardis|mengarini|lasker/, { slug: "peao-do-rei", nome: "Peão do Rei (outras)" }],
 ];

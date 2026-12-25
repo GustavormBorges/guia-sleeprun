@@ -58,9 +58,9 @@ describe("familiaDaAbertura", () => {
   });
 });
 
-// CARACTERIZAÇÃO: registra como a classificação se comporta HOJE, inclusive os erros conhecidos.
-// Não é o comportamento desejado. Ao corrigir a taxonomia (etapa 2 em diante), atualize estes
-// valores de propósito e confira no diff quais nomes mudaram de família.
+// CARACTERIZAÇÃO: registra a classificação de todos os nomes e os totais por família. Siciliana,
+// flancos e Peão da Dama já foram corrigidos; o que ainda está errado vem marcado como ERRADO.
+// Ao mudar a taxonomia, atualize estes valores de propósito e confira no diff quais nomes mudaram.
 describe("caracterização da classificação atual", () => {
   const todas = todasAsPartidas();
   /** Quantas partidas há de cada nome sem lances. */
@@ -88,13 +88,13 @@ describe("caracterização da classificação atual", () => {
     expect(
       Object.fromEntries(estatisticasPorFamilia(todas).map((e) => [e.familia.slug, e.partidas.length])),
     ).toEqual({
-      siciliana: 284, // ERRADO: inclui 17 Sicilianas Invertidas (1.c4 e5) e 1 Réti
-      "peao-da-dama": 101,
+      siciliana: 266, // só 1.e4 c5
+      "peao-da-dama": 108,
       "gambito-da-dama": 98,
       "india-do-rei": 94,
       escocesa: 91,
       "caro-kann": 83,
-      flancos: 76, // ERRADO: inclui 7 "Queens Pawn Opening"
+      flancos: 87, // com as 17 Sicilianas Invertidas (1.c4 e5) e o Réti Sicilian Invitation
       francesa: 75,
       petrov: 68,
       "quatro-cavalos": 57,
@@ -103,7 +103,7 @@ describe("caracterização da classificação atual", () => {
       londres: 50,
       "pirc-moderna": 48,
       "ruy-lopez": 42,
-      "gambitos-raros": 39, // conceitualmente errado: junta aberturas sem parentesco
+      "gambitos-raros": 39, // ERRADO em conceito: junta aberturas sem parentesco
       "nimzo-catala": 36,
       italiana: 34,
       philidor: 32,
@@ -159,7 +159,7 @@ describe("caracterização da classificação atual", () => {
     expect(comAlapin).toEqual([...Object.keys(ALAPIN), ADIADA, FORMACAO, HOLANDESA, ESLAVA].sort());
   });
 
-  it("ERRO ATUAL: Siciliana Invertida (Inglesa) e Réti contam como Siciliana", () => {
+  it("Siciliana Invertida (Inglesa) e Réti ficam em flancos, não na Siciliana", () => {
     const invertidas = [
       "English Opening Reversed Sicilian Closed",
       "English Opening Reversed Sicilian Variation",
@@ -167,12 +167,18 @@ describe("caracterização da classificação atual", () => {
     ];
     expect(contar(invertidas)).toHaveLength(17);
     expect(contar(["Reti Opening Sicilian Invitation"])).toHaveLength(1);
-    expect(familiasDe([...invertidas, "Reti Opening Sicilian Invitation"])).toEqual(["siciliana"]);
+    expect(familiasDe([...invertidas, "Reti Opening Sicilian Invitation"])).toEqual(["flancos"]);
+    const siciliana = todas.filter((p) => p.familia.slug === "siciliana");
+    expect(siciliana.filter((p) => !/^(Alapin |Closed )?Sicilian Defense/.test(p.aberturaLimpa))).toEqual([]);
   });
 
-  it("ERRO ATUAL: 7 partidas de Queens Pawn Opening caem em flancos", () => {
-    expect(
-      todas.filter((p) => p.familia.slug === "flancos" && p.aberturaLimpa.startsWith("Queens Pawn")),
-    ).toHaveLength(7);
+  it("Queens Pawn Opening com English Defense ou Zukertort fica no Peão da Dama", () => {
+    const nomes = [
+      "Queens Pawn Opening English Defense",
+      "Queens Pawn Opening Zukertort Variation",
+      "Queens Pawn Opening Zukertort Chigorin Variation",
+    ];
+    expect(contar(nomes)).toHaveLength(7);
+    expect(familiasDe(nomes)).toEqual(["peao-da-dama"]);
   });
 });

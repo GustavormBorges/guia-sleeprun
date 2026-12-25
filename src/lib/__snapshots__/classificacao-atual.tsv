@@ -76,14 +76,17 @@ flancos	1	English Opening Carls Bremen Keres Variation
 flancos	1	English Opening Fianchetto Ultra Symmetrical Botvinnik System
 flancos	1	English Opening Fianchetto Ultra Symmetrical Mecking Variation
 flancos	1	English Opening Nimzo English Opening
+flancos	1	English Opening Reversed Sicilian Troger Defense
 flancos	1	English Opening Symmetrical Three Knights System
 flancos	1	Kadas Opening
 flancos	1	Kings Fianchetto Opening Indian Defense
 flancos	1	Kings Fianchetto Opening Regan Variation
 flancos	1	Polish Opening Bugayev Attack
 flancos	1	Polish Opening Kucharkowski Meybohm Gambit
+flancos	1	Reti Opening Sicilian Invitation
 flancos	1	Torre Attack Fianchetto Defense
 flancos	1	Ware Opening
+flancos	11	English Opening Reversed Sicilian Closed
 flancos	2	English Opening Anglo Indian Defense
 flancos	2	English Opening Anglo Indian Queens Knight Variation
 flancos	2	English Opening Carls Bremen Reversed Dragon Variation
@@ -93,18 +96,16 @@ flancos	2	English Opening Mikenas Carls Variation
 flancos	2	English Opening Symmetrical Hedgehog Defense
 flancos	2	Nimzowitsch Larsen Attack Classical Variation
 flancos	2	Polish Opening
-flancos	2	Queens Pawn Opening Zukertort Chigorin Variation
-flancos	2	Queens Pawn Opening Zukertort Variation
 flancos	2	Reti Opening
 flancos	2	Reti Opening Quiet System
 flancos	3	English Opening Great Snake Variation
 flancos	3	English Opening Symmetrical Variation
 flancos	3	Nimzowitsch Larsen Attack Indian Variation
 flancos	3	Nimzowitsch Larsen Attack Modern Variation
-flancos	3	Queens Pawn Opening English Defense
 flancos	3	Reti Opening Reti Gambit Accepted
 flancos	4	Birds Opening
 flancos	4	Kings Fianchetto Opening
+flancos	5	English Opening Reversed Sicilian Variation
 flancos	8	English Opening Kings English Variation
 francesa	1	French Defense Advance Paulsen Attack
 francesa	1	French Defense Advance Paulsen Milner Barry Gambit
@@ -325,7 +326,10 @@ peao-da-dama	1	Saragossa Opening
 peao-da-dama	1	Trompowsky Attack Classical Defense
 peao-da-dama	2	Colle System Anti Colle Variation
 peao-da-dama	2	Nimzowitsch Defense
+peao-da-dama	2	Queens Pawn Opening Zukertort Chigorin Variation
+peao-da-dama	2	Queens Pawn Opening Zukertort Variation
 peao-da-dama	23	Queens Pawn Opening Chigorin Variation
+peao-da-dama	3	Queens Pawn Opening English Defense
 peao-da-dama	3	Queens Pawn Opening Mikenas Defense
 peao-da-dama	3	Queens Pawn Opening Torre Gossip Variation
 peao-da-dama	4	Nimzowitsch Defense Declined
@@ -449,8 +453,6 @@ ruy-lopez	3	Ruy Lopez Opening Morphy Defense Columbus Variation
 ruy-lopez	8	Ruy Lopez Opening Old Steinitz Defense
 siciliana	1	Alapin Sicilian Defense Barmen Modern Line
 siciliana	1	Closed Sicilian Defense Portland Attack
-siciliana	1	English Opening Reversed Sicilian Troger Defense
-siciliana	1	Reti Opening Sicilian Invitation
 siciliana	1	Sicilian Defense Bucker Variation
 siciliana	1	Sicilian Defense Jalalabad Variation
 siciliana	1	Sicilian Defense Kan Knight Variation
@@ -484,7 +486,6 @@ siciliana	1	Sicilian Defense Smith Morra Gambit Declined Alapin Formation
 siciliana	1	Sicilian Defense Snyder Variation
 siciliana	1	Sicilian Defense Taimanov Bastrikov Variation
 siciliana	1	Sicilian Defense Wing Marshall Carlsbad Variation
-siciliana	11	English Opening Reversed Sicilian Closed
 siciliana	12	Sicilian Defense Smith Morra Gambit
 siciliana	13	Sicilian Defense Old Sicilian Variation
 siciliana	16	Sicilian Defense
@@ -521,7 +522,6 @@ siciliana	4	Sicilian Defense Open Pelikan and Sveshnikov Chelyabinsk Variation
 siciliana	4	Sicilian Defense Open Pelikan and Sveshnikov Variations
 siciliana	5	Alapin Sicilian Defense Barmen Defense
 siciliana	5	Closed Sicilian Defense
-siciliana	5	English Opening Reversed Sicilian Variation
 siciliana	6	Sicilian Defense McDonnell Attack
 siciliana	6	Sicilian Defense Nyezhmetdinov Rossolimo Attack
 siciliana	7	Sicilian Defense Open Accelerated Dragon Modern Variation
