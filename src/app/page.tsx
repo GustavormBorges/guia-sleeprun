@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { CapitulosTemporadas } from "@/components/CapitulosTemporadas";
+import { AsTemporadas } from "@/components/AsTemporadas";
 import { ComecePorUmaAbertura } from "@/components/ComecePorUmaAbertura";
 import { HeroSpeedrun } from "@/components/HeroSpeedrun";
 import { montarCapitulos } from "@/lib/capitulos";
@@ -25,7 +25,7 @@ export default function Home() {
       <div aria-hidden="true" className="absolute size-0 overflow-hidden" dangerouslySetInnerHTML={{ __html: pecas }} />
       <HeroSpeedrun splits={splits} numeros={numerosDaSerie()} />
       <ComecePorUmaAbertura entradas={montarEntradas()} />
-      <CapitulosTemporadas capitulos={montarCapitulos(splits)} />
+      <AsTemporadas splits={splits} capitulos={montarCapitulos(splits)} />
     </>
   );
 }

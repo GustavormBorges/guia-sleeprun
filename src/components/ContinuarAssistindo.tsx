@@ -38,10 +38,10 @@ export function ContinuarAssistindo({
     todos.find((v) => !vistos.has(v.id));
   if (!proximo)
     return (
-      <span className={`text-destaque ${className}`}>Série completa ✓</span>
+      <span className={`font-meta text-sm text-suave ${className}`}>Série completa ✓</span>
     );
   return (
-    <Link href={hrefDoVideo(proximo)} className={`text-destaque hover:underline ${className}`}>
+    <Link href={hrefDoVideo(proximo)} className={`inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground ${className}`}>
       Continuar: T{proximo.t} · {proximo.ep > 0 ? `Ep ${proximo.ep}` : "vídeo extra"} →
     </Link>
   );

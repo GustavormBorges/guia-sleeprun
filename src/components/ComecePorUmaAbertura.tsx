@@ -5,12 +5,12 @@ import { TabuleiroSvg } from "./TabuleiroSvg";
 /** Faixa da home: seis aberturas para começar a estudar, com o número de partidas de cada uma. */
 export function ComecePorUmaAbertura({ entradas }: { entradas: Entrada[] }) {
   return (
-    <section aria-labelledby="titulo-entradas" className="pt-12">
+    <section aria-labelledby="titulo-entradas" className="pt-14">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 id="titulo-entradas" className="font-display text-3xl uppercase sm:text-5xl">
+        <h2 id="titulo-entradas" className="font-display text-2xl sm:text-3xl">
           Comece por uma abertura
         </h2>
-        <Link href="/aberturas/" className="relative z-10 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-destaque">
+        <Link href="/aberturas/" className="relative z-10 inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-destaque">
           Ver todas as aberturas
         </Link>
       </div>
@@ -18,10 +18,10 @@ export function ComecePorUmaAbertura({ entradas }: { entradas: Entrada[] }) {
         {entradas.map((e) => (
           <li key={e.nome}>
             <Link href={e.href} className="cartao group flex h-full flex-col p-3">
-              <TabuleiroSvg posicao={e.posicao} spriteNaPagina className="block w-full" />
-              <span className="mt-3 font-display text-xl leading-tight uppercase group-hover:text-destaque">{e.nome}</span>
+              <TabuleiroSvg posicao={e.posicao} spriteNaPagina className="tabuleiro-quieto block w-full" />
+              <span className="mt-3 font-display text-xl leading-tight group-hover:text-destaque">{e.nome}</span>
               {e.detalhe && <span className="text-xs text-suave">{e.detalhe}</span>}
-              <span className="mt-auto pt-1 font-mono text-sm text-suave">{e.partidas} partidas</span>
+              <span className="mt-auto pt-1 font-meta text-sm text-suave">{e.partidas} partidas</span>
             </Link>
           </li>
         ))}
