@@ -2,52 +2,32 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LinhaDeEdicao } from "./LinhaDeEdicao";
 
-/** Topo das páginas internas: título gigante em Playfair (manchete) e o texto de apoio ao lado. */
-export function TituloDePagina({
-  titulo,
-  children,
-  voltar,
-  caderno,
-}: {
+/** Tamanho dos títulos internos: menor que a manchete da home, para a tarefa da página aparecer logo. */
+export const ESTILO_TITULO = "max-w-4xl font-display text-[clamp(1.875rem,4vw,3rem)] leading-tight text-balance";
+
+type Props = {
   titulo: string;
   children?: ReactNode;
   voltar?: { href: string; rotulo: string };
-  /** Seção do "jornal" na linha de edição acima do título (ex.: "Aberturas"). */
+  /** Seção do "jornal" acima do título (ex.: "aberturas"); com `voltar`, o caminho de volta já diz isso. */
   caderno?: string;
-}) {
-  // Títulos longos ("Roque e segurança do rei") ficam menores e com o texto embaixo, não ao lado.
-  const longo = titulo.length > 14;
+};
+
+/** Topo das páginas internas: título em caixa mista e, embaixo, uma frase de apoio. */
+export function TituloDePagina({ titulo, children, voltar, caderno }: Props) {
   return (
-    <>
-      {caderno && (
-        <LinhaDeEdicao esquerda={`Guia SleepReRun · Caderno de ${caderno}`} />
-      )}
-      <header
-        className={`grid gap-6 ${longo ? "" : "lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16"}`}
-      >
-        <div>
-          {voltar && (
-            <Link
-              href={voltar.href}
-              className="relative z-10 mb-1 inline-flex min-h-11 items-center font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground"
-            >
-              ← {voltar.rotulo}
-            </Link>
-          )}
-          <h1
-            className={`font-display leading-[0.85] uppercase ${
-              longo
-                ? "max-w-5xl text-[clamp(2.25rem,6vw,5rem)]"
-                : "text-[clamp(2.75rem,10vw,8rem)] leading-[0.85]"
-            }`}
-          >
-            {titulo}
-          </h1>
-        </div>
-        {children && (
-          <div className="max-w-xl space-y-3 text-suave">{children}</div>
-        )}
-      </header>
-    </>
+    <header>
+      {voltar ? <Voltar {...voltar} /> : caderno && <LinhaDeEdicao>{`Caderno de ${caderno}`}</LinhaDeEdicao>}
+      <h1 className={ESTILO_TITULO}>{titulo}</h1>
+      {children && <div className="mt-2 max-w-2xl space-y-3 text-suave">{children}</div>}
+    </header>
+  );
+}
+
+export function Voltar({ href, rotulo }: { href: string; rotulo: string }) {
+  return (
+    <Link href={href} className="inline-flex min-h-11 items-center font-meta text-sm text-suave hover:text-foreground">
+      ← {rotulo}
+    </Link>
   );
 }

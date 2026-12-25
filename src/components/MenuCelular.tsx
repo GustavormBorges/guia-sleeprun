@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { BotaoDeSom } from "./BotaoDeSom";
 import { BuscaDoTopo } from "./BuscaDoTopo";
 
 type LinkDoMenu = { href: string; rotulo: string };
 
-/** Menu do celular: o botão ☰ abre uma tela amarela com os links grandes e a busca. */
+/** Menu do celular: o botão ☰ abre uma tela com a busca, os links e o som. */
 export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
   const [aberto, setAberto] = useState(false);
   const rota = usePathname();
@@ -50,7 +51,7 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
         onClick={() => setAberto((a) => !a)}
         aria-expanded={aberto}
         aria-controls="menu-celular"
-        className="flex h-11 items-center gap-2 rounded-sm border border-borda px-2.5 font-mono text-xs tracking-widest uppercase sm:px-3"
+        className="flex h-11 items-center gap-2 rounded-sm px-2 font-meta text-sm"
       >
         Menu ☰
       </button>
@@ -63,18 +64,18 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-destaque px-5 pt-4 pb-8 text-sobre-destaque"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background px-4 pt-3 pb-8"
         >
-          <div className="mb-6 flex justify-end">
+          <div className="mb-4 flex justify-end">
             <button
               type="button"
               onClick={() => setAberto(false)}
-              className="flex h-11 items-center rounded-sm border border-sobre-destaque px-3 font-mono text-xs tracking-widest uppercase"
+              className="flex h-11 items-center cursor-pointer rounded-sm px-2 font-meta text-sm"
             >
               Fechar ✕
             </button>
           </div>
-          <div className="[&_input]:border-sobre-destaque/30 [&_input]:bg-sobre-destaque [&_input]:text-foreground">
+          <div>
             <BuscaDoTopo atalho={false} />
           </div>
           <nav aria-label="Principal (celular)" className="mt-8 flex-1">
@@ -83,7 +84,7 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
                 <Link
                   href="/"
                   onClick={() => setAberto(false)}
-                  className="block border-b border-sobre-destaque/20 py-2 font-display text-[clamp(2rem,12vw,3rem)] leading-none uppercase"
+                  className="block border-b border-borda py-4 font-display text-2xl leading-none"
                 >
                   Início
                 </Link>
@@ -93,8 +94,8 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
                   <Link
                     href={l.href}
                     onClick={() => setAberto(false)}
-                    aria-current={rota === l.href ? "page" : undefined}
-                    className="block border-b border-sobre-destaque/20 py-2 font-display text-[clamp(2rem,12vw,3rem)] leading-none uppercase aria-[current=page]:underline"
+                    aria-current={rota.startsWith(l.href) ? "page" : undefined}
+                    className="block border-b border-borda py-4 font-display text-2xl leading-none aria-[current=page]:text-destaque"
                   >
                     {l.rotulo}
                   </Link>
@@ -102,7 +103,10 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
               ))}
             </ul>
           </nav>
-          <p className="mt-8 font-mono text-[11px] tracking-widest uppercase">SleepReRun · GM Krikor Mekhitarian</p>
+          <div className="-ml-2">
+            <BotaoDeSom />
+          </div>
+          <p className="mt-4 font-meta text-sm text-suave">Projeto de fã, gratuito e não oficial.</p>
         </div>,
           document.body,
         )}

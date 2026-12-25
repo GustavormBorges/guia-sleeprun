@@ -12,7 +12,7 @@ import { useOrdemDosVideos, useVistos } from "./useVistos";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const BOTAO =
-  "inline-flex h-11 items-center px-5 font-mono text-sm transition-colors";
+  "inline-flex h-11 items-center px-5 font-meta text-sm transition-colors";
 
 /** O código que veio no endereço; um link cortado no meio de um "%" fica como está, sem derrubar a página. */
 function codigoDoEndereco(): string {
@@ -41,7 +41,7 @@ export function PainelDeProgresso() {
   const [apagando, setApagando] = useState(false);
 
   if (!ordem)
-    return <p className="mt-12 font-mono text-sm text-suave">Carregando…</p>;
+    return <p className="mt-12 font-meta text-sm text-suave">Carregando…</p>;
 
   const ids = idsEmOrdem(ordem);
   const codigo = codificarProgresso(ids.map((id) => vistos.has(id)));
@@ -81,12 +81,12 @@ export function PainelDeProgresso() {
 
   const trazer = (
     <section aria-labelledby="trazer" className="cartao p-5">
-      <h2 id="trazer" className="font-display text-2xl uppercase">
+      <h2 id="trazer" className="font-display text-2xl">
         Trazer de outro aparelho
       </h2>
       <label
         htmlFor="codigo"
-        className="mt-4 block font-mono text-[11px] tracking-widest text-suave uppercase"
+        className="mt-4 block font-meta text-xs text-suave"
       >
         Código do outro aparelho
       </label>
@@ -100,7 +100,7 @@ export function PainelDeProgresso() {
         placeholder="1ABC-DEF2"
         autoComplete="off"
         spellCheck={false}
-        className="mt-1 w-full rounded-sm border border-suave/60 bg-card px-3 py-2 font-mono text-lg uppercase placeholder:text-suave"
+        className="mt-1 w-full rounded-sm border border-suave/60 bg-card px-3 py-2 font-meta text-lg uppercase placeholder:text-suave"
       />
       {digitado.trim() !== "" && (
         <p className="mt-2 text-sm" aria-live="polite">
@@ -114,7 +114,7 @@ export function PainelDeProgresso() {
           type="button"
           disabled={!valido}
           onClick={() => aplicar("juntar")}
-          className={`${BOTAO} bg-destaque text-sobre-destaque disabled:opacity-40`}
+          className={`${BOTAO} bg-destaque font-semibold text-sobre-destaque disabled:border disabled:border-borda disabled:bg-transparent disabled:text-suave`}
         >
           Juntar com os daqui
         </button>
@@ -122,7 +122,7 @@ export function PainelDeProgresso() {
           type="button"
           disabled={!valido}
           onClick={() => aplicar("substituir")}
-          className={`${BOTAO} border border-borda hover:border-suave disabled:opacity-40`}
+          className={`${BOTAO} border border-suave/60 hover:border-suave disabled:border-borda disabled:text-suave`}
         >
           Trocar pelos do código
         </button>
@@ -141,7 +141,7 @@ export function PainelDeProgresso() {
       {chegouComCodigo && <div className="mt-12 max-w-2xl">{trazer}</div>}
       <div className="mt-12 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="por-temporada">
-          <h2 id="por-temporada" className="font-display text-3xl uppercase">
+          <h2 id="por-temporada" className="font-display text-3xl">
             {total} de {ids.length} partidas
           </h2>
           <div className="mt-6 space-y-5">
@@ -157,7 +157,7 @@ export function PainelDeProgresso() {
 
         <div className="space-y-10">
           <section aria-labelledby="levar" className="cartao p-5">
-            <h2 id="levar" className="font-display text-2xl uppercase">
+            <h2 id="levar" className="font-display text-2xl">
               Levar para outro aparelho
             </h2>
             <div className="mt-4 flex flex-wrap items-center gap-5">
@@ -176,10 +176,10 @@ export function PainelDeProgresso() {
                 />
               )}
               <div className="min-w-0">
-                <p className="font-mono text-[11px] tracking-widest text-suave uppercase">
+                <p className="font-meta text-xs text-suave">
                   Seu código
                 </p>
-                <p className="mt-1 font-mono text-2xl break-all text-destaque">
+                <p className="mt-1 font-meta text-2xl break-all text-destaque">
                   {codigo}
                 </p>
                 <p className="mt-2 text-sm text-suave">

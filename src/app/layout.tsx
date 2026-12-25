@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Newsreader, Playfair_Display, Special_Elite } from "next/font/google";
+import { Libre_Franklin, Newsreader, Playfair_Display, Special_Elite } from "next/font/google";
 import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { BotaoDeSom } from "@/components/BotaoDeSom";
 import { BuscaDoTopo } from "@/components/BuscaDoTopo";
@@ -15,15 +15,21 @@ import { SomGlobal } from "@/components/SomGlobal";
 import { MenuCelular } from "@/components/MenuCelular";
 import "./globals.css";
 
-// Cara de jornal antigo: manchete em Playfair, texto em Newsreader, números de máquina de escrever.
+// Cara de jornal: manchete em Playfair, texto em Newsreader, dados e controles em Libre Franklin;
+// a máquina de escrever fica só nos carimbos (caderno, número do episódio e do capítulo).
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["900"],
+  weight: ["700", "900"],
 });
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
+  subsets: ["latin"],
+});
+
+const franklin = Libre_Franklin({
+  variable: "--font-franklin",
   subsets: ["latin"],
 });
 
@@ -33,7 +39,7 @@ const specialElite = Special_Elite({
   weight: "400",
 });
 
-const TITULO = "Guia SleepReRun do GM Krikor";
+const TITULO = "Guia SleepReRun (não oficial)";
 const DESCRICAO =
   "Todas as partidas da série SleepReRun do GM Krikor, temporadas 1 a 7: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.";
 
@@ -60,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${playfair.variable} ${newsreader.variable} ${specialElite.variable} h-full antialiased`}
+      className={`${playfair.variable} ${newsreader.variable} ${franklin.variable} ${specialElite.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a
@@ -71,18 +77,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {/* Antes de tudo: seus efeitos precisam rodar antes dos das páginas (ver VoltarDoEpisodio). */}
         <RastreadorDeRota />
-        <header className="sticky top-0 z-20 border-b-4 border-double border-borda bg-background/85 backdrop-blur">
+        <header className="sticky top-0 z-20 border-b border-borda bg-background/90 backdrop-blur">
           <nav
             className="mx-auto flex w-full max-w-6xl items-center gap-x-3 px-4 py-3 md:gap-x-6"
             aria-label="Principal"
           >
-            <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-lg sm:text-2xl">
-              <Logo tamanho={36} />
-              <span className="uppercase">
+            <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2.5 font-display text-lg sm:text-xl">
+              <Logo tamanho={30} />
+              <span>
                 <span className="hidden lg:inline">Guia </span>SleepReRun
               </span>
             </Link>
-            <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-5 text-sm whitespace-nowrap text-suave lg:flex">
+            <ul className="hidden min-w-0 flex-1 items-center justify-end gap-x-6 font-meta text-sm whitespace-nowrap text-suave lg:flex">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <LinkDaAba href={l.href}>{l.rotulo}</LinkDaAba>
@@ -93,15 +99,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <BuscaDoTopo />
             </div>
             <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
-              <BotaoDeSom />
+              <div className="hidden lg:block">
+                <BotaoDeSom />
+              </div>
+              <Link href="/busca/" aria-label="Buscar" className="inline-flex size-11 items-center justify-center lg:hidden">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m15.5 15.5 5 5" />
+                </svg>
+              </Link>
               <MenuCelular links={LINKS} />
             </div>
           </nav>
         </header>
-        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
-        <footer className="mt-16 border-t-4 border-double border-borda">
+        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-10 sm:pt-10">{children}</main>
+        <footer className="mt-20 border-t border-borda">
           <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-8">
-              <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-8 font-mono text-sm sm:flex sm:flex-wrap">
+              <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-8 font-meta text-sm sm:flex sm:flex-wrap">
                 {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/creditos/", rotulo: "Créditos" }].map((l) => (
                   <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-suave hover:text-destaque">
                     {l.rotulo}

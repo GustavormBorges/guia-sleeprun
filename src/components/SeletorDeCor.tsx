@@ -3,8 +3,8 @@ import { PecaDaCor } from "./Selos";
 
 const OPCOES = [
   { valor: "", rotulo: "Todas" },
-  { valor: "b", rotulo: "Krikor de brancas", peca: "brancas" },
-  { valor: "p", rotulo: "Krikor de pretas", peca: "pretas" },
+  { valor: "b", rotulo: "brancas", peca: "brancas" },
+  { valor: "p", rotulo: "pretas", peca: "pretas" },
 ] as const;
 
 type Props = {
@@ -16,24 +16,26 @@ type Props = {
 /** A primeira escolha de quem estuda uma abertura: de que lado o Krikor joga, com o número de cada um. */
 export function SeletorDeCor({ cor, contagem, aoMudar }: Props) {
   return (
-    <div role="group" aria-label="Cor do Krikor" className="mt-5 grid grid-cols-3 gap-2 sm:max-w-2xl">
+    <div role="group" aria-label="Cor do Krikor" className="mt-4 flex border-b border-borda font-meta text-sm">
       {OPCOES.map((o) => (
         <button
           key={o.valor}
           type="button"
           aria-pressed={o.valor === cor}
           onClick={() => aoMudar(o.valor)}
-          className="flex min-h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-borda px-1.5 py-2 text-center text-sm leading-tight transition-colors hover:border-destaque aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-sobre-destaque sm:px-3"
+          // Abas leves: a escolhida ganha só o sublinhado dourado.
+          className="-mb-px flex min-h-11 cursor-pointer items-center gap-2 border-b-2 border-transparent px-2 text-suave transition-colors first:pl-0 hover:text-foreground aria-pressed:border-destaque aria-pressed:text-foreground sm:px-4"
         >
-          <span>{o.rotulo}</span>{" "}
-          <span className="inline-flex items-center gap-1.5 font-mono text-base font-semibold tabular-nums">
-            {"peca" in o && (
-              <span aria-hidden="true" className="inline-flex">
-                <PecaDaCor cor={o.peca} />
-              </span>
-            )}
-            {contagem[o.valor]}
-          </span>
+          {"peca" in o && (
+            <span aria-hidden="true" className="inline-flex">
+              <PecaDaCor cor={o.peca} />
+            </span>
+          )}
+          <span>
+            {"peca" in o && <span className="max-sm:sr-only">Krikor de </span>}
+            {o.rotulo}
+          </span>{" "}
+          <span className="font-semibold">{contagem[o.valor]}</span>
         </button>
       ))}
     </div>

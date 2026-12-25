@@ -3,15 +3,15 @@ export function BarraDeProgresso({ vistas, total, rotulo }: { vistas: number; to
   // 100% só quando acabou de verdade.
   const pct = total === 0 ? 0 : Math.floor((vistas / total) * 100);
   return (
-    <div className="font-mono text-xs text-suave">
+    <div className="font-meta text-xs text-suave">
       <p className="flex flex-wrap items-baseline justify-between gap-x-4">
-        {rotulo && <span className="tracking-widest uppercase">{rotulo}</span>}
+        {rotulo && <span>{rotulo}</span>}
         <span>
           <strong className={vistas > 0 ? "text-destaque" : "text-foreground"}>{vistas}</strong> de {total} vistas · {pct}%
         </span>
       </p>
       {/* A frase acima já diz o número: a barra é só o desenho dele. */}
-      <Trilho pct={(vistas / Math.max(total, 1)) * 100} className="mt-2 h-1.5" />
+      <Trilho pct={(vistas / Math.max(total, 1)) * 100} className="mt-1.5 h-1" />
     </div>
   );
 }

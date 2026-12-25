@@ -55,7 +55,7 @@ export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
       <kbd
         aria-hidden="true"
         hidden={!atalho}
-        className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-borda px-1.5 font-mono text-[11px] text-suave"
+        className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-borda px-1.5 font-meta text-[11px] text-suave"
       >
         /
       </kbd>

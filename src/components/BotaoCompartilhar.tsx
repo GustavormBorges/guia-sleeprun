@@ -27,7 +27,7 @@ export function BotaoCompartilhar({ titulo, busca }: { titulo: string; busca: st
       <button
         type="button"
         onClick={() => void compartilhar()}
-        className="min-h-11 cursor-pointer rounded-sm border border-suave/60 px-3 font-mono text-xs hover:border-suave"
+        className="min-h-11 cursor-pointer font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground"
       >
         Compartilhar
       </button>

@@ -2,9 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { aoMudarSom, definirSom, somLigado } from "@/lib/som";
-import { Peao } from "./Peao";
 
-/** "SOM ON / SOM OFF" no cabeçalho: o "O" é um peão (em pé ligado, de cabeça para baixo desligado). */
+/** Liga e desliga o som das peças: no cabeçalho do desktop e no menu do celular. */
 export function BotaoDeSom() {
   const ligado = useSyncExternalStore(aoMudarSom, somLigado, () => false);
   return (
@@ -13,8 +12,8 @@ export function BotaoDeSom() {
       onClick={() => definirSom(!ligado)}
       aria-pressed={ligado}
       data-som-silencio
-      className={`flex h-11 shrink-0 items-center gap-2 rounded-sm border px-2.5 font-mono text-xs tracking-widest uppercase transition-colors sm:px-3 ${
-        ligado ? "border-destaque text-destaque" : "border-borda text-suave hover:text-foreground"
+      className={`flex h-11 shrink-0 items-center gap-2 cursor-pointer rounded-sm px-2 font-meta text-xs transition-colors ${
+        ligado ? "text-destaque" : "text-suave hover:text-foreground"
       }`}
     >
       <span aria-hidden="true" className="flex h-3 items-end gap-[2px]">
@@ -26,15 +25,7 @@ export function BotaoDeSom() {
           />
         ))}
       </span>
-      {/* Nome acessível "Som ON"/"Som OFF", igual ao texto visível (o "O" é o peão). */}
-      <span className="whitespace-nowrap">
-        <span className="sr-only sm:not-sr-only">Som </span>
-        <span className="sr-only">{ligado ? "ON" : "OFF"}</span>
-        <span aria-hidden="true">
-          <Peao emPe={ligado} />
-          {ligado ? "N" : "FF"}
-        </span>
-      </span>
+      <span className="whitespace-nowrap">Som {ligado ? "ligado" : "desligado"}</span>
     </button>
   );
 }

@@ -39,6 +39,7 @@
   --color-peca-preta: var(--peca-preta);
   --font-sans: var(--font-newsreader);
   --font-mono: var(--font-special-elite);
+  --font-meta: var(--font-franklin);
   --font-display: var(--font-playfair);
 }
 
@@ -49,15 +50,20 @@ body {
   overflow-x: clip;
 }
 
-/* Títulos: Playfair Display preta, manchete de jornal antigo. */
+/* Títulos em Playfair Display; o peso 900 fica para a manchete da home (.manchete). */
 .font-display {
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums; /* sem números de estilo antigo descendo da linha */
 }
 
-/* Números sempre alinhados (timer, ratings, contagens). */
-.font-mono {
+.manchete {
+  font-weight: 900;
+}
+
+/* Números sempre alinhados (ratings, datas, contagens). */
+.font-mono,
+.font-meta {
   font-variant-numeric: tabular-nums;
 }
 
@@ -120,11 +126,26 @@ body {
   }
 }
 
-/* Cartão como box de jornal: cantos retos e régua dupla em cima (Gazeta do xadrez). */
+/* Quadriculado quase invisível no fundo de uma seção: o motivo xadrez sem um tabuleiro inteiro. */
+.textura {
+  background-image: repeating-conic-gradient(color-mix(in srgb, var(--foreground) 2.2%, transparent) 0 25%, transparent 0 50%);
+  background-size: 7rem 7rem;
+}
+
+/* Tabuleiro que só ilustra: casas acinzentadas e peças apagadas. O azul e creme forte é do tabuleiro jogável. */
+.tabuleiro-quieto {
+  --casa-clara: #5d7090;
+  --casa-escura: #43587c;
+}
+
+.tabuleiro-quieto use {
+  opacity: 0.82;
+}
+
+/* Cartão: borda fina e cantos retos. */
 .cartao {
   background: var(--card);
   border: 1px solid var(--borda);
-  border-top: 4px double color-mix(in srgb, var(--foreground) 45%, transparent);
   border-radius: 0;
   transition:
     border-color 0.15s,

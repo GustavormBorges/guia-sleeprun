@@ -8,16 +8,14 @@ export function ContagemDaLista({ itens, total }: { itens: ItemDaBusca[]; total?
   const e = itens.filter((i) => i.r === "e").length;
   const comResultado = v + d + e;
   return (
-      <p aria-live="polite" className="mt-3 font-mono text-xs text-suave">
+      <p aria-live="polite" className="mt-3 font-meta text-sm text-suave">
         <strong className="text-foreground">{itens.length}</strong>
         {total !== undefined && ` de ${total}`}{" "}
         {(total ?? itens.length) === 1 ? "partida" : "partidas"}
         {comResultado > 0 && (
           <span>
             {" "}
-            · <span className="text-vitoria">{plural(v, "vitória", "vitórias")}</span> ·{" "}
-            <span className="text-empate">{plural(e, "empate", "empates")}</span> ·{" "}
-            <span className="text-derrota">{plural(d, "derrota", "derrotas")}</span>
+            · {plural(v, "vitória", "vitórias")} · {plural(e, "empate", "empates")} · {plural(d, "derrota", "derrotas")}
           </span>
         )}
       </p>
