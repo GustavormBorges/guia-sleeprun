@@ -13,7 +13,7 @@ export function BotaoDeSom() {
       onClick={() => definirSom(!ligado)}
       aria-pressed={ligado}
       data-som-silencio
-      className={`flex h-10 shrink-0 items-center gap-2 rounded-sm border px-2.5 font-mono text-xs tracking-widest uppercase transition-colors sm:px-3 ${
+      className={`flex h-11 shrink-0 items-center gap-2 rounded-sm border px-2.5 font-mono text-xs tracking-widest uppercase transition-colors sm:px-3 ${
         ligado ? "border-destaque text-destaque" : "border-borda text-suave hover:text-foreground"
       }`}
     >

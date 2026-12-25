@@ -3,7 +3,7 @@ import { agruparPor } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
-import { hrefDoEpisodio, LinhaDaBusca } from "./LinhaDePartida";
+import { hrefDoEpisodio, LinhaDaBusca, PartidaCompacta } from "./LinhaDePartida";
 import { useVistos } from "./useVistos";
 
 type Props = {
@@ -22,13 +22,15 @@ export function ListaDeVideos({ itens, limite = Infinity, aoMostrarMais }: Props
       <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
         {videos.slice(0, limite).map(([chave, partidas]) => {
           const [primeira] = partidas;
-          const titulo = primeira.ti || `Vídeo ${primeira.e}`;
+          const titulo = `${primeira.fs ? `${primeira.fs} · ` : ""}${primeira.ti || `Vídeo ${primeira.e}`}`;
+          const visto = !primeira.sv && partidas.length === primeira.n && partidas.every((p) => vistos.has(chaveDaPartida(p.lp)));
+          if (primeira.n === 1 && primeira.vi) return <PartidaCompacta key={chave} item={primeira} titulo={titulo} visto={visto} />;
           return (
             <li key={chave} className="py-5">
               <CabecalhoDoVideo
                 numero={primeira.fs || primeira.sv ? "—" : String(primeira.e).padStart(3, "0")}
                 digitos={3}
-                apagado={!primeira.sv && partidas.length === primeira.n && partidas.every((p) => vistos.has(chaveDaPartida(p.lp)))}
+                apagado={visto}
                 detalhes={
                   <>
                     <span>Temporada {primeira.t}</span>
@@ -37,7 +39,7 @@ export function ListaDeVideos({ itens, limite = Infinity, aoMostrarMais }: Props
                 }
               >
                 <Link href={hrefDoEpisodio(primeira)} className="transition-colors hover:text-destaque hover:underline">
-                  {primeira.sv ? "Partidas sem vídeo na série" : primeira.fs ? `${primeira.fs} · ${titulo}` : titulo}
+                  {primeira.sv ? "Partidas sem vídeo na série" : titulo}
                 </Link>
               </CabecalhoDoVideo>
               <ul className="mt-3 divide-y divide-borda/60 sm:pl-[calc(3ch+1rem)]">

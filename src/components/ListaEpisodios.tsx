@@ -201,8 +201,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             onClick={() => setFiltrosAbertos((a) => !a)}
             aria-expanded={filtrosAbertos}
             aria-controls="filtros-temporada"
-            className={`shrink-0 rounded border px-4 py-2 font-mono text-sm transition-colors ${
-              filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-borda hover:border-suave"
+            className={`min-h-11 shrink-0 rounded-sm border px-4 py-2 font-mono text-sm transition-colors ${
+              filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-suave/60 hover:border-suave"
             }`}
           >
             Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
@@ -256,14 +256,14 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           type="button"
           onClick={() => setSoNaoVistos((v) => !v)}
           aria-pressed={soNaoVistos}
-          className="border border-borda px-2.5 py-1 transition-colors hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
+          className="min-h-11 rounded-sm border border-suave/60 px-3 transition-colors hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
         >
           Só as que não vi
         </button>
-        <Link href="/busca/" className="underline decoration-suave/50 underline-offset-2 hover:text-foreground">
+        <Link href="/busca/" className="inline-flex min-h-11 items-center underline decoration-suave/50 underline-offset-2 hover:text-foreground">
           Filtrar nas 7 temporadas
         </Link>
-        <Link href="/progresso/" className="underline decoration-suave/50 underline-offset-2 hover:text-foreground">
+        <Link href="/progresso/" className="inline-flex min-h-11 items-center underline decoration-suave/50 underline-offset-2 hover:text-foreground">
           Seu progresso
         </Link>
       </div>

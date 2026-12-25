@@ -81,7 +81,7 @@ export function TabelaDeSistemas({ grupos, sistema = "", variacao = "", vistas, 
                         aria-expanded={aberto}
                         aria-controls={`variacoes-${g.id}`}
                         aria-label={`Variações de ${g.nome}`}
-                        className="relative z-10 -my-1 shrink-0 px-1.5 py-1 text-suave hover:text-destaque"
+                        className="relative z-10 -my-1 inline-flex shrink-0 items-center justify-center self-start px-1.5 py-1 text-suave hover:text-destaque max-sm:-my-2.5 max-sm:-ml-3 max-sm:size-11"
                       >
                         <Peao emPe={aberto} />
                       </button>

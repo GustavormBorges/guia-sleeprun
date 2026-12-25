@@ -206,8 +206,8 @@ export function BuscaGeral({
           onClick={() => setFiltrosAbertos((a) => !a)}
           aria-expanded={filtrosAbertos}
           aria-controls="filtros-busca"
-          className={`shrink-0 rounded-sm border px-4 py-2 font-mono text-sm transition-colors ${
-            filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-borda hover:border-suave"
+          className={`min-h-11 shrink-0 rounded-sm border px-4 py-2 font-mono text-sm transition-colors ${
+            filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-suave/60 hover:border-suave"
           }`}
         >
           Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
@@ -278,7 +278,7 @@ export function BuscaGeral({
               type="button"
               onClick={() => aoMudarVariacao("")}
               aria-label={`Limpar o filtro de variação (${nomeDaVariacao})`}
-              className="rounded-sm px-2 leading-6 hover:bg-destaque/15"
+              className="-my-1 inline-flex size-11 items-center justify-center rounded-sm hover:bg-destaque/15"
             >
               ×
             </button>

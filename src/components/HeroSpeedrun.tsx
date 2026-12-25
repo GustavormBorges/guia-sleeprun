@@ -171,12 +171,12 @@ export function HeroSpeedrun({ splits, numeros }: Props) {
                       atual ? "bg-destaque text-sobre-destaque" : "hover:bg-card-alto"
                     }`}
                   >
-                    <span className="text-[11px] tracking-widest uppercase opacity-70">
+                    <span className="text-[11px] tracking-widest uppercase opacity-85">
                       <span className="sr-only">Temporada </span>T{s.temporada}
                       <span className="sr-only">, tempo de vídeo</span>
                     </span>
                     <span className="text-xs sm:text-base">{formatarTimer(s.segundos).slice(0, -3)}</span>
-                    <span className="text-[11px] opacity-70 max-sm:sr-only">
+                    <span className="text-[11px] opacity-85 max-sm:sr-only">
                       <span className="sr-only">, rating </span>
                       {s.ratingMin}→{s.ratingMax}
                     </span>

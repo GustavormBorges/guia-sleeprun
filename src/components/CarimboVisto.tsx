@@ -22,19 +22,24 @@ export function CarimboVisto({
       onClick={() => alternarVisto(id)}
       aria-pressed={visto}
       title={visto ? "Desmarcar como visto" : "Marcar como visto"}
-      className={`shrink-0 font-mono text-[11px] tracking-[0.18em] uppercase transition-transform duration-300 [transition-timing-function:var(--ease-saida)] ${
-        visto
-          ? "-rotate-6 border-2 border-destaque px-2 py-0.5 text-destaque"
-          : "border border-dashed border-suave/70 px-2 py-0.5 text-suave hover:border-foreground hover:text-foreground"
-      } ${className}`}
+      // A área de toque tem 44 px; o carimbo desenhado dentro dela continua pequeno.
+      className={`group inline-flex min-h-11 shrink-0 cursor-pointer items-center ${className}`}
     >
-      {visto ? (
-        "Visto"
-      ) : (
-        <>
-          Marcar<span className="sr-only"> como visto</span>
-        </>
-      )}
+      <span
+        className={`px-2 py-0.5 font-mono text-xs tracking-[0.18em] uppercase transition-transform duration-300 [transition-timing-function:var(--ease-saida)] ${
+          visto
+            ? "-rotate-6 border-2 border-destaque text-destaque"
+            : "border border-dashed border-suave/70 text-suave group-hover:border-foreground group-hover:text-foreground"
+        }`}
+      >
+        {visto ? (
+          "Visto"
+        ) : (
+          <>
+            Marcar<span className="sr-only"> como visto</span>
+          </>
+        )}
+      </span>
     </button>
   );
 }

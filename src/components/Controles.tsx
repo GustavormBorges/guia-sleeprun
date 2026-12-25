@@ -1,11 +1,11 @@
 export type Ordem = "data" | "rating" | "precisao";
 export type Sentido = "crescente" | "decrescente";
 
-export const ESTILO_CONTROLE = "w-full rounded-sm border border-borda bg-card px-3 py-2 focus:border-destaque";
+export const ESTILO_CONTROLE = "min-h-11 w-full rounded-sm border border-suave/60 bg-card px-3 py-2 focus:border-destaque";
 
 export function Campo({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
-    <label className="block font-mono text-[11px] tracking-widest text-suave uppercase">
+    <label className="block font-mono text-xs tracking-widest text-suave uppercase">
       {rotulo}
       <div className="mt-1.5 font-sans text-sm tracking-normal text-foreground normal-case">{children}</div>
     </label>

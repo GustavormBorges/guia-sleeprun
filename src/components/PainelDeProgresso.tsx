@@ -100,7 +100,7 @@ export function PainelDeProgresso() {
         placeholder="1ABC-DEF2"
         autoComplete="off"
         spellCheck={false}
-        className="mt-1 w-full rounded-sm border border-borda bg-card px-3 py-2 font-mono text-lg uppercase placeholder:text-suave/60"
+        className="mt-1 w-full rounded-sm border border-suave/60 bg-card px-3 py-2 font-mono text-lg uppercase placeholder:text-suave"
       />
       {digitado.trim() !== "" && (
         <p className="mt-2 text-sm" aria-live="polite">

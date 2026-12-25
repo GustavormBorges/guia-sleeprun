@@ -82,7 +82,7 @@ export function ProgressoDoEstudo(props: Props) {
           type="button"
           onClick={() => aoMudarNaoVistas(!soNaoVistas)}
           aria-pressed={soNaoVistas}
-          className="min-h-11 cursor-pointer rounded-sm border border-borda px-3 font-mono text-xs hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
+          className="min-h-11 cursor-pointer rounded-sm border border-suave/60 px-3 font-mono text-xs hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
         >
           Só as que não vi
         </button>

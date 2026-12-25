@@ -111,9 +111,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   {formatarTimer(duracaoTotal())}
                 </p>
               </div>
-              <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-12 gap-y-2 font-mono text-sm sm:grid-cols-3">
+              <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-12 font-mono text-sm sm:grid-cols-3">
                 {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/creditos/", rotulo: "Créditos" }].map((l) => (
-                  <Link key={l.href} href={l.href} className="text-suave hover:text-destaque">
+                  <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-suave hover:text-destaque">
                     {l.rotulo}
                   </Link>
                 ))}

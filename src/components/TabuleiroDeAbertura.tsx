@@ -15,7 +15,7 @@ import { TabuleiroSvg } from "./TabuleiroSvg";
 
 // aria-disabled, e não disabled: desligar o botão no fim da linha tirava o foco e as setas paravam.
 const BOTAO =
-  "rounded-sm border border-borda px-3 py-1.5 font-mono text-sm text-suave transition-colors hover:border-destaque hover:text-foreground aria-disabled:opacity-40 aria-disabled:hover:border-borda aria-disabled:hover:text-suave";
+  "min-h-11 min-w-11 rounded-sm border border-suave/60 px-3 font-mono text-sm text-suave transition-colors hover:border-destaque hover:text-foreground aria-disabled:opacity-40 aria-disabled:hover:border-borda aria-disabled:hover:text-suave";
 
 /**
  * Tabuleiro de uma família de abertura: escolha a linha, ande lance a lance (botões ou setas
@@ -64,7 +64,9 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
         Como é a posição
       </h2>
       <p className="mt-1 text-sm text-suave">
-        Veja os primeiros lances e como as peças ficam. Use as setas do teclado para andar e a tecla F para girar.
+        Veja os primeiros lances e como as peças ficam.{" "}
+        <span className="[@media(hover:none)]:hidden">Use as setas do teclado para andar e a tecla F para girar.</span>
+        <span className="hidden [@media(hover:none)]:inline">Toque nos lances para andar.</span>
       </p>
       {linhas.length > 1 && (
         <div className="mt-4 flex flex-wrap border-b border-borda" role="group" aria-label="Linha da abertura">
@@ -74,7 +76,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
               type="button"
               onClick={() => escolher(i)}
               aria-pressed={i === indice}
-              className={`-mb-px border-b-2 px-4 py-2.5 font-mono text-xs transition-colors ${
+              className={`-mb-px min-h-11 border-b-2 px-4 font-mono text-xs transition-colors ${
                 i === indice
                   ? "border-destaque text-destaque"
                   : "border-transparent text-suave hover:text-foreground"
@@ -119,7 +121,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
                 tocar("clique");
                 setInvertido((v) => !v);
               }} aria-pressed={invertido}>
-              Girar (F)
+              Girar<span className="[@media(hover:none)]:hidden"> (F)</span>
             </button>
           </div>
           <p className="mt-2 font-mono text-xs text-suave" aria-live="polite">
@@ -133,7 +135,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
           <ol data-som-silencio className="mt-6 grid w-fit grid-cols-[auto_6rem_6rem] gap-x-3 gap-y-1 font-mono text-sm">
             {paresDeLances(linha.lances).map((par) => (
               <li key={par.numero} className="contents">
-                <span className="py-1 text-suave">{par.numero}.</span>
+                <span className="self-center py-1 text-suave">{par.numero}.</span>
                 {[par.brancas, par.pretas].map((l, k) =>
                   l ? (
                     <button
@@ -141,7 +143,7 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
                       type="button"
                       onClick={() => irPara(l.passo)}
                       aria-current={passo === l.passo ? "step" : undefined}
-                      className={`rounded-sm px-2 py-1 text-left transition-colors ${
+                      className={`min-h-11 rounded-sm px-2 py-1 text-left transition-colors sm:min-h-8 ${
                         passo === l.passo ? "bg-destaque text-sobre-destaque" : "hover:bg-card-alto"
                       }`}
                     >

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
 import type { SituacaoNoVideo } from "@/lib/dados";
 import type { ItemDaBusca } from "@/lib/indice";
@@ -8,7 +9,7 @@ import { CarimboVisto } from "./CarimboVisto";
 import { PecaDaCor } from "./Selos";
 
 const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
-const LINK_SUAVE = "text-suave transition-colors hover:text-destaque";
+const LINK_SUAVE = "inline-flex min-h-11 items-center text-suave transition-colors hover:text-destaque";
 
 /** O vídeo da partida: abre no minuto dela, no começo do vídeo, ou avisa que ele não a mostra. */
 export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean }) {
@@ -28,7 +29,7 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVid
       href={inicio === undefined ? linkVideo : linkDaPartida(linkVideo, inicio)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center border border-destaque/60 px-3 text-destaque hover:border-destaque hover:bg-destaque hover:text-sobre-destaque sm:min-h-9"
+      className="inline-flex min-h-11 items-center border border-destaque/60 px-3 text-destaque hover:border-destaque hover:bg-destaque hover:text-sobre-destaque"
       title={dica}
       aria-label={tempo ? `▶ ${tempo}${analise ? " análise" : ""}: abre no YouTube. ${dica}` : `▶ Vídeo: abre no YouTube. ${dica}`}
     >
@@ -93,6 +94,48 @@ export function LinhaDePartida({
         </a>
         {marcavel && <CarimboVisto id={chaveDaPartida(linkPartida)} />}
       </span>
+    </li>
+  );
+}
+
+/** Vídeo de uma partida só: rating e abertura na frente, que é o que ajuda a escolher; o título vem embaixo. */
+export function PartidaCompacta({ item, titulo, visto }: { item: ItemDaBusca; titulo: string; visto: boolean }) {
+  return (
+    <li className="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 py-3">
+      <span className="flex h-7 items-center">
+        <PecaDaCor cor={item.c ? COR[item.c] : undefined} />
+      </span>
+      <div className={`min-w-0 ${visto ? "opacity-60" : ""}`}>
+        <p className="leading-7">
+          {item.rk !== null && (
+            <>
+              <span className="sr-only">Rating do Krikor: </span>
+              <strong className="font-mono" title="Rating do Krikor nesta partida">
+                {item.rk}
+              </strong>{" "}
+              ·{" "}
+            </>
+          )}
+          {lancesEmPortugues(item.a)}
+        </p>
+        <Link href={hrefDoEpisodio(item)} className="block py-1 text-sm text-suave transition-colors hover:text-destaque hover:underline">
+          {titulo}
+        </Link>
+        <p className="flex flex-wrap items-center gap-x-3 font-mono text-xs text-suave">
+          <span>
+            T{item.t}
+            {!item.fs && ` · Ep ${item.e}`}
+          </span>
+          <span>{item.d}</span>
+          <a href={item.lp} target="_blank" rel="noopener noreferrer" className={LINK_SUAVE}>
+            Chess.com
+          </a>
+        </p>
+      </div>
+      <div className="flex flex-col items-end gap-1 font-mono text-xs whitespace-nowrap sm:flex-row-reverse sm:items-center sm:gap-4">
+        <BotaoDoVideo linkVideo={`https://www.youtube.com/watch?v=${item.vi}`} inicio={item.ini} situacao={item.si} analise={item.an} />
+        <CarimboVisto id={chaveDaPartida(item.lp)} />
+      </div>
     </li>
   );
 }

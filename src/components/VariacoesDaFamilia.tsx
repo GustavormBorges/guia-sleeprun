@@ -227,7 +227,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
               type="button"
               onClick={limpar}
               aria-label={`Limpar o filtro de sistema (${escolhido.nome})`}
-              className="rounded-sm px-2 leading-6 hover:bg-destaque/15"
+              className="-my-1 inline-flex size-11 items-center justify-center rounded-sm hover:bg-destaque/15"
             >
               ×
             </button>
