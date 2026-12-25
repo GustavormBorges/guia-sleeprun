@@ -1,6 +1,6 @@
 import { APELIDOS_DAS_FAMILIAS, APELIDOS_DOS_SISTEMAS, PALAVRAS_COMUNS } from "./apelidos";
 import { FAMILIAS } from "./aberturas";
-import { normalizar } from "./busca";
+import { combinaTodas, normalizar } from "./busca";
 import type { ItemDaBusca } from "./indice";
 import { sistemaDaAbertura } from "./sistemas";
 
@@ -200,4 +200,27 @@ export function foraDaContagem(busca: string, reconhecida: Reconhecida, itens: I
     else if (termo.join("").length >= MINIMO_NO_ADVERSARIO && nickLimpo(i.v).includes(termo.join(" "))) fora.adversario.push(i);
   }
   return fora;
+}
+
+const NOME_DA_FAMILIA = new Map(FAMILIAS.map((f) => [f.slug, f.nome]));
+
+export type ResultadoDaBusca = {
+  /** O que o termo quer dizer, mesmo quando a pessoa pediu texto livre. */
+  reconhecida?: Reconhecida;
+  /** A abertura que está contando; ausente em texto livre. */
+  abertura?: Reconhecida;
+  itens: ItemDaBusca[];
+  fora?: ForaDaContagem;
+};
+
+/** A regra única da busca geral, das páginas de família e da temporada: conta pela abertura, ou por texto livre. */
+export function buscarPartidas(busca: string, itens: ItemDaBusca[], textoLivre = false): ResultadoDaBusca {
+  const reconhecida = reconhecerAbertura(busca, itens);
+  if (reconhecida && !textoLivre) {
+    return { reconhecida, abertura: reconhecida, itens: reconhecida.itens, fora: foraDaContagem(busca, reconhecida, itens) };
+  }
+  const termo = normalizar(busca);
+  const comTexto = (i: ItemDaBusca) =>
+    combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${NOME_DA_FAMILIA.get(i.f) ?? ""}`, termo);
+  return { reconhecida, itens: termo ? itens.filter(comTexto) : itens };
 }

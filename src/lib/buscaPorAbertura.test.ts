@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { APELIDOS_DAS_FAMILIAS, APELIDOS_DOS_SISTEMAS } from "./apelidos";
-import { aberturaSugerida, foraDaContagem, palavras, reconhecerAbertura } from "./buscaPorAbertura";
+import { aberturaSugerida, buscarPartidas, foraDaContagem, palavras, reconhecerAbertura } from "./buscaPorAbertura";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "./indice";
 import { SISTEMAS } from "./sistemas";
 
@@ -168,5 +168,32 @@ describe("texto livre", () => {
       expect(buscar(aberturaSugerida(p)!)?.total, p).toBeGreaterThan(0);
     }
     expect(buscar("Abertura do Bispo")?.total).toBe(21);
+  });
+});
+
+describe("busca da temporada", () => {
+  const naTemporada = (termo: string) => {
+    const achadas = buscarPartidas(termo, itens).itens;
+    return [1, 2, 3, 4, 5, 6, 7].map((t) => achadas.filter((i) => i.t === t).length);
+  };
+
+  // A temporada recorta o resultado da busca geral, então a soma das 7 é sempre a página da abertura.
+  it.each([
+    ["alapin", [1, 5, 8, 9, 5, 5, 14], 47],
+    ["carokann", [8, 15, 11, 15, 16, 10, 8], 83],
+    ["escocesa", [2, 2, 3, 7, 3, 40, 38], 95],
+    ["eslava", [3, 3, 5, 2, 10, 0, 0], 23],
+    ["inglesa", [9, 16, 12, 18, 21, 0, 1], 77],
+    ["espanhola", [3, 4, 3, 17, 11, 2, 2], 42],
+  ])("%s por temporada soma a contagem geral", (termo, porTemporada, total) => {
+    expect(naTemporada(termo)).toEqual(porTemporada);
+    expect(porTemporada.reduce((s, n) => s + n, 0)).toBe(total);
+  });
+
+  it("texto livre ignora a abertura, e busca vazia traz tudo", () => {
+    const livre = buscarPartidas("alapin", itens, true);
+    expect(livre.itens).toHaveLength(50);
+    expect([livre.abertura, livre.fora]).toEqual([undefined, undefined]);
+    expect(buscarPartidas(" ", itens).itens).toHaveLength(1546);
   });
 });

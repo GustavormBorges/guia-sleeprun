@@ -4,7 +4,6 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
   chaveData,
-  combinaTodas,
   contarPorCor,
   corDoEndereco,
   normalizar,
@@ -12,7 +11,7 @@ import {
   type CorCurta,
   type Filtros,
 } from "@/lib/busca";
-import { foraDaContagem, reconhecerAbertura } from "@/lib/buscaPorAbertura";
+import { buscarPartidas } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
 import { plural } from "@/lib/placar";
@@ -105,31 +104,25 @@ export function BuscaGeral({
     n: limite > POR_PAGINA ? String(limite) : "",
   });
 
-  const nomeDaFamilia = useMemo(() => new Map(familias.map((f) => [f.slug, f.nome])), [familias]);
-
-  const reconhecida = useMemo(() => reconhecerAbertura(q, itens), [q, itens]);
-  const abertura = textoLivre ? undefined : reconhecida;
+  const busca = useMemo(() => buscarPartidas(q, itens, textoLivre), [q, itens, textoLivre]);
+  const { reconhecida, abertura } = busca;
 
   const { filtrados, fora, porCor } = useMemo(() => {
-    const termo = normalizar(q.trim());
     const filtros: Filtros = { temporada, familia, variacao, resultado, cor };
     const filtrar = (lista: ItemDaBusca[]) =>
       lista
         .filter((i) => passaNosFiltros(i, filtros))
         .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
-    if (abertura) {
-      const { nome, titulo, adversario } = foraDaContagem(q, abertura, itens);
-      return {
-        filtrados: filtrar(abertura.itens),
-        porCor: contarPorCor(abertura.itens, filtros),
-        fora: { nome: filtrar(nome), titulo: filtrar(titulo), adversario: filtrar(adversario) },
-      };
-    }
-    const comTexto = (i: ItemDaBusca) =>
-      !termo || combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
-    const comTermo = itens.filter(comTexto);
-    return { filtrados: filtrar(comTermo), porCor: contarPorCor(comTermo, filtros), fora: undefined };
-  }, [itens, q, abertura, temporada, familia, variacao, resultado, cor, ordem, sentido, nomeDaFamilia]);
+    return {
+      filtrados: filtrar(busca.itens),
+      porCor: contarPorCor(busca.itens, filtros),
+      fora: busca.fora && {
+        nome: filtrar(busca.fora.nome),
+        titulo: filtrar(busca.fora.titulo),
+        adversario: filtrar(busca.fora.adversario),
+      },
+    };
+  }, [busca, temporada, familia, variacao, resultado, cor, ordem, sentido]);
 
   const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
   // A troca de variação ou sistema vem da tabela, fora deste componente: volta à primeira página da lista.
