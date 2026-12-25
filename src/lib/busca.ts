@@ -74,7 +74,10 @@ export function chaveData(data: string): number {
   return a * 10000 + m * 100 + d;
 }
 
-/** Mesma regra da busca geral: cada palavra em qualquer lugar do título, abertura, adversário ou família. */
+/**
+ * Filtros da página de temporada. `termo` só vem quando o índice da busca não carregou: aí vale o texto livre,
+ * cada palavra em qualquer lugar do título, abertura, adversário ou família.
+ */
 export function filtrarPartidas(
   partidas: Partida[],
   titulo: string,

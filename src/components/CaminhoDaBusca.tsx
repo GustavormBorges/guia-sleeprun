@@ -58,7 +58,8 @@ type Props = {
   familiaDaPagina?: string;
   aoMudarModo: (textoLivre: boolean) => void;
   aoBuscar: (termo: string) => void;
-  aoVerVariacao: (id: string) => void;
+  /** Só na página de uma família. */
+  aoVerVariacao?: (id: string) => void;
 };
 
 /** Diz se a busca contou pela abertura ou pelo texto, e deixa trocar. */
@@ -109,7 +110,7 @@ export function CaminhoDaBusca(props: Props) {
         <p>
           {lancesEmPortugues(variacaoExata.nome)}:{" "}
           {familiaDaPagina ? (
-            <button type="button" onClick={() => aoVerVariacao(idDaVariacao(variacaoExata.nome))} className={ESTILO_LINK}>
+            <button type="button" onClick={() => aoVerVariacao?.(idDaVariacao(variacaoExata.nome))} className={ESTILO_LINK}>
               {linhaExata}
             </button>
           ) : (

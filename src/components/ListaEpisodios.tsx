@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
-import { corDoEndereco, filtrarPartidas, normalizar, type CorCurta } from "@/lib/busca";
-import type { Episodio } from "@/lib/dados";
+import { corDoEndereco, filtrarPartidas, normalizar, passaNosFiltros, type CorCurta } from "@/lib/busca";
+import type { ItemDaBusca } from "@/lib/indice";
+import { plural } from "@/lib/placar";
 import {
   Campo,
   ESTILO_CONTROLE,
@@ -15,56 +16,19 @@ import {
   type Sentido,
 } from "./Controles";
 import { chaveDaPartida } from "@/lib/vistos";
-import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
+import { EpisodioDaLista, type EpisodioNaLista } from "./EpisodioDaLista";
+import { CaminhoNaTemporada, NadaNaTemporada, useBuscaDaTemporada } from "./BuscaDaTemporada";
+import { ForaDaContagem } from "./ForaDaContagem";
 import { SeletorDeCor } from "./SeletorDeCor";
-import { TabelaPartidas } from "./TabelaPartidas";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { useVistos } from "./useVistos";
 
-/**
- * O que a lista precisa de cada episódio. O resumo completo fica só na página do
- * episódio, para não pesar no navegador; aqui vai apenas o título.
- */
-export type EpisodioNaLista = Pick<Episodio, "numero" | "linkVideo" | "partidas"> & {
-  titulo?: string;
-  /** Há página de resumo para este episódio. */
-  temResumo: boolean;
-  /** Vídeo que não é da série (ex.: live de outro canal). */
-  foraDaSerie: string;
-  faixaRating: string;
-};
-
 type Props = { temporada: number; episodios: EpisodioNaLista[] };
 
 const POR_PAGINA = 30;
-
-/** O título leva ao resumo do episódio; sem resumo, abre o vídeo no YouTube. */
-function TituloDoEpisodio({
-  texto,
-  href,
-  externo,
-}: {
-  texto: string;
-  href: string | null;
-  externo: boolean;
-}) {
-  const estilo = "transition-colors hover:text-destaque hover:underline";
-  if (href === null) return <>{texto}</>;
-  if (externo)
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={estilo}>
-        {texto}
-      </a>
-    );
-  return (
-    <Link href={href} className={estilo}>
-      {texto}
-    </Link>
-  );
-}
 
 const COR_CURTA = { brancas: "b", pretas: "p" } as const;
 
@@ -73,6 +37,8 @@ const maximo = (valores: Array<number | null>) =>
 
 export function ListaEpisodios({ temporada, episodios }: Props) {
   const [busca, setBusca] = useState("");
+  // "Buscar como texto livre", mesmo quando o termo é uma abertura; volta ao automático num termo novo.
+  const [textoLivre, setTextoLivre] = useState(false);
   const [familia, setFamilia] = useState("");
   const [familiaDividida, setFamiliaDividida] = useState(false);
   const [resultado, setResultado] = useState("");
@@ -83,8 +49,9 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [soNaoVistos, setSoNaoVistos] = useState(false);
   const vistos = useVistos();
   const [limite, setLimite] = useState(POR_PAGINA);
-  const viu = (link: string) => vistos.has(chaveDaPartida(link));
-  const termo = normalizar(busca.trim());
+  const achado = useBuscaDaTemporada(temporada, busca, textoLivre);
+  const { daTemporada, resultado: resultadoDaBusca } = achado;
+  const termoSemIndice = achado.estado === "erro" ? normalizar(busca) : "";
   // Largura reservada ao número, para os títulos alinharem na coluna.
   const digitos = String(Math.max(...episodios.map((ep) => ep.numero), 1)).length;
 
@@ -100,6 +67,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     const ordemDoEndereco: Ordem = o === "rating" || o === "precisao" ? o : "data";
     const s = params.get("s");
     setBusca(params.get("q") ?? "");
+    setTextoLivre(params.get("modo") === "texto");
     const f = params.get("f") ?? "";
     const temFamilia = episodios.some((ep) => ep.partidas.some((x) => familiaDaAbertura(x.abertura).slug === f));
     setFamilia(temFamilia ? f : "");
@@ -120,6 +88,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
   useFiltrosNaUrl({
     q: busca.trim(),
+    modo: busca.trim() && textoLivre ? "texto" : "",
     f: familia,
     r: resultado,
     c: cor,
@@ -152,7 +121,8 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         return {
           ...ep,
           posicao,
-          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado).filter((p) => {
+          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termoSemIndice, familia, resultado).filter((p) => {
+            if (daTemporada && !daTemporada.has(p.linkPartida)) return false;
             if (soNaoVistos && vistos.has(chaveDaPartida(p.linkPartida))) return false;
             // Cada opção de cor conta com todos os filtros, menos o da própria cor.
             const c = p.cor && COR_CURTA[p.cor];
@@ -170,7 +140,38 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     const fator = sentido === "crescente" ? 1 : -1;
     lista.sort((a, b) => fator * (chave(a) - chave(b)) || a.posicao - b.posicao);
     return { visiveis: lista, porCor };
-  }, [episodios, termo, familia, resultado, cor, ordem, sentido, soNaoVistos, vistos]);
+  }, [episodios, daTemporada, termoSemIndice, familia, resultado, cor, ordem, sentido, soNaoVistos, vistos]);
+
+  const videos = visiveis.filter((ep) => ep.linkVideo !== "").length;
+  const partidas = visiveis.reduce((s, ep) => s + ep.partidas.length, 0);
+  const daBusca = daTemporada?.size ?? 0;
+  const contagem = !daTemporada
+    ? `${videos} de ${episodios.filter((ep) => ep.linkVideo !== "").length} vídeos`
+    : partidas === daBusca
+      ? `${plural(partidas, "partida", "partidas")} em ${plural(videos, "vídeo", "vídeos")}`
+      : `${partidas} de ${plural(daBusca, "partida", "partidas")}, em ${plural(videos, "vídeo", "vídeos")}`;
+
+  const fora = useMemo(() => {
+    const { fora: grupos } = resultadoDaBusca ?? {};
+    if (!grupos) return undefined;
+    const filtros = { temporada: String(temporada), familia, variacao: "", resultado: resultado.charAt(0), cor };
+    const filtrar = (lista: ItemDaBusca[]) =>
+      lista.filter((i) => passaNosFiltros(i, filtros) && !(soNaoVistos && vistos.has(chaveDaPartida(i.lp))));
+    return { nome: filtrar(grupos.nome), titulo: filtrar(grupos.titulo), adversario: filtrar(grupos.adversario) };
+  }, [resultadoDaBusca, temporada, familia, resultado, cor, soNaoVistos, vistos]);
+
+  function buscar(novo: string) {
+    setBusca(novo);
+    setTextoLivre(false);
+    setLimite(POR_PAGINA);
+  }
+
+  function limparFiltros() {
+    setFamilia("");
+    setResultado("");
+    setSoNaoVistos(false);
+    escolherCor("");
+  }
 
   const marcarNoHistorico = useVoltarDaCor(setCor);
   function escolherCor(nova: CorCurta | "") {
@@ -184,12 +185,12 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
       <div className="mt-8 space-y-3">
         <div className="flex items-end gap-2">
           <div className="min-w-0 flex-1">
-            <Campo rotulo="Buscar uma partida">
+            <Campo rotulo={`Buscar na temporada ${temporada}`}>
               <input
                 id="busca"
                 type="search"
                 value={busca}
-                onChange={(e) => setBusca(e.target.value)}
+                onChange={(e) => buscar(e.target.value)}
                 placeholder="Ex.: Siciliana, Ruy Lopez"
                 className={ESTILO_CONTROLE}
               />
@@ -239,11 +240,17 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         </div>
       </div>
       {familiaDividida && <AvisoDaFamiliaDividida />}
+      <CaminhoNaTemporada
+        busca={busca}
+        achado={achado}
+        textoLivre={textoLivre}
+        aoMudarModo={setTextoLivre}
+        aoBuscar={buscar}
+      />
       <SeletorDeCor cor={cor} contagem={porCor} aoMudar={escolherCor} />
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-suave">
         <p aria-live="polite">
-          {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}
-          {episodios.filter((ep) => ep.linkVideo !== "").length} vídeos
+          {contagem}
         </p>
         <button
           type="button"
@@ -261,48 +268,24 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         </Link>
       </div>
 
+      {visiveis.length === 0 && (
+        <NadaNaTemporada temporada={temporada} busca={busca} achado={achado} textoLivre={textoLivre} aoLimpar={limparFiltros} />
+      )}
+      {/* A chave fecha a seção de novo quando o termo muda. */}
+      {fora && <ForaDaContagem key={normalizar(busca)} fora={fora} abrirSozinha={false} />}
+
       {/* Lista que muda com busca, filtros e ordem: fora das entradas ao rolar (ver MovimentoGlobal). */}
       <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
-        {visiveis.slice(0, limite).map((ep) => {
-          const semVideo = ep.linkVideo === "";
-          // Sobre o vídeo inteiro, não só sobre as partidas que o filtro deixou.
-          const todas = episodios[ep.posicao].partidas;
-          const visto = !semVideo && todas.every((p) => viu(p.linkPartida));
-          const titulo = semVideo
-            ? "Partidas sem vídeo na série"
-            : ep.foraDaSerie
-              ? `${ep.foraDaSerie} · ${ep.titulo}`
-              : (ep.titulo ?? `Vídeo ${ep.numero}`);
-          const hrefDoTitulo = ep.temResumo
-            ? `/temporada/${temporada}/episodio/${ep.numero}/`
-            : semVideo
-              ? null
-              : ep.linkVideo;
-          return (
-            <li
-              key={ep.linkVideo || "sem-video"}
-              id={semVideo ? undefined : `episodio-${ep.numero}`}
-              className="scroll-mt-24 py-5"
-            >
-              <CabecalhoDoVideo
-                numero={!ep.foraDaSerie && !semVideo ? String(ep.numero).padStart(digitos, "0") : "—"}
-                digitos={digitos}
-                apagado={visto}
-                detalhes={
-                  <>
-                    {ep.faixaRating && <span>{ep.faixaRating}</span>}
-                    {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
-                  </>
-                }
-              >
-                <TituloDoEpisodio texto={titulo} href={hrefDoTitulo} externo={!ep.temResumo} />
-              </CabecalhoDoVideo>
-              <div className="sm:pl-[calc(var(--digitos)*1ch+1rem)]" style={{ "--digitos": digitos } as CSSProperties}>
-                <TabelaPartidas partidas={ep.partidas} />
-              </div>
-            </li>
-          );
-        })}
+        {visiveis.slice(0, limite).map((ep) => (
+          <EpisodioDaLista
+            key={ep.linkVideo || "sem-video"}
+            temporada={temporada}
+            ep={ep}
+            digitos={digitos}
+            // Sobre o vídeo inteiro, não só sobre as partidas que o filtro deixou.
+            visto={ep.linkVideo !== "" && episodios[ep.posicao].partidas.every((p) => vistos.has(chaveDaPartida(p.linkPartida)))}
+          />
+        ))}
       </ol>
       {visiveis.length > limite && (
         <button
