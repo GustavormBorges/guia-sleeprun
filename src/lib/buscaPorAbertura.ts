@@ -92,7 +92,7 @@ function acharFamilia(termo: string[]): string | undefined {
 
 function acharSistemas(termo: string[]): { familia: string; sistemas: string[] } | undefined {
   for (const [familia, sistemas] of Object.entries(APELIDOS_DOS_SISTEMAS)) {
-    const apelidoDaFamilia = APELIDOS_DAS_FAMILIAS[familia].map((n) => n.split(" ")).find((n) => contem(termo, n));
+    const apelidoDaFamilia = (APELIDOS_DAS_FAMILIAS[familia] ?? []).map((n) => n.split(" ")).find((n) => contem(termo, n));
     const resto = apelidoDaFamilia ? termo.filter((p) => !apelidoDaFamilia.includes(p) && !TIPOS.has(p)) : termo;
     const achados = Object.entries(sistemas)
       .filter(([, s]) => (apelidoDaFamilia || !s.soComFamilia) && s.nomes.some((n) => eApelido(resto, n)))

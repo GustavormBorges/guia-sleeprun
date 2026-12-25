@@ -42,6 +42,11 @@ const APROVADO: Array<[string, string, number, [number, number, number]]> = [
   ["caro kann avanço", "sistema", 33, [0, 0, 0]],
   ["siciliana quatro cavalos", "sistema", 8, [0, 0, 0]],
   ["siciliana alapin", "sistema", 47, [1, 0, 0]],
+  ["francesa avanço", "sistema", 20, [6, 0, 0]],
+  ["francesa troca", "sistema", 9, [0, 0, 0]],
+  ["francesa winawer", "sistema", 6, [0, 0, 0]],
+  ["francesa tarrasch", "sistema", 3, [0, 0, 0]],
+  ["francesa ataque índio do rei", "nome", 5, [0, 0, 0]],
 ];
 
 describe("busca pela classificação", () => {
@@ -100,7 +105,9 @@ describe("apelidos", () => {
   it("de sistema, junto da família, dão o total da página", () => {
     for (const [slug, sistemas] of Object.entries(APELIDOS_DOS_SISTEMAS)) {
       const { grupos } = familias.find((e) => e.familia.slug === slug)!;
-      expect(Object.keys(sistemas).toSorted()).toEqual(SISTEMAS[slug].map(([, s]) => s.id).toSorted());
+      // O Ataque Índio do Rei da Francesa não tem apelido: a busca acha as mesmas partidas pelo nome.
+      const ids = SISTEMAS[slug].map(([, s]) => s.id).filter((id) => id !== "ataque-indio");
+      expect(Object.keys(sistemas).toSorted()).toEqual(ids.toSorted());
       for (const [id, { nomes }] of Object.entries(sistemas)) {
         for (const n of nomes) {
           const total = ["dragao", "dragon"].includes(n) ? 29 : grupos.find((g) => g.id === id)!.partidas;

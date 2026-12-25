@@ -39,7 +39,30 @@ const APROVADO: Record<string, Record<string, [number, number, number]>> = {
     "dois-cavalos": [3, 0, 3],
     outras: [17, 4, 13],
   },
+  francesa: {
+    avanco: [20, 10, 10],
+    cavalo: [10, 0, 10],
+    troca: [9, 0, 9],
+    winawer: [6, 6, 0],
+    "ataque-indio": [5, 4, 1],
+    classica: [5, 5, 0],
+    rubinstein: [3, 3, 0],
+    tarrasch: [3, 2, 1],
+    outras: [15, 6, 9],
+  },
+  "gambito-da-dama": {
+    aceito: [19, 18, 1],
+    eslava: [19, 16, 3],
+    "recusado-e6": [16, 9, 7],
+    troca: [13, 11, 2],
+    marshall: [9, 9, 0],
+    "defesas-raras": [9, 8, 1],
+    "semi-eslava": [6, 4, 2],
+    tarrasch: [3, 2, 1],
+    outras: [3, 3, 0],
+  },
 };
+const TOTAIS: Record<string, number> = { siciliana: 266, "caro-kann": 83, francesa: 76, "gambito-da-dama": 97 };
 
 describe.each(Object.entries(APROVADO))("sistemas de %s", (slug, aprovado) => {
   const e = familia(slug);
@@ -50,7 +73,7 @@ describe.each(Object.entries(APROVADO))("sistemas de %s", (slug, aprovado) => {
 
   it("somam o total da família, e cada um é a soma das suas variações", () => {
     const somar = (l: Array<{ partidas: number }>) => l.reduce((s, x) => s + x.partidas, 0);
-    expect(somar(e.grupos)).toBe({ siciliana: 266, "caro-kann": 83 }[slug]);
+    expect(somar(e.grupos)).toBe(TOTAIS[slug]);
     expect(somar(e.grupos)).toBe(e.partidas.length);
     for (const g of e.grupos) {
       expect(somar(g.variacoes), g.id).toBe(g.partidas);
@@ -97,5 +120,5 @@ it("'Outras linhas' separa nomes genéricos de linhas raras", () => {
 });
 
 it("as outras famílias continuam sem sistemas", () => {
-  expect(familias.filter((e) => e.grupos.length > 0).map((e) => e.familia.slug)).toEqual(["siciliana", "caro-kann"]);
+  expect(familias.filter((e) => e.grupos.length > 0).map((e) => e.familia.slug).toSorted()).toEqual(Object.keys(TOTAIS).toSorted());
 });

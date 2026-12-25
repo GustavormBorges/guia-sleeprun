@@ -61,6 +61,16 @@ export const APELIDOS_DOS_SISTEMAS: Record<string, Record<string, ApelidosDoSist
     panov: { nomes: ["panov"] },
     "dois-cavalos": { nomes: ["dois cavalos", "two knights"], soComFamilia: true },
   },
+  francesa: {
+    avanco: { nomes: ["avanco", "advance"], soComFamilia: true },
+    cavalo: { nomes: ["cavalo", "knight"], soComFamilia: true },
+    troca: { nomes: ["troca", "exchange"], soComFamilia: true },
+    winawer: { nomes: ["winawer"], soComFamilia: true },
+    // Ataque Índio do Rei fica sem apelido: roubaria a busca da família de mesmo nome.
+    classica: { nomes: ["classica", "classical"], soComFamilia: true },
+    rubinstein: { nomes: ["rubinstein"], soComFamilia: true },
+    tarrasch: { nomes: ["tarrasch"], soComFamilia: true },
+  },
 };
 
 /** Palavras que sozinhas não dizem uma abertura: a busca fica em texto livre e sugere a abertura, se houver. */

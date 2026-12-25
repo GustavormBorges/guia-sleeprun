@@ -42,10 +42,34 @@ export const SISTEMAS: Record<string, Array<[RegExp, Sistema]>> = {
     [/Panov/, { id: "panov", nome: "Panov (com c4)" }],
     [/Two Knights/, { id: "dois-cavalos", nome: "Dois Cavalos (2.Cc3 e 3.Cf3)" }],
   ],
+  francesa: [
+    [/^French Defense Advance/, { id: "avanco", nome: "Avanço (3.e5)" }],
+    [/^French Defense Knight/, { id: "cavalo", nome: "2.Cf3 (Variação do Cavalo)" }],
+    [/^French Defense Exchange/, { id: "troca", nome: "Troca (3.exd5)" }],
+    [/Winawer/, { id: "winawer", nome: "Winawer (3.Cc3 Bb4)" }],
+    [/^French Defense Kings Indian Attack/, { id: "ataque-indio", nome: "Ataque Índio do Rei (d3 e g3)" }],
+    [/Classical/, { id: "classica", nome: "Clássica (3.Cc3 Cf6)" }],
+    [/Rubinstein/, { id: "rubinstein", nome: "Rubinstein (3.Cc3 dxe4)" }],
+    [/Tarrasch/, { id: "tarrasch", nome: "Tarrasch (3.Cd2)" }],
+  ],
+  "gambito-da-dama": [
+    [/^Queens Gambit Accepted/, { id: "aceito", nome: "Aceito (2...dxc4)" }],
+    [/^Slav Defense(?!.*Triangle)/, { id: "eslava", nome: "Eslava (2...c6)" }],
+    [
+      /^Queens Gambit Declined(?:$| (?:Modern|Harrwitz|Janowski|Catalan|Ragozin|Three Knights|Queens Knight))/,
+      { id: "recusado-e6", nome: "Recusado com ...e6 (Ortodoxa, Ragozin e afins)" },
+    ],
+    [/^Queens Gambit Declined (?:Exchange|Charousek)/, { id: "troca", nome: "Recusado, Troca (4.cxd5)" }],
+    [/Marshall/, { id: "marshall", nome: "Marshall (2...Cf6)" }],
+    [/Albin|Baltic|^Queens Gambit Declined Chigorin/, { id: "defesas-raras", nome: "Chigorin, Albin e Báltica (...Cc6, ...e5, ...Bf5)" }],
+    [/Semi Slav|Triangle/, { id: "semi-eslava", nome: "Semi-Eslava e Triângulo (...c6 e ...e6)" }],
+    [/Tarrasch/, { id: "tarrasch", nome: "Tarrasch e Semi-Tarrasch (...e6 e ...c5)" }],
+  ],
 };
 
 /** Nomes que não dizem o sistema. O que sobra sem sistema e não está aqui é linha rara. */
-const GENERICOS = /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?)$/;
+const GENERICOS =
+  /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?|French Defense(?: Normal Variation)?|Queens Gambit)$/;
 
 export function sistemaDaAbertura(familia: string, nomeSemLances: string): Sistema | undefined {
   return SISTEMAS[familia]?.find(([regra]) => regra.test(nomeSemLances))?.[1];
