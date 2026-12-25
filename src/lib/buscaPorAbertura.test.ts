@@ -144,7 +144,8 @@ describe("nome completo de variação", () => {
         } else expect(r!.variacaoExata, v.nome).toBeUndefined();
       }
     }
-  });
+    // São 544 buscas completas: a máquina do GitHub leva bem mais que a de desenvolvimento.
+  }, 30_000);
 
   it("Defesa Siciliana Alapin abre o sistema e oferece a linha", () => {
     expect(buscar("Defesa Siciliana Alapin")).toMatchObject({ total: 47, variacaoExata: { itens: 33 } });

@@ -41,6 +41,18 @@ function nomesDe(i: ItemDaBusca): NomesDoItem {
   return nomes;
 }
 
+/** Limpar nicks e títulos das 1546 partidas a cada tecla é o que mais pesa na busca: guarda o resultado. */
+function guardando<T>(limpar: (texto: string) => T): (texto: string) => T {
+  const prontos = new Map<string, T>();
+  return (texto) => {
+    let limpo = prontos.get(texto);
+    if (limpo === undefined) prontos.set(texto, (limpo = limpar(texto)));
+    return limpo;
+  };
+}
+const nickLimpo = guardando(normalizar);
+const palavrasDoTitulo = guardando(palavras);
+
 const contem = (nome: string[], termo: string[]) => termo.every((p) => nome.includes(p));
 const iguais = (a: string[], b: string[]) => a.length === b.length && contem(a, b);
 /** As palavras do termo aparecem seguidas. */
@@ -135,7 +147,7 @@ const eComum = (termo: string[]) =>
   termo.length === 1 && (Object.hasOwn(PALAVRAS_COMUNS, termo[0]) || /^(?:\d+|[a-h][1-8])$/.test(termo[0]));
 
 function citaNoTitulo(i: ItemDaBusca, termo: string[]): boolean {
-  const titulo = palavras(i.ti);
+  const titulo = palavrasDoTitulo(i.ti);
   return temFrase(titulo, termo) || (termo.length > 1 && titulo.includes(termo.join("")));
 }
 
@@ -143,7 +155,8 @@ function citaNoTitulo(i: ItemDaBusca, termo: string[]): boolean {
 export function reconhecerAbertura(busca: string, itens: ItemDaBusca[]): Reconhecida | undefined {
   const termo = palavrasDaBusca(busca);
   if (termo.length === 0 || eComum(termo) || termo.every((p) => TIPOS.has(p))) return undefined;
-  if (itens.some((i) => normalizar(i.v) === normalizar(busca))) return undefined;
+  const nick = normalizar(busca);
+  if (itens.some((i) => nickLimpo(i.v) === nick)) return undefined;
   const achada = reconhecer(termo, itens);
   if (!achada) return undefined;
   // Palavra que só está no nome de poucas variações e é mais comum nos títulos ("sacrifício") é texto.
@@ -184,7 +197,7 @@ export function foraDaContagem(busca: string, reconhecida: Reconhecida, itens: I
       (reconhecida.nivel === "sistema" && i.f === reconhecida.familia && contem(pt, termo));
     if (mesmoNome) fora.nome.push(i);
     else if (citaNoTitulo(i, termo)) fora.titulo.push(i);
-    else if (termo.join("").length >= MINIMO_NO_ADVERSARIO && normalizar(i.v).includes(termo.join(" "))) fora.adversario.push(i);
+    else if (termo.join("").length >= MINIMO_NO_ADVERSARIO && nickLimpo(i.v).includes(termo.join(" "))) fora.adversario.push(i);
   }
   return fora;
 }
