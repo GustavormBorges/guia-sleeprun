@@ -63,45 +63,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Abertura da home em CSS puro: começa na primeira pintura, sem esperar o JS (bom para o LCP).
-   Só o relógio espera o JS, que conta de 0 até o total; se o JS falhar, ele aparece em 2,5 s. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-palavra] {
-    animation: palavra-sobe 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  [data-surge] {
-    animation: surgir 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
-  }
-  /* Peças surgindo só na posição inicial (abertura da home e troca de temporada); no meio da
-     linha elas deslizam (.peca-desliza) e esta animação não pode passar por cima. */
-  .tabuleiro-entrando use {
-    animation: surgir 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
-  }
-  .js [data-espera-js] {
-    opacity: 0;
-    animation: revelar 0s 2.5s forwards;
-  }
-}
-
-@keyframes palavra-sobe {
-  from {
-    transform: translateY(110%);
-  }
-}
-
-@keyframes surgir {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes revelar {
-  to {
-    opacity: 1;
-  }
-}
-
 /* Peça andando no tabuleiro: sai da casa de origem e desliza até a de destino. */
 @keyframes deslizar {
   from {

@@ -30,6 +30,8 @@ type Props = {
   invertido?: boolean;
   /** Letras e números nas bordas. */
   coordenadas?: boolean;
+  /** As peças já estão no HTML da página (a home): não depende de baixar o arquivo. */
+  spriteNaPagina?: boolean;
   className?: string;
   /** Texto para leitores de tela; sem ele o tabuleiro é só decoração. */
   rotulo?: string;
@@ -43,7 +45,8 @@ function canto(i: number, invertido: boolean): [number, number] {
   return [(invertido ? 7 - coluna : coluna) * TAMANHO, (invertido ? 7 - fileira : fileira) * TAMANHO];
 }
 
-export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido = false, coordenadas = false, className, rotulo }: Props) {
+export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido = false, coordenadas = false, spriteNaPagina = false, className, rotulo }: Props) {
+  const sprite = spriteNaPagina ? "" : SPRITE;
   const casas = lerPosicao(posicao);
   const marcadas = new Set(destaque);
   const nodos = casas.map((peca, i) => {
@@ -63,7 +66,7 @@ export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido
         {peca && deslize?.para === i ? (
           <use
             key={deslize.id}
-            href={`${SPRITE}#${id}`}
+            href={`${sprite}#${id}`}
             x={x}
             y={y}
             width={TAMANHO}
@@ -72,7 +75,7 @@ export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido
             style={{ "--dx": `${canto(deslize.de, invertido)[0] - x}px`, "--dy": `${canto(deslize.de, invertido)[1] - y}px` } as CSSProperties}
           />
         ) : (
-          peca && <use href={`${SPRITE}#${id}`} x={x} y={y} width={TAMANHO} height={TAMANHO} />
+          peca && <use href={`${sprite}#${id}`} x={x} y={y} width={TAMANHO} height={TAMANHO} />
         )}
         {letra && (
           <text x={x + TAMANHO - 0.7} y={y + TAMANHO - 0.8} textAnchor="end" fontSize={2.2} fontWeight={700} fill={corDoTexto}>

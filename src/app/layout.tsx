@@ -65,10 +65,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${playfair.variable} ${newsreader.variable} ${specialElite.variable} h-full antialiased`}
     >
-      <head>
-        {/* Marca que o JS está ativo antes da primeira pintura (ver [data-espera-js] em globals.css). */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
-      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#conteudo"

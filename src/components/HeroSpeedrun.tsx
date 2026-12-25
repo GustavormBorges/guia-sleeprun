@@ -3,8 +3,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useMemo, useRef, useState } from "react";
-import { rolarPara } from "@/lib/rolagem";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { pularPara } from "@/lib/rolagem";
 import { tocar } from "@/lib/som";
 import type { Split } from "@/lib/splits";
 import { somDoLance } from "@/lib/tabuleiro";
@@ -18,44 +19,38 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const TELAS_POR_SPLIT = 0.8;
 /** Parte do trecho de cada split em que os lances andam; no resto a posição final fica parada. */
 const PARTE_DOS_LANCES = 0.85;
+/** Diferença de altura (px) tolerada para ainda prender a seção. */
+const FOLGA = 8;
 const POSICAO_INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
 
 const ultimoPasso = (s: Split | undefined) => Math.max(0, (s?.linha?.posicoes.length ?? 1) - 1);
 
-/** Hero da home: timer de speedrun com as horas de vídeo, splits das 7 temporadas e o tabuleiro. */
-export function HeroSpeedrun({ splits }: { splits: Split[] }) {
+type Props = { splits: Split[]; numeros: { partidas: number; comMinuto: number } };
+
+/**
+ * Hero da home: para que serve o site, as horas de vídeo, os splits das 7 temporadas e o tabuleiro.
+ * O HTML já chega pronto, sem animação de entrada. A rolagem passa pelas temporadas até a pessoa
+ * escolher uma: daí em diante ela fica fixa e a página rola normalmente.
+ */
+export function HeroSpeedrun({ splits, numeros }: Props) {
   const raiz = useRef<HTMLElement>(null);
-  const timer = useRef<HTMLSpanElement>(null);
   const gatilho = useRef<ScrollTrigger | null>(null);
   const [ativo, setAtivo] = useState(0);
   const [passo, setPasso] = useState(0);
   const [deslize, setDeslize] = useState<{ de: number; para: number; id: number } | null>(null);
-  // No HTML estático o run já aparece completo; a abertura animada zera e conta de novo.
-  const [feitos, setFeitos] = useState(splits.length);
+  const [presa, setPresa] = useState(false);
 
   const total = splits.reduce((soma, s) => soma + s.segundos, 0);
-  // Tempo acumulado no fim de cada split (como os splits de um speedrun).
-  const acumulados = useMemo(
-    () => splits.map((_, k) => splits.slice(0, k + 1).reduce((soma, s) => soma + s.segundos, 0)),
-    [splits],
-  );
   const ratings = splits.flatMap((s) => [s.ratingMin, s.ratingMax]).filter((r): r is number => r !== null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const relogio = { s: 0 };
-        const mostrar = () => {
-          if (timer.current) timer.current.textContent = formatarTimer(relogio.s);
-          setFeitos(acumulados.filter((a) => a <= relogio.s).length);
-        };
-        mostrar();
-        gsap.set("[data-espera-js]", { opacity: 1 });
-        const abertura = gsap.timeline({ defaults: { ease: "expo.out" } });
-        abertura
-          // Título, peças e textos entram por CSS (globals.css); aqui só o relógio conta.
-          .to(relogio, { s: total, duration: 2.6, ease: "power3.out", onUpdate: mostrar }, 0.3);
+        const secao = raiz.current;
+        const cabecalho = document.querySelector("header")?.offsetHeight ?? 0;
+        // Tela baixa: presa, a seção esconderia a própria parte de baixo. Aí ela só rola com a página.
+        if (!secao || secao.offsetHeight > window.innerHeight - cabecalho + FOLGA) return;
 
         // Último split e passo mostrados, para a peça deslizar quando a rolagem avança um lance.
         let ultimo = { k: -1, passo: -1 };
@@ -84,19 +79,29 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
             setPasso(novo);
           },
         });
+        setPresa(true);
         return () => {
-          abertura.kill();
           gatilho.current = null;
+          setPresa(false);
         };
       });
     },
     { scope: raiz },
   );
 
-  /** Clique num split: rola até o fim do trecho dele (ou só mostra, sem a seção presa). */
+  /** Clique num split: mostra a temporada e solta a seção, para a rolagem não trocar a escolha. */
   function irPara(k: number) {
     const g = gatilho.current;
-    if (g) return rolarPara(g.start + (g.end - g.start) * ((k + PARTE_DOS_LANCES) / splits.length));
+    if (g) {
+      const { start } = g;
+      const jaRolou = window.scrollY > start;
+      g.kill(true);
+      gatilho.current = null;
+      setPresa(false);
+      ScrollTrigger.refresh();
+      // O trecho preso sumiu da página: volta ao topo do hero, que é o que a pessoa está vendo.
+      if (jaRolou) pularPara(start);
+    }
     setAtivo(k);
     setDeslize(null);
     setPasso(ultimoPasso(splits[k]));
@@ -120,8 +125,6 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         </h1>
         {/* Linha de edição da primeira página (Gazeta do xadrez). */}
         <div
-          data-intro
-          data-surge
           className="flex items-baseline justify-between gap-4 border-t-[3px] border-b border-foreground/80 py-1.5 font-mono text-[11px] tracking-widest text-suave uppercase sm:text-xs"
         >
           <span>
@@ -131,40 +134,54 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
         </div>
 
         {/* No celular o título vem inteiro em cima; no desktop ele se divide em volta do tabuleiro. */}
-        <div data-intro aria-hidden="true" className="pt-4 lg:hidden">
-          <p className="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.85] uppercase">
-            <span className="block overflow-hidden">
-              <span data-palavra className="block">Sete subidas.</span>
-            </span>
+        <p aria-hidden="true" className="pt-4 font-display text-[clamp(2.5rem,13vw,5rem)] leading-[0.85] uppercase lg:hidden">
+          Sete subidas.
+        </p>
+
+        <div className="flex flex-col gap-4 pt-3 lg:order-1 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pt-0 lg:pb-5">
+          <p className="max-w-2xl text-base leading-snug lg:text-lg">
+            Estude uma abertura assistindo às partidas do GM Krikor na SleepReRun. São {numeros.partidas} partidas,{" "}
+            {numeros.comMinuto} delas com link direto para o minuto no vídeo.
           </p>
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:gap-3">
+            <Link
+              href="/aberturas/"
+              className="inline-flex min-h-12 items-center justify-center bg-destaque px-5 font-display text-lg text-sobre-destaque uppercase"
+            >
+              Escolher uma abertura
+            </Link>
+            <Link
+              href="/temporada/"
+              className="inline-flex min-h-12 items-center justify-center border border-foreground/60 px-5 font-display text-lg uppercase hover:border-destaque hover:text-destaque"
+            >
+              Ver as 7 temporadas
+            </Link>
+          </div>
         </div>
 
         <div className="grid flex-1 grid-cols-2 items-center gap-x-4 gap-y-4 py-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:py-6">
-          <div data-intro aria-hidden="true" className="order-2 lg:order-1 lg:text-right">
+          <div aria-hidden="true" className="order-2 lg:order-1 lg:text-right">
             <p className="hidden font-display text-[clamp(3rem,5.8vw,6.6rem)] leading-[0.82] uppercase lg:block">
-              <span className="block overflow-hidden">
-                <span data-palavra className="block">Sete</span>
-              </span>
+              Sete
             </p>
-            <p data-surge className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
+            <p className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
               Tempo de vídeo
             </p>
-            <p data-surge className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none text-destaque">
-              <span ref={timer} data-espera-js>
-                {formatarTimer(total)}
-              </span>
+            <p className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none text-destaque">
+              {formatarTimer(total)}
             </p>
           </div>
 
-          <figure data-intro className="order-1 col-span-2 mx-auto w-[min(88vw,50svh,520px)] lg:order-2 lg:col-span-1">
+          <figure className="order-1 col-span-2 mx-auto w-[min(88vw,30svh)] lg:order-2 lg:w-[min(42svh,520px)] lg:col-span-1">
             <TabuleiroSvg
               posicao={posicao}
               destaque={linha?.destaques[passo] ?? []}
-            deslize={deslize}
-              className={`tabuleiro-hero block w-full ${passo === 0 ? "tabuleiro-entrando" : ""}`}
+              deslize={deslize}
+              spriteNaPagina
+              className="block w-full"
               rotulo={linha ? `Tabuleiro: ${linha.nome}, lance ${passo} de ${ultimoPasso(split)}` : "Tabuleiro"}
             />
-            <figcaption data-surge className="mt-3 flex items-baseline justify-between gap-3 font-mono text-xs text-suave">
+            <figcaption className="mt-3 flex items-baseline justify-between gap-3 font-mono text-xs text-suave">
               <span className="truncate">
                 <span className="text-destaque">T{split?.temporada}</span> · {linha?.familia ?? "—"}
                 {linha && <> · {linha.nome}</>}
@@ -173,25 +190,22 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
             </figcaption>
           </figure>
 
-          <div data-intro aria-hidden="true" className="order-3">
+          <div aria-hidden="true" className="order-3">
             <p className="hidden font-display text-[clamp(3rem,5.8vw,6.6rem)] leading-[0.82] uppercase lg:block">
-              <span className="block overflow-hidden">
-                <span data-palavra className="block [animation-delay:0.14s]">Subidas.</span>
-              </span>
+              Subidas.
             </p>
-            <p data-surge className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
+            <p className="font-mono text-[11px] tracking-widest text-suave uppercase lg:mt-4">
               Rating
             </p>
-            <p data-surge className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none">
+            <p className="font-mono text-[clamp(1.4rem,3.4vw,3.25rem)] leading-none">
               {Math.min(...ratings)} → {Math.max(...ratings)}
             </p>
           </div>
         </div>
 
-        <div data-intro>
-          <ol data-surge className="grid grid-cols-7 border-t-4 border-double border-borda" aria-label="Splits: uma temporada por split">
+        <div className="lg:order-2">
+          <ol className="grid grid-cols-7 border-t-4 border-double border-borda" aria-label="Splits: uma temporada por split">
             {splits.map((s, k) => {
-              const feito = k < feitos;
               const atual = k === ativo;
               return (
                 <li key={s.temporada}>
@@ -207,7 +221,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
                       <span className="sr-only">Temporada </span>T{s.temporada}
                       <span className="sr-only">, tempo de vídeo</span>
                     </span>
-                    <span className="text-xs sm:text-base">{feito ? formatarTimer(s.segundos).slice(0, -3) : "--:--"}</span>
+                    <span className="text-xs sm:text-base">{formatarTimer(s.segundos).slice(0, -3)}</span>
                     <span className="text-[11px] opacity-70 max-sm:sr-only">
                       <span className="sr-only">, rating </span>
                       {s.ratingMin}→{s.ratingMax}
@@ -217,7 +231,7 @@ export function HeroSpeedrun({ splits }: { splits: Split[] }) {
               );
             })}
           </ol>
-          <p data-surge className="mt-3 text-center font-mono text-[11px] tracking-widest text-suave uppercase">
+          <p className={`mt-3 text-center font-mono text-[11px] tracking-widest text-suave uppercase ${presa ? "" : "invisible"}`}>
             Role para rever cada run ↓
           </p>
         </div>

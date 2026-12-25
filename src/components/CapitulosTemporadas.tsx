@@ -58,13 +58,13 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
   );
 }
 
-/** As 7 temporadas como capítulos que passam na horizontal enquanto a página rola. */
 /** Velocidade do giro sozinho, em px por segundo. */
 const VELOCIDADE = 60;
 
 /**
  * As 7 temporadas como capítulos num carrossel infinito: giram sozinhas e, quando a seção chega
  * ao topo, ela fica presa e a rolagem da página empurra o carrossel (para frente e para trás).
+ * O giro sozinho para com o mouse em cima, com o foco dentro e, de vez, depois de um clique.
  */
 export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
   const raiz = useRef<HTMLElement>(null);
@@ -87,9 +87,25 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
           x = (((x + dx) % v) + v) % v;
           gsap.set(el, { x: -x });
         };
+        const janela = el.parentElement!;
+        let escolheu = false;
         const aCadaQuadro = (_t: number, dt: number) => {
-          if (visivel) mover((VELOCIDADE * dt) / 1000);
+          if (visivel && !escolheu && !janela.matches(":hover, :focus-within")) mover((VELOCIDADE * dt) / 1000);
         };
+        const aoClicar = () => {
+          escolheu = true;
+        };
+        // Foco num link fora da tela: gira até o painel dele, senão o carrossel pararia sem mostrá-lo.
+        const aoFocar = (e: FocusEvent) => {
+          const alvo = e.target as HTMLElement;
+          mover(janela.scrollLeft);
+          janela.scrollLeft = 0;
+          const { left, right } = alvo.getBoundingClientRect();
+          const painel = alvo.closest("article");
+          if (painel && (left < 0 || right > window.innerWidth)) mover(painel.offsetLeft - x);
+        };
+        janela.addEventListener("click", aoClicar);
+        janela.addEventListener("focusin", aoFocar);
         gsap.ticker.add(aCadaQuadro);
 
         const gatilho = ScrollTrigger.create({
@@ -119,6 +135,8 @@ export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
         });
         return () => {
           gsap.ticker.remove(aCadaQuadro);
+          janela.removeEventListener("click", aoClicar);
+          janela.removeEventListener("focusin", aoFocar);
           vigia.kill();
         };
       });
