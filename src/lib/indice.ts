@@ -4,6 +4,7 @@ import { idDoVideo, temResumo } from "./conteudo";
 import { traduzirAbertura } from "./traduzirAbertura";
 import { carregarTemporadas, type Partida, type Temporada } from "./dados";
 import { aproveitamento, placar, type Placar } from "./resultados";
+import { SISTEMAS, nomeGenerico, sistemaDaAbertura } from "./sistemas";
 
 /** Uma partida com o contexto (temporada, episódio, família) de que as páginas precisam. */
 export type PartidaNoGuia = Partida & {
@@ -110,7 +111,21 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
 }
 
 /** Partidas com o mesmo nome em português (um ou mais nomes originais sem lances). */
-export type Variacao = { id: string; nome: string; originais: string[]; partidas: number; placar: Placar };
+export type Variacao = {
+  id: string;
+  nome: string;
+  originais: string[];
+  partidas: number;
+  /** Partidas com o Krikor de cada cor. */
+  brancas: number;
+  pretas: number;
+  placar: Placar;
+  /** O nome não diz o sistema ("Defesa Siciliana"). */
+  generica: boolean;
+};
+
+/** Um sistema (ou "Outras linhas", id `outras`) com as variações dele. */
+export type GrupoDeVariacoes = Omit<Variacao, "originais" | "generica"> & { variacoes: Variacao[] };
 
 export type EstatisticaDaFamilia = {
   familia: FamiliaDeAbertura;
@@ -118,7 +133,29 @@ export type EstatisticaDaFamilia = {
   placar: Placar;
   aproveitamento: number | null;
   variacoes: Variacao[];
+  /** Variações agrupadas por sistema, com "Outras linhas" no fim; vazio se a família não tem sistemas. */
+  grupos: GrupoDeVariacoes[];
 };
+
+const contar = (partidas: PartidaNoGuia[]) => ({
+  partidas: partidas.length,
+  brancas: partidas.filter((p) => p.cor === "brancas").length,
+  pretas: partidas.filter((p) => p.cor === "pretas").length,
+  placar: placar(partidas),
+});
+
+function agruparPorSistema(familia: string, partidas: PartidaNoGuia[], variacoes: Variacao[]): GrupoDeVariacoes[] {
+  if (!SISTEMAS[familia]) return [];
+  const idDoSistema = (nome: string) => sistemaDaAbertura(familia, nome)?.id ?? "outras";
+  return [...SISTEMAS[familia].map(([, s]) => s), { id: "outras", nome: "Outras linhas" }]
+    .map((s) => ({
+      ...s,
+      ...contar(partidas.filter((p) => idDoSistema(p.aberturaLimpa) === s.id)),
+      variacoes: variacoes.filter((v) => idDoSistema(v.originais[0]) === s.id),
+    }))
+    .filter((g) => g.partidas > 0)
+    .sort((a, b) => Number(a.id === "outras") - Number(b.id === "outras") || b.partidas - a.partidas);
+}
 
 /** Famílias com ao menos uma partida, da mais jogada para a menos jogada. */
 export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDaFamilia[] {
@@ -131,20 +168,22 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
       porNome.set(id, [...(porNome.get(id) ?? []), p]);
     }
     const pl = placar(daFamilia);
+    const variacoes = [...porNome.entries()]
+      .map(([id, lista]) => ({
+        id,
+        nome: lista[0].aberturaTraduzida,
+        originais: [...new Set(lista.map((p) => p.aberturaLimpa))],
+        ...contar(lista),
+        generica: nomeGenerico(lista[0].aberturaLimpa),
+      }))
+      .sort((a, b) => b.partidas - a.partidas || a.nome.localeCompare(b.nome));
     return {
       familia,
       partidas: daFamilia,
       placar: pl,
       aproveitamento: aproveitamento(pl),
-      variacoes: [...porNome.entries()]
-        .map(([id, lista]) => ({
-          id,
-          nome: lista[0].aberturaTraduzida,
-          originais: [...new Set(lista.map((p) => p.aberturaLimpa))],
-          partidas: lista.length,
-          placar: placar(lista),
-        }))
-        .sort((a, b) => b.partidas - a.partidas || a.nome.localeCompare(b.nome)),
+      variacoes,
+      grupos: agruparPorSistema(familia.slug, daFamilia, variacoes),
     };
   })
     .filter((e) => e.partidas.length > 0)

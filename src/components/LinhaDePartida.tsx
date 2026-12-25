@@ -1,6 +1,7 @@
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
 import type { ItemDaBusca } from "@/lib/indice";
 import type { Cor } from "@/lib/placar";
+import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CarimboVisto } from "./CarimboVisto";
 import { PecaDaCor } from "./Selos";
@@ -43,7 +44,7 @@ export function LinhaDePartida({
         <PecaDaCor cor={cor} />
       </span>
       <div className="min-w-0">
-        <p className="text-sm">{abertura}</p>
+        <p className="text-sm">{lancesEmPortugues(abertura)}</p>
       </div>
       <span className="col-start-2 flex items-center gap-4 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
         {rating != null && (

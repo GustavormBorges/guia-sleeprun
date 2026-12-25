@@ -1,9 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useRef, useState, type Ref } from "react";
-import type { ItemDaBusca, Variacao } from "@/lib/indice";
+import { useMemo, useRef, useState, type Ref } from "react";
+import { idDaVariacao } from "@/lib/busca";
+import type { GrupoDeVariacoes, ItemDaBusca, Variacao } from "@/lib/indice";
 import { BuscaGeral } from "./BuscaGeral";
+import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
+import { TabelaDeSistemas } from "./TabelaDeSistemas";
 
 const MAIS_FREQUENTES = 12;
 
@@ -39,38 +42,17 @@ export function TabelaDeVariacoes({
             {visiveis.map((v) => (
               <tr
                 key={v.id}
-                className={`border-t border-borda ${aoEscolher ? "group relative cursor-pointer hover:bg-destaque/5" : ""} ${v.id === ativa ? "bg-destaque/10 hover:bg-destaque/10" : ""}`}
+                className={estiloDaLinha(Boolean(aoEscolher), v.id === ativa)}
               >
                 <td className="py-2 pr-3">
-                  {aoEscolher ? (
-                    // O ::after cobre a linha inteira: clicar em qualquer ponto dela aciona o botão.
-                    <button
-                      type="button"
-                      onClick={() => aoEscolher(v.id === ativa ? "" : v.id)}
-                      aria-pressed={v.id === ativa}
-                      className="cursor-pointer text-left underline decoration-suave decoration-dotted underline-offset-4 after:absolute after:inset-0 group-hover:text-destaque group-hover:decoration-destaque group-hover:decoration-solid focus-visible:text-destaque focus-visible:decoration-destaque focus-visible:decoration-solid"
-                    >
-                      {v.nome}
-                      <span aria-hidden="true" className="ml-1.5 inline-block text-suave group-hover:text-destaque">
-                        ›
-                      </span>
-                    </button>
-                  ) : (
-                    v.nome
-                  )}
+                  <NomeClicavel
+                    nome={v.nome}
+                    ativo={v.id === ativa}
+                    aoClicar={aoEscolher && (() => aoEscolher(v.id === ativa ? "" : v.id))}
+                  />
                 </td>
                 <td className="py-2 pr-3 font-mono">{v.partidas}</td>
-                <td className="py-2 font-mono whitespace-nowrap">
-                  {v.placar.total === 0 ? (
-                    "–"
-                  ) : (
-                    <>
-                      <span className="text-vitoria">{v.placar.vitorias}</span> ·{" "}
-                      <span className="text-empate">{v.placar.empates}</span> ·{" "}
-                      <span className="text-derrota">{v.placar.derrotas}</span>
-                    </>
-                  )}
-                </td>
+                <CelulaDoPlacar placar={v.placar} />
               </tr>
             ))}
           </tbody>
@@ -101,49 +83,103 @@ export function TituloDasPartidas({ ref }: { ref?: Ref<HTMLHeadingElement> }) {
   );
 }
 
-/** Variações e partidas da família, com a variação escolhida no endereço (`?v=`). */
+/** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
 export function VariacoesDaFamilia({
   variacoes,
+  grupos,
   itens,
   familia,
 }: {
   variacoes: Variacao[];
+  grupos: GrupoDeVariacoes[];
   itens: ItemDaBusca[];
   familia: Familia;
 }) {
   const params = useSearchParams();
+  // Um recorte por vez. Se o endereço trouxer os dois, vale a variação, que é o mais específico.
   const [variacao, setVariacao] = useState(() => {
     const v = params.get("v");
     return variacoes.some((x) => x.id === v) ? (v ?? "") : "";
+  });
+  const [sistema, setSistema] = useState(() => {
+    const s = params.get("sistema");
+    return !variacao && s !== "outras" && grupos.some((g) => g.id === s) ? (s ?? "") : "";
   });
 
   const titulo = useRef<HTMLHeadingElement>(null);
 
   /** Escolher rola até a lista e leva o foco a ela; desmarcar na tabela só limpa o filtro. */
-  function escolher(id: string) {
-    setVariacao(id);
-    if (!id) return;
+  function escolher(novo: { sistema?: string; variacao?: string }) {
+    setSistema(novo.sistema ?? "");
+    setVariacao(novo.variacao ?? "");
+    if (!novo.sistema && !novo.variacao) return;
     titulo.current?.scrollIntoView({ block: "start" });
     titulo.current?.focus({ preventScroll: true });
   }
 
   /** O × do chip some ao clicar: o foco vai para o título da lista. */
   function limpar() {
-    setVariacao("");
+    escolher({});
     titulo.current?.focus({ preventScroll: true });
   }
 
+  const escolhido = grupos.find((g) => g.id === sistema);
+  const pai = grupos.find((g) => g.id !== "outras" && g.variacoes.length > 1 && g.variacoes.some((v) => v.id === variacao));
+  const itensDoRecorte = useMemo(() => {
+    const ids = escolhido && new Set(escolhido.variacoes.map((v) => v.id));
+    return ids ? itens.filter((i) => ids.has(idDaVariacao(i.a))) : itens;
+  }, [itens, escolhido]);
+
   return (
     <>
-      <TabelaDeVariacoes variacoes={variacoes} ativa={variacao} aoEscolher={escolher} />
+      {grupos.length > 0 ? (
+        <TabelaDeSistemas
+          grupos={grupos}
+          sistema={sistema}
+          variacao={variacao}
+          aoEscolherSistema={(id) => escolher({ sistema: id })}
+          aoEscolherVariacao={(id) => escolher({ variacao: id })}
+        />
+      ) : (
+        <TabelaDeVariacoes variacoes={variacoes} ativa={variacao} aoEscolher={(id) => escolher({ variacao: id })} />
+      )}
       <TituloDasPartidas ref={titulo} />
+      {escolhido && (
+        <p className="mt-4">
+          <span className="inline-flex items-center gap-2 rounded-sm border border-destaque py-1 pr-1 pl-3 text-sm">
+            Sistema: {escolhido.nome}
+            <button
+              type="button"
+              onClick={limpar}
+              aria-label={`Limpar o filtro de sistema (${escolhido.nome})`}
+              className="rounded-sm px-2 leading-6 hover:bg-destaque/15"
+            >
+              ×
+            </button>
+          </span>
+        </p>
+      )}
+      {pai && (
+        <p className="mt-4 text-sm text-suave">
+          Esta variação faz parte de{" "}
+          <button
+            type="button"
+            onClick={() => escolher({ sistema: pai.id })}
+            className="cursor-pointer text-foreground underline underline-offset-4 hover:text-destaque"
+          >
+            {pai.nome}
+          </button>
+          : {pai.partidas} partidas.
+        </p>
+      )}
       <div className="mt-4">
         <BuscaGeral
-          itens={itens}
+          itens={itensDoRecorte}
           familias={[familia]}
           ocultarFamilia
           variacoes={variacoes}
           variacao={variacao}
+          sistema={sistema}
           aoMudarVariacao={limpar}
         />
       </div>

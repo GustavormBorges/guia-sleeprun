@@ -1,0 +1,54 @@
+/**
+ * Sistema: o recorte de estudo entre a família e a variação (Siciliana › Alapin › Barmen).
+ * As regras olham o nome original sem lances e não se sobrepõem: um nome casa com no máximo uma.
+ * Vale a abertura de origem: transpor depois não muda o sistema nem conta a partida duas vezes.
+ *
+ * O id vai no endereço (`?sistema=alapin`) e só vale dentro da família: não mude um id publicado.
+ * Família fora desta lista ainda não tem sistemas e continua só com variações.
+ */
+
+export type Sistema = { id: string; nome: string };
+
+export const SISTEMAS: Record<string, Array<[RegExp, Sistema]>> = {
+  siciliana: [
+    // A Formação Alapin do Smith-Morra Recusado nasce de 2.d4: não é Alapin.
+    [/^(?!.*Smith Morra).*Alapin/, { id: "alapin", nome: "Alapin (2.c3)" }],
+    [/^Closed Sicilian/, { id: "fechada", nome: "Fechada (2.Cc3)" }],
+    [/Bowdler/, { id: "bowdler", nome: "Bowdler (2.Bc4)" }],
+    // O Chess.com dá este nome já no 2.d4, mesmo sem o gambito (3.c3).
+    [/Smith Morra/, { id: "smith-morra", nome: "2.d4 (Smith-Morra)" }],
+    [/Old Sicilian Variation/, { id: "antiga", nome: "2.Cf3 Cc6 sem d4 (Antiga)" }],
+    [/Najdorf/, { id: "najdorf", nome: "Najdorf (5...a6)" }],
+    [/Sveshnikov/, { id: "sveshnikov", nome: "Sveshnikov e Pelikan (5...e5)" }],
+    // "Canal" é como o Chess.com chama a Moscou.
+    [/Rossolimo|Canal/, { id: "rossolimo-moscou", nome: "Rossolimo e Moscou (3.Bb5)" }],
+    [/Hyperaccelerated Dragon/, { id: "dragao-hiperacelerado", nome: "Dragão Hiperacelerado (2...g6)" }],
+    [/French Variation|Marshall Counterattack/, { id: "siciliana-e6", nome: "Outras com 2...e6" }],
+    [/McDonnell/, { id: "mcdonnell", nome: "McDonnell, ou Grand Prix (2.f4)" }],
+    [/Accelerated Dragon/, { id: "dragao-acelerado", nome: "Dragão Acelerado (4...g6)" }],
+    [/Open Dragon/, { id: "dragao", nome: "Dragão (5...g6)" }],
+    [/Four Knights/, { id: "quatro-cavalos", nome: "Quatro Cavalos (2...e6 e 5...Cc6)" }],
+    [/Taimanov|\bKan\b|Kveinis/, { id: "taimanov-kan", nome: "Taimanov e Kan (2...e6)" }],
+    [/Chekhover|Anti Qxd4/, { id: "chekhover", nome: "Dxd4 (Chekhover)" }],
+    [/Open Classical/, { id: "classica", nome: "Clássica e Richter-Rauzer (5...Cc6)" }],
+    [/OKelly/, { id: "okelly", nome: "O'Kelly (2...a6)" }],
+    [/Scheveningen/, { id: "scheveningen", nome: "Scheveningen (5...e6)" }],
+  ],
+  "caro-kann": [
+    [/Defense Advance/, { id: "avanco", nome: "Avanço (3.e5)" }],
+    [/Defense Exchange/, { id: "troca", nome: "Troca (3.exd5)" }],
+    [/Classical|Main Line/, { id: "classica", nome: "Clássica e Linha Principal (3.Cc3)" }],
+    [/Hillbilly/, { id: "hillbilly", nome: "Hillbilly (2.Bc4)" }],
+    [/Panov/, { id: "panov", nome: "Panov (com c4)" }],
+    [/Two Knights/, { id: "dois-cavalos", nome: "Dois Cavalos (2.Cc3 e 3.Cf3)" }],
+  ],
+};
+
+/** Nomes que não dizem o sistema. O que sobra sem sistema e não está aqui é linha rara. */
+const GENERICOS = /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?)$/;
+
+export function sistemaDaAbertura(familia: string, nomeSemLances: string): Sistema | undefined {
+  return SISTEMAS[familia]?.find(([regra]) => regra.test(nomeSemLances))?.[1];
+}
+
+export const nomeGenerico = (nomeSemLances: string) => GENERICOS.test(nomeSemLances);

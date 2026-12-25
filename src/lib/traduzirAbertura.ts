@@ -1,4 +1,5 @@
 import { nomeSemLances } from "./aberturas";
+import { lanceEmPortugues } from "./tabuleiro";
 
 /**
  * Traduz para o português o nome de abertura da planilha (nome do Chess.com, em inglês),
@@ -200,6 +201,10 @@ function emPortugues(item: Item, g: Genero): string {
 
 /** Modificadores de um trecho, do último para o primeiro, no gênero do substantivo. */
 const modificadores = (itens: Item[], g: Genero) => itens.toReversed().map((x) => emPortugues(x, g));
+
+/** Lances dentro do nome, só na tela ("com 4 Nf3" vira "com 4 Cf3"): o id da variação usa o nome original. */
+export const lancesEmPortugues = (nomeDaAbertura: string) =>
+  nomeDaAbertura.replace(/\b[NRQK]x?[a-h][1-8]\b/g, lanceEmPortugues);
 
 export function traduzirAbertura(abertura: string): string {
   const [principal, ...resto] = nomeSemLances(abertura)

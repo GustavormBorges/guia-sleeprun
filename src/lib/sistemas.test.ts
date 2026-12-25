@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+import { idDaVariacao } from "./busca";
+import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "./indice";
+import { SISTEMAS } from "./sistemas";
+
+const familias = estatisticasPorFamilia(todasAsPartidas());
+const familia = (slug: string) => familias.find((e) => e.familia.slug === slug)!;
+
+/** [total, Krikor de brancas, Krikor de pretas], como aprovado na etapa 3. */
+const APROVADO: Record<string, Record<string, [number, number, number]>> = {
+  siciliana: {
+    alapin: [47, 25, 22],
+    fechada: [17, 4, 13],
+    bowdler: [16, 1, 15],
+    "smith-morra": [14, 0, 14],
+    antiga: [13, 0, 13],
+    najdorf: [12, 4, 8],
+    sveshnikov: [12, 1, 11],
+    "rossolimo-moscou": [11, 6, 5],
+    "dragao-hiperacelerado": [11, 1, 10],
+    "siciliana-e6": [11, 2, 9],
+    mcdonnell: [10, 0, 10],
+    "dragao-acelerado": [10, 5, 5],
+    dragao: [8, 7, 1],
+    "quatro-cavalos": [8, 2, 6],
+    "taimanov-kan": [6, 4, 2],
+    chekhover: [5, 2, 3],
+    classica: [5, 4, 1],
+    okelly: [5, 5, 0],
+    scheveningen: [4, 2, 2],
+    outras: [41, 13, 28],
+  },
+  "caro-kann": {
+    avanco: [33, 22, 11],
+    troca: [9, 1, 8],
+    classica: [8, 2, 6],
+    hillbilly: [7, 0, 7],
+    panov: [6, 4, 2],
+    "dois-cavalos": [3, 0, 3],
+    outras: [17, 4, 13],
+  },
+};
+
+describe.each(Object.entries(APROVADO))("sistemas de %s", (slug, aprovado) => {
+  const e = familia(slug);
+
+  it("têm os totais e a divisão por cor aprovados", () => {
+    expect(Object.fromEntries(e.grupos.map((g) => [g.id, [g.partidas, g.brancas, g.pretas]]))).toEqual(aprovado);
+  });
+
+  it("somam o total da família, e cada um é a soma das suas variações", () => {
+    const somar = (l: Array<{ partidas: number }>) => l.reduce((s, x) => s + x.partidas, 0);
+    expect(somar(e.grupos)).toBe({ siciliana: 266, "caro-kann": 83 }[slug]);
+    expect(somar(e.grupos)).toBe(e.partidas.length);
+    for (const g of e.grupos) {
+      expect(somar(g.variacoes), g.id).toBe(g.partidas);
+      expect(g.brancas + g.pretas, g.id).toBe(g.partidas);
+      expect(g.placar.total, g.id).toBe(g.partidas);
+    }
+  });
+
+  it("não repetem variação, e o filtro da lista mostra o número da tabela", () => {
+    const ids = e.grupos.flatMap((g) => g.variacoes.map((v) => v.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBe(e.variacoes.length);
+    for (const g of e.grupos) {
+      const doGrupo = new Set(g.variacoes.map((v) => v.id));
+      const lista = e.partidas.map(paraItemDaBusca).filter((i) => doGrupo.has(idDaVariacao(i.a)));
+      expect(lista, g.id).toHaveLength(g.partidas);
+    }
+  });
+
+  it("nenhuma partida cabe em dois sistemas", () => {
+    for (const p of e.partidas) {
+      const casam = SISTEMAS[slug].filter(([regra]) => regra.test(p.aberturaLimpa));
+      expect(casam.length, p.aberturaLimpa).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("'Outras linhas' vem por último", () => {
+    expect(e.grupos.at(-1)?.id).toBe("outras");
+  });
+});
+
+it("a Alapin inclui a Adiada e deixa de fora a formação do Smith-Morra", () => {
+  const originais = familia("siciliana").grupos.find((g) => g.id === "alapin")!.variacoes.flatMap((v) => v.originais);
+  expect(originais).toContain("Sicilian Defense Delayed Alapin Variation");
+  expect(originais).not.toContain("Sicilian Defense Smith Morra Gambit Declined Alapin Formation");
+  expect(originais).toHaveLength(6);
+});
+
+it("'Outras linhas' separa nomes genéricos de linhas raras", () => {
+  const contar = (slug: string, generica: boolean) =>
+    familia(slug).grupos.at(-1)!.variacoes.filter((v) => v.generica === generica).reduce((s, v) => s + v.partidas, 0);
+  expect([contar("siciliana", true), contar("siciliana", false)]).toEqual([26, 15]);
+  expect([contar("caro-kann", true), contar("caro-kann", false)]).toEqual([13, 4]);
+});
+
+it("as outras famílias continuam sem sistemas", () => {
+  expect(familias.filter((e) => e.grupos.length > 0).map((e) => e.familia.slug)).toEqual(["siciliana", "caro-kann"]);
+});

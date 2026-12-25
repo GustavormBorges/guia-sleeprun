@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { chaveData, combinaTodas, idDaVariacao, normalizar } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
+import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
 import {
@@ -31,6 +32,8 @@ type Props = {
   /** Na página de uma família: a variação escolhida na tabela (vai para o endereço como `v`). */
   variacoes?: Array<{ id: string; nome: string }>;
   variacao?: string;
+  /** O sistema escolhido na tabela: os itens já vêm filtrados, aqui só fica no endereço. */
+  sistema?: string;
   aoMudarVariacao?: (id: string) => void;
 };
 
@@ -54,6 +57,7 @@ export function BuscaGeral({
   ocultarFamilia = false,
   variacoes = [],
   variacao = "",
+  sistema = "",
   aoMudarVariacao = () => {},
 }: Props) {
   const params = useSearchParams();
@@ -77,6 +81,7 @@ export function BuscaGeral({
     t: temporada,
     f: familia,
     v: variacao,
+    sistema,
     r: resultado,
     c: cor,
     o: ordem === "data" ? "" : ordem,
@@ -114,10 +119,11 @@ export function BuscaGeral({
   }, [filtrados]);
 
   const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
-  // A troca de variação vem da tabela, fora deste componente: volta à primeira página da lista.
-  const [variacaoAnterior, setVariacaoAnterior] = useState(variacao);
-  if (variacao !== variacaoAnterior) {
-    setVariacaoAnterior(variacao);
+  // A troca de variação ou sistema vem da tabela, fora deste componente: volta à primeira página da lista.
+  const recorte = `${sistema}/${variacao}`;
+  const [recorteAnterior, setRecorteAnterior] = useState(recorte);
+  if (recorte !== recorteAnterior) {
+    setRecorteAnterior(recorte);
     setLimite(POR_PAGINA);
   }
 
@@ -235,7 +241,7 @@ export function BuscaGeral({
       {nomeDaVariacao && (
         <p className="mt-5">
           <span className="inline-flex items-center gap-2 rounded-sm border border-destaque py-1 pr-1 pl-3 text-sm">
-            Variação: {nomeDaVariacao}
+            Variação: {lancesEmPortugues(nomeDaVariacao)}
             <button
               type="button"
               onClick={() => aoMudarVariacao("")}

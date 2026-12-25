@@ -6,6 +6,7 @@ import { BarraDoPlacar } from "@/components/BarraDoPlacar";
 import { Ficha } from "@/components/Ficha";
 import { LinhaDeEdicao } from "@/components/LinhaDeEdicao";
 import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
+import { TabelaDeSistemas } from "@/components/TabelaDeSistemas";
 import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { plural } from "@/lib/placar";
@@ -37,7 +38,8 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
   const e = acharFamilia(familia);
   if (!e) notFound();
 
-  const { placar, aproveitamento, variacoes } = e;
+  const { placar, aproveitamento, variacoes, grupos } = e;
+  const temSistemas = grupos.length > 0;
   return (
     <>
       <LinhaDeEdicao esquerda="Guia SleepReRun · Caderno de aberturas" direita="Edição especial · 7 temporadas" />
@@ -63,17 +65,21 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
 
       {linhasDaFamilia(familia).length > 0 && <TabuleiroDeAbertura linhas={linhasDaFamilia(familia)} />}
 
-      <h2 className="mt-16 font-display text-3xl uppercase sm:text-4xl">Variações mais frequentes</h2>
-      <p className="mt-1 text-sm text-suave">Clique numa variação para ver só as partidas dela.</p>
+      <h2 className="mt-16 font-display text-3xl uppercase sm:text-4xl">{temSistemas ? "Sistemas e variações" : "Variações mais frequentes"}</h2>
+      <p className="mt-1 text-sm text-suave">
+        {temSistemas
+          ? "Clique num sistema para ver só as partidas dele, ou no peão para abrir as variações. As cores são as do Krikor."
+          : "Clique numa variação para ver só as partidas dela."}
+      </p>
       <Suspense
         fallback={
           <>
-            <TabelaDeVariacoes variacoes={variacoes} />
+            {temSistemas ? <TabelaDeSistemas grupos={grupos} /> : <TabelaDeVariacoes variacoes={variacoes} />}
             <TituloDasPartidas />
           </>
         }
       >
-        <VariacoesDaFamilia variacoes={variacoes} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} />
+        <VariacoesDaFamilia variacoes={variacoes} grupos={grupos} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} />
       </Suspense>
     </>
   );
