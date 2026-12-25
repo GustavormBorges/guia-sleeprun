@@ -15,7 +15,6 @@
   --vitoria: #3ddc84;
   --derrota: #ff6b6b;
   --empate: #a3b1c8;
-  --tabuleiro: rgba(255, 255, 255, 0.035);
   --peca-branca: #f3eedf;
   --peca-preta: #000000; /* preto de verdade na bolinha de "Krikor de pretas" */
   --casa-clara: #e9e1c9;
@@ -58,8 +57,7 @@ body {
 }
 
 /* Números sempre alinhados (timer, ratings, contagens). */
-.font-mono,
-.tabular {
+.font-mono {
   font-variant-numeric: tabular-nums;
 }
 
@@ -122,21 +120,6 @@ body {
   }
 }
 
-/* Itens de listas longas: o navegador só desenha o que está perto da tela. */
-.adiado {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
-}
-
-/* Tabuleiro discreto no fundo dos destaques, esmaecendo para baixo. */
-.tabuleiro {
-  background-image:
-    conic-gradient(var(--tabuleiro) 25%, transparent 0 50%, var(--tabuleiro) 0 75%, transparent 0);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-}
-
 /* Cartão como box de jornal: cantos retos e régua dupla em cima (Gazeta do xadrez). */
 .cartao {
   background: var(--card);
@@ -157,7 +140,8 @@ a.cartao:hover {
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  summary:focus-visible {
     outline: 2px solid var(--destaque);
     outline-offset: 2px;
   }

@@ -16,7 +16,6 @@ import { buscarPartidas } from "@/lib/buscaPorAbertura";
 import { guardarEstudo } from "@/lib/estudo";
 import type { ItemDaBusca } from "@/lib/indice";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
-import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { POR_PAGINA, videosDosItens } from "@/lib/videosDaLista";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
@@ -46,10 +45,9 @@ type Props = {
   familias: Familia[];
   /** Na página de uma família: o nome do que está sendo estudado (família, sistema ou variação). Some o filtro de família. */
   estudo?: string;
-  /** Na página de uma família: a variação escolhida na tabela (vai para o endereço como `v`). */
-  variacoes?: Array<{ id: string; nome: string }>;
+  /** Na página de uma família: a variação escolhida nos capítulos (vai para o endereço como `v`). */
   variacao?: string;
-  /** O sistema escolhido na tabela: os itens já vêm filtrados, aqui só fica no endereço. */
+  /** O sistema escolhido nos capítulos: os itens já vêm filtrados, aqui só fica no endereço. */
   sistema?: string;
   aoMudarVariacao?: (id: string) => void;
 };
@@ -70,7 +68,6 @@ export function BuscaGeral({
   itens,
   familias,
   estudo,
-  variacoes = [],
   variacao = "",
   sistema = "",
   aoMudarVariacao = () => {},
@@ -132,7 +129,6 @@ export function BuscaGeral({
     };
   }, [busca, itens, temporada, familia, variacao, resultado, cor, ordem, sentido, soNaoVistas, vistos]);
 
-  const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
   // A troca de variação ou sistema vem da tabela, fora deste componente: volta à primeira página da lista.
   const recorte = `${sistema}/${variacao}`;
   const [recorteAnterior, setRecorteAnterior] = useState(recorte);
@@ -192,7 +188,19 @@ export function BuscaGeral({
 
   return (
     <section aria-label="Busca de partidas" onClick={(ev) => lembrarEstudo(ev.target)}>
-      <div className="flex items-end gap-2">
+      {estudo && (
+        <ProgressoDoEstudo
+          nome={estudo}
+          recorte={enderecoDoRecorte}
+          cor={cor}
+          partidas={doEstudo}
+          daOutraCor={cor ? itens.filter((i) => !i.sv && i.c && i.c !== cor && (!variacao || idDaVariacao(i.a) === variacao)).length : 0}
+          aoMudarCor={escolherCor}
+          soNaoVistas={soNaoVistas}
+          aoMudarNaoVistas={mudar(setSoNaoVistas)}
+        />
+      )}
+      <div className={`flex items-end gap-2 ${estudo ? "mt-6" : ""}`}>
         <div className="min-w-0 flex-1">
           <Campo rotulo="Buscar uma partida">
             <input
@@ -216,7 +224,7 @@ export function BuscaGeral({
           Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
         </button>
       </div>
-      <div id="filtros-busca" hidden={!filtrosAbertos} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div id="filtros-busca" hidden={!filtrosAbertos} className={`mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 ${estudo ? "" : "lg:grid-cols-5"}`}>
         <Campo rotulo="Temporada">
           <select
             value={temporada}
@@ -273,22 +281,6 @@ export function BuscaGeral({
 
       {familiaDividida && <AvisoDaFamiliaDividida />}
 
-      {nomeDaVariacao && (
-        <p className="mt-5">
-          <span className="inline-flex items-center gap-2 rounded-sm border border-destaque py-1 pr-1 pl-3 text-sm">
-            Variação: {lancesEmPortugues(nomeDaVariacao)}
-            <button
-              type="button"
-              onClick={() => aoMudarVariacao("")}
-              aria-label={`Limpar o filtro de variação (${nomeDaVariacao})`}
-              className="-my-1 inline-flex size-11 items-center justify-center rounded-sm hover:bg-destaque/15"
-            >
-              ×
-            </button>
-          </span>
-        </p>
-      )}
-
       {normalizar(q) && (
         <CaminhoDaBusca
           busca={q}
@@ -303,18 +295,6 @@ export function BuscaGeral({
       )}
 
       <SeletorDeCor cor={cor} contagem={porCor} aoMudar={escolherCor} />
-      {estudo && (
-        <ProgressoDoEstudo
-          nome={estudo}
-          recorte={enderecoDoRecorte}
-          cor={cor}
-          partidas={doEstudo}
-          daOutraCor={cor ? itens.filter((i) => !i.sv && i.c && i.c !== cor && (!variacao || idDaVariacao(i.a) === variacao)).length : 0}
-          aoMudarCor={escolherCor}
-          soNaoVistas={soNaoVistas}
-          aoMudarNaoVistas={mudar(setSoNaoVistas)}
-        />
-      )}
 
       <ContagemDaLista itens={filtrados} total={abertura && comFiltro ? abertura.itens.length : undefined} />
 

@@ -3,7 +3,7 @@ import { idDaVariacao } from "./busca";
 import { idDoVideo, temResumo } from "./conteudo";
 import { traduzirAbertura } from "./traduzirAbertura";
 import { carregarTemporadas, faixaDeRating, type Partida, type SituacaoNoVideo, type Temporada } from "./dados";
-import { aproveitamento, placar, type Placar } from "./resultados";
+import { placar, type Placar } from "./resultados";
 import { SISTEMAS, nomeGenerico, sistemaDaAbertura } from "./sistemas";
 
 /** Uma partida com o contexto (temporada, episódio, família) de que as páginas precisam. */
@@ -143,7 +143,6 @@ export type EstatisticaDaFamilia = {
   familia: FamiliaDeAbertura;
   partidas: PartidaNoGuia[];
   placar: Placar;
-  aproveitamento: number | null;
   variacoes: Variacao[];
   /** Variações agrupadas por sistema, com "Outras linhas" no fim; vazio se a família não tem sistemas. */
   grupos: GrupoDeVariacoes[];
@@ -179,7 +178,6 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
       const id = idDaVariacao(p.aberturaTraduzida);
       porNome.set(id, [...(porNome.get(id) ?? []), p]);
     }
-    const pl = placar(daFamilia);
     const variacoes = [...porNome.entries()]
       .map(([id, lista]) => ({
         id,
@@ -192,8 +190,7 @@ export function estatisticasPorFamilia(partidas: PartidaNoGuia[]): EstatisticaDa
     return {
       familia,
       partidas: daFamilia,
-      placar: pl,
-      aproveitamento: aproveitamento(pl),
+      placar: placar(daFamilia),
       variacoes,
       grupos: agruparPorSistema(familia.slug, daFamilia, variacoes),
     };

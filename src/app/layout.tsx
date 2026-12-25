@@ -13,8 +13,6 @@ import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import { RolagemSuave } from "@/components/RolagemSuave";
 import { SomGlobal } from "@/components/SomGlobal";
 import { MenuCelular } from "@/components/MenuCelular";
-import { duracaoTotal } from "@/lib/splits";
-import { formatarTimer } from "@/lib/timer";
 import "./globals.css";
 
 // Cara de jornal antigo: manchete em Playfair, texto em Newsreader, números de máquina de escrever.
@@ -103,14 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
         <footer className="mt-16 border-t-4 border-double border-borda">
           <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-8">
-            <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
-              <div>
-                <p className="font-mono text-[11px] tracking-widest text-suave uppercase">Tempo de vídeo da série</p>
-                <p className="font-mono text-[clamp(2rem,6vw,4rem)] leading-none text-destaque">
-                  {formatarTimer(duracaoTotal())}
-                </p>
-              </div>
-              <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-12 font-mono text-sm sm:grid-cols-3">
+              <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-8 font-mono text-sm sm:flex sm:flex-wrap">
                 {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/creditos/", rotulo: "Créditos" }].map((l) => (
                   <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-suave hover:text-destaque">
                     {l.rotulo}
@@ -125,20 +116,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   Reportar erro
                 </a>
               </nav>
-            </div>
-            <p
-              aria-hidden="true"
-              className="mt-12 font-display text-[min(9vw,7.4rem)] leading-[0.8] whitespace-nowrap uppercase"
-            >
-              Guia SleepReRun
-            </p>
             <div className="mt-8 flex flex-col gap-4 border-t border-borda pt-6 text-sm text-suave sm:flex-row sm:items-center sm:justify-between">
               <p>
                 Projeto de fã, sem fins lucrativos. Os vídeos e as partidas são de GM Krikor Mekhitarian
-                (SleepReRun).{" "}
-                <Link href="/creditos/" className="underline hover:text-foreground">
-                  Ver créditos
-                </Link>
+                (SleepReRun).
               </p>
               <BotaoInstalar />
             </div>

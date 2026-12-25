@@ -11,6 +11,7 @@ import {
   type LinhaDeAbertura,
 } from "@/lib/tabuleiro";
 import { tocar } from "@/lib/som";
+import { ESTILO_CONTROLE } from "./Controles";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
 // aria-disabled, e não disabled: desligar o botão no fim da linha tirava o foco e as setas paravam.
@@ -59,36 +60,13 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
   };
 
   return (
-    <section aria-labelledby="titulo-tabuleiro" className="mt-10">
-      <h2 id="titulo-tabuleiro" className="font-display text-3xl uppercase sm:text-4xl">
-        Como é a posição
+    <section aria-labelledby="titulo-tabuleiro" >
+      <h2 id="titulo-tabuleiro" className="sr-only">
+        Tabuleiro
       </h2>
-      <p className="mt-1 text-sm text-suave">
-        Veja os primeiros lances e como as peças ficam.{" "}
-        <span className="[@media(hover:none)]:hidden">Use as setas do teclado para andar e a tecla F para girar.</span>
-        <span className="hidden [@media(hover:none)]:inline">Toque nos lances para andar.</span>
-      </p>
-      {linhas.length > 1 && (
-        <div className="mt-4 flex flex-wrap border-b border-borda" role="group" aria-label="Linha da abertura">
-          {linhas.map((l, i) => (
-            <button
-              key={l.nome}
-              type="button"
-              onClick={() => escolher(i)}
-              aria-pressed={i === indice}
-              className={`-mb-px min-h-11 border-b-2 px-4 font-mono text-xs transition-colors ${
-                i === indice
-                  ? "border-destaque text-destaque"
-                  : "border-transparent text-suave hover:text-foreground"
-              }`}
-            >
-              {l.nome}
-            </button>
-          ))}
-        </div>
-      )}
       <div
-        className="mt-6 grid gap-8 outline-offset-4 md:grid-cols-[minmax(0,32rem)_1fr]"
+        role="group"
+        className="outline-offset-4 focus-visible:outline-2 focus-visible:outline-destaque"
         tabIndex={0}
         onKeyDown={aoTeclar}
         aria-label={`Tabuleiro: ${linha.nome}`}
@@ -120,44 +98,50 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
             <button type="button" className={`${BOTAO} ml-auto`} onClick={() => {
                 tocar("clique");
                 setInvertido((v) => !v);
-              }} aria-pressed={invertido}>
-              Girar<span className="[@media(hover:none)]:hidden"> (F)</span>
+              }} aria-pressed={invertido} title="Girar o tabuleiro (tecla F)">
+              Girar
             </button>
           </div>
-          <p className="mt-2 font-mono text-xs text-suave" aria-live="polite">
-            {rotuloDoLance(linha, passo)} · {passo}/{total}
+          <p className="sr-only" aria-live="polite">
+            {rotuloDoLance(linha, passo)}, {passo} de {total}
           </p>
-        </div>
-        <div>
-          {/* Sem caixa alta: a notação dos lances ("2.c3", "3.Bc4") muda de sentido em maiúsculas. */}
-          <h3 className="font-display text-3xl">{linha.nome}</h3>
-          <p className="mt-1 text-sm text-suave">{linha.descricao}</p>
-          <ol data-som-silencio className="mt-6 grid w-fit grid-cols-[auto_6rem_6rem] gap-x-3 gap-y-1 font-mono text-sm">
+          <ol data-som-silencio aria-label="Lances" className="mt-3 flex flex-wrap items-center gap-x-1 font-mono text-sm">
             {paresDeLances(linha.lances).map((par) => (
-              <li key={par.numero} className="contents">
-                <span className="self-center py-1 text-suave">{par.numero}.</span>
-                {[par.brancas, par.pretas].map((l, k) =>
-                  l ? (
-                    <button
-                      key={l.passo}
-                      type="button"
-                      onClick={() => irPara(l.passo)}
-                      aria-current={passo === l.passo ? "step" : undefined}
-                      className={`min-h-11 rounded-sm px-2 py-1 text-left transition-colors sm:min-h-8 ${
-                        passo === l.passo ? "bg-destaque text-sobre-destaque" : "hover:bg-card-alto"
-                      }`}
-                    >
-                      {lanceEmPortugues(l.san)}
-                    </button>
-                  ) : (
-                    <span key={k} />
-                  ),
+              <li key={par.numero} className="flex items-center">
+                <span className="text-suave">{par.numero}.</span>
+                {[par.brancas, par.pretas].map(
+                  (l) =>
+                    l && (
+                      <button
+                        key={l.passo}
+                        type="button"
+                        onClick={() => irPara(l.passo)}
+                        aria-current={passo === l.passo ? "step" : undefined}
+                        className="group min-h-11 min-w-9 cursor-pointer px-0.5"
+                      >
+                        <span className={`rounded-sm px-1 py-0.5 ${passo === l.passo ? "bg-destaque text-sobre-destaque" : "group-hover:bg-card-alto"}`}>
+                          {lanceEmPortugues(l.san)}
+                        </span>
+                      </button>
+                    ),
                 )}
               </li>
             ))}
           </ol>
         </div>
       </div>
+      {linhas.length > 1 && (
+        <label className="mt-3 block font-mono text-xs text-suave">
+          Linha no tabuleiro
+          <select value={indice} onChange={(e) => escolher(Number(e.target.value))} className={`${ESTILO_CONTROLE} mt-1`}>
+            {linhas.map((l, i) => (
+              <option key={l.nome} value={i}>
+                {l.nome}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </section>
   );
 }

@@ -8,9 +8,8 @@ import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
-import { linkDaPartida, segundoDaPartida } from "@/lib/tempoNoVideo";
+import { segundoDaPartida } from "@/lib/tempoNoVideo";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
-import { placar } from "@/lib/placar";
 import { partidaDoItem } from "@/lib/videosDaLista";
 import { imagemDaTemporada } from "@/lib/enderecos";
 
@@ -77,7 +76,7 @@ function ListaDeTopicos({ titulo, itens }: { titulo: string; itens: string[] }) 
   );
 }
 
-/** As três fases como splits lado a lado: Abertura → Meio-jogo → Final. */
+/** As três fases lado a lado: Abertura → Meio-jogo → Final. */
 function Fases({ fases }: { fases: { abertura: string; meioJogo: string; final: string } }) {
   const lista = [
     { nome: "Abertura", texto: fases.abertura },
@@ -90,10 +89,10 @@ function Fases({ fases }: { fases: { abertura: string; meioJogo: string; final: 
         Fases do jogo
       </h2>
       <ol className="mt-6 grid border-y border-borda md:grid-cols-3">
-        {lista.map((f, i) => (
+        {lista.map((f) => (
           <li key={f.nome} data-revela className="border-borda py-5 md:border-r md:px-5 md:last:border-r-0 md:first:pl-0 max-md:border-b max-md:last:border-b-0">
             <p className="font-mono text-[11px] tracking-widest text-destaque uppercase">
-              Split {i + 1} · {f.nome}
+              {f.nome}
             </p>
             <p className="mt-3 leading-relaxed text-foreground/90">{f.texto}</p>
           </li>
@@ -114,14 +113,12 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
   const anterior = [...temporada.episodios.slice(0, indice)].reverse().find((x) => temResumo(x.conteudo)) ?? null;
   const proximo = temporada.episodios.slice(indice + 1).find((x) => temResumo(x.conteudo)) ?? null;
   const faixa = faixaDeRating(ep);
-  const pl = placar(ep.partidas);
   const partidas = todasAsPartidas()
     .filter((p) => p.temporada === Number(n) && p.episodio === ep.numero)
     .map(paraItemDaBusca);
   const idVideo = idDoVideo(ep.linkVideo);
-  // Se a primeira partida só começa depois de uma introdução, o vídeo já abre nela.
+  // Se a primeira partida só começa depois de uma introdução, o vídeo já começa nela.
   const inicioDaPrimeira = ep.partidas[0]?.inicio;
-  const linkDoVideo = inicioDaPrimeira === undefined ? ep.linkVideo : linkDaPartida(ep.linkVideo, inicioDaPrimeira);
 
   const hrefAnterior = anterior ? `/temporada/${n}/episodio/${anterior.numero}/` : null;
   const hrefProximo = proximo ? `/temporada/${n}/episodio/${proximo.numero}/` : null;
@@ -156,22 +153,18 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           <dl className="font-mono">
             {faixa && <Ficha rotulo="Rating" valor={faixa.replace("–", " → ")} />}
             {ep.partidas[0] && <Ficha rotulo="Data" valor={ep.partidas[0].data} />}
-            {pl.total > 0 && <Ficha rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
-            <Ficha rotulo="Partidas" valor={String(ep.partidas.length)} />
           </dl>
           <ol className="mt-2 divide-y divide-borda/60" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>
             {partidas.map((item) => (
               <LinhaDePartida key={item.lp} partida={partidaDoItem(item)} />
             ))}
           </ol>
-          <a
-            href={linkDoVideo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block font-mono text-xs tracking-widest text-suave uppercase hover:text-destaque"
-          >
-            Abrir no YouTube ↗
-          </a>
+          {/* Só quando nenhuma partida tem o botão do minuto. */}
+          {ep.partidas.every((p) => p.situacao === "nao-aparece") && (
+            <a href={ep.linkVideo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-xs text-suave hover:text-destaque">
+              Abrir no YouTube ↗
+            </a>
+          )}
         </div>
       </div>
 

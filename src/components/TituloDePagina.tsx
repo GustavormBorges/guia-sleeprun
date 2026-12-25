@@ -20,10 +20,7 @@ export function TituloDePagina({
   return (
     <>
       {caderno && (
-        <LinhaDeEdicao
-          esquerda={`Guia SleepReRun · Caderno de ${caderno}`}
-          direita="Edição especial · 7 temporadas"
-        />
+        <LinhaDeEdicao esquerda={`Guia SleepReRun · Caderno de ${caderno}`} />
       )}
       <header
         className={`grid gap-6 ${longo ? "" : "lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16"}`}

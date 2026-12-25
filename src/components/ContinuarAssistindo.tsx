@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { OrdemDosVideos } from "@/lib/ordemDosVideos";
 import { useOrdemDosVideos, useVistos } from "./useVistos";
+
+/** As partidas da série em ordem, com o episódio de cada uma. */
+export const partidasNaOrdem = (ordem: OrdemDosVideos) =>
+  ordem.temporadas.flatMap((t) => t.videos.flatMap(([, ep, resumo, ids]) => ids.map((id) => ({ id, t: t.n, ep, resumo }))));
+
+/** Onde está o episódio no site: a página de resumo, se houver, ou o lugar dele na lista da temporada. */
+export const hrefDoVideo = (v: { t: number; ep: number; resumo: 0 | 1 }) =>
+  v.resumo ? `/temporada/${v.t}/episodio/${v.ep}/` : `/temporada/${v.t}/#episodio-${v.ep}`;
 
 /**
  * "Continuar: T3 · Ep 43": o primeiro vídeo com partida não vista depois da última vista (na ordem da série).
@@ -18,9 +27,7 @@ export function ContinuarAssistindo({
   const ordem = useOrdemDosVideos();
   const vistos = useVistos();
   if (!ordem || vistos.size === 0) return senao;
-  const todos = ordem.temporadas.flatMap((t) =>
-    t.videos.flatMap(([, ep, resumo, ids]) => ids.map((id) => ({ id, t: t.n, ep, resumo }))),
-  );
+  const todos = partidasNaOrdem(ordem);
   let ultimo = -1;
   todos.forEach((v, i) => {
     if (vistos.has(v.id)) ultimo = i;
@@ -33,11 +40,8 @@ export function ContinuarAssistindo({
     return (
       <span className={`text-destaque ${className}`}>Série completa ✓</span>
     );
-  const href = proximo.resumo
-    ? `/temporada/${proximo.t}/episodio/${proximo.ep}/`
-    : `/temporada/${proximo.t}/#episodio-${proximo.ep}`;
   return (
-    <Link href={href} className={`text-destaque hover:underline ${className}`}>
+    <Link href={hrefDoVideo(proximo)} className={`text-destaque hover:underline ${className}`}>
       Continuar: T{proximo.t} · {proximo.ep > 0 ? `Ep ${proximo.ep}` : "vídeo extra"} →
     </Link>
   );

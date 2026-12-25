@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { carregarTemporadas } from "./dados";
 import { descreverPlacar } from "./placar";
-import { aproveitamento, decodificar, idDaPartida, placar } from "./resultados";
+import { decodificar, idDaPartida, placar } from "./resultados";
 
 describe("decodificar", () => {
   it("lê cor e resultado do ponto de vista do Krikor", () => {
@@ -24,7 +24,7 @@ describe("idDaPartida", () => {
   });
 });
 
-describe("placar e aproveitamento", () => {
+describe("placar", () => {
   it("conta vitórias, empates e derrotas e ignora partidas sem resultado", () => {
     const p = placar([
       { resultado: "vitoria" },
@@ -34,12 +34,8 @@ describe("placar e aproveitamento", () => {
       {},
     ]);
     expect(p).toEqual({ vitorias: 2, empates: 1, derrotas: 1, total: 4 });
-    expect(aproveitamento(p)).toBe(63);
   });
 
-  it("não inventa aproveitamento sem resultados", () => {
-    expect(aproveitamento(placar([{}]))).toBeNull();
-  });
 });
 
 describe("resultados coletados do Chess.com", () => {

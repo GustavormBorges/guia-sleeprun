@@ -1,6 +1,5 @@
 import { carregarTemporadas, contarVideos } from "./dados";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
-import { placar, type Placar } from "./placar";
 import type { Split } from "./splits";
 
 /** O que cada capítulo (temporada) da home mostra. */
@@ -13,7 +12,6 @@ export type Capitulo = {
   videos: number;
   ratingMin: number | null;
   ratingMax: number | null;
-  placar: Placar;
   /** Família mais enfrentada e quantas vezes. */
   familia: { nome: string; vezes: number } | null;
   /** Posição final e nome da linha que o hero joga para esta temporada. */
@@ -37,7 +35,6 @@ export function montarCapitulos(splits: Split[]): Capitulo[] {
       videos: contarVideos(t.episodios),
       ratingMin: t.ratingMin,
       ratingMax: t.ratingMax,
-      placar: placar(daTemporada),
       familia: maisEnfrentada
         ? { nome: maisEnfrentada.familia.nome, vezes: maisEnfrentada.partidas.length }
         : null,

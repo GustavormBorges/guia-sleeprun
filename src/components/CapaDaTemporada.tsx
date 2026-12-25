@@ -2,7 +2,7 @@ import Link from "next/link";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import type { Temporada } from "@/lib/dados";
 import { contarVideos } from "@/lib/dados";
-import { placar, plural } from "@/lib/placar";
+import { placar } from "@/lib/placar";
 import { formatarTimer } from "@/lib/timer";
 import { BarraDoPlacar } from "./BarraDoPlacar";
 import { LinhaDeEdicao } from "./LinhaDeEdicao";
@@ -24,7 +24,7 @@ function familiaMaisJogada(t: Temporada) {
 
 /**
  * Topo da página da temporada como primeira página de jornal (Gazeta do xadrez): linha de edição,
- * o número gigante, manchete com a subida de rating, linha fina com capitular e uma faixa de colunas
+ * o número gigante, manchete com a subida de rating e uma faixa de colunas
  * com os números da temporada.
  */
 export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada; segundos: number }) {
@@ -53,27 +53,13 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
           {n}
         </h1>
         <div className="lg:border-l lg:border-borda lg:pl-12">
-          <p className="font-mono text-xs tracking-widest text-destaque uppercase">Temporada {n} · Caderno de xadrez</p>
           {temRating && (
-            <p className="mt-3 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase">
+            <p className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase">
               De {temporada.ratingMin} a {temporada.ratingMax}.
             </p>
           )}
         </div>
       </div>
-
-      {/* Linha fina em duas colunas, com capitular, como o texto de abertura de uma matéria. */}
-      <p className="mt-8 border-t border-borda pt-6 text-lg leading-relaxed text-foreground/90 first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-display first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-destaque lg:columns-2 lg:gap-12">
-        Em {videos} vídeos e {plural(temporada.totalPartidas, "partida", "partidas")}, o GM Krikor
-        {temRating ? ` vai do rating ${temporada.ratingMin} ao ${temporada.ratingMax}` : " segue a subida"}, de{" "}
-        {temporada.primeiraData} a {temporada.ultimaData}.
-        {pl.total > 0 && (
-          <span>
-            {` O placar da temporada fecha em ${plural(pl.vitorias, "vitória", "vitórias")}, ${plural(pl.empates, "empate", "empates")} e ${plural(pl.derrotas, "derrota", "derrotas")}.`}
-          </span>
-        )}
-        {top && ` A abertura que mais apareceu foi ${top.nome}, em ${plural(top.n, "partida", "partidas")}.`}
-      </p>
 
       {/* Faixa de colunas com os números da edição. */}
       <dl className="mt-8 grid grid-cols-2 border-y-4 border-double border-borda font-mono lg:grid-cols-4">
@@ -118,7 +104,7 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
         </div>
       </dl>
       <div className="mt-5">
-        <ProgressoDaTemporada temporada={n} comLink />
+        <ProgressoDaTemporada temporada={n} />
       </div>
     </header>
   );

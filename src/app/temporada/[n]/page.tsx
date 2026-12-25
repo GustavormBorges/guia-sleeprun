@@ -6,7 +6,7 @@ import { ListaEpisodios } from "@/components/ListaEpisodios";
 import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, contarVideos, faixaDeRating } from "@/lib/dados";
 import { imagemDaTemporada } from "@/lib/enderecos";
-import { duracaoDaTemporada } from "@/lib/splits";
+import { duracaoDaTemporada } from "@/lib/duracao";
 
 export const dynamicParams = false;
 
@@ -48,7 +48,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
               <Link
                 href={`/temporada/${t}/`}
                 aria-current={t === numero ? "page" : undefined}
-                className="block py-2.5 text-center transition-colors hover:bg-card-alto aria-[current=page]:bg-destaque aria-[current=page]:text-sobre-destaque"
+                className="flex min-h-11 items-center justify-center transition-colors hover:bg-card-alto aria-[current=page]:bg-destaque aria-[current=page]:text-sobre-destaque"
               >
                 T{t}
               </Link>
@@ -75,14 +75,14 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
 
       <nav className="mt-16 flex justify-between border-t border-borda pt-6" aria-label="Temporadas">
         {anterior ? (
-          <Link href={`/temporada/${anterior}/`} className="font-display text-2xl uppercase hover:text-destaque">
+          <Link href={`/temporada/${anterior}/`} className="inline-flex min-h-11 items-center font-display text-2xl uppercase hover:text-destaque">
             ← Temporada {anterior}
           </Link>
         ) : (
           <span />
         )}
         {proxima ? (
-          <Link href={`/temporada/${proxima}/`} className="font-display text-2xl uppercase hover:text-destaque">
+          <Link href={`/temporada/${proxima}/`} className="inline-flex min-h-11 items-center font-display text-2xl uppercase hover:text-destaque">
             Temporada {proxima} →
           </Link>
         ) : (

@@ -102,7 +102,7 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
               ))}
             </ul>
           </nav>
-          <p className="mt-8 font-mono text-[11px] tracking-widest uppercase opacity-70">SleepReRun · GM Krikor Mekhitarian</p>
+          <p className="mt-8 font-mono text-[11px] tracking-widest uppercase">SleepReRun · GM Krikor Mekhitarian</p>
         </div>,
           document.body,
         )}

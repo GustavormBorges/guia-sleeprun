@@ -12,7 +12,7 @@ export function LinkDaAba({ href, children }: { href: string; children: ReactNod
     <Link
       href={href}
       aria-current={atual ? "page" : undefined}
-      className="underline-offset-8 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-destaque aria-[current=page]:decoration-2"
+      className="inline-flex min-h-11 items-center underline-offset-8 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-destaque aria-[current=page]:decoration-2"
     >
       {children}
     </Link>

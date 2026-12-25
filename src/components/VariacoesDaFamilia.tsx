@@ -6,107 +6,32 @@ import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { idDaVariacao } from "@/lib/busca";
 import type { GrupoDeVariacoes, ItemDaBusca, Variacao } from "@/lib/indice";
 import { VARIACOES_DIVIDIDAS } from "@/lib/linksAntigos";
-import { plural } from "@/lib/placar";
 import { BuscaGeral } from "./BuscaGeral";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { chaveDaPartida } from "@/lib/vistos";
-import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
-import { TabelaDeSistemas } from "./TabelaDeSistemas";
+import { CapitulosDaAbertura } from "./CapitulosDaAbertura";
 import { useVistos } from "./useVistos";
 import { VariacaoQueMudou } from "./VariacaoQueMudou";
 
-const MAIS_FREQUENTES = 12;
-
 type Familia = { slug: string; nome: string };
 
-/** Tabela de variações; cada nome filtra a lista de partidas logo abaixo. */
-export function TabelaDeVariacoes({
-  variacoes,
-  ativa = "",
-  aoEscolher,
-}: {
-  variacoes: Variacao[];
-  ativa?: string;
-  aoEscolher?: (id: string) => void;
-}) {
-  // Abre já expandida se a variação do endereço estiver fora das 12 primeiras.
-  const [mostrarTodas, setMostrarTodas] = useState(
-    () => variacoes.findIndex((v) => v.id === ativa) >= MAIS_FREQUENTES,
-  );
-  const visiveis = mostrarTodas ? variacoes : variacoes.slice(0, MAIS_FREQUENTES);
+/** Título da lista; fica também no HTML gerado, antes de o filtro carregar. */
+export function TituloDasPartidas({ ref, recorte, aoLimpar }: { ref?: Ref<HTMLHeadingElement>; recorte?: string; aoLimpar?: () => void }) {
   return (
-    <>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[28rem] text-left text-sm">
-          <thead className="font-mono text-[11px] tracking-widest text-suave uppercase">
-            <tr>
-              <th className="py-2 pr-3 font-normal">Abertura</th>
-              <th className="py-2 pr-3 font-normal">Partidas</th>
-              <th className="py-2 font-normal">V · E · D</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visiveis.map((v) => (
-              <tr
-                key={v.id}
-                className={estiloDaLinha(Boolean(aoEscolher), v.id === ativa)}
-              >
-                <td className="py-2 pr-3">
-                  <NomeClicavel
-                    nome={v.nome}
-                    ativo={v.id === ativa}
-                    aoClicar={aoEscolher && (() => aoEscolher(v.id === ativa ? "" : v.id))}
-                  />
-                </td>
-                <td className="py-2 pr-3 font-mono">{v.partidas}</td>
-                <CelulaDoPlacar placar={v.placar} />
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {variacoes.length > MAIS_FREQUENTES && (
-        <button
-          type="button"
-          onClick={() => setMostrarTodas((m) => !m)}
-          aria-expanded={mostrarTodas}
-          className="mt-3 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
-        >
-          {mostrarTodas
-            ? `Mostrar só as ${MAIS_FREQUENTES} mais frequentes`
-            : `Ver todas as variações (${variacoes.length})`}
+    <div className="mt-12 flex flex-wrap items-center justify-between gap-x-4">
+      <h2 ref={ref} id="partidas" tabIndex={-1} className="font-display text-3xl uppercase">
+        {recorte ?? "Todas as partidas"}
+      </h2>
+      {recorte && (
+        <button type="button" onClick={aoLimpar} className="min-h-11 cursor-pointer font-mono text-xs text-suave underline underline-offset-4 hover:text-destaque">
+          × Ver a abertura toda
         </button>
       )}
-    </>
+    </div>
   );
 }
 
-/** Título da lista; fica também no HTML gerado, antes de o filtro carregar. */
-export function TituloDasPartidas({
-  ref,
-  recorte,
-  temTabuleiro,
-}: {
-  ref?: Ref<HTMLHeadingElement>;
-  /** O sistema ou a variação que filtra a lista; sem ele, a lista é a da família. */
-  recorte?: { nome: string; partidas: number };
-  temTabuleiro: boolean;
-}) {
-  return (
-    <>
-      <h2 ref={ref} id="partidas" tabIndex={-1} className="mt-16 font-display text-3xl uppercase sm:text-4xl">
-        {recorte ? `${recorte.nome}: ${plural(recorte.partidas, "partida", "partidas")}` : "Todas as partidas"}
-      </h2>
-      {temTabuleiro && (
-        <a href="#titulo-tabuleiro" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-destaque">
-          Ver os lances no tabuleiro ↑
-        </a>
-      )}
-    </>
-  );
-}
-
-/** O link pedia um filtro que não existe: leva a tela até o aviso, que fica abaixo do tabuleiro. */
+/** O link pedia um filtro que não existe: leva a tela até o aviso. */
 function AvisoDeLinkInvalido({ filtro, familia }: { filtro: string; familia: string }) {
   const aviso = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -128,7 +53,6 @@ type PropsDaFamilia = {
   grupos: GrupoDeVariacoes[];
   itens: ItemDaBusca[];
   familia: Familia;
-  temTabuleiro: boolean;
 };
 
 export function VariacoesDaFamilia(props: PropsDaFamilia) {
@@ -147,7 +71,7 @@ function conjuntoDividido(familia: string, variacoes: Variacao[]) {
 }
 
 /** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
-function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: PropsDaFamilia) {
+function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia) {
   const params = useSearchParams();
   const dividida = conjuntoDividido(familia.slug, variacoes);
   // Um recorte por vez. Se o endereço trouxer os dois, vale a variação, que é o mais específico.
@@ -157,7 +81,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
   });
   const [sistema, setSistema] = useState(() => {
     const s = params.get("sistema");
-    return !variacao && s !== "outras" && (grupos.some((g) => g.id === s) || s === dividida?.id) ? (s ?? "") : "";
+    return !variacao && (grupos.some((g) => g.id === s) || s === dividida?.id) ? (s ?? "") : "";
   });
 
   const [naoEncontrado, setNaoEncontrado] = useState(() => {
@@ -178,7 +102,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
     titulo.current?.focus({ preventScroll: true });
   }
 
-  /** O × do chip some ao clicar: o foco vai para o título da lista. */
+  /** O "Ver a abertura toda" some ao clicar: o foco vai para o título da lista. */
   function limpar() {
     escolher({});
     titulo.current?.focus({ preventScroll: true });
@@ -193,47 +117,32 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
   }, [itens, escolhido]);
 
   const vistos = useVistos();
-  const vistas = useMemo(() => {
-    const porVariacao = new Map<string, number>();
+  // Só conta o que dá para marcar: partida sem vídeo deixaria o capítulo sem nunca chegar a 100%.
+  const progresso = useMemo(() => {
+    const porVariacao = new Map<string, { vistas: number; total: number }>();
     for (const i of itens) {
-      if (!vistos.has(chaveDaPartida(i.lp))) continue;
+      if (i.sv) continue;
       const id = idDaVariacao(i.a);
-      porVariacao.set(id, (porVariacao.get(id) ?? 0) + 1);
+      const atual = porVariacao.get(id) ?? { vistas: 0, total: 0 };
+      porVariacao.set(id, { vistas: atual.vistas + Number(vistos.has(chaveDaPartida(i.lp))), total: atual.total + 1 });
     }
     return porVariacao;
   }, [itens, vistos]);
+  const recorte = escolhido?.nome ?? (variacaoEscolhida && lancesEmPortugues(variacaoEscolhida.nome));
 
   return (
     <>
       {naoEncontrado && <AvisoDeLinkInvalido filtro={naoEncontrado} familia={familia.nome} />}
-      {grupos.length > 0 ? (
-        <TabelaDeSistemas
-          grupos={grupos}
-          sistema={sistema}
-          variacao={variacao}
-          vistas={vistas}
-          aoEscolherSistema={(id) => escolher({ sistema: id })}
-          aoEscolherVariacao={(id) => escolher({ variacao: id })}
-        />
-      ) : (
-        <TabelaDeVariacoes variacoes={variacoes} ativa={variacao} aoEscolher={(id) => escolher({ variacao: id })} />
-      )}
-      <TituloDasPartidas ref={titulo} recorte={escolhido ?? variacaoEscolhida} temTabuleiro={temTabuleiro} />
-      {escolhido && (
-        <p className="mt-4">
-          <span className="inline-flex items-center gap-2 rounded-sm border border-destaque py-1 pr-1 pl-3 text-sm">
-            Sistema: {escolhido.nome}
-            <button
-              type="button"
-              onClick={limpar}
-              aria-label={`Limpar o filtro de sistema (${escolhido.nome})`}
-              className="-my-1 inline-flex size-11 items-center justify-center rounded-sm hover:bg-destaque/15"
-            >
-              ×
-            </button>
-          </span>
-        </p>
-      )}
+      <CapitulosDaAbertura
+        grupos={grupos}
+        variacoes={variacoes}
+        sistema={sistema}
+        variacao={variacao}
+        progresso={progresso}
+        aoEscolherSistema={(id) => escolher({ sistema: id })}
+        aoEscolherVariacao={(id) => escolher({ variacao: id })}
+      />
+      <TituloDasPartidas ref={titulo} recorte={recorte} aoLimpar={limpar} />
       {dividida && variacao === dividida.variacoes[0].id && (
         <p className="mt-4 rounded-sm border border-destaque p-4 text-sm">
           Esta variação foi dividida. Aqui estão {dividida.variacoes[0].partidas} partidas; as outras{" "}
@@ -264,8 +173,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
         <BuscaGeral
           itens={itensDoRecorte}
           familias={[familia]}
-          estudo={escolhido?.nome ?? (variacaoEscolhida ? lancesEmPortugues(variacaoEscolhida.nome) : familia.nome)}
-          variacoes={variacoes}
+          estudo={recorte ?? familia.nome}
           variacao={variacao}
           sistema={sistema}
           aoMudarVariacao={(id) => (id ? escolher({ variacao: id }) : limpar())}

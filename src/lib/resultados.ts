@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Cor, Resultado } from "./placar";
 
-export { aproveitamento, placar } from "./placar";
+export { placar } from "./placar";
 export type { Cor, Placar, Resultado } from "./placar";
 
 export type InfoDaPartida = { cor: Cor; resultado: Resultado };

@@ -124,8 +124,3 @@ export function idsEmOrdem(o: OrdemDosVideos): string[] {
   const novas = o.novas ?? [];
   return [...ids.filter((id) => !novas.includes(id)), ...novas];
 }
-
-/** Id de 11 caracteres de um link do YouTube (versão sem dependências do servidor). */
-export function idDoLink(link: string): string | null {
-  return /[?&]v=([\w-]{11})(?:[&#]|$)/.exec(link)?.[1] ?? null;
-}

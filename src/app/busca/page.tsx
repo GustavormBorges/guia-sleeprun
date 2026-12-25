@@ -16,8 +16,7 @@ export default function PaginaDeBusca() {
     <>
       <TituloDePagina caderno="busca" titulo="Busca">
         <p>
-          Procure por abertura, adversário ou título de episódio nas 7 temporadas e filtre por temporada, família de
-          abertura, resultado e cor do Krikor. Os números de vitórias consideram só as partidas filtradas.
+          Por abertura, adversário ou título de episódio, nas 7 temporadas.
         </p>
       </TituloDePagina>
       {/* Altura reservada: sem ela o rodapé aparecia no alto e pulava quando a lista chegava. */}

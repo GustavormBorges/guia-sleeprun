@@ -215,7 +215,7 @@ export function PainelDeProgresso() {
                       trazerVistos([], "substituir");
                       setApagando(false);
                     }}
-                    className="text-derrota underline"
+                    className="min-h-11 text-derrota underline"
                   >
                     Sim, apagar
                   </button>{" "}
@@ -223,7 +223,7 @@ export function PainelDeProgresso() {
                   <button
                     type="button"
                     onClick={() => setApagando(false)}
-                    className="underline"
+                    className="min-h-11 underline"
                   >
                     Cancelar
                   </button>
@@ -232,7 +232,7 @@ export function PainelDeProgresso() {
                 <button
                   type="button"
                   onClick={() => setApagando(true)}
-                  className="underline hover:text-foreground"
+                  className="min-h-11 underline hover:text-foreground"
                 >
                   Apagar meu progresso
                 </button>

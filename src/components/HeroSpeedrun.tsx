@@ -80,7 +80,7 @@ export function HeroSpeedrun({ splits, numeros }: Props) {
           <span>
             Guia SleepReRun<span className="hidden sm:inline"> · GM Krikor Mekhitarian</span>
           </span>
-          <ContinuarAssistindo senao={<span className="hidden sm:inline">Edição especial · 7 temporadas</span>} />
+          <ContinuarAssistindo />
         </div>
 
         {/* No celular o título vem inteiro em cima; no desktop ele se divide em volta do tabuleiro. */}

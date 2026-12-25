@@ -7,19 +7,17 @@ export function ContagemDaLista({ itens, total }: { itens: ItemDaBusca[]; total?
   const d = itens.filter((i) => i.r === "d").length;
   const e = itens.filter((i) => i.r === "e").length;
   const comResultado = v + d + e;
-  const aproveitamento = comResultado ? Math.round(((v + e / 2) / comResultado) * 100) : null;
   return (
       <p aria-live="polite" className="mt-3 font-mono text-xs text-suave">
         <strong className="text-foreground">{itens.length}</strong>
         {total !== undefined && ` de ${total}`}{" "}
         {(total ?? itens.length) === 1 ? "partida" : "partidas"}
-        {aproveitamento !== null && (
+        {comResultado > 0 && (
           <span>
             {" "}
             · <span className="text-vitoria">{plural(v, "vitória", "vitórias")}</span> ·{" "}
             <span className="text-empate">{plural(e, "empate", "empates")}</span> ·{" "}
-            <span className="text-derrota">{plural(d, "derrota", "derrotas")}</span> · aproveitamento de{" "}
-            <strong className="text-foreground">{aproveitamento}%</strong>
+            <span className="text-derrota">{plural(d, "derrota", "derrotas")}</span>
           </span>
         )}
       </p>

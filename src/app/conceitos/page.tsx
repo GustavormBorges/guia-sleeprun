@@ -26,8 +26,7 @@ export default function PaginaDeConceitos() {
       <TituloDePagina caderno="conceitos" titulo="Conceitos">
         <p>
           O que o Krikor ensina muda conforme o rating: aos 600 o assunto é parar de entregar peças, aos 1700 é
-          calcular e escolher planos. As lições dos resumos estão agrupadas por tema, e cada tema mostra, faixa por
-          faixa, os episódios onde ele aparece.
+          calcular e escolher planos.
         </p>
       </TituloDePagina>
       <Suspense fallback={<p className="mt-8 text-suave">Carregando…</p>}>

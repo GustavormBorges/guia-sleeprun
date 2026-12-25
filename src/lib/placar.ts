@@ -24,8 +24,3 @@ export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1
 export function descreverPlacar(p: Placar): string {
   return `${plural(p.vitorias, "vitória", "vitórias")}, ${plural(p.empates, "empate", "empates")} e ${plural(p.derrotas, "derrota", "derrotas")}`;
 }
-
-/** Aproveitamento em % (vitória vale 1, empate 0,5); null se não houver resultados. */
-export function aproveitamento(p: Placar): number | null {
-  return p.total === 0 ? null : Math.round(((p.vitorias + p.empates / 2) / p.total) * 100);
-}

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRef } from "react";
 import type { Capitulo } from "@/lib/capitulos";
-import { formatarTimer } from "@/lib/timer";
 import { Ficha } from "./Ficha";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
@@ -36,11 +35,8 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
       <div className="min-w-0 flex-1 lg:w-[min(30rem,36vw)] lg:flex-none">
         <NumeroDaTemporada n={c.temporada} className="hidden text-[clamp(4rem,9vw,8rem)] lg:block" />
         <dl className="font-mono lg:mt-5">
-          <Ficha rotulo="Período" valor={`${c.primeiraData} → ${c.ultimaData}`} />
-          <Ficha rotulo="Tempo de vídeo" valor={formatarTimer(c.segundos)} />
           <Ficha rotulo="Partidas" valor={`${c.partidas} em ${c.videos} vídeos`} />
           <Ficha rotulo="Rating" valor={`${c.ratingMin} → ${c.ratingMax}`} />
-          <Ficha rotulo="Placar" valor={`${c.placar.vitorias}V ${c.placar.empates}E ${c.placar.derrotas}D`} />
           {c.familia && <Ficha rotulo="Mais enfrentada" valor={`${c.familia.nome} · ${c.familia.vezes}×`} />}
         </dl>
         <Link

@@ -50,7 +50,7 @@ export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
         value={termo}
         onChange={(e) => setTermo(e.target.value)}
         placeholder="Buscar partida"
-        className="w-full rounded border border-borda bg-card py-1.5 pr-8 pl-3 text-sm placeholder:text-suave focus:border-destaque"
+        className="min-h-11 w-full rounded-sm border border-suave/60 bg-card py-1.5 pr-8 pl-3 text-sm placeholder:text-suave focus:border-destaque"
       />
       <kbd
         aria-hidden="true"

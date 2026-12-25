@@ -9,12 +9,6 @@ export function formatarTempo(segundos: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
-/** Link do YouTube no segundo indicado (3 s antes, para pegar o começo da frase). */
-export function linkNoMinuto(linkVideo: string, segundos: number): string {
-  const inicio = Math.max(0, segundos - 3);
-  return `${linkVideo}${linkVideo.includes("?") ? "&" : "?"}t=${inicio}s`;
-}
-
 /** Segundos de folga antes do primeiro lance, para ver o tabuleiro sendo montado. */
 export const FOLGA_DO_INICIO = 5;
 

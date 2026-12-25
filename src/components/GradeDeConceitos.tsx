@@ -22,7 +22,7 @@ function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => voi
       type="button"
       onClick={onClick}
       aria-pressed={ativo}
-      className={`border-r border-borda px-3 py-2.5 text-center font-mono text-xs transition-colors last:border-r-0 sm:text-sm ${
+      className={`border-r border-borda min-h-11 px-1 py-2.5 text-center font-mono text-xs transition-colors last:border-r-0 sm:text-sm ${
         ativo ? "bg-destaque text-sobre-destaque" : "text-suave hover:bg-card-alto hover:text-foreground"
       }`}
     >
