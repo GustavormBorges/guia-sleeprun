@@ -1,9 +1,11 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState, type Ref } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { idDaVariacao } from "@/lib/busca";
 import type { GrupoDeVariacoes, ItemDaBusca, Variacao } from "@/lib/indice";
+import { familiaAtualDaVariacao } from "@/lib/linksAntigos";
 import { BuscaGeral } from "./BuscaGeral";
 import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
 import { TabelaDeSistemas } from "./TabelaDeSistemas";
@@ -83,18 +85,47 @@ export function TituloDasPartidas({ ref }: { ref?: Ref<HTMLHeadingElement> }) {
   );
 }
 
-/** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
-export function VariacoesDaFamilia({
-  variacoes,
-  grupos,
-  itens,
-  familia,
-}: {
+/** O link pedia um filtro que não existe: leva a tela até o aviso, que fica abaixo do tabuleiro. */
+function AvisoDeLinkInvalido({ filtro, familia }: { filtro: string; familia: string }) {
+  const aviso = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    aviso.current?.scrollIntoView({ block: "start" });
+    aviso.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <p ref={aviso} tabIndex={-1} className="mt-4 scroll-mt-24 rounded-sm border border-destaque p-4 outline-none">
+      Não encontramos {filtro} deste link na família {familia}. As partidas abaixo estão sem esse filtro.{" "}
+      <Link href="/aberturas/" className="underline underline-offset-4 hover:text-destaque">
+        Ver todas as aberturas
+      </Link>
+    </p>
+  );
+}
+
+type PropsDaFamilia = {
   variacoes: Variacao[];
   grupos: GrupoDeVariacoes[];
   itens: ItemDaBusca[];
   familia: Familia;
-}) {
+};
+
+/** Link antigo de variação que trocou de família vai para a família atual, com os mesmos filtros. */
+export function VariacoesDaFamilia(props: PropsDaFamilia) {
+  const params = useSearchParams();
+  const roteador = useRouter();
+  const destino = familiaAtualDaVariacao(props.familia.slug, params.get("v"));
+  const endereco = destino && `/aberturas/${destino}/?${params}`;
+  useEffect(() => {
+    if (endereco) roteador.replace(endereco);
+  }, [endereco, roteador]);
+
+  // Sem a lista durante a troca: ela reescreveria o endereço da família antiga.
+  if (endereco) return <p className="mt-4 text-suave">Esta variação mudou de família. Abrindo…</p>;
+  return <RecorteDaFamilia {...props} />;
+}
+
+/** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
+function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia) {
   const params = useSearchParams();
   // Um recorte por vez. Se o endereço trouxer os dois, vale a variação, que é o mais específico.
   const [variacao, setVariacao] = useState(() => {
@@ -106,12 +137,19 @@ export function VariacoesDaFamilia({
     return !variacao && s !== "outras" && grupos.some((g) => g.id === s) ? (s ?? "") : "";
   });
 
+  const [naoEncontrado, setNaoEncontrado] = useState(() => {
+    if (variacao) return "";
+    if (params.get("v")) return "a variação";
+    return params.get("sistema") && !sistema ? "o sistema" : "";
+  });
+
   const titulo = useRef<HTMLHeadingElement>(null);
 
   /** Escolher rola até a lista e leva o foco a ela; desmarcar na tabela só limpa o filtro. */
   function escolher(novo: { sistema?: string; variacao?: string }) {
     setSistema(novo.sistema ?? "");
     setVariacao(novo.variacao ?? "");
+    setNaoEncontrado("");
     if (!novo.sistema && !novo.variacao) return;
     titulo.current?.scrollIntoView({ block: "start" });
     titulo.current?.focus({ preventScroll: true });
@@ -132,6 +170,7 @@ export function VariacoesDaFamilia({
 
   return (
     <>
+      {naoEncontrado && <AvisoDeLinkInvalido filtro={naoEncontrado} familia={familia.nome} />}
       {grupos.length > 0 ? (
         <TabelaDeSistemas
           grupos={grupos}

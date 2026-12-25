@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
+import { VARIACOES_QUE_MUDARAM, familiaAtualDaVariacao } from "./linksAntigos";
+
+const familias = estatisticasPorFamilia(todasAsPartidas());
+const variacao = (familia: string, id: string) =>
+  familias.find((e) => e.familia.slug === familia)?.variacoes.find((v) => v.id === id);
+
+describe("links antigos de variação", () => {
+  const links = [...VARIACOES_QUE_MUDARAM].map(([antigo, atual]) => [...antigo.split("/"), atual]);
+
+  it("são os 35 nomes das etapas 2 e 2b, com 77 partidas", () => {
+    expect(links).toHaveLength(35);
+    expect(links.reduce((s, [, id, atual]) => s + (variacao(atual, id)?.partidas ?? 0), 0)).toBe(77);
+  });
+
+  it.each(links)("%s?v=%s abre em %s", (antiga, id, atual) => {
+    expect(familias.some((e) => e.familia.slug === antiga), "a página antiga ainda existe").toBe(true);
+    expect(familiaAtualDaVariacao(antiga, id)).toBe(atual);
+    expect(variacao(atual, id)?.partidas).toBeGreaterThan(0);
+    expect(variacao(antiga, id), "não pode continuar na família antiga").toBeUndefined();
+  });
+
+  it("nenhuma variação atual é redirecionada", () => {
+    for (const e of familias) {
+      for (const v of e.variacoes) expect(familiaAtualDaVariacao(e.familia.slug, v.id), v.id).toBeUndefined();
+    }
+  });
+
+  it("variação desconhecida ou ausente não tem destino", () => {
+    expect(familiaAtualDaVariacao("siciliana", "nao-existe")).toBeUndefined();
+    expect(familiaAtualDaVariacao("siciliana", null)).toBeUndefined();
+  });
+});
