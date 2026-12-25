@@ -23,7 +23,7 @@ export function ContinueEstudando({ senao }: { senao: ReactNode }) {
         Continue estudando
       </h2>
       <p className="mt-1 mb-2 text-lg leading-snug">
-        <Link href={`${estudo.href}#partidas`} className="hover:text-destaque hover:underline">
+        <Link href={`${estudo.href}#partidas`} className="-my-2.5 inline-block py-2.5 hover:text-destaque hover:underline">
           {estudo.nome}
           {DE_QUE_COR[estudo.cor] && `, ${DE_QUE_COR[estudo.cor]}`}
         </Link>
