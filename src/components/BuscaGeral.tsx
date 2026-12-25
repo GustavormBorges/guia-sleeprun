@@ -1,14 +1,13 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { chaveData, combinaTodas, idDaVariacao, normalizar } from "@/lib/busca";
+import { foraDaContagem, reconhecerAbertura } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
-import { chaveDaPartida } from "@/lib/vistos";
-import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
+import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
 import {
   Campo,
   ESTILO_CONTROLE,
@@ -17,10 +16,10 @@ import {
   type Ordem,
   type Sentido,
 } from "./Controles";
-import { hrefDoEpisodio, LinhaDaBusca } from "./LinhaDePartida";
+import { ForaDaContagem } from "./ForaDaContagem";
+import { ListaDeVideos } from "./ListaDeVideos";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
-import { useVistos } from "./useVistos";
 
 type Familia = { slug: string; nome: string };
 
@@ -70,6 +69,8 @@ export function BuscaGeral({
   const [sentido, setSentido] = useState<Sentido>(
     () => (escolha(params.get("s"), ["crescente", "decrescente"]) || sentidoPadrao(ordem)) as Sentido,
   );
+  // "Buscar como texto livre", mesmo quando o termo é uma abertura; volta ao automático num termo novo.
+  const [textoLivre, setTextoLivre] = useState(params.get("modo") === "texto");
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [limite, setLimite] = useState(() => {
     const n = Number(params.get("n"));
@@ -78,6 +79,7 @@ export function BuscaGeral({
 
   useFiltrosNaUrl({
     q,
+    modo: q.trim() && textoLivre ? "texto" : "",
     t: temporada,
     f: familia,
     v: variacao,
@@ -91,32 +93,32 @@ export function BuscaGeral({
 
   const nomeDaFamilia = useMemo(() => new Map(familias.map((f) => [f.slug, f.nome])), [familias]);
 
-  const filtrados = useMemo(() => {
-    const termo = normalizar(q.trim());
-    return itens
-      .filter((i) => {
-        if (temporada && String(i.t) !== temporada) return false;
-        if (familia && i.f !== familia) return false;
-        if (variacao && idDaVariacao(i.a) !== variacao) return false;
-        if (resultado && i.r !== resultado) return false;
-        if (cor && i.c !== cor) return false;
-        return !termo || combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
-      })
-      .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
-  }, [itens, q, temporada, familia, variacao, resultado, cor, ordem, sentido, nomeDaFamilia]);
+  const reconhecida = useMemo(() => reconhecerAbertura(q, itens), [q, itens]);
+  const abertura = textoLivre ? undefined : reconhecida;
 
-  const vistos = useVistos();
-  // Um grupo por vídeo, na ordem em que a primeira partida dele aparece.
-  const videos = useMemo(() => {
-    const grupos = new Map<string, ItemDaBusca[]>();
-    for (const i of filtrados) {
-      const chave = `${i.t}-${i.e}`;
-      const grupo = grupos.get(chave);
-      if (grupo) grupo.push(i);
-      else grupos.set(chave, [i]);
+  const { filtrados, fora } = useMemo(() => {
+    const termo = normalizar(q.trim());
+    const filtrar = (lista: ItemDaBusca[]) =>
+      lista
+        .filter((i) => {
+          if (temporada && String(i.t) !== temporada) return false;
+          if (familia && i.f !== familia) return false;
+          if (variacao && idDaVariacao(i.a) !== variacao) return false;
+          if (resultado && i.r !== resultado) return false;
+          return !cor || i.c === cor;
+        })
+        .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
+    if (abertura) {
+      const { nome, titulo, adversario } = foraDaContagem(q, abertura, itens);
+      return {
+        filtrados: filtrar(abertura.itens),
+        fora: { nome: filtrar(nome), titulo: filtrar(titulo), adversario: filtrar(adversario) },
+      };
     }
-    return [...grupos.entries()];
-  }, [filtrados]);
+    const comTexto = (i: ItemDaBusca) =>
+      !termo || combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
+    return { filtrados: filtrar(itens.filter(comTexto)), fora: undefined };
+  }, [itens, q, abertura, temporada, familia, variacao, resultado, cor, ordem, sentido, nomeDaFamilia]);
 
   const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
   // A troca de variação ou sistema vem da tabela, fora deste componente: volta à primeira página da lista.
@@ -146,6 +148,21 @@ export function BuscaGeral({
     };
   }
 
+  function buscar(termo: string) {
+    setTextoLivre(false);
+    mudar(setQ)(termo);
+  }
+
+  function limparFiltros() {
+    setTemporada("");
+    setFamilia("");
+    setResultado("");
+    mudar(setCor)("");
+    if (variacao) aoMudarVariacao("");
+  }
+
+  const comFiltro = Boolean(temporada || familia || resultado || cor || variacao);
+
   return (
     <section aria-label="Busca de partidas">
       <div className="flex items-end gap-2">
@@ -154,7 +171,7 @@ export function BuscaGeral({
             <input
               type="search"
               value={q}
-              onChange={(ev) => mudar(setQ)(ev.target.value)}
+              onChange={(ev) => buscar(ev.target.value)}
               placeholder="Ex.: Siciliana, Ruy Lopez"
               className={ESTILO_CONTROLE}
             />
@@ -254,9 +271,23 @@ export function BuscaGeral({
         </p>
       )}
 
+      {q.trim() && (
+        <CaminhoDaBusca
+          busca={q}
+          itens={itens}
+          reconhecida={reconhecida}
+          textoLivre={textoLivre}
+          familiaDaPagina={ocultarFamilia ? familias[0].slug : undefined}
+          aoMudarModo={mudar(setTextoLivre)}
+          aoBuscar={buscar}
+          aoVerVariacao={aoMudarVariacao}
+        />
+      )}
+
       <p className="mt-5 font-mono text-xs text-suave" aria-live="polite">
-        <strong className="text-foreground">{filtrados.length}</strong>{" "}
-        {filtrados.length === 1 ? "partida" : "partidas"}
+        <strong className="text-foreground">{filtrados.length}</strong>
+        {abertura && comFiltro && ` de ${abertura.itens.length}`}{" "}
+        {(abertura && comFiltro ? abertura.itens.length : filtrados.length) === 1 ? "partida" : "partidas"}
         {aproveitamento !== null && (
           <>
             {" "}
@@ -268,51 +299,27 @@ export function BuscaGeral({
         )}
       </p>
 
-      {filtrados.length === 0 ? (
+      {filtrados.length === 0 && (
         <p className="mt-6 rounded-sm border border-borda p-6 text-suave">
-          Nenhuma partida com esses filtros. Tente tirar algum deles.
+          {abertura
+            ? `Nenhuma partida de ${nomeDaAbertura(q, abertura)} ${comFiltro && abertura.itens.length > 0 ? "com esses filtros" : "nesta página"}.`
+            : "Nenhuma partida com esses filtros. Tente tirar algum deles."}
+          {abertura && comFiltro && abertura.itens.length > 0 && (
+            <>
+              {" "}
+              <button type="button" onClick={limparFiltros} className="cursor-pointer text-foreground underline underline-offset-4 hover:text-destaque">
+                Limpar filtros
+              </button>
+            </>
+          )}
         </p>
-      ) : (
-        <ol data-sem-revelar className="mt-4 divide-y divide-borda border-t border-borda">
-          {videos.slice(0, limite).map(([chave, partidas]) => {
-            const [primeira] = partidas;
-            const titulo = primeira.ti || `Vídeo ${primeira.e}`;
-            return (
-              <li key={chave} className="py-5">
-                <CabecalhoDoVideo
-                  numero={primeira.fs || primeira.sv ? "—" : String(primeira.e).padStart(3, "0")}
-                  digitos={3}
-                  apagado={!primeira.sv && partidas.length === primeira.n && partidas.every((p) => vistos.has(chaveDaPartida(p.lp)))}
-                  detalhes={
-                    <>
-                      <span>Temporada {primeira.t}</span>
-                      <span>{primeira.d}</span>
-                    </>
-                  }
-                >
-                  <Link href={hrefDoEpisodio(primeira)} className="transition-colors hover:text-destaque hover:underline">
-                    {primeira.sv ? "Partidas sem vídeo na série" : primeira.fs ? `Vídeo de outro canal · ${titulo}` : titulo}
-                  </Link>
-                </CabecalhoDoVideo>
-                <ul className="mt-3 divide-y divide-borda/60 sm:pl-[calc(3ch+1rem)]">
-                  {partidas.map((item) => (
-                    <LinhaDaBusca key={item.lp} item={item} />
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ol>
       )}
 
-      {videos.length > limite && (
-        <button
-          type="button"
-          onClick={() => setLimite((l) => l + POR_PAGINA)}
-          className="mt-6 w-full rounded-sm border border-borda py-3 font-mono text-sm hover:border-destaque"
-        >
-          Mostrar mais ({videos.length - limite} vídeos restantes)
-        </button>
+      {/* A chave fecha a seção de novo quando o termo muda. */}
+      {fora && <ForaDaContagem key={normalizar(q)} fora={fora} abrirSozinha={filtrados.length === 0} />}
+
+      {filtrados.length > 0 && (
+        <ListaDeVideos itens={filtrados} limite={limite} aoMostrarMais={() => setLimite((l) => l + POR_PAGINA)} />
       )}
     </section>
   );

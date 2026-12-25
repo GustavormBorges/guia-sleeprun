@@ -219,7 +219,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia)
           variacoes={variacoes}
           variacao={variacao}
           sistema={sistema}
-          aoMudarVariacao={limpar}
+          aoMudarVariacao={(id) => (id ? escolher({ variacao: id }) : limpar())}
         />
       </div>
     </>

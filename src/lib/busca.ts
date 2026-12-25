@@ -29,6 +29,18 @@ export function combinaTodas(texto: string, termoNormalizado: string): boolean {
   return termoNormalizado.split(" ").every((palavra) => normalizado.includes(palavra));
 }
 
+/** Como `Map.groupBy`, que falta no Safari anterior ao 17.4. */
+export function agruparPor<T>(lista: T[], chaveDe: (item: T) => string): Array<[string, T[]]> {
+  const grupos = new Map<string, T[]>();
+  for (const item of lista) {
+    const chave = chaveDe(item);
+    const grupo = grupos.get(chave);
+    if (grupo) grupo.push(item);
+    else grupos.set(chave, [item]);
+  }
+  return [...grupos];
+}
+
 /** "20/8/2024" → 20240820, para ordenar por data. */
 export function chaveData(data: string): number {
   const [d, m, a] = data.split("/").map(Number);

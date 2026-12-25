@@ -1,11 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** Campo de busca do cabeçalho: leva à busca geral; a tecla "/" põe o foco nele (se `atalho`). */
 export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
   const roteador = useRouter();
+  const naBusca = usePathname().startsWith("/busca");
   const campo = useRef<HTMLInputElement>(null);
   const [termo, setTermo] = useState("");
 
@@ -28,7 +31,10 @@ export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
       onSubmit={(e) => {
         e.preventDefault();
         const q = termo.trim();
-        roteador.push(q ? `/busca/?q=${encodeURIComponent(q)}` : "/busca/");
+        const destino = q ? `/busca/?q=${encodeURIComponent(q)}` : "/busca/";
+        // Já na busca, a página não remonta ao navegar e ficaria com o termo antigo: recarrega.
+        if (naBusca) window.location.assign(BASE + destino);
+        else roteador.push(destino);
         campo.current?.blur();
       }}
       className="relative w-full md:w-56 lg:w-64"
