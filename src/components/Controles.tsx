@@ -12,6 +12,14 @@ export function Campo({ rotulo, children }: { rotulo: string; children: React.Re
   );
 }
 
+/** O botão "Limpar filtros" some ao ser usado: o foco volta para a busca. No celular não, para não abrir o teclado. */
+export function focarNaBusca() {
+  setTimeout(() => {
+    if (document.activeElement !== document.body || !matchMedia("(hover: hover)").matches) return;
+    document.querySelector<HTMLInputElement>("main input[type=search]")?.focus({ preventScroll: true });
+  });
+}
+
 /** Ao trocar o critério, o sentido volta ao mais comum: data do mais antigo ao mais novo; ratings do maior ao menor. */
 export function sentidoPadrao(ordem: Ordem): Sentido {
   return ordem === "data" ? "crescente" : "decrescente";

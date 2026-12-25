@@ -1,5 +1,6 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { alternarVisto } from "@/lib/vistos";
 import { useVistos } from "./useVistos";
 
@@ -15,11 +16,24 @@ export function CarimboVisto({
   className?: string;
 }) {
   const visto = useVistos().has(id);
+
+  function marcar(ev: MouseEvent<HTMLButtonElement>) {
+    const botao = ev.currentTarget;
+    const carimbos = () => [...document.querySelectorAll<HTMLButtonElement>("button[data-carimbo]")];
+    const lugar = carimbos().indexOf(botao);
+    alternarVisto(id);
+    // Com "Só as que não vi" a linha some: o foco passa para a que ficou no lugar dela.
+    setTimeout(() => {
+      if (!botao.isConnected) (carimbos()[lugar] ?? carimbos().at(-1))?.focus({ preventScroll: true });
+    });
+  }
+
   return (
     <button
       type="button"
       data-estudo
-      onClick={() => alternarVisto(id)}
+      data-carimbo
+      onClick={marcar}
       aria-pressed={visto}
       title={visto ? "Desmarcar como visto" : "Marcar como visto"}
       // A área de toque tem 44 px; o carimbo desenhado dentro dela continua pequeno.

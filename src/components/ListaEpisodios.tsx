@@ -8,7 +8,7 @@ import { corDoEndereco, filtrarPartidas, normalizar, passaNosFiltros, type CorCu
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
 import {
-  Campo,
+  Campo, focarNaBusca,
   ESTILO_CONTROLE,
   SeletorDeOrdem,
   sentidoPadrao,
@@ -169,6 +169,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   function limparFiltros() {
     setFamilia("");
     setResultado("");
+    focarNaBusca();
     setSoNaoVistos(false);
     escolherCor("");
   }

@@ -20,7 +20,7 @@ import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
 import {
-  Campo,
+  Campo, focarNaBusca,
   ESTILO_CONTROLE,
   SeletorDeOrdem,
   sentidoPadrao,
@@ -179,6 +179,7 @@ export function BuscaGeral({
   }
 
   function limparFiltros() {
+    focarNaBusca();
     setSoNaoVistas(false);
     setTemporada("");
     setFamilia("");
