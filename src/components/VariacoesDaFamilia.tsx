@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { idDaVariacao } from "@/lib/busca";
 import type { GrupoDeVariacoes, ItemDaBusca, Variacao } from "@/lib/indice";
 import { familiaAtualDaVariacao } from "@/lib/linksAntigos";
+import { plural } from "@/lib/placar";
 import { BuscaGeral } from "./BuscaGeral";
 import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
 import { TabelaDeSistemas } from "./TabelaDeSistemas";
@@ -77,11 +78,27 @@ export function TabelaDeVariacoes({
 }
 
 /** Título da lista; fica também no HTML gerado, antes de o filtro carregar. */
-export function TituloDasPartidas({ ref }: { ref?: Ref<HTMLHeadingElement> }) {
+export function TituloDasPartidas({
+  ref,
+  recorte,
+  temTabuleiro,
+}: {
+  ref?: Ref<HTMLHeadingElement>;
+  /** O sistema ou a variação que filtra a lista; sem ele, a lista é a da família. */
+  recorte?: { nome: string; partidas: number };
+  temTabuleiro: boolean;
+}) {
   return (
-    <h2 ref={ref} id="partidas" tabIndex={-1} className="mt-16 scroll-mt-24 font-display text-3xl uppercase sm:text-4xl">
-      Todas as partidas
-    </h2>
+    <>
+      <h2 ref={ref} id="partidas" tabIndex={-1} className="mt-16 font-display text-3xl uppercase sm:text-4xl">
+        {recorte ? `${recorte.nome}: ${plural(recorte.partidas, "partida", "partidas")}` : "Todas as partidas"}
+      </h2>
+      {temTabuleiro && (
+        <a href="#titulo-tabuleiro" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-destaque">
+          Ver os lances no tabuleiro ↑
+        </a>
+      )}
+    </>
   );
 }
 
@@ -93,7 +110,7 @@ function AvisoDeLinkInvalido({ filtro, familia }: { filtro: string; familia: str
     aviso.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <p ref={aviso} tabIndex={-1} className="mt-4 scroll-mt-24 rounded-sm border border-destaque p-4 outline-none">
+    <p ref={aviso} tabIndex={-1} className="mt-4 rounded-sm border border-destaque p-4 outline-none">
       Não encontramos {filtro} deste link na família {familia}. As partidas abaixo estão sem esse filtro.{" "}
       <Link href="/aberturas/" className="underline underline-offset-4 hover:text-destaque">
         Ver todas as aberturas
@@ -107,6 +124,7 @@ type PropsDaFamilia = {
   grupos: GrupoDeVariacoes[];
   itens: ItemDaBusca[];
   familia: Familia;
+  temTabuleiro: boolean;
 };
 
 /** Link antigo de variação que trocou de família vai para a família atual, com os mesmos filtros. */
@@ -125,7 +143,7 @@ export function VariacoesDaFamilia(props: PropsDaFamilia) {
 }
 
 /** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
-function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia) {
+function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: PropsDaFamilia) {
   const params = useSearchParams();
   // Um recorte por vez. Se o endereço trouxer os dois, vale a variação, que é o mais específico.
   const [variacao, setVariacao] = useState(() => {
@@ -162,6 +180,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia)
   }
 
   const escolhido = grupos.find((g) => g.id === sistema);
+  const variacaoEscolhida = variacoes.find((v) => v.id === variacao);
   const pai = grupos.find((g) => g.id !== "outras" && g.variacoes.length > 1 && g.variacoes.some((v) => v.id === variacao));
   const itensDoRecorte = useMemo(() => {
     const ids = escolhido && new Set(escolhido.variacoes.map((v) => v.id));
@@ -182,7 +201,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia)
       ) : (
         <TabelaDeVariacoes variacoes={variacoes} ativa={variacao} aoEscolher={(id) => escolher({ variacao: id })} />
       )}
-      <TituloDasPartidas ref={titulo} />
+      <TituloDasPartidas ref={titulo} recorte={escolhido ?? variacaoEscolhida} temTabuleiro={temTabuleiro} />
       {escolhido && (
         <p className="mt-4">
           <span className="inline-flex items-center gap-2 rounded-sm border border-destaque py-1 pr-1 pl-3 text-sm">

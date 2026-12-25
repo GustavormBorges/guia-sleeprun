@@ -40,6 +40,7 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
 
   const { placar, aproveitamento, variacoes, grupos } = e;
   const temSistemas = grupos.length > 0;
+  const linhas = linhasDaFamilia(familia);
   return (
     <>
       <LinhaDeEdicao esquerda="Guia SleepReRun · Caderno de aberturas" direita="Edição especial · 7 temporadas" />
@@ -63,7 +64,7 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
         </div>
       </header>
 
-      {linhasDaFamilia(familia).length > 0 && <TabuleiroDeAbertura linhas={linhasDaFamilia(familia)} />}
+      {linhas.length > 0 && <TabuleiroDeAbertura linhas={linhas} />}
 
       <h2 className="mt-16 font-display text-3xl uppercase sm:text-4xl">{temSistemas ? "Sistemas e variações" : "Variações mais frequentes"}</h2>
       <p className="mt-1 text-sm text-suave">
@@ -75,11 +76,11 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
         fallback={
           <>
             {temSistemas ? <TabelaDeSistemas grupos={grupos} /> : <TabelaDeVariacoes variacoes={variacoes} />}
-            <TituloDasPartidas />
+            <TituloDasPartidas temTabuleiro={linhas.length > 0} />
           </>
         }
       >
-        <VariacoesDaFamilia variacoes={variacoes} grupos={grupos} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} />
+        <VariacoesDaFamilia variacoes={variacoes} grupos={grupos} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} temTabuleiro={linhas.length > 0} />
       </Suspense>
     </>
   );

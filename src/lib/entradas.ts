@@ -29,7 +29,7 @@ export function montarEntradas(): Entrada[] {
     return {
       nome,
       detalhe,
-      href: `/aberturas/${familia}/${sistema ? `?sistema=${sistema}` : ""}`,
+      href: `/aberturas/${familia}/${sistema ? `?sistema=${sistema}` : ""}#partidas`,
       partidas,
       posicao: linha?.posicoes.at(-1) ?? "",
     };
