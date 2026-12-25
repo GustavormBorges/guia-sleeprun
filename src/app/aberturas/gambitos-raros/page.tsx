@@ -41,7 +41,7 @@ export default function FamiliaDividida() {
           <li key={d.nome}>
             <Link href={d.href} className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-6 py-4 hover:text-destaque">
               <span className="font-display text-2xl">{d.nome}</span>
-              <span className="font-mono text-sm text-suave">
+              <span className="font-meta text-sm text-suave">
                 {plural(d.n, "partida", "partidas")}
                 {d.familia !== d.nome && ` · agora em ${d.familia}`}
               </span>

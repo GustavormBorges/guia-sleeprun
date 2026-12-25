@@ -11,6 +11,10 @@ import { useVistos } from "./useVistos";
 
 export const DE_QUE_COR = { "": "", b: "Krikor de brancas", p: "Krikor de pretas" } as const;
 
+/** Filtro frequente, em texto: não disputa com o play. */
+export const SO_NAO_VISTAS =
+  "min-h-11 cursor-pointer font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground aria-pressed:text-destaque";
+
 type Props = {
   nome: string;
   /** "?sistema=alapin&c=b": o endereço deste estudo, para compartilhar. */
@@ -35,13 +39,13 @@ export function ProgressoDoEstudo(props: Props) {
   const proxima = partidas.find((i) => !vistos.has(chaveDaPartida(i.lp)));
   const outra = cor === "b" ? "p" : "b";
   return (
-    <section aria-label="Continue nesta abertura" className="mt-4 border-y border-borda py-4">
+    <section aria-label="Continue nesta abertura" className="mt-2 border-y border-borda py-2">
       {/* Sem recorte, a barra seria a mesma do topo da página. */}
       {recorte && <BarraDeProgresso rotulo={cor ? DE_QUE_COR[cor] : undefined} vistas={vistas} total={total} />}
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm ${recorte ? "mt-3" : ""}`}>
         {proxima ? (
           <>
-            <span className="font-mono text-xs">
+            <span className="font-meta text-xs">
               <BotaoDoVideo
                 linkVideo={`https://www.youtube.com/watch?v=${proxima.vi}`}
                 inicio={proxima.ini}
@@ -72,9 +76,9 @@ export function ProgressoDoEstudo(props: Props) {
           type="button"
           onClick={() => aoMudarNaoVistas(!soNaoVistas)}
           aria-pressed={soNaoVistas}
-          className="min-h-11 cursor-pointer rounded-sm border border-suave/60 px-3 font-mono text-xs hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
+          className={SO_NAO_VISTAS}
         >
-          Só as que não vi
+          {soNaoVistas && "✓ "}Só as que não vi
         </button>
         <BotaoCompartilhar key={recorte} titulo={`${nome}: partidas do GM Krikor`} busca={recorte} />
       </div>

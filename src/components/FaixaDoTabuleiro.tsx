@@ -40,19 +40,19 @@ export function FaixaDoTabuleiro({ formacao, tabuleiro, lista, aoVerPartidas }: 
   return (
     <div
       data-faixa-do-tabuleiro
-      className="fixed inset-x-0 bottom-0 z-20 border-t-4 border-double border-borda bg-background px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-borda bg-background px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
     >
       <Esmaecer sinal={formacao.id} className="mx-auto flex max-w-6xl items-center gap-4">
         <TabuleiroSvg
           posicao={posicoesDosLances(formacao.lances, formacao.movimentos)[total]}
           destaque={casasDoLance(formacao, total)}
           invertido={formacao.pretas}
-          className="size-28 shrink-0"
+          className="size-24 shrink-0"
         />
         <div className="min-w-0">
           <p className="line-clamp-2 leading-snug">{formacao.curto}</p>
-          <p className="font-mono text-xs text-suave">{rotuloDoLance(formacao, total)}</p>
-          <button type="button" onClick={aoVerPartidas} className="min-h-11 cursor-pointer font-mono text-sm text-destaque underline underline-offset-4">
+          <p className="font-meta text-xs text-suave">{rotuloDoLance(formacao, total)}</p>
+          <button type="button" onClick={aoVerPartidas} className="min-h-11 cursor-pointer font-meta text-sm underline decoration-destaque underline-offset-4">
             Ver partidas ↓
           </button>
         </div>

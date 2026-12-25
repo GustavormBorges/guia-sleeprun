@@ -1,10 +1,10 @@
 "use client";
 
+import { Seta } from "./Seta";
 import { useState } from "react";
 import type { GrupoDeVariacoes, Variacao } from "@/lib/indice";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { Trilho } from "./BarraDeProgresso";
-import { Peao } from "./Peao";
 
 /** Quantos capítulos antes de a lista de episódios começar. */
 const A_VISTA = 8;
@@ -56,7 +56,7 @@ export function CapitulosDaAbertura({ grupos, variacoes, sistema = "", variacao 
 
   return (
     <section aria-labelledby="titulo-capitulos">
-      <h2 id="titulo-capitulos" className="font-display text-3xl uppercase">
+      <h2 id="titulo-capitulos" className="font-display text-2xl">
         Capítulos
       </h2>
       <ol className="mt-3 border-t border-borda">
@@ -69,20 +69,20 @@ export function CapitulosDaAbertura({ grupos, variacoes, sistema = "", variacao 
           return (
             <li key={c.id} className="border-b border-borda">
               <div
-                className={`group relative grid min-h-14 grid-cols-[2ch_1fr_auto_2.75rem] items-center gap-x-3 py-1.5 transition-colors hover:bg-card-alto ${ativo ? "bg-card-alto text-destaque" : ""}`}
+                className={`group relative grid min-h-13 grid-cols-[2.5ch_1fr_auto_2.75rem] items-center gap-x-3 py-1 transition-colors hover:bg-card ${ativo ? "bg-card shadow-[inset_2px_0_0_var(--destaque)]" : ""}`}
               >
-                <span className="pl-1 font-mono text-sm text-destaque">{i + 1}</span>
+                <span className={`pl-2 font-mono text-sm ${ativo ? "text-destaque" : "text-suave"}`}>{i + 1}</span>
                 <span className="min-w-0 leading-snug">
                   <Nome nome={c.nome} ativo={ativo} aoClicar={escolher && (() => escolher(ativo ? "" : c.id))} />
                 </span>
-                <span className="w-20 text-right font-mono text-xs text-suave">
-                  {c.partidas} {c.partidas === 1 ? "partida" : "partidas"}
+                <span className="w-20 text-right font-meta text-xs text-suave">
+                  {vistas > 0 ? `${vistas} de ${total}` : `${c.partidas} ${c.partidas === 1 ? "partida" : "partidas"}`}
                   <span className="mt-1.5 flex items-center gap-2">
-                    <Trilho pct={pct} className="h-1 flex-1" />
+                    <Trilho pct={pct} className="h-0.5 flex-1" />
                     <span className="sr-only">
                       {vistas} de {total} vistas
                     </span>
-                    <span aria-hidden="true" className={vistas > 0 ? "text-destaque" : ""}>
+                    <span aria-hidden="true" className={vistas > 0 ? "font-semibold text-destaque" : "text-suave/80"}>
                       {Math.floor(pct)}%
                     </span>
                   </span>
@@ -97,7 +97,7 @@ export function CapitulosDaAbertura({ grupos, variacoes, sistema = "", variacao 
                     title="Ver as variações"
                     className="relative z-10 inline-flex size-11 cursor-pointer items-center justify-center text-suave hover:text-destaque"
                   >
-                    <Peao emPe={aberto === c.id} />
+                    <Seta aberta={aberto === c.id} />
                   </button>
                 )}
               </div>
@@ -106,10 +106,10 @@ export function CapitulosDaAbertura({ grupos, variacoes, sistema = "", variacao 
                   {c.variacoes.map((v) => (
                     <li
                       key={v.id}
-                      className={`group relative flex min-h-11 items-center justify-between gap-4 py-1 pr-14 hover:bg-card-alto ${v.id === variacao ? "bg-card-alto text-destaque" : "text-suave"}`}
+                      className={`group relative flex min-h-11 items-center justify-between gap-4 py-1 pr-14 hover:bg-card ${v.id === variacao ? "bg-card text-destaque" : "text-suave"}`}
                     >
                       <Nome nome={v.nome} ativo={v.id === variacao} aoClicar={aoEscolherVariacao && (() => aoEscolherVariacao(v.id === variacao ? "" : v.id))} />
-                      <span className="font-mono text-xs">{v.partidas}</span>
+                      <span className="font-meta text-xs">{v.partidas}</span>
                     </li>
                   ))}
                 </ul>
@@ -122,7 +122,7 @@ export function CapitulosDaAbertura({ grupos, variacoes, sistema = "", variacao 
         <button
           type="button"
           onClick={() => setTodos(true)}
-          className="linha-clicavel mt-3 min-h-11 w-full rounded-sm border border-suave/60 font-mono text-sm hover:border-destaque"
+          className="linha-clicavel min-h-11 w-full cursor-pointer text-left font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground"
         >
           Mostrar os outros {capitulos.length - visiveis.length} capítulos
         </button>

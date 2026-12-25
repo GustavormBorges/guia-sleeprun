@@ -57,7 +57,7 @@ export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido
     const clara = (coluna + fileira) % 2 === 0;
     const letra = coordenadas && (invertido ? fileira === 0 : fileira === 7) ? "abcdefgh"[coluna] : null;
     const numero = coordenadas && (invertido ? coluna === 7 : coluna === 0) ? String(8 - fileira) : null;
-    const corDoTexto = clara ? "var(--casa-escura)" : "var(--casa-clara)";
+    const corDoTexto = clara ? "var(--background)" : "var(--foreground)";
     if (!peca && !letra && !numero && !marcadas.has(i)) return null;
     const id = `${peca === peca?.toLowerCase() ? "b" : "w"}${peca?.toLowerCase()}`;
     return (
@@ -78,12 +78,12 @@ export function TabuleiroSvg({ posicao, destaque = [], deslize = null, invertido
           peca && <use href={`${sprite}#${id}`} x={x} y={y} width={TAMANHO} height={TAMANHO} />
         )}
         {letra && (
-          <text x={x + TAMANHO - 0.7} y={y + TAMANHO - 0.8} textAnchor="end" fontSize={2.2} fontWeight={700} fill={corDoTexto}>
+          <text x={x + TAMANHO - 0.7} y={y + TAMANHO - 0.8} textAnchor="end" fontSize={2} fontWeight={600} fill={corDoTexto}>
             {letra}
           </text>
         )}
         {numero && (
-          <text x={x + 0.7} y={y + 2.6} fontSize={2.2} fontWeight={700} fill={corDoTexto}>
+          <text x={x + 0.7} y={y + 2.6} fontSize={2} fontWeight={600} fill={corDoTexto}>
             {numero}
           </text>
         )}

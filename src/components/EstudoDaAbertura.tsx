@@ -34,7 +34,7 @@ export function EstudoDaAbertura({ formacoes, ...familia }: { formacoes: Formaca
   const formacao = formacoes.find((f) => f.id === escolha.id) ?? formacoes[0];
   return (
     // O tabuleiro é a âncora: no computador fica parado ao lado enquanto capítulos e episódios rolam.
-    <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-12">
+    <div className="mt-5 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-12">
       <div ref={tabuleiro} className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <TabuleiroDeAbertura
           formacoes={formacoes}

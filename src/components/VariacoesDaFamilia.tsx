@@ -18,12 +18,12 @@ type Familia = { slug: string; nome: string };
 /** Título da lista; fica também no HTML gerado, antes de o filtro carregar. */
 export function TituloDasPartidas({ ref, recorte, aoLimpar }: { ref?: Ref<HTMLHeadingElement>; recorte?: string; aoLimpar?: () => void }) {
   return (
-    <div className="mt-12 flex flex-wrap items-center justify-between gap-x-4">
-      <h2 ref={ref} id="partidas" tabIndex={-1} className="font-display text-3xl uppercase">
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-x-4">
+      <h2 ref={ref} id="partidas" tabIndex={-1} className="font-display text-2xl">
         {recorte ?? "Todas as partidas"}
       </h2>
       {recorte && (
-        <button type="button" onClick={aoLimpar} className="min-h-11 cursor-pointer font-mono text-xs text-suave underline underline-offset-4 hover:text-destaque">
+        <button type="button" onClick={aoLimpar} className="min-h-11 cursor-pointer font-meta text-xs text-suave underline underline-offset-4 hover:text-destaque">
           × Ver a abertura toda
         </button>
       )}
