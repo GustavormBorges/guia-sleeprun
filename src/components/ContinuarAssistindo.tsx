@@ -38,7 +38,7 @@ export function ContinuarAssistindo({
     : `/temporada/${proximo.t}/#episodio-${proximo.ep}`;
   return (
     <Link href={href} className={`text-destaque hover:underline ${className}`}>
-      Continuar: T{proximo.t} · Ep {proximo.ep} →
+      Continuar: T{proximo.t} · {proximo.ep > 0 ? `Ep ${proximo.ep}` : "vídeo extra"} →
     </Link>
   );
 }

@@ -6,7 +6,7 @@ import path from "node:path";
  * já abre com ela em andamento ou não a mostra. `video` é o id do vídeo em que isso foi conferido.
  */
 export type RegistroNoVideo = { video: string } & (
-  | { segundo: number }
+  | { segundo: number; analise?: true }
   | { situacao: "em-andamento" | "nao-aparece" }
 );
 

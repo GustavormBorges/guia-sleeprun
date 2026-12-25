@@ -46,7 +46,8 @@ export function PainelDeProgresso() {
     ? decodificarProgresso(digitado, ids.length)
     : null;
   // Código antigo (versão 1): conta vídeos inteiros.
-  const videos = ordem.temporadas.flatMap((t) => t.videos.map((v) => v[0]));
+  // Vídeo que só tem partidas novas não existia quando esses códigos foram gerados.
+  const videos = ordem.temporadas.flatMap((t) => t.videos.filter((v) => !v[3].every((id) => ordem.novas?.includes(id))).map((v) => v[0]));
   const antigo =
     !lido && digitado.trim()
       ? decodificarProgresso(digitado, videos.length, "1")

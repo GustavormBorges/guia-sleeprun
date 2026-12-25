@@ -23,5 +23,5 @@ it("a contagem é a mesma da busca pelo nome, e cada tabuleiro é diferente", ()
 });
 
 it("os números da apresentação vêm das partidas", () => {
-  expect(numerosDaSerie()).toEqual({ partidas: 1546, comVideo: 1517, comMinuto: 593 });
+  expect(numerosDaSerie()).toEqual({ partidas: 1546, comVideo: 1518, comMinuto: 594 });
 });

@@ -65,7 +65,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
           partidas: ep.partidas,
           titulo: ep.conteudo?.titulo,
           temResumo: temResumo(ep.conteudo),
-          foraDaSerie: ep.conteudo?.foraDaSerie ?? false,
+          foraDaSerie: ep.conteudo?.foraDaSerie ?? "",
           faixaRating: faixaDeRating(ep),
         }))}
       />

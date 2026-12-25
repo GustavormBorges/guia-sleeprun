@@ -11,8 +11,8 @@ export type Conteudo = {
   padroes: string[];
   /** Ausente nos episódios que o guia de referência não cobre. */
   fases?: { abertura: string; meioJogo: string; final: string };
-  /** Vídeo que não é um episódio da série (ex.: live de outro canal). */
-  foraDaSerie?: boolean;
+  /** Vídeo sem número na série: o que ele é, mostrado antes do título. O `num` dele é 0 ou negativo. */
+  foraDaSerie?: "Vídeo de outro canal" | "Episódio bônus";
 };
 
 /** Só há página de resumo para episódios que têm resumo de fato. */

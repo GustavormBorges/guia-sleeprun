@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { carregarConteudo, idDoVideo, temResumo } from "./conteudo";
-import { carregarTemporada, juntarConteudo } from "./dados";
+import { carregarTemporada, juntarConteudo, faixaDeRating } from "./dados";
 
 describe("idDoVideo", () => {
   it("extrai o id de links do YouTube", () => {
@@ -100,6 +100,16 @@ describe("temporada 2", () => {
     expect(episodios[i + 1].numero).toBe(182);
     expect(temResumo(episodios[i].conteudo)).toBe(false);
   });
+});
+
+it("o episódio bônus fecha a T2, e as partidas de 3 minutos não entram na faixa de rating da T3", () => {
+  const comVideo = carregarTemporada(2).episodios.filter((ep) => ep.linkVideo !== "");
+  expect(comVideo).toHaveLength(194);
+  expect(comVideo.at(-1)?.conteudo?.foraDaSerie).toBe("Episódio bônus");
+  const t3 = carregarTemporada(3);
+  const faixa = (video: string) => faixaDeRating(t3.episodios.filter((ep) => ep.linkVideo.endsWith(video))[0]);
+  expect(["mLBw5Fs6Jag", "WC2yzR_3PLk", "h0ynjXbMVcs"].map(faixa)).toEqual(["1653", "1708", "1981"]);
+  expect([t3.ratingMin, t3.ratingMax]).toEqual([410, 2222]);
 });
 
 describe("juntarConteudo", () => {

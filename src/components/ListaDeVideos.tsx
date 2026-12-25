@@ -37,7 +37,7 @@ export function ListaDeVideos({ itens, limite = Infinity, aoMostrarMais }: Props
                 }
               >
                 <Link href={hrefDoEpisodio(primeira)} className="transition-colors hover:text-destaque hover:underline">
-                  {primeira.sv ? "Partidas sem vídeo na série" : primeira.fs ? `Vídeo de outro canal · ${titulo}` : titulo}
+                  {primeira.sv ? "Partidas sem vídeo na série" : primeira.fs ? `${primeira.fs} · ${titulo}` : titulo}
                 </Link>
               </CabecalhoDoVideo>
               <ul className="mt-3 divide-y divide-borda/60 sm:pl-[calc(3ch+1rem)]">

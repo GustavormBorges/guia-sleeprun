@@ -12,7 +12,7 @@ export type PartidaNoGuia = Partida & {
   episodio: number;
   tituloDoEpisodio: string;
   episodioTemResumo: boolean;
-  foraDaSerie: boolean;
+  foraDaSerie: string;
   partidasNoEpisodio: number;
   aberturaLimpa: string;
   /** Nome em português, só para exibição. */
@@ -38,7 +38,7 @@ function montarPartidas(temporadas: Temporada[]): PartidaNoGuia[] {
         episodio: ep.numero,
         tituloDoEpisodio: ep.conteudo?.titulo ?? "",
         episodioTemResumo: temResumo(ep.conteudo),
-        foraDaSerie: ep.conteudo?.foraDaSerie ?? false,
+        foraDaSerie: ep.conteudo?.foraDaSerie ?? "",
         partidasNoEpisodio: ep.partidas.length,
         aberturaLimpa: nomeSemLances(p.abertura),
         aberturaTraduzida: traduzirAbertura(p.abertura),
@@ -56,7 +56,8 @@ export type ItemDaBusca = {
   /** Total de partidas do vídeo, mesmo as que o filtro esconde. */
   n: number;
   rs: boolean;
-  fs: boolean;
+  /** O que o vídeo é, quando não é um episódio numerado; vazio nos episódios. */
+  fs: string;
   a: string;
   /** Nome original em inglês, para a busca achar nos dois idiomas. */
   ao: string;
@@ -74,6 +75,8 @@ export type ItemDaBusca = {
   vi?: string;
   /** Segundo em que a partida começa; só nas partidas cujo começo foi achado. */
   ini?: number;
+  /** O minuto leva à análise da partida. */
+  an?: true;
   /** Situação da partida no vídeo. */
   si?: SituacaoNoVideo;
   /** Partida sem vídeo na série: não tem o que marcar como visto. */
@@ -108,6 +111,7 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
   if (video) item.vi = video;
   else item.sv = true;
   if (p.inicio !== undefined) item.ini = p.inicio;
+  if (p.analise) item.an = true;
   if (p.situacao) item.si = p.situacao;
   return item;
 }

@@ -29,6 +29,8 @@ export type Partida = {
   resultado?: Resultado;
   /** Segundo do vídeo em que a partida começa, quando foi achado com segurança. */
   inicio?: number;
+  /** O minuto leva à análise: a partida em si não foi gravada. */
+  analise?: boolean;
   /** Ausente só em vídeo de várias partidas ainda não conferido. */
   situacao?: SituacaoNoVideo;
 };
@@ -183,10 +185,17 @@ export function lerPartidas(csv: string): Partida[] {
     }));
 }
 
-export function montarTemporada(numero: number, partidas: Partida[]): Temporada {
-  const ratings = partidas
+/** Partidas de 3 minutos da T3: o rating delas é o de blitz, outra escala, e distorce as faixas. */
+const BLITZ = new Set(["68932857857", "69291484409", "69291578233", "71958961787"]);
+
+const ratingsDaSerie = (partidas: Partida[]) =>
+  partidas
+    .filter((p) => !BLITZ.has(idDaPartida(p.linkPartida) ?? ""))
     .map((p) => p.ratingKrikor)
     .filter((r): r is number => r !== null);
+
+export function montarTemporada(numero: number, partidas: Partida[]): Temporada {
+  const ratings = ratingsDaSerie(partidas);
   const datas = partidas
     .map((p) => p.data)
     .filter(Boolean)
@@ -204,7 +213,7 @@ export function montarTemporada(numero: number, partidas: Partida[]): Temporada 
 
 /** Rating do Krikor no episódio ("1049–1057", ou um número só); vazio se não houver. */
 export function faixaDeRating(ep: Episodio): string {
-  const r = ep.partidas.map((p) => p.ratingKrikor).filter((x): x is number => x !== null);
+  const r = ratingsDaSerie(ep.partidas);
   if (r.length === 0) return "";
   const min = Math.min(...r);
   const max = Math.max(...r);
@@ -213,7 +222,7 @@ export function faixaDeRating(ep: Episodio): string {
 
 /**
  * Junta o conteúdo aos episódios pelo id do vídeo e ordena pelo número do episódio.
- * Um vídeo de fora da série (live de outro canal) não tem número: fica logo depois do
+ * Um vídeo de fora da série (live de outro canal, episódio bônus) não tem número: fica logo depois do
  * vídeo que o antecede na planilha. As partidas sem vídeo na série ficam no fim.
  */
 export function juntarConteudo(
@@ -258,7 +267,7 @@ export function juntarInicios(partidas: Partida[], registros: Map<string, Regist
     const registro = registros.get(idDaPartida(p.linkPartida) ?? "");
     if (registro && registro.video === idDoVideo(p.linkVideo)) {
       return "segundo" in registro
-        ? { ...p, inicio: registro.segundo, situacao: "minuto" }
+        ? { ...p, inicio: registro.segundo, analise: registro.analise, situacao: "minuto" }
         : { ...p, situacao: registro.situacao };
     }
     return porVideo.get(p.linkVideo) === 1 ? { ...p, situacao: "video-proprio" } : p;

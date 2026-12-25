@@ -15,6 +15,7 @@ export function TabelaPartidas({ partidas }: { partidas: Partida[] }) {
           linkVideo={p.linkVideo}
           inicio={p.inicio}
           situacao={p.situacao}
+          analise={p.analise}
           marcavel={p.linkVideo !== ""}
         />
       ))}

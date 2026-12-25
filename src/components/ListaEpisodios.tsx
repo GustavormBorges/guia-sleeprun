@@ -29,7 +29,7 @@ export type EpisodioNaLista = Pick<Episodio, "numero" | "linkVideo" | "partidas"
   /** Há página de resumo para este episódio. */
   temResumo: boolean;
   /** Vídeo que não é da série (ex.: live de outro canal). */
-  foraDaSerie: boolean;
+  foraDaSerie: string;
   faixaRating: string;
 };
 
@@ -255,7 +255,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           const titulo = semVideo
             ? "Partidas sem vídeo na série"
             : ep.foraDaSerie
-              ? `Vídeo de outro canal · ${ep.titulo}`
+              ? `${ep.foraDaSerie} · ${ep.titulo}`
               : (ep.titulo ?? `Vídeo ${ep.numero}`);
           const hrefDoTitulo = ep.temResumo
             ? `/temporada/${temporada}/episodio/${ep.numero}/`
@@ -265,7 +265,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           return (
             <li
               key={ep.linkVideo || "sem-video"}
-              id={ep.foraDaSerie || semVideo ? undefined : `episodio-${ep.numero}`}
+              id={semVideo ? undefined : `episodio-${ep.numero}`}
               className="scroll-mt-24 py-5"
             >
               <CabecalhoDoVideo
