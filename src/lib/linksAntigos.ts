@@ -66,6 +66,23 @@ export const VARIACOES_QUE_MUDARAM = new Map([
   ["viena/abertura-do-bispo-variacao-hromadka-hibrida-vienense-berlim", "bispo"],
 ]);
 
+/**
+ * Variações cujo nome foi dividido em dois, por família. O link antigo abre só a parte que manteve o nome:
+ * a página avisa e oferece as duas juntas, que é o que ele mostrava (`?sistema=<conjunto.id>`).
+ */
+export const VARIACOES_DIVIDIDAS: Record<string, { variacao: string; separada: string; conjunto: { id: string; nome: string } }> = {
+  escocesa: {
+    variacao: "jogo-escoces",
+    separada: "jogo-escoces-com-nxd4-qxd4",
+    conjunto: { id: "jogo-escoces-completo", nome: "Jogo Escocês, com e sem a captura em d4" },
+  },
+  "india-do-rei": {
+    variacao: "jogo-indio",
+    separada: "jogo-indio-com-bf4",
+    conjunto: { id: "jogo-indio-completo", nome: "Jogo Índio, com e sem 2.Bf4" },
+  },
+};
+
 export const FAMILIA_DIVIDIDA = "gambitos-raros";
 
 /** A família onde a variação está hoje, se o link for de antes da mudança. */

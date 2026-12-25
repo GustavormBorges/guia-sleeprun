@@ -71,6 +71,13 @@ export const APELIDOS_DOS_SISTEMAS: Record<string, Record<string, ApelidosDoSist
     rubinstein: { nomes: ["rubinstein"], soComFamilia: true },
     tarrasch: { nomes: ["tarrasch"], soComFamilia: true },
   },
+  escocesa: {
+    "captura-em-d4": { nomes: ["captura d4", "troca d4", "troca"], soComFamilia: true },
+    classica: { nomes: ["classica", "classical"], soComFamilia: true },
+    gambito: { nomes: ["gambito", "gambit", "goring"], soComFamilia: true },
+    steinitz: { nomes: ["steinitz"], soComFamilia: true },
+    mieses: { nomes: ["mieses", "schmidt mieses"], soComFamilia: true },
+  },
 };
 
 /** Palavras que sozinhas não dizem uma abertura: a busca fica em texto livre e sugere a abertura, se houver. */

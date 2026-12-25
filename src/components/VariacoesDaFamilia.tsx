@@ -5,8 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { idDaVariacao } from "@/lib/busca";
 import type { GrupoDeVariacoes, ItemDaBusca, Variacao } from "@/lib/indice";
+import { VARIACOES_DIVIDIDAS } from "@/lib/linksAntigos";
 import { plural } from "@/lib/placar";
 import { BuscaGeral } from "./BuscaGeral";
+import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
 import { TabelaDeSistemas } from "./TabelaDeSistemas";
 import { VariacaoQueMudou } from "./VariacaoQueMudou";
@@ -135,9 +137,17 @@ export function VariacoesDaFamilia(props: PropsDaFamilia) {
   );
 }
 
+/** As duas partes de uma variação dividida, para o link antigo ainda chegar ao conjunto inteiro. */
+function conjuntoDividido(familia: string, variacoes: Variacao[]) {
+  const d = VARIACOES_DIVIDIDAS[familia];
+  const partes = [d?.variacao, d?.separada].map((id) => variacoes.find((v) => v.id === id)).filter((v) => v !== undefined);
+  return d && partes.length === 2 ? { ...d.conjunto, variacoes: partes, partidas: partes[0].partidas + partes[1].partidas } : undefined;
+}
+
 /** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
 function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: PropsDaFamilia) {
   const params = useSearchParams();
+  const dividida = conjuntoDividido(familia.slug, variacoes);
   // Um recorte por vez. Se o endereço trouxer os dois, vale a variação, que é o mais específico.
   const [variacao, setVariacao] = useState(() => {
     const v = params.get("v");
@@ -145,7 +155,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
   });
   const [sistema, setSistema] = useState(() => {
     const s = params.get("sistema");
-    return !variacao && s !== "outras" && grupos.some((g) => g.id === s) ? (s ?? "") : "";
+    return !variacao && s !== "outras" && (grupos.some((g) => g.id === s) || s === dividida?.id) ? (s ?? "") : "";
   });
 
   const [naoEncontrado, setNaoEncontrado] = useState(() => {
@@ -172,7 +182,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
     titulo.current?.focus({ preventScroll: true });
   }
 
-  const escolhido = grupos.find((g) => g.id === sistema);
+  const escolhido = grupos.find((g) => g.id === sistema) ?? (sistema && sistema === dividida?.id ? dividida : undefined);
   const variacaoEscolhida = variacoes.find((v) => v.id === variacao);
   const pai = grupos.find((g) => g.id !== "outras" && g.variacoes.length > 1 && g.variacoes.some((v) => v.id === variacao));
   const itensDoRecorte = useMemo(() => {
@@ -208,6 +218,19 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
               ×
             </button>
           </span>
+        </p>
+      )}
+      {dividida && variacao === dividida.variacoes[0].id && (
+        <p className="mt-4 rounded-sm border border-destaque p-4 text-sm">
+          Esta variação foi dividida. Aqui estão {dividida.variacoes[0].partidas} partidas; as outras{" "}
+          {dividida.variacoes[1].partidas} ganharam nome próprio: {lancesEmPortugues(dividida.variacoes[1].nome)}.{" "}
+          <button
+            type="button"
+            onClick={() => escolher({ sistema: dividida.id })}
+            className="cursor-pointer underline underline-offset-4 hover:text-destaque"
+          >
+            Ver as {dividida.partidas} juntas
+          </button>
         </p>
       )}
       {pai && (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
-import { VARIACOES_QUE_MUDARAM, familiaAtualDaVariacao } from "./linksAntigos";
+import { VARIACOES_DIVIDIDAS, VARIACOES_QUE_MUDARAM, familiaAtualDaVariacao } from "./linksAntigos";
 
 const familias = estatisticasPorFamilia(todasAsPartidas());
 const variacao = (familia: string, id: string) =>
@@ -25,6 +25,16 @@ describe("links antigos de variação", () => {
     for (const e of familias) {
       for (const v of e.variacoes) expect(familiaAtualDaVariacao(e.familia.slug, v.id), v.id).toBeUndefined();
     }
+  });
+
+  it.each([
+    ["escocesa", 26, 36, 62],
+    ["india-do-rei", 10, 20, 30],
+  ])("%s: a variação dividida soma o que o link antigo mostrava", (familia, fica, sai, antes) => {
+    const d = VARIACOES_DIVIDIDAS[familia];
+    expect([variacao(familia, d.variacao)?.partidas, variacao(familia, d.separada)?.partidas]).toEqual([fica, sai]);
+    expect(fica + sai).toBe(antes);
+    expect(familias.find((e) => e.familia.slug === familia)!.grupos.some((g) => g.id === d.conjunto.id)).toBe(false);
   });
 
   it("variação desconhecida ou ausente não tem destino", () => {

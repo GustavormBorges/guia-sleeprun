@@ -56,8 +56,21 @@ const PELO_INICIO: Array<[RegExp, string]> = [
 
 const OUTRAS: FamiliaDeAbertura = { slug: "outras", nome: "Outras aberturas" };
 
+/**
+ * Dois nomes genéricos cujos lances, no fim do nome da planilha, já dizem o sistema. Sem isto, 56 partidas
+ * ficariam em "Jogo Escocês" e "Jogo Índio" sem recorte.
+ */
+const REFINAMENTOS: Array<[RegExp, string]> = [
+  [/^Scotch Game(?: 3\.{3}exd4 |\.{3})4\.Nxd4 Nxd4 5\.Qxd4/, "Scotch Game with Nxd4 Qxd4"],
+  // shortcut: todo "Indian Game..." com o começo cortado é 2.Bf4 nos dados de hoje (12 de 12, conferido nos
+  // lances); reconferir se entrarem partidas novas com esse nome.
+  [/^Indian Game(?:\.{3}| 2\.Bf4)/, "Indian Game with Bf4"],
+];
+
 /** Remove os lances no fim do nome ("Van t Kruijs Opening 1...e5" vira "Van t Kruijs Opening"). */
 export function nomeSemLances(abertura: string): string {
+  const refinado = REFINAMENTOS.find(([regra]) => regra.test(abertura))?.[1];
+  if (refinado) return refinado;
   return abertura
     .replace(/(?:\s+\d+)?\.{3}.*$/, "")
     .replace(/\s+\d+\.\S.*$/, "")

@@ -63,10 +63,11 @@ escocesa	1	Scotch Game Scotch Gambit London Defense
 escocesa	1	Scotch Game Steinitz Variation
 escocesa	14	Scotch Game Classical Variation
 escocesa	2	Scotch Game Malaniuk Variation
+escocesa	26	Scotch Game
 escocesa	3	Scotch Game Scotch Gambit
+escocesa	36	Scotch Game with Nxd4 Qxd4
 escocesa	4	Scotch Game Schmidt Mieses Variation
 escocesa	4	Scotch Game Steinitz Modern Defense
-escocesa	62	Scotch Game
 flancos	1	Anderssen Opening
 flancos	1	Birds Opening Dutch Batavo Gambit
 flancos	1	Birds Opening Dutch Lasker Variation
@@ -241,6 +242,7 @@ india-do-rei	1	Kings Indian Defense Samisch Orthodox Variation
 india-do-rei	1	Kings Indian Defense Samisch Yates Defense
 india-do-rei	1	Old Indian Defense
 india-do-rei	1	Old Indian Defense Tartakower Indian Variation
+india-do-rei	10	Indian Game
 india-do-rei	10	Kings Indian Defense Normal Variation
 india-do-rei	12	Kings Indian Defense
 india-do-rei	2	Indian Game East Indian Defense
@@ -249,9 +251,9 @@ india-do-rei	2	Kings Indian Defense Fianchetto Debrecen Classical Main Line
 india-do-rei	2	Kings Indian Defense Gligoric System
 india-do-rei	2	Kings Indian Defense Orthodox Positional Defense
 india-do-rei	2	Old Indian Defense Czech Variation
+india-do-rei	20	Indian Game with Bf4
 india-do-rei	3	Kings Indian Defense Fianchetto Yugoslav Panno System
 india-do-rei	3	Kings Indian Defense Orthodox Variation
-india-do-rei	30	Indian Game
 india-do-rei	4	Indian Game Knights Variation East Indian Defense
 india-do-rei	5	Indian Game Knights Variation
 italiana	1	Giuoco Piano Game Evans Accepted McDonnell Defense

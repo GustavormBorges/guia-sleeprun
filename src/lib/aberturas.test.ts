@@ -76,8 +76,8 @@ describe("caracterização da classificação atual", () => {
     expect(new Set(links).size).toBe(1546);
   });
 
-  it("os 544 nomes sem lances continuam na mesma família", async () => {
-    expect(porNome.size).toBe(544);
+  it("os 546 nomes sem lances continuam na mesma família", async () => {
+    expect(porNome.size).toBe(546);
     const linhas = [...porNome]
       .map(([nome, n]) => `${familiaDaAbertura(nome).slug}\t${n}\t${nome}`)
       .sort();

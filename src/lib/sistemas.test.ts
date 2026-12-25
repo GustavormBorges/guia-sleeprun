@@ -86,6 +86,24 @@ const APROVADO: Record<string, Record<string, [number, number, number]>> = {
     blackmar: [4, 0, 4],
     outras: [17, 2, 15],
   },
+  escocesa: {
+    "captura-em-d4": [36, 36, 0],
+    classica: [16, 16, 0],
+    gambito: [6, 4, 2],
+    steinitz: [5, 5, 0],
+    mieses: [4, 4, 0],
+    outras: [28, 27, 1],
+  },
+  "india-do-rei": {
+    "india-do-rei": [24, 4, 20],
+    "indio-bf4": [20, 11, 9],
+    "indio-cf3": [11, 1, 10],
+    "india-classica": [7, 5, 2],
+    "india-fianchetto": [6, 5, 1],
+    "indio-c4": [6, 3, 3],
+    "india-antiga": [4, 4, 0],
+    outras: [14, 2, 12],
+  },
 };
 const TOTAIS: Record<string, number> = {
   siciliana: 266,
@@ -94,6 +112,8 @@ const TOTAIS: Record<string, number> = {
   "gambito-da-dama": 97,
   flancos: 121,
   "peao-da-dama": 125,
+  escocesa: 95,
+  "india-do-rei": 92,
 };
 
 describe.each(Object.entries(APROVADO))("sistemas de %s", (slug, aprovado) => {

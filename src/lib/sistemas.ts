@@ -104,11 +104,37 @@ export const SISTEMAS: Record<string, Array<[RegExp, Sistema]>> = {
     [/^Englund/, { id: "englund", nome: "Gambito Englund (1...e5)" }],
     [/Blackmar/, { id: "blackmar", nome: "Blackmar-Diemer (e4 contra ...d5)" }],
   ],
+  escocesa: [
+    // Nome criado em REFINAMENTOS (aberturas.ts), a partir dos lances da planilha.
+    [/^Scotch Game with Nxd4/, { id: "captura-em-d4", nome: "Captura em d4 (4...Cxd4 5.Dxd4)" }],
+    [/Classical/, { id: "classica", nome: "Clássica (...Bc5)" }],
+    [/Gambit/, { id: "gambito", nome: "Gambito Escocês e Göring (4.Bc4 ou c3)" }],
+    [/Steinitz/, { id: "steinitz", nome: "Steinitz (4...Dh4)" }],
+    [/Mieses/, { id: "mieses", nome: "Mieses (4...Cf6 5.Cxc6)" }],
+  ],
+  "india-do-rei": [
+    [
+      /^Kings Indian Defense(?:$| (?:Normal|Samisch))/,
+      { id: "india-do-rei", nome: "Índia do Rei, demais linhas (c4 e ...g6)" },
+    ],
+    [/^Indian Game with Bf4/, { id: "indio-bf4", nome: "Londres por ordem índia (2.Bf4)" }],
+    [
+      /^Indian Game (?:Knights Variation|East Indian Colle|Yusupov)/,
+      { id: "indio-cf3", nome: "Jogo Índio com Cf3 e sem c4" },
+    ],
+    [/^Kings Indian Defense (?:Orthodox|Gligoric)/, { id: "india-classica", nome: "Índia do Rei Clássica (Cf3 e Be2)" }],
+    [/^Kings Indian Defense Fianchetto/, { id: "india-fianchetto", nome: "Índia do Rei com Fianchetto (g3)" }],
+    [
+      /^Indian Game (?:East Indian Defense|East Indian Seirawan|East Indian Anti Nimzo|Spielmann|Black Knights)/,
+      { id: "indio-c4", nome: "Jogo Índio com 2.c4, linhas raras" },
+    ],
+    [/^Old Indian/, { id: "india-antiga", nome: "Índia Antiga (...d6, sem ...g6)" }],
+  ],
 };
 
 /** Nomes que não dizem o sistema. O que sobra sem sistema e não está aqui é linha rara. */
 const GENERICOS =
-  /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?|French Defense(?: Normal Variation)?|Queens Gambit|Queens Pawn Opening)$/;
+  /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?|French Defense(?: Normal Variation)?|Queens Gambit|Queens Pawn Opening|Scotch Game|Indian Game)$/;
 
 export function sistemaDaAbertura(familia: string, nomeSemLances: string): Sistema | undefined {
   return SISTEMAS[familia]?.find(([regra]) => regra.test(nomeSemLances))?.[1];
