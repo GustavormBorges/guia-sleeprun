@@ -17,7 +17,7 @@ it("a imagem da home mostra os números atuais", () => {
   const min = Math.min(...temporadas.map((t) => t.ratingMin ?? Infinity));
   const max = Math.max(...temporadas.map((t) => t.ratingMax ?? 0));
   expect(readFileSync("src/app/opengraph-image.alt.txt", "utf-8").trim()).toBe(
-    `Guia SleepReRun do GM Krikor: ${partidas} partidas em ${temporadas.length} temporadas, ${formatarTimer(duracaoTotal())} de vídeo, do rating ${min} ao ${max}`,
+    `Guia SleepReRun, não oficial: ${partidas} partidas em ${temporadas.length} temporadas, ${formatarTimer(duracaoTotal())} de vídeo, do rating ${min} ao ${max}`,
   );
 });
 
