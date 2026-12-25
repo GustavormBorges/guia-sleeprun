@@ -1,16 +1,11 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useRef } from "react";
 import type { Capitulo } from "@/lib/capitulos";
 import { formatarTimer } from "@/lib/timer";
 import { Ficha } from "./Ficha";
 import { TabuleiroSvg } from "./TabuleiroSvg";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function NumeroDaTemporada({ n, className }: { n: number; className: string }) {
   return (
@@ -22,7 +17,7 @@ function NumeroDaTemporada({ n, className }: { n: number; className: string }) {
 
 function PainelDoCapitulo({ c }: { c: Capitulo }) {
   return (
-    <article className="flex h-full w-[86vw] shrink-0 flex-col justify-center gap-5 border-r border-borda px-5 sm:px-10 lg:w-auto lg:flex-row lg:items-center lg:gap-12 lg:px-14">
+    <article className="flex w-[86vw] shrink-0 snap-start flex-col justify-center gap-5 border-r border-borda px-5 sm:px-10 lg:w-auto lg:flex-row lg:items-center lg:gap-12 lg:px-14">
       {/* No celular, tabuleiro pequeno e número lado a lado; no desktop, o número vai para a ficha. */}
       <div className="flex items-end gap-4 lg:block">
         <div className="w-[min(40vw,24svh)] shrink-0 lg:w-[min(42svh,420px)]">
@@ -58,120 +53,43 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
   );
 }
 
-/** Velocidade do giro sozinho, em px por segundo. */
-const VELOCIDADE = 60;
-
-/**
- * As 7 temporadas como capítulos num carrossel infinito: giram sozinhas e, quando a seção chega
- * ao topo, ela fica presa e a rolagem da página empurra o carrossel (para frente e para trás).
- * O giro sozinho para com o mouse em cima, com o foco dentro e, de vez, depois de um clique.
- */
+/** As 7 temporadas como capítulos numa faixa de rolagem lateral nativa: a página nunca prende. */
 export function CapitulosTemporadas({ capitulos }: { capitulos: Capitulo[] }) {
-  const raiz = useRef<HTMLElement>(null);
-  const trilho = useRef<HTMLDivElement>(null);
-  const copia = useRef<HTMLDivElement>(null);
+  const faixa = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const el = trilho.current;
-        if (!el) return;
-        let x = 0;
-        let visivel = false;
-        let rolagemAnterior = 0;
-        // Largura de uma volta (uma cópia dos painéis): ao passar dela, o carrossel recomeça sem emenda.
-        const volta = () => copia.current?.offsetWidth ?? 1;
-        const mover = (dx: number) => {
-          const v = volta();
-          x = (((x + dx) % v) + v) % v;
-          gsap.set(el, { x: -x });
-        };
-        const janela = el.parentElement!;
-        let escolheu = false;
-        const aCadaQuadro = (_t: number, dt: number) => {
-          if (visivel && !escolheu && !janela.matches(":hover, :focus-within")) mover((VELOCIDADE * dt) / 1000);
-        };
-        const aoClicar = () => {
-          escolheu = true;
-        };
-        // Foco num link fora da tela: gira até o painel dele, senão o carrossel pararia sem mostrá-lo.
-        const aoFocar = (e: FocusEvent) => {
-          const alvo = e.target as HTMLElement;
-          mover(janela.scrollLeft);
-          janela.scrollLeft = 0;
-          const { left, right } = alvo.getBoundingClientRect();
-          const painel = alvo.closest("article");
-          if (painel && (left < 0 || right > window.innerWidth)) mover(painel.offsetLeft - x);
-        };
-        janela.addEventListener("click", aoClicar);
-        janela.addEventListener("focusin", aoFocar);
-        gsap.ticker.add(aCadaQuadro);
-
-        const gatilho = ScrollTrigger.create({
-          trigger: raiz.current,
-          start: () => `top ${document.querySelector("header")?.offsetHeight ?? 0}px`,
-          end: () => `+=${Math.max(window.innerHeight, volta() - window.innerWidth)}`,
-          pin: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const rolagem = self.scroll();
-            mover(rolagem - rolagemAnterior);
-            rolagemAnterior = rolagem;
-          },
-          onRefresh: (self) => {
-            rolagemAnterior = self.scroll();
-          },
-        });
-        // Só gira quando a seção aparece na tela.
-        const vigia = ScrollTrigger.create({
-          trigger: raiz.current,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => {
-            visivel = self.isActive;
-            rolagemAnterior = gatilho.scroll();
-          },
-        });
-        return () => {
-          gsap.ticker.remove(aCadaQuadro);
-          janela.removeEventListener("click", aoClicar);
-          janela.removeEventListener("focusin", aoFocar);
-          vigia.kill();
-        };
-      });
-    },
-    { scope: raiz },
-  );
+  function andar(sentido: 1 | -1) {
+    const painel = faixa.current?.querySelector("article");
+    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    faixa.current?.scrollBy({ left: sentido * (painel?.offsetWidth ?? 0), behavior: calmo ? "auto" : "smooth" });
+  }
 
   return (
-    // Largura total da tela; sem animação, vira uma faixa com rolagem lateral nativa (uma cópia só).
+    // Largura total da tela.
     <div className="mx-[calc(50%-50vw)] mt-24 overflow-x-clip">
-      <section
-        ref={raiz}
-        aria-labelledby="titulo-capitulos"
-        className="flex h-[calc(100svh-4.5rem)] flex-col overflow-hidden border-y border-borda motion-reduce:h-auto"
-      >
-        <div className="flex items-baseline justify-between px-5 pt-6 sm:px-10">
+      <section aria-labelledby="titulo-capitulos" className="border-y border-borda">
+        <div className="flex items-center justify-between gap-4 px-5 pt-6 sm:px-10">
           <h2 id="titulo-capitulos" className="font-display text-3xl uppercase sm:text-5xl">
             As 7 runs
           </h2>
-          <p className="font-mono text-[11px] tracking-widest text-suave uppercase">Role ou espere →</p>
-        </div>
-        <div className="min-h-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto motion-reduce:py-8">
-          <div ref={trilho} className="flex h-full w-max">
-            <div ref={copia} className="flex h-full">
-              {capitulos.map((c) => (
-                <PainelDoCapitulo key={c.temporada} c={c} />
-              ))}
-            </div>
-            {/* Segunda cópia só para o loop sem emenda: invisível para leitor de tela e teclado. */}
-            <div aria-hidden="true" inert className="flex h-full motion-reduce:hidden">
-              {capitulos.map((c) => (
-                <PainelDoCapitulo key={c.temporada} c={c} />
-              ))}
-            </div>
+          <p className="font-mono text-xs text-suave sm:hidden">Arraste para o lado →</p>
+          <div className="hidden gap-2 sm:flex">
+            {([-1, 1] as const).map((sentido) => (
+              <button
+                key={sentido}
+                type="button"
+                onClick={() => andar(sentido)}
+                aria-label={sentido === 1 ? "Próxima temporada" : "Temporada anterior"}
+                className="size-11 rounded-sm border border-borda font-mono hover:border-destaque hover:text-destaque"
+              >
+                {sentido === 1 ? "→" : "←"}
+              </button>
+            ))}
           </div>
+        </div>
+        <div ref={faixa} className="relative flex snap-x overflow-x-auto py-8 [scrollbar-color:var(--suave)_transparent]">
+          {capitulos.map((c) => (
+            <PainelDoCapitulo key={c.temporada} c={c} />
+          ))}
         </div>
       </section>
     </div>
