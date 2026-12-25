@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
-import { filtrarPartidas, normalizar } from "@/lib/busca";
+import { corDoEndereco, filtrarPartidas, normalizar, type CorCurta } from "@/lib/busca";
 import type { Episodio } from "@/lib/dados";
 import {
   Campo,
@@ -16,10 +16,12 @@ import {
 } from "./Controles";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
+import { SeletorDeCor } from "./SeletorDeCor";
 import { TabelaPartidas } from "./TabelaPartidas";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
+import { useVoltarDaCor } from "./useVoltarDaCor";
 import { useVistos } from "./useVistos";
 
 /**
@@ -64,6 +66,8 @@ function TituloDoEpisodio({
   );
 }
 
+const COR_CURTA = { brancas: "b", pretas: "p" } as const;
+
 const maximo = (valores: Array<number | null>) =>
   Math.max(0, ...valores.filter((v): v is number => v !== null));
 
@@ -72,7 +76,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
   const [familia, setFamilia] = useState("");
   const [familiaDividida, setFamiliaDividida] = useState(false);
   const [resultado, setResultado] = useState("");
-  const [cor, setCor] = useState("");
+  const [cor, setCor] = useState<CorCurta | "">("");
   const [ordem, setOrdem] = useState<Ordem>("data");
   const [sentido, setSentido] = useState<Sentido>("crescente");
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
@@ -102,8 +106,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     setFamiliaDividida(f === FAMILIA_DIVIDIDA);
     const r = params.get("r") ?? "";
     setResultado(["vitoria", "empate", "derrota"].includes(r) ? r : "");
-    const c = params.get("c") ?? "";
-    setCor(["brancas", "pretas"].includes(c) ? c : "");
+    setCor(corDoEndereco(params));
     setOrdem(ordemDoEndereco);
     setSentido(s === "crescente" || s === "decrescente" ? s : sentidoPadrao(ordemDoEndereco));
     setSoNaoVistos(params.get("nv") === "1");
@@ -126,9 +129,9 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     n: limite > POR_PAGINA ? String(limite) : "",
   });
 
-  // Quantos filtros fogem do padrão (a busca fica sempre à vista, então não conta).
+  // Quantos filtros do painel fogem do padrão (a busca e a cor ficam sempre à vista).
   const filtrosAtivos =
-    [familia, resultado, cor].filter(Boolean).length +
+    [familia, resultado].filter(Boolean).length +
     (ordem !== "data" ? 1 : 0) +
     (sentido !== sentidoPadrao(ordem) ? 1 : 0);
 
@@ -142,15 +145,21 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     return [...mapa.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [episodios]);
 
-  const visiveis = useMemo(() => {
+  const { visiveis, porCor } = useMemo(() => {
+    const porCor = { "": 0, b: 0, p: 0 };
     const lista = episodios
       .map((ep, posicao) => {
         return {
           ...ep,
           posicao,
-          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado, cor).filter(
-            (p) => !soNaoVistos || !vistos.has(chaveDaPartida(p.linkPartida)),
-          ),
+          partidas: filtrarPartidas(ep.partidas, ep.titulo ?? "", termo, familia, resultado).filter((p) => {
+            if (soNaoVistos && vistos.has(chaveDaPartida(p.linkPartida))) return false;
+            // Cada opção de cor conta com todos os filtros, menos o da própria cor.
+            const c = p.cor && COR_CURTA[p.cor];
+            porCor[""]++;
+            if (c) porCor[c]++;
+            return !cor || c === cor;
+          }),
         };
       })
       .filter((ep) => ep.partidas.length > 0);
@@ -159,8 +168,16 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         ? ep.posicao
         : maximo(ep.partidas.map((p) => (ordem === "rating" ? p.ratingKrikor : p.precisaoKrikor)));
     const fator = sentido === "crescente" ? 1 : -1;
-    return lista.sort((a, b) => fator * (chave(a) - chave(b)) || a.posicao - b.posicao);
+    lista.sort((a, b) => fator * (chave(a) - chave(b)) || a.posicao - b.posicao);
+    return { visiveis: lista, porCor };
   }, [episodios, termo, familia, resultado, cor, ordem, sentido, soNaoVistos, vistos]);
+
+  const marcarNoHistorico = useVoltarDaCor(setCor);
+  function escolherCor(nova: CorCurta | "") {
+    if (nova === cor) return;
+    marcarNoHistorico();
+    setCor(nova);
+  }
 
   return (
     <>
@@ -209,13 +226,6 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             <option value="derrota">Derrotas</option>
           </select>
         </Campo>
-        <Campo rotulo="Cor do Krikor">
-          <select value={cor} onChange={(e) => setCor(e.target.value)} className={ESTILO_CONTROLE}>
-            <option value="">Qualquer</option>
-            <option value="brancas">Brancas</option>
-            <option value="pretas">Pretas</option>
-          </select>
-        </Campo>
         <SeletorDeOrdem
           ordem={ordem}
           sentido={sentido}
@@ -229,6 +239,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         </div>
       </div>
       {familiaDividida && <AvisoDaFamiliaDividida />}
+      <SeletorDeCor cor={cor} contagem={porCor} aoMudar={escolherCor} />
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-suave">
         <p aria-live="polite">
           {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}

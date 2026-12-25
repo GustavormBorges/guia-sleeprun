@@ -35,10 +35,11 @@ export type CorCurta = "b" | "p";
 /** Filtros da busca geral e da página da família; vazio é desligado. */
 export type Filtros = { temporada: string; familia: string; variacao: string; resultado: string; cor: CorCurta | "" };
 
-/** A cor do Krikor no endereço (`?c=b`); qualquer outro valor é "todas". */
+/** A cor do Krikor no endereço (`?c=b`; links antigos da temporada usam `brancas` e `pretas`); outro valor é "todas". */
 export function corDoEndereco(params: { get(nome: string): string | null }): CorCurta | "" {
   const c = params.get("c");
-  return c === "b" || c === "p" ? c : "";
+  if (c === "b" || c === "brancas") return "b";
+  return c === "p" || c === "pretas" ? "p" : "";
 }
 
 export function passaNosFiltros(i: ItemDaBusca, f: Filtros): boolean {
@@ -80,13 +81,11 @@ export function filtrarPartidas(
   termo: string,
   familia: string,
   resultado: string,
-  cor = "",
 ): Partida[] {
   return partidas.filter((p) => {
     const fam = familiaDaAbertura(p.abertura);
     if (familia && fam.slug !== familia) return false;
     if (resultado && p.resultado !== resultado) return false;
-    if (cor && p.cor !== cor) return false;
     return !termo || combinaTodas(`${titulo} ${p.abertura} ${traduzirAbertura(p.abertura)} ${p.adversario} ${fam.nome}`, termo);
   });
 }

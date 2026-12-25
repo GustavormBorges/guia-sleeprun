@@ -53,6 +53,8 @@ describe("contagem do seletor de cor", () => {
 it("link antigo com cor continua valendo, e valor inválido é todas", () => {
   const ler = (busca: string) => corDoEndereco(new URLSearchParams(busca));
   expect([ler("c=b"), ler("sistema=alapin&c=p"), ler("q=alapin"), ler("c=x"), ler("c=")]).toEqual(["b", "p", "", "", ""]);
+  // Endereços da página de temporada até 2026-12-25.
+  expect([ler("c=brancas"), ler("c=pretas")]).toEqual(["b", "p"]);
 });
 
 it("clássico e clássica são a mesma busca", () => {
