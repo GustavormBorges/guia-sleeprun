@@ -23,6 +23,14 @@ As regras ficam em `src/lib/aberturas.ts` (a primeira que combina vale). Se apar
 2. Rode `node scripts/importar-conteudo.mjs N caminho/para/episodes.json`. O script grava `dados/conteudo/temporada_N.json` só com o que o site usa.
 3. Rode `pnpm test`: o teste confere que cada vídeo da planilha tem resumo. Adapte `src/lib/conteudo.test.ts` para a nova temporada.
 
+## Manutenção de rotina
+- **Vídeo fora do ar:** `node scripts/conferir-links.mjs` confere no YouTube todos os vídeos da planilha (uns 2 minutos) e lista os que saíram do ar. Se um sair, procure outro link do mesmo vídeo; sem outro, apague o LINK DO VÍDEO no CSV e o registro da partida em `dados/inicios-das-partidas.json`.
+- **Erro avisado por alguém** (rodapé, "Reportar erro", vira issue no GitHub): minuto errado se corrige em `dados/inicios-das-partidas.json`; abertura errada, em `src/lib/aberturas.ts` (família) ou `src/lib/sistemas.ts` (sistema).
+- **Minutos que faltam:** `scripts/minutos/LEIA-ME.md`.
+- **Links antigos:** nunca mude o id de um sistema ou de uma variação já publicada; se precisar, registre a mudança em `src/lib/linksAntigos.ts`.
+- **Depois de mudar arquivos do site que o celular guarda:** suba o número da versão em `public/sw.js`.
+- **Publicação falhou:** veja a aba Actions do repositório. O site no ar continua sendo o último que passou; para desfazer, `git revert` do commit e push.
+
 ## Onde mexer
 - Dados, leitura do CSV e regras de agrupamento: `src/lib/dados.ts`. Normalização da busca: `src/lib/busca.ts`.
 - Visual das listas: `src/components/ListaEpisodios.tsx` (por temporada) e `src/components/BuscaGeral.tsx` (busca nas 7 temporadas). Famílias e estatísticas: `src/lib/aberturas.ts` e `src/lib/indice.ts`. Resultados: `src/lib/resultados.ts`.

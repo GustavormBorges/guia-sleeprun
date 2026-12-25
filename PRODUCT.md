@@ -1,12 +1,18 @@
 # Produto: Guia SleepReRun do GM Krikor
 
 ## Problema
-As partidas da série SleepReRun do GM Krikor ficam numa planilha grande. Navegar por temporada, achar uma abertura ou um adversário e abrir o vídeo certo é lento.
+Quem quer aprender uma abertura com a série SleepReRun do GM Krikor precisa garimpar numa planilha de 1546 partidas: achar as daquela abertura, saber de que cor ele jogou, abrir o vídeo certo e procurar o minuto.
+
+## Objetivo
+A pessoa escolhe uma abertura e a cor, assiste a várias partidas do Krikor naquela linha, direto do minuto em que cada uma começa, e volta depois de onde parou. Todo o resto do site (temporadas, episódios, conceitos) apoia isso.
 
 ## Público
-Fãs e alunos de xadrez que assistem à série e querem localizar partidas e vídeos rapidamente. Idioma: português do Brasil.
+Alunos de xadrez que querem estudar uma abertura assistindo às partidas do Krikor, e fãs que acompanham a série por temporada. Idioma: português do Brasil.
 
-## MVP (feito)
+## O que o site faz
+- **Estudar uma abertura:** a página da família separa as partidas por sistema (Alapin, Avanço, Troca...) e pela cor do Krikor; mostra quantas a pessoa já viu, qual é a próxima e um filtro "Só as que não vi". O recorte tem link próprio para compartilhar.
+- **Continue estudando:** quem já começou uma abertura encontra na home o recorte e o progresso.
+- **Direto no minuto:** quando o começo da partida foi medido com segurança, o link do vídeo abre 5 segundos antes do primeiro lance; senão, abre o vídeo.
 - Página inicial com hero de speedrun (timer com as horas de vídeo, um split por temporada e tabuleiro jogando a abertura mais enfrentada), as 7 temporadas em capítulos e chamada para a busca; busca no cabeçalho de todas as páginas (tecla "/").
 - Página Temporadas com um cartão por temporada (partidas, vídeos, faixa de rating, período, pico de rating e abertura mais enfrentada), que leva à página da temporada.
 - Página por temporada com os vídeos em ordem, as partidas de cada vídeo e busca por abertura ou adversário.
@@ -20,14 +26,15 @@ Fãs e alunos de xadrez que assistem à série e querem localizar partidas e ví
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.
 - Tabuleiro nas aberturas: cada família mostra de 2 a 10 linhas principais, na ordem das mais jogadas pelo Krikor (ex.: Alapin, Dragão e Najdorf na Siciliana) com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
-- Aberturas agrupadas em 27 famílias em português, cada uma com página própria (variações mais frequentes, aproveitamento e todas as partidas).
+- Aberturas agrupadas em 27 famílias em português, cada uma com página própria. A lista mostra quantas partidas são de brancas e de pretas e os três sistemas mais jogados.
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo, e a partida cujo link é uma live de outro canal aparece como "Vídeo de outro canal", sem número.
 - Página de créditos.
 
 ## Fluxos principais
-1. Abrir a página inicial e escolher uma temporada, ou buscar direto uma abertura, adversário ou título.
-2. Filtrar a busca geral por família, resultado ou cor e abrir o episódio.
-3. Abrir o vídeo ou a partida em uma nova aba.
+1. Na home, escolher uma abertura; na página dela, escolher o sistema e a cor; assistir à próxima partida e marcar como vista.
+2. Voltar outro dia, tocar em "Continue estudando" e seguir da próxima que falta.
+3. Buscar direto uma abertura (nome, apelido ou sistema), um adversário ou um título.
+4. Seguir a série por temporada e episódio.
 
 ## Requisitos e restrições
 - Site estático, sem banco de dados e sem servidor (`output: "export"`).
