@@ -8,6 +8,7 @@ export const APELIDOS_DAS_FAMILIAS: Record<string, string[]> = {
   siciliana: ["siciliana", "sicilian"],
   "caro-kann": ["caro kann"],
   francesa: ["francesa", "french"],
+  holandesa: ["holandesa", "dutch"],
   escocesa: ["escocesa", "escoces", "scotch"],
   petrov: ["petrov", "petrovs", "petroff", "russa", "russian"],
   "quatro-cavalos": ["quatro cavalos", "four knights"],

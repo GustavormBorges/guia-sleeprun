@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { familiaDaAbertura } from "@/lib/aberturas";
+import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
 import { filtrarPartidas, normalizar } from "@/lib/busca";
 import type { Episodio } from "@/lib/dados";
 import {
@@ -16,6 +17,7 @@ import {
 import { chaveDaPartida } from "@/lib/vistos";
 import { CabecalhoDoVideo } from "./CabecalhoDoVideo";
 import { TabelaPartidas } from "./TabelaPartidas";
+import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
 import { useVistos } from "./useVistos";
@@ -68,6 +70,7 @@ const maximo = (valores: Array<number | null>) =>
 export function ListaEpisodios({ temporada, episodios }: Props) {
   const [busca, setBusca] = useState("");
   const [familia, setFamilia] = useState("");
+  const [familiaDividida, setFamiliaDividida] = useState(false);
   const [resultado, setResultado] = useState("");
   const [cor, setCor] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("data");
@@ -96,6 +99,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     const f = params.get("f") ?? "";
     const temFamilia = episodios.some((ep) => ep.partidas.some((x) => familiaDaAbertura(x.abertura).slug === f));
     setFamilia(temFamilia ? f : "");
+    setFamiliaDividida(f === FAMILIA_DIVIDIDA);
     const r = params.get("r") ?? "";
     setResultado(["vitoria", "empate", "derrota"].includes(r) ? r : "");
     const c = params.get("c") ?? "";
@@ -104,7 +108,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
     setSentido(s === "crescente" || s === "decrescente" ? s : sentidoPadrao(ordemDoEndereco));
     setSoNaoVistos(params.get("nv") === "1");
     // Um link para #episodio-N precisa que o vídeo N esteja na lista antes de rolar até ele.
-    const alvo = /^#episodio-(\d+)$/.exec(window.location.hash)?.[1];
+    const alvo = /^#episodio-(-?\d+)$/.exec(window.location.hash)?.[1];
     const posicao = episodios.findIndex((ep) => String(ep.numero) === alvo);
     setLimite(Math.max(POR_PAGINA, Number(params.get("n")) || 0, posicao + 1));
     if (posicao >= POR_PAGINA)
@@ -224,6 +228,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         />
         </div>
       </div>
+      {familiaDividida && <AvisoDaFamiliaDividida />}
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-suave">
         <p aria-live="polite">
           {visiveis.filter((ep) => ep.linkVideo !== "").length} de{" "}

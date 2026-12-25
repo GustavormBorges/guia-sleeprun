@@ -1,11 +1,12 @@
 /**
- * Links `?v=` publicados antes de a variação trocar de família (etapas 2 e 2b da classificação).
+ * Links `?v=` publicados antes de a variação trocar de família. `gambitos-raros` foi dividida e só
+ * tem uma página que aponta para as partes (`app/aberturas/gambitos-raros`).
  * "família antiga/variação" → família atual; o id da variação é o mesmo nas duas.
  * Não remova linhas: são endereços que alguém pode ter salvo. Se uma variação mudar de família ou
  * de nome outra vez, linksAntigos.test.ts acusa.
  */
 export const VARIACOES_QUE_MUDARAM = new Map([
-  ["alekhine/gambito-englund-recusado-variacao-krebs-invertida-alekhine-invertida", "gambitos-raros"],
+  ["alekhine/gambito-englund-recusado-variacao-krebs-invertida-alekhine-invertida", "peao-da-dama"],
   ["escandinava/abertura-inglesa-defesa-anglo-escandinava", "flancos"],
   ["escandinava/abertura-inglesa-variacao-da-troca-escandinava-anglo-india", "flancos"],
   ["escandinava/abertura-inglesa-variacao-malvinas-anglo-escandinava", "flancos"],
@@ -40,7 +41,32 @@ export const VARIACOES_QUE_MUDARAM = new Map([
   ["siciliana/abertura-inglesa-siciliana-invertida-fechada", "flancos"],
   ["siciliana/abertura-inglesa-variacao-siciliana-invertida", "flancos"],
   ["siciliana/abertura-reti-convite-siciliano", "flancos"],
+  ["francesa/ataque-indio-do-rei-variacao-francesa", "ataque-india-do-rei"],
+  ["gambito-da-dama/abertura-do-peao-da-dama-abertura-anglo-eslava", "peao-da-dama"],
+  ["gambitos-raros/abertura-do-peao-do-rei-contragambito-elefante-paulsen-do-cavalo-do-rei", "peao-do-rei"],
+  ["gambitos-raros/abertura-do-peao-do-rei-gambito-elefante-do-cavalo-do-rei", "peao-do-rei"],
+  ["gambitos-raros/abertura-do-peao-do-rei-gambito-letao-do-cavalo-do-rei-aceito", "peao-do-rei"],
+  ["gambitos-raros/defesa-holandesa", "holandesa"],
+  ["gambitos-raros/defesa-holandesa-variacao-alapin-variacao-anti-moderna", "holandesa"],
+  ["gambitos-raros/defesa-holandesa-variacao-do-cavalo-da-dama", "holandesa"],
+  ["gambitos-raros/defesa-holandesa-variacao-ozols-do-cavalo-da-dama", "holandesa"],
+  ["gambitos-raros/defesa-holandesa-variacao-raphael", "holandesa"],
+  ["gambitos-raros/defesa-holandesa-variacao-rubinstein-classica", "holandesa"],
+  ["gambitos-raros/defesa-holandesa-variacao-stonewall-classica-variacao-moderna", "holandesa"],
+  ["gambitos-raros/gambito-englund", "peao-da-dama"],
+  ["gambitos-raros/gambito-englund-gambito-felbecker", "peao-da-dama"],
+  ["gambitos-raros/gambito-englund-gambito-hartlaub-charlick", "peao-da-dama"],
+  ["gambitos-raros/gambito-englund-gambito-soller", "peao-da-dama"],
+  ["gambitos-raros/gambito-englund-gambito-zilbermints", "peao-da-dama"],
+  ["gambitos-raros/gambito-englund-recusado-variacao-krebs-invertida-alekhine-invertida", "peao-da-dama"],
+  ["nimzo-catala/abertura-do-peao-da-dama-variacao-pseudo-catala", "peao-da-dama"],
+  ["nimzo-catala/jogo-indio-variacao-anti-nimzo-india-india-oriental", "india-do-rei"],
+  ["peao-da-dama/gambito-benko-totalmente-aceito", "grunfeld-benoni"],
+  ["viena/abertura-do-bispo-variacao-hibrida-vienense-berlim", "bispo"],
+  ["viena/abertura-do-bispo-variacao-hromadka-hibrida-vienense-berlim", "bispo"],
 ]);
+
+export const FAMILIA_DIVIDIDA = "gambitos-raros";
 
 /** A família onde a variação está hoje, se o link for de antes da mudança. */
 export const familiaAtualDaVariacao = (familia: string, variacao: string | null) =>

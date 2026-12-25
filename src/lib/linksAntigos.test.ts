@@ -9,13 +9,13 @@ const variacao = (familia: string, id: string) =>
 describe("links antigos de variação", () => {
   const links = [...VARIACOES_QUE_MUDARAM].map(([antigo, atual]) => [...antigo.split("/"), atual]);
 
-  it("são os 35 nomes das etapas 2 e 2b, com 77 partidas", () => {
-    expect(links).toHaveLength(35);
-    expect(links.reduce((s, [, id, atual]) => s + (variacao(atual, id)?.partidas ?? 0), 0)).toBe(77);
+  it("são os 35 nomes das primeiras mudanças e os 23 da divisão de gambitos-raros", () => {
+    expect(links).toHaveLength(58);
+    expect(links.reduce((s, [, id, atual]) => s + (variacao(atual, id)?.partidas ?? 0), 0)).toBe(114);
   });
 
   it.each(links)("%s?v=%s abre em %s", (antiga, id, atual) => {
-    expect(familias.some((e) => e.familia.slug === antiga), "a página antiga ainda existe").toBe(true);
+    expect(antiga === "gambitos-raros" || familias.some((e) => e.familia.slug === antiga), "a página antiga ainda existe").toBe(true);
     expect(familiaAtualDaVariacao(antiga, id)).toBe(atual);
     expect(variacao(atual, id)?.partidas).toBeGreaterThan(0);
     expect(variacao(antiga, id), "não pode continuar na família antiga").toBeUndefined();

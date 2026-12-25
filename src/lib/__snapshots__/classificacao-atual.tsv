@@ -8,13 +8,16 @@ alekhine	3	Alekhines Defense Scandinavian Variation
 alekhine	4	Alekhines Defense Normal Variation
 ataque-india-do-rei	1	Kings Indian Attack
 ataque-india-do-rei	1	Kings Indian Attack Double Fianchetto Variation
+ataque-india-do-rei	1	Kings Indian Attack French Variation
 ataque-india-do-rei	1	Kings Indian Attack Keres Variation
 ataque-india-do-rei	2	Reti Opening Kings Indian Attack Symmetrical Defense
 ataque-india-do-rei	8	Kings Indian Attack Yugoslav Variation
 bispo	1	Bishops Opening Berlin Spielmann Attack
+bispo	1	Bishops Opening Berlin Vienna Hybrid Hromadka Variation
 bispo	1	Bishops Opening Boi Variation
 bispo	10	Bishops Opening Berlin Defense
 bispo	2	Bishops Opening Berlin Ponziani Gambit
+bispo	2	Bishops Opening Berlin Vienna Hybrid Variation
 bispo	4	Bishops Opening
 caro-kann	1	Caro Kann Defense Accelerated Panov Attack
 caro-kann	1	Caro Kann Defense Advance Bayonet Attack
@@ -135,7 +138,6 @@ francesa	1	French Defense Winawer Advance Poisoned Pawn Main Line
 francesa	1	French Defense Winawer Advance Poisoned Pawn Variation
 francesa	1	French Defense Winawer Advance Retreat Variation
 francesa	1	French Defense Winawer Advance Variation
-francesa	1	Kings Indian Attack French Variation
 francesa	2	French Defense Advance Paulsen Main Line Lputian Variation
 francesa	2	French Defense Advance Wade Variation
 francesa	2	French Defense Knight Variation Two Knights Variation
@@ -165,7 +167,6 @@ gambito-da-dama	1	Queens Gambit Declined Harrwitz Main Line
 gambito-da-dama	1	Queens Gambit Declined Janowski Variation
 gambito-da-dama	1	Queens Gambit Declined Queens Knight Variation
 gambito-da-dama	1	Queens Gambit Declined Semi Tarrasch Main Line Exchange Variation
-gambito-da-dama	1	Queens Pawn Opening Anglo Slav Opening
 gambito-da-dama	1	Semi Slav Defense Main Line
 gambito-da-dama	1	Slav Defense Modern Alapin Variation Czech Dutch Main Line
 gambito-da-dama	1	Tarrasch Defense Symmetrical Variation
@@ -200,22 +201,7 @@ gambito-do-rei	1	Kings Gambit Declined Falkbeer Countergambit
 gambito-do-rei	2	Kings Gambit Accepted Schallopp Defense
 gambito-do-rei	3	Kings Gambit Accepted Modern Defense
 gambito-do-rei	5	Kings Gambit Accepted Modern Abbazia Defense
-gambitos-raros	1	Dutch Defense Alapin Variation Anti Modern Variation
-gambitos-raros	1	Dutch Defense Classical Rubinstein Variation
-gambitos-raros	1	Dutch Defense Classical Stonewall Variation Modern Variation
-gambitos-raros	1	Dutch Defense Queens Knight Variation
-gambitos-raros	1	Dutch Defense Raphael Variation
-gambitos-raros	1	Englund Gambit Declined Reversed Alekhine Reversed Krebs Variation
-gambitos-raros	1	Englund Gambit Felbecker Gambit
-gambitos-raros	1	Englund Gambit Soller Gambit
-gambitos-raros	1	Englund Gambit Zilbermints Gambit
-gambitos-raros	1	Kings Pawn Opening Kings Knight Elephant Gambit
-gambitos-raros	2	Dutch Defense
-gambitos-raros	2	Dutch Defense Queens Knight Ozols Variation
-gambitos-raros	2	Englund Gambit Hartlaub Charlick Gambit
-gambitos-raros	2	Kings Pawn Opening Kings Knight Elephant Paulsen Countergambit
-gambitos-raros	2	Kings Pawn Opening Kings Knight Latvian Gambit Accepted
-gambitos-raros	8	Englund Gambit
+grunfeld-benoni	1	Benko Gambit Fully Accepted
 grunfeld-benoni	1	Benoni Defense
 grunfeld-benoni	1	Benoni Defense Modern Classical Argentine Counterattack
 grunfeld-benoni	1	Benoni Defense Modern Classical Czerniak Tal Line
@@ -235,7 +221,15 @@ grunfeld-benoni	2	Grunfeld Defense Hungarian Attack
 grunfeld-benoni	2	Grunfeld Defense Stockholm Variation
 grunfeld-benoni	3	Grunfeld Defense Exchange Variation
 grunfeld-benoni	4	Grunfeld Defense Exchange Modern Exchange Variation
+holandesa	1	Dutch Defense Alapin Variation Anti Modern Variation
+holandesa	1	Dutch Defense Classical Rubinstein Variation
+holandesa	1	Dutch Defense Classical Stonewall Variation Modern Variation
+holandesa	1	Dutch Defense Queens Knight Variation
+holandesa	1	Dutch Defense Raphael Variation
+holandesa	2	Dutch Defense
+holandesa	2	Dutch Defense Queens Knight Ozols Variation
 india-do-rei	1	Indian Game Black Knights Tango
+india-do-rei	1	Indian Game East Indian Anti Nimzo Indian Variation
 india-do-rei	1	Indian Game East Indian Colle System
 india-do-rei	1	Indian Game East Indian Seirawan Attack
 india-do-rei	1	Indian Game Spielmann Indian Variation
@@ -283,7 +277,6 @@ nimzo-catala	1	Bogo Indian Defense Exchange Variation
 nimzo-catala	1	Bogo Indian Defense Grunfeld Variation
 nimzo-catala	1	Bogo Indian Defense Vitolins Variation
 nimzo-catala	1	Bogo Indian Defense Wade Smyslov Variation
-nimzo-catala	1	Indian Game East Indian Anti Nimzo Indian Variation
 nimzo-catala	1	Nimzo Indian Defense Bishop Attack
 nimzo-catala	1	Nimzo Indian Defense Hubner Rubinstein Variation
 nimzo-catala	1	Nimzo Indian Defense Leningrad Variation
@@ -302,12 +295,14 @@ nimzo-catala	2	Catalan Opening Closed
 nimzo-catala	2	Nimzo Indian Defense Kmoch Variation
 nimzo-catala	2	Queens Indian Defense Fianchetto Nimzowitsch Variation Quiet Check Variation Intermezzo Line
 nimzo-catala	2	Queens Indian Defense Spassky System
-nimzo-catala	2	Queens Pawn Opening Pseudo Catalan Variation
 nimzo-catala	4	Nimzo Indian Defense
 outras	1	Undefined
-peao-da-dama	1	Benko Gambit Fully Accepted
 peao-da-dama	1	Clemenz Opening
 peao-da-dama	1	Colle System Traditional Line
+peao-da-dama	1	Englund Gambit Declined Reversed Alekhine Reversed Krebs Variation
+peao-da-dama	1	Englund Gambit Felbecker Gambit
+peao-da-dama	1	Englund Gambit Soller Gambit
+peao-da-dama	1	Englund Gambit Zilbermints Gambit
 peao-da-dama	1	Grob Opening Grob Gambit Fritz Gambit
 peao-da-dama	1	Grob Opening Keene Defense
 peao-da-dama	1	Kings Pawn Opening St George Defense
@@ -315,6 +310,7 @@ peao-da-dama	1	Mieses Opening Reversed Rat Variation
 peao-da-dama	1	Nimzowitsch Defense Scandinavian Bogoljubov Berlin Gambit
 peao-da-dama	1	Owens Defense Matovinsky Gambit
 peao-da-dama	1	Queens Pawn Opening Amazon Attack
+peao-da-dama	1	Queens Pawn Opening Anglo Slav Opening
 peao-da-dama	1	Queens Pawn Opening Anti Torre Attack
 peao-da-dama	1	Queens Pawn Opening Blackmar Blackmar Diemer Gambit
 peao-da-dama	1	Queens Pawn Opening Blackmar Diemer Gambit Declined Langeheinecke Defense
@@ -330,7 +326,9 @@ peao-da-dama	1	Saragossa Opening
 peao-da-dama	1	Torre Attack Fianchetto Defense
 peao-da-dama	1	Trompowsky Attack Classical Defense
 peao-da-dama	2	Colle System Anti Colle Variation
+peao-da-dama	2	Englund Gambit Hartlaub Charlick Gambit
 peao-da-dama	2	Nimzowitsch Defense
+peao-da-dama	2	Queens Pawn Opening Pseudo Catalan Variation
 peao-da-dama	2	Queens Pawn Opening Zukertort Chigorin Variation
 peao-da-dama	2	Queens Pawn Opening Zukertort Variation
 peao-da-dama	23	Queens Pawn Opening Chigorin Variation
@@ -343,6 +341,7 @@ peao-da-dama	4	Queens Pawn Opening Horwitz Defense
 peao-da-dama	5	Queens Pawn Opening Krause Variation
 peao-da-dama	5	Trompowsky Attack
 peao-da-dama	6	Queens Pawn Opening Tartakower Variation
+peao-da-dama	8	Englund Gambit
 peao-da-dama	8	Queens Pawn Opening
 peao-da-dama	9	Van t Kruijs Opening
 peao-do-rei	1	Kings Pawn Opening Barnes Fried Fox Defense
@@ -351,6 +350,7 @@ peao-do-rei	1	Kings Pawn Opening Goldsmith Defense
 peao-do-rei	1	Kings Pawn Opening Kings Head Opening
 peao-do-rei	1	Kings Pawn Opening Kings Knight Busch Gass Gambit
 peao-do-rei	1	Kings Pawn Opening Kings Knight Damiano Defense
+peao-do-rei	1	Kings Pawn Opening Kings Knight Elephant Gambit
 peao-do-rei	1	Kings Pawn Opening Kings Knight Gunderam Defense
 peao-do-rei	1	Kings Pawn Opening Kings Knight Gunderam Gambit
 peao-do-rei	1	Kings Pawn Opening Kings Knight Konstantinopolsky Variation
@@ -359,6 +359,8 @@ peao-do-rei	1	Kings Pawn Opening MacLeod Attack
 peao-do-rei	1	Kings Pawn Opening The Whale Variation
 peao-do-rei	1	Ponziani Opening Jaenisch Breyer Opening
 peao-do-rei	10	Kings Pawn Opening Wayward Queen Attack
+peao-do-rei	2	Kings Pawn Opening Kings Knight Elephant Paulsen Countergambit
+peao-do-rei	2	Kings Pawn Opening Kings Knight Latvian Gambit Accepted
 peao-do-rei	3	Kings Pawn Opening Kings Knight Damiano Defense Damiano Gambit
 peao-do-rei	4	Kings Pawn Opening Kings Knight Variation
 peao-do-rei	5	Kings Pawn Opening Napoleon Attack
@@ -529,14 +531,12 @@ siciliana	8	Sicilian Defense Four Knights Variation
 siciliana	8	Sicilian Defense Hyperaccelerated Dragon Variation
 siciliana	9	Closed Sicilian Defense Traditional Line
 siciliana	9	Sicilian Defense French Variation
-viena	1	Bishops Opening Berlin Vienna Hybrid Hromadka Variation
 viena	1	Vienna Game Falkbeer Mengarini Variation
 viena	1	Vienna Game Frankenstein Dracula Variation
 viena	1	Vienna Game Main Line Modern Variation
 viena	1	Vienna Game Main Line Paulsen Bardeleben Variation
 viena	1	Vienna Game Max Lange Vienna Gambit
 viena	1	Vienna Game Max Lange Vienna Gambit Knight Variation
-viena	2	Bishops Opening Berlin Vienna Hybrid Variation
 viena	2	Vienna Game Main Line Breyer Variation
 viena	2	Vienna Game Main Line Paulsen Attack
 viena	4	Three Knights Opening

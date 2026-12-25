@@ -14,6 +14,7 @@ import {
 } from "@/lib/busca";
 import { foraDaContagem, reconhecerAbertura } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
+import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
 import { plural } from "@/lib/placar";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
@@ -31,6 +32,7 @@ import { SeletorDeCor } from "./SeletorDeCor";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { Peao } from "./Peao";
+import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 
 type Familia = { slug: string; nome: string };
 
@@ -74,6 +76,7 @@ export function BuscaGeral({
   const [q, setQ] = useState(params.get("q") ?? "");
   const [temporada, setTemporada] = useState(() => escolha(params.get("t"), ["1", "2", "3", "4", "5", "6", "7"]));
   const [familia, setFamilia] = useState(() => escolha(params.get("f"), familias.map((f) => f.slug)));
+  const [familiaDividida] = useState(params.get("f") === FAMILIA_DIVIDIDA);
   const [resultado, setResultado] = useState(() => escolha(params.get("r"), ["v", "e", "d"]));
   const [cor, setCor] = useState(() => corDoEndereco(params));
   const [ordem, setOrdem] = useState<Ordem>(() => (escolha(params.get("o"), ["rating", "precisao"]) || "data") as Ordem);
@@ -259,6 +262,8 @@ export function BuscaGeral({
           aoMudarSentido={mudar(setSentido)}
         />
       </div>
+
+      {familiaDividida && <AvisoDaFamiliaDividida />}
 
       {nomeDaVariacao && (
         <p className="mt-5">

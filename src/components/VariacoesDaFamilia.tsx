@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { idDaVariacao } from "@/lib/busca";
 import type { GrupoDeVariacoes, ItemDaBusca, Variacao } from "@/lib/indice";
-import { familiaAtualDaVariacao } from "@/lib/linksAntigos";
 import { plural } from "@/lib/placar";
 import { BuscaGeral } from "./BuscaGeral";
 import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
 import { TabelaDeSistemas } from "./TabelaDeSistemas";
+import { VariacaoQueMudou } from "./VariacaoQueMudou";
 
 const MAIS_FREQUENTES = 12;
 
@@ -127,19 +127,12 @@ type PropsDaFamilia = {
   temTabuleiro: boolean;
 };
 
-/** Link antigo de variação que trocou de família vai para a família atual, com os mesmos filtros. */
 export function VariacoesDaFamilia(props: PropsDaFamilia) {
-  const params = useSearchParams();
-  const roteador = useRouter();
-  const destino = familiaAtualDaVariacao(props.familia.slug, params.get("v"));
-  const endereco = destino && `/aberturas/${destino}/?${params}`;
-  useEffect(() => {
-    if (endereco) roteador.replace(endereco);
-  }, [endereco, roteador]);
-
-  // Sem a lista durante a troca: ela reescreveria o endereço da família antiga.
-  if (endereco) return <p className="mt-4 text-suave">Esta variação mudou de família. Abrindo…</p>;
-  return <RecorteDaFamilia {...props} />;
+  return (
+    <VariacaoQueMudou familia={props.familia.slug}>
+      <RecorteDaFamilia {...props} />
+    </VariacaoQueMudou>
+  );
 }
 
 /** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */

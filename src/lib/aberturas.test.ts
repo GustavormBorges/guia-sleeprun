@@ -59,7 +59,7 @@ describe("familiaDaAbertura", () => {
 });
 
 // CARACTERIZAÇÃO: registra a classificação de todos os nomes e os totais por família. O que
-// ainda está errado vem marcado como ERRADO, e os casos discutíveis, como AMBIGUIDADE CONHECIDA.
+// é discutível vem marcado como AMBIGUIDADE CONHECIDA.
 // Ao mudar a taxonomia, atualize estes valores de propósito e confira no diff quais nomes mudaram.
 describe("caracterização da classificação atual", () => {
   const todas = todasAsPartidas();
@@ -88,31 +88,31 @@ describe("caracterização da classificação atual", () => {
     expect(
       Object.fromEntries(estatisticasPorFamilia(todas).map((e) => [e.familia.slug, e.partidas.length])),
     ).toEqual({
-      siciliana: 266, // só 1.e4 c5
-      "peao-da-dama": 109,
-      "gambito-da-dama": 98,
-      "india-do-rei": 91,
+      siciliana: 266, // o nome começa por Siciliana; 8 chegam a ela por outra ordem de lances
+      "peao-da-dama": 125,
+      "gambito-da-dama": 97,
+      "india-do-rei": 92,
       escocesa: 95,
       "caro-kann": 83,
       flancos: 121, // toda Inglesa, Réti (menos o Ataque Índio do Rei) e Bird
-      francesa: 77,
+      francesa: 76,
       petrov: 68,
       "quatro-cavalos": 55,
-      "peao-do-rei": 55,
+      "peao-do-rei": 60,
       escandinava: 41,
       londres: 51,
       "pirc-moderna": 40,
       "ruy-lopez": 42,
-      "gambitos-raros": 28, // ERRADO em conceito: junta aberturas sem parentesco
-      "nimzo-catala": 33,
+      holandesa: 9,
+      "nimzo-catala": 30,
       italiana: 28,
       philidor: 32,
-      "grunfeld-benoni": 27,
-      viena: 25,
-      bispo: 18,
+      "grunfeld-benoni": 28,
+      viena: 22,
+      bispo: 21,
       centro: 18,
       alekhine: 16,
-      "ataque-india-do-rei": 13,
+      "ataque-india-do-rei": 14,
       "gambito-do-rei": 15,
       outras: 1,
     });
@@ -151,7 +151,7 @@ describe("caracterização da classificação atual", () => {
 
   it("homônimos e a formação do Smith-Morra ficam fora da Alapin canônica", () => {
     expect(familiasDe([FORMACAO])).toEqual(["siciliana"]);
-    expect(familiasDe([HOLANDESA])).toEqual(["gambitos-raros"]);
+    expect(familiasDe([HOLANDESA])).toEqual(["holandesa"]);
     expect(familiasDe([ESLAVA])).toEqual(["gambito-da-dama"]);
     for (const nome of [FORMACAO, HOLANDESA, ESLAVA]) expect(porNome.get(nome), nome).toBe(1);
     // Nenhum outro nome com "Alapin" existe: um novo precisa ser decidido aqui.
@@ -189,34 +189,27 @@ describe("caracterização da classificação atual", () => {
     [/^Alekhines Defense/, "alekhine"],
     [/^French Defense/, "francesa"],
     [/^Tarrasch Defense/, "gambito-da-dama"],
-    [/^Englund Gambit/, "gambitos-raros"],
-    [/^(Torre Attack|Nimzowitsch Defense)/, "peao-da-dama"],
+    [/^Dutch Defense/, "holandesa"],
+    [/^Bishops Opening/, "bispo"],
+    [/^Benko Gambit/, "grunfeld-benoni"],
+    [/^Indian Game(?!.*London)/, "india-do-rei"],
+    [/^(Torre Attack|Nimzowitsch Defense|Englund Gambit|Queens Pawn Opening(?!.*London))/, "peao-da-dama"],
+    [/^Kings Pawn Opening (?!St George)/, "peao-do-rei"],
     // Exceção: sistemas ficam na família do sistema, qualquer que seja o começo do nome.
     [/London System|Accelerated London/, "londres"],
-    [/^(Reti Opening )?Kings Indian Attack (?!French)/, "ataque-india-do-rei"],
+    [/^(Reti Opening )?Kings Indian Attack/, "ataque-india-do-rei"],
   ])("a família vem da abertura que encabeça o nome: %s em %s", (inicio, slug) => {
     expect(familiasDe([...porNome.keys()].filter((n) => inicio.test(n)))).toEqual([slug]);
   });
 
   // AMBIGUIDADE CONHECIDA, não erro novo: estes nomes cabem em duas famílias e foram mantidos de
-  // propósito onde estavam. A planilha não traz os lances completos para decidir; rever com o PGN.
+  // propósito onde estavam, já conferidos com os lances do Chess.com.
   it.each([
     // Mesma posição do Quatro Cavalos, variação Italiana, por outra ordem de lances.
     ["Giuoco Piano Game Four Knights Game", "quatro-cavalos", 1],
     ["Giuoco Piano Game Giuoco Pianissimo Italian Four Knights Variation", "quatro-cavalos", 1],
-    // Híbrido de Bispo e Viena, pelo próprio nome.
-    ["Bishops Opening Berlin Vienna Hybrid Variation", "viena", 2],
-    ["Bishops Opening Berlin Vienna Hybrid Hromadka Variation", "viena", 1],
     // O nome começa por Gambito da Dama, mas o sistema é o da Catalã.
     ["Queens Gambit Declined Catalan Opening", "gambito-da-dama", 3],
-    // Esquema da Catalã, mas o nome sugere que falta c4.
-    ["Queens Pawn Opening Pseudo Catalan Variation", "nimzo-catala", 2],
-    // Ataque Índio do Rei contra a Francesa: a Francesa também tem a variação de mesmo nome.
-    ["Kings Indian Attack French Variation", "francesa", 1],
-    // Peão da Dama ou estrutura de Eslava.
-    ["Queens Pawn Opening Anglo Slav Opening", "gambito-da-dama", 1],
-    // Evita a Nimzo-Índia; poderia ficar com os jogos índios.
-    ["Indian Game East Indian Anti Nimzo Indian Variation", "nimzo-catala", 1],
     // Sistema Colle, que tem outras partidas no Peão da Dama.
     ["Indian Game East Indian Colle System", "india-do-rei", 1],
     // 1.e4 a6: fica com as outras irregulares, não no Peão do Rei.

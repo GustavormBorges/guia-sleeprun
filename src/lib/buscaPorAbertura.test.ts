@@ -23,8 +23,8 @@ const APROVADO: Array<[string, string, number, [number, number, number]]> = [
   ["carokann", "familia", 83, [0, 3, 0]],
   ["siciliana", "familia", 266, [17, 4, 0]],
   ["najdorf", "sistema", 12, [0, 2, 0]],
-  ["francesa", "familia", 77, [9, 2, 0]],
-  ["french", "familia", 77, [13, 0, 0]],
+  ["francesa", "familia", 76, [10, 2, 0]],
+  ["french", "familia", 76, [14, 0, 0]],
   ["dragão", "sistema", 29, [2, 0, 0]],
   ["dragão acelerado", "sistema", 10, [0, 0, 0]],
   ["quatro cavalos", "familia", 55, [10, 0, 0]],
@@ -62,8 +62,8 @@ describe("busca pela classificação", () => {
 
   it("peão da dama se divide por família", () => {
     const porFamilia = Object.groupBy(buscar("peão da dama")!.itens, (i) => i.f);
-    expect(Object.values(porFamilia).map((l) => l!.length).toSorted((a, b) => b - a)).toEqual([70, 20, 2, 1]);
-    expect(itens.filter((i) => i.f === "peao-da-dama")).toHaveLength(109);
+    expect(Object.values(porFamilia).map((l) => l!.length).toSorted((a, b) => b - a)).toEqual([73, 20]);
+    expect(itens.filter((i) => i.f === "peao-da-dama")).toHaveLength(125);
   });
 
   it("os filtros valem para o principal e para o que fica fora", () => {
@@ -127,7 +127,7 @@ describe("apelidos", () => {
     ["king's gambit", 15],
     ["dragon", 29],
     ["defesa índia do rei", 37],
-    ["ataque índia do rei", 13],
+    ["ataque índia do rei", 14],
   ])("aceita %s", (termo, total) => {
     expect(buscar(termo)?.total).toBe(total);
   });
@@ -167,6 +167,6 @@ describe("texto livre", () => {
     for (const p of ["bispo", "torre", "rei", "dama", "peão", "cavalo", "centro"]) {
       expect(buscar(aberturaSugerida(p)!)?.total, p).toBeGreaterThan(0);
     }
-    expect(buscar("Abertura do Bispo")?.total).toBe(18);
+    expect(buscar("Abertura do Bispo")?.total).toBe(21);
   });
 });

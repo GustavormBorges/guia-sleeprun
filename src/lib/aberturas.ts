@@ -31,12 +31,12 @@ const REGRAS: Array<[RegExp, FamiliaDeAbertura]> = [
   [/french/, { slug: "francesa", nome: "Defesa Francesa" }],
   [/queens gambit|\bslav\b|albin|chigorin defense|tarrasch/, { slug: "gambito-da-dama", nome: "Gambito da Dama e Eslava" }],
   [/nimzo indian|bogo|queens indian|catalan/, { slug: "nimzo-catala", nome: "Nimzo, Índia da Dama e Catalã" }],
-  [/grunfeld|benoni|budapest|blumenfeld/, { slug: "grunfeld-benoni", nome: "Grünfeld, Benoni e Budapeste" }],
+  [/grunfeld|benoni|benko|budapest|blumenfeld/, { slug: "grunfeld-benoni", nome: "Grünfeld, Benoni e Budapeste" }],
   [/kings indian attack/, { slug: "ataque-india-do-rei", nome: "Ataque Índia do Rei" }],
   [/kings indian|indian game|old indian/, { slug: "india-do-rei", nome: "Defesa Índia do Rei e jogos índios" }],
-  [/dutch|englund|elephant|latvian|staunton/, { slug: "gambitos-raros", nome: "Holandesa e gambitos de defesa" }],
+  [/dutch/, { slug: "holandesa", nome: "Defesa Holandesa" }],
   [/english|reti|bird|larsen|zukertort|polish|sokolsky|anglo|fianchetto|ware opening|kadas|anderssen/, { slug: "flancos", nome: "Inglesa, Réti e aberturas de flanco" }],
-  [/trompowsky|veresov|torre|colle|blackmar|queens pawn|vant kruijs|van t kruijs|mieses|nimzowitsch|owen|st george|hungarian|grob|dunst|amar|clemenz|benko|saragossa/, { slug: "peao-da-dama", nome: "Peão da Dama e aberturas irregulares" }],
+  [/trompowsky|veresov|torre|colle|blackmar|queens pawn|vant kruijs|van t kruijs|mieses|nimzowitsch|owen|st george|hungarian|grob|dunst|amar|clemenz|saragossa/, { slug: "peao-da-dama", nome: "Peão da Dama e aberturas irregulares" }],
   [/kings pawn|wayward|ponziani|king s pawn|napoleon|portuguese|damiano|lopez|hippopotamus|leonardis|mengarini|lasker/, { slug: "peao-do-rei", nome: "Peão do Rei (outras)" }],
 ];
 
@@ -48,8 +48,10 @@ const PELO_INICIO: Array<[RegExp, string]> = [
   [/^alekhines defense/, "alekhine"],
   [/^french defense/, "francesa"],
   [/^tarrasch defense/, "gambito-da-dama"],
-  [/^englund gambit/, "gambitos-raros"],
-  [/^(?:torre attack|nimzowitsch defense|queens pawn opening (?:english|zukertort))/, "peao-da-dama"],
+  [/^bishops opening/, "bispo"],
+  [/^kings indian attack/, "ataque-india-do-rei"],
+  [/^indian game(?!.*london)/, "india-do-rei"],
+  [/^(?:englund gambit|torre attack|nimzowitsch defense|queens pawn opening(?!.*london))/, "peao-da-dama"],
 ];
 
 const OUTRAS: FamiliaDeAbertura = { slug: "outras", nome: "Outras aberturas" };

@@ -10,7 +10,7 @@ it("as 6 entradas da home têm o destino e a contagem da página", () => {
     ["Siciliana", "/aberturas/siciliana/#partidas", 266],
     ["Escocesa", "/aberturas/escocesa/#partidas", 95],
     ["Caro-Kann", "/aberturas/caro-kann/#partidas", 83],
-    ["Francesa", "/aberturas/francesa/#partidas", 77],
+    ["Francesa", "/aberturas/francesa/#partidas", 76],
     ["Londres", "/aberturas/londres/#partidas", 51],
     ["Alapin", "/aberturas/siciliana/?sistema=alapin#partidas", 47],
   ]);
