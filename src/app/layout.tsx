@@ -66,9 +66,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${playfair.variable} ${newsreader.variable} ${franklin.variable} ${specialElite.variable} h-full antialiased`}
+      className={`${playfair.variable} ${newsreader.variable} ${franklin.variable} ${specialElite.variable} antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#conteudo"
           className="sr-only rounded-sm bg-destaque font-semibold text-sobre-destaque focus:not-sr-only focus:px-4 focus:py-2 focus:fixed focus:top-3 focus:left-3 focus:z-30"

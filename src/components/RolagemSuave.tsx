@@ -10,7 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Rolagem suave (Lenis) no site todo, movida pelo relógio do GSAP para o ScrollTrigger ficar em
- * sincronia. Desligada para quem pede menos movimento; no toque fica a rolagem nativa.
+ * sincronia. O Lenis só remede até onde a roda desce quando o <html> muda de altura: não dê altura
+ * fixa a ele (h-full), senão o limite fica o da primeira página aberta. Desligada para quem pede menos
+ * movimento; no toque fica a rolagem nativa.
  */
 export function RolagemSuave() {
   useEffect(() => {

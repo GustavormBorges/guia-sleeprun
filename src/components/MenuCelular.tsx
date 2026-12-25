@@ -64,6 +64,8 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
+          // A roda rola o painel, não a página de trás.
+          data-lenis-prevent
           className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background px-4 pt-3 pb-8"
         >
           <div className="mb-4 flex justify-end">
