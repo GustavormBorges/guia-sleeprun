@@ -41,3 +41,19 @@ temporadas; `--json arquivo` grava os detalhes.
 
 Vale como resolvida com 3 ou mais lances diferentes concordando e incerteza de até 14 s. O relatório
 mostra também o último quadro na posição inicial e o primeiro com lance: o começo tem de cair entre eles.
+
+## Quando o relógio não resolve: leitura de 1 em 1 segundo
+
+O relógio do Chess.com só anda depois da primeira resposta. Se o adversário demora a responder o
+primeiro lance, o cálculo acima aponta para a resposta, não para o lance: foi o caso de boa parte das
+111 partidas que sobraram. Para essas, o começo é lido direto na tela:
+
+1. O player do YouTube é posto em cada segundo do trecho e o quadro é copiado (nada é baixado).
+2. O minuto é o primeiro segundo em que o primeiro lance está no tabuleiro.
+3. Uma pessoa olha a sequência: tem de haver um quadro antes sem lance (ou o corte da introdução) e os
+   lances seguintes depois.
+4. Se a leitura fica a mais de 3 s do relógio, é preciso saber o motivo (primeira resposta demorada,
+   partida abortada antes, análise no fim do vídeo).
+
+Conferido antes em 8 partidas que já tinham minuto: diferença de até 2 s. Se a partida aparece com
+lances já feitos e sem o primeiro, ela não ganha minuto: vai como `"situacao": "em-andamento"`.

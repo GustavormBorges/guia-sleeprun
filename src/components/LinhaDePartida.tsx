@@ -17,7 +17,7 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVid
     ? "Abre o vídeo no começo desta partida"
     : situacao === "video-proprio"
       ? "Vídeo só desta partida"
-      : "O vídeo já abre na partida";
+      : "No vídeo, a partida já aparece em andamento";
   return (
     <a
       data-estudo

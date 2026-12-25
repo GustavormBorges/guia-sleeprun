@@ -57,7 +57,7 @@ describe("dados/inicios-das-partidas.json", () => {
   it("toda partida cai em uma situação, e só em uma", () => {
     const contagem: Record<string, number> = {};
     for (const p of partidas) contagem[p.situacao ?? "sem situação"] = (contagem[p.situacao ?? "sem situação"] ?? 0) + 1;
-    expect(contagem).toEqual({ minuto: 1404, "video-proprio": 111, "em-andamento": 3, "sem-video": 28 });
+    expect(contagem).toEqual({ minuto: 1515, "em-andamento": 5, "sem-video": 26 });
     expect(partidas).toHaveLength(1546);
     for (const p of partidas) expect(p.inicio !== undefined, p.linkPartida).toBe(p.situacao === "minuto");
   });
