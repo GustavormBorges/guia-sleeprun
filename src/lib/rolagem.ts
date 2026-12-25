@@ -16,9 +16,3 @@ export function pularPara(y: number): void {
   }
   else window.scrollTo(0, y);
 }
-
-/** Rola até `y` (em px a partir do topo), com a rolagem suave se ela estiver ligada. */
-export function rolarPara(y: number): void {
-  if (atual) atual.scrollTo(y, { duration: 1.1 });
-  else window.scrollTo({ top: y, behavior: "smooth" });
-}

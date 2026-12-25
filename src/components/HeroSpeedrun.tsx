@@ -1,11 +1,7 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { pularPara } from "@/lib/rolagem";
+import { useEffect, useRef, useState } from "react";
 import { tocar } from "@/lib/som";
 import type { Split } from "@/lib/splits";
 import { somDoLance } from "@/lib/tabuleiro";
@@ -13,14 +9,10 @@ import { formatarTimer } from "@/lib/timer";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 import { ContinuarAssistindo } from "./ContinuarAssistindo";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-/** Altura de rolagem (em telas) que cada split ocupa enquanto o hero fica preso. */
-const TELAS_POR_SPLIT = 0.8;
-/** Parte do trecho de cada split em que os lances andam; no resto a posição final fica parada. */
-const PARTE_DOS_LANCES = 0.85;
-/** Diferença de altura (px) tolerada para ainda prender a seção. */
-const FOLGA = 8;
+/** Onde o clique passa os lances um a um; nas outras telas ele mostra direto a posição final. */
+const PASSA_OS_LANCES = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+/** Tempo entre um lance e outro, em ms. */
+const RITMO = 350;
 const POSICAO_INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
 
 const ultimoPasso = (s: Split | undefined) => Math.max(0, (s?.linha?.posicoes.length ?? 1) - 1);
@@ -29,82 +21,40 @@ type Props = { splits: Split[]; numeros: { partidas: number; comMinuto: number }
 
 /**
  * Hero da home: para que serve o site, as horas de vídeo, os splits das 7 temporadas e o tabuleiro.
- * O HTML já chega pronto, sem animação de entrada. A rolagem passa pelas temporadas até a pessoa
- * escolher uma: daí em diante ela fica fixa e a página rola normalmente.
+ * O HTML já chega pronto, sem animação de entrada, e a seção rola com a página. A temporada só muda
+ * por clique ou teclado.
  */
 export function HeroSpeedrun({ splits, numeros }: Props) {
-  const raiz = useRef<HTMLElement>(null);
-  const gatilho = useRef<ScrollTrigger | null>(null);
+  const relogio = useRef<number | undefined>(undefined);
   const [ativo, setAtivo] = useState(0);
   const [passo, setPasso] = useState(0);
   const [deslize, setDeslize] = useState<{ de: number; para: number; id: number } | null>(null);
-  const [presa, setPresa] = useState(false);
 
   const total = splits.reduce((soma, s) => soma + s.segundos, 0);
   const ratings = splits.flatMap((s) => [s.ratingMin, s.ratingMax]).filter((r): r is number => r !== null);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const secao = raiz.current;
-        const cabecalho = document.querySelector("header")?.offsetHeight ?? 0;
-        // Tela baixa: presa, a seção esconderia a própria parte de baixo. Aí ela só rola com a página.
-        if (!secao || secao.offsetHeight > window.innerHeight - cabecalho + FOLGA) return;
+  useEffect(() => () => window.clearInterval(relogio.current), []);
 
-        // Último split e passo mostrados, para a peça deslizar quando a rolagem avança um lance.
-        let ultimo = { k: -1, passo: -1 };
-        gatilho.current = ScrollTrigger.create({
-          trigger: raiz.current,
-          // Prende logo abaixo do cabeçalho fixo.
-          start: () => `top ${document.querySelector("header")?.offsetHeight ?? 0}px`,
-          end: () => `+=${window.innerHeight * TELAS_POR_SPLIT * splits.length}`,
-          pin: true,
-          onUpdate: (self) => {
-            const posicao = self.progress * splits.length;
-            const k = Math.min(splits.length - 1, Math.floor(posicao));
-            const fim = ultimoPasso(splits[k]);
-            const dentro = (posicao - k) / PARTE_DOS_LANCES;
-            const novo = Math.min(fim, Math.floor(dentro * (fim + 1)));
-            if (k === ultimo.k && novo === ultimo.passo) return;
-            const casas = splits[k]?.linha?.destaques[novo] ?? [];
-            const avancou = k === ultimo.k && novo === ultimo.passo + 1 && casas.length === 2;
-            setDeslize(avancou ? { de: casas[0], para: casas[1], id: k * 1000 + novo } : null);
-            if (avancou) {
-              const linhaAtual = splits[k]?.linha;
-              tocar(somDoLance(linhaAtual?.lances ?? [], linhaAtual?.posicoes ?? [], novo, casas[1]));
-            }
-            ultimo = { k, passo: novo };
-            setAtivo(k);
-            setPasso(novo);
-          },
-        });
-        setPresa(true);
-        return () => {
-          gatilho.current = null;
-          setPresa(false);
-        };
-      });
-    },
-    { scope: raiz },
-  );
-
-  /** Clique num split: mostra a temporada e solta a seção, para a rolagem não trocar a escolha. */
+  /** Clique num split: mostra a temporada e joga a abertura dela no tabuleiro. */
   function irPara(k: number) {
-    const g = gatilho.current;
-    if (g) {
-      const { start } = g;
-      const jaRolou = window.scrollY > start;
-      g.kill(true);
-      gatilho.current = null;
-      setPresa(false);
-      ScrollTrigger.refresh();
-      // O trecho preso sumiu da página: volta ao topo do hero, que é o que a pessoa está vendo.
-      if (jaRolou) pularPara(start);
-    }
+    window.clearInterval(relogio.current);
+    const linha = splits[k]?.linha;
+    const fim = ultimoPasso(splits[k]);
     setAtivo(k);
     setDeslize(null);
-    setPasso(ultimoPasso(splits[k]));
+    if (!linha || !matchMedia(PASSA_OS_LANCES).matches) return setPasso(fim);
+    setPasso(0);
+    let n = 0;
+    relogio.current = window.setInterval(() => {
+      if (n >= fim) return window.clearInterval(relogio.current);
+      n += 1;
+      const casas = linha.destaques[n] ?? [];
+      if (casas.length === 2) {
+        setDeslize({ de: casas[0], para: casas[1], id: k * 1000 + n });
+        tocar(somDoLance(linha.lances, linha.posicoes, n, casas[1]));
+      } else setDeslize(null);
+      setPasso(n);
+    }, RITMO);
   }
 
   const split = splits[ativo];
@@ -113,10 +63,9 @@ export function HeroSpeedrun({ splits, numeros }: Props) {
   const lance = passo > 0 ? linha?.lances[passo - 1] : undefined;
 
   return (
-    // Largura total da tela; o que fica preso na rolagem é a <section> de dentro.
+    // Largura total da tela.
     <div className="-mt-10 mx-[calc(50%-50vw)]">
       <section
-        ref={raiz}
         aria-labelledby="titulo-hero"
         className="relative flex min-h-[calc(100svh-4.5rem)] w-full flex-col overflow-hidden bg-background px-4 pt-5 pb-4 sm:px-8 lg:px-12 [&>*]:mx-auto [&>*]:w-full [&>*]:max-w-[1440px]"
       >
@@ -231,8 +180,8 @@ export function HeroSpeedrun({ splits, numeros }: Props) {
               );
             })}
           </ol>
-          <p className={`mt-3 text-center font-mono text-[11px] tracking-widest text-suave uppercase ${presa ? "" : "invisible"}`}>
-            Role para rever cada run ↓
+          <p className="mt-3 text-center font-mono text-[11px] tracking-widest text-suave uppercase max-lg:invisible">
+            Escolha uma temporada e veja a abertura
           </p>
         </div>
       </section>
