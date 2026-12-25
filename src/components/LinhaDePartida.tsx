@@ -1,4 +1,5 @@
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
+import type { SituacaoNoVideo } from "@/lib/dados";
 import type { ItemDaBusca } from "@/lib/indice";
 import type { Cor } from "@/lib/placar";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
@@ -8,6 +9,30 @@ import { PecaDaCor } from "./Selos";
 
 const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
 const LINK_SUAVE = "text-suave transition-colors hover:text-destaque";
+
+/** O vídeo da partida: abre no minuto dela, no começo do vídeo, ou avisa que ele não a mostra. */
+function BotaoDoVideo({ linkVideo, inicio, situacao }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo }) {
+  if (situacao === "nao-aparece") return <span className="text-suave">Partida não aparece no vídeo</span>;
+  const tempo = inicio === undefined ? null : formatarTempo(inicio);
+  if (tempo === null && situacao !== "video-proprio" && situacao !== "em-andamento") return null;
+  const dica = tempo
+    ? "Abre o vídeo no começo desta partida"
+    : situacao === "video-proprio"
+      ? "Vídeo só desta partida"
+      : "O vídeo já abre na partida";
+  return (
+    <a
+      href={inicio === undefined ? linkVideo : linkDaPartida(linkVideo, inicio)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center border border-destaque/60 px-3 text-destaque hover:border-destaque hover:bg-destaque hover:text-sobre-destaque sm:min-h-9"
+      title={dica}
+      aria-label={tempo ? `▶ ${tempo}: abre o vídeo no YouTube no começo desta partida` : `▶ Vídeo: abre no YouTube. ${dica}`}
+    >
+      ▶ {tempo ?? "Vídeo"}
+    </a>
+  );
+}
 
 /** Onde está o episódio no site: a página de resumo, se houver, ou a lista da temporada. */
 export function hrefDoEpisodio(item: Pick<ItemDaBusca, "t" | "e" | "rs" | "fs">): string {
@@ -26,6 +51,7 @@ export function LinhaDePartida({
   linkPartida,
   linkVideo,
   inicio,
+  situacao,
   marcavel = false,
 }: {
   cor?: Cor;
@@ -35,6 +61,7 @@ export function LinhaDePartida({
   linkPartida: string;
   linkVideo?: string;
   inicio?: number;
+  situacao?: SituacaoNoVideo;
   /** Mostra o carimbo "visto" (partidas que têm vídeo). */
   marcavel?: boolean;
 }) {
@@ -46,25 +73,14 @@ export function LinhaDePartida({
       <div className="min-w-0">
         <p className="text-sm">{lancesEmPortugues(abertura)}</p>
       </div>
-      <span className="col-start-2 flex items-center gap-4 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
+      <span className="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
         {rating != null && (
           <span title="Rating do Krikor nesta partida" className="text-foreground">
             <span className="text-suave">Rating </span>
             {rating}
           </span>
         )}
-        {linkVideo && inicio !== undefined && (
-          <a
-            href={linkDaPartida(linkVideo, inicio)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-destaque hover:underline"
-            title="Abre o vídeo no começo desta partida"
-            aria-label={`No vídeo, a partir de ${formatarTempo(inicio)}`}
-          >
-            ▶ {formatarTempo(inicio)}
-          </a>
-        )}
+        {linkVideo && <BotaoDoVideo linkVideo={linkVideo} inicio={inicio} situacao={situacao} />}
         <a href={linkPartida} target="_blank" rel="noopener noreferrer" className={LINK_SUAVE}>
           Chess.com
         </a>
@@ -84,6 +100,7 @@ export function LinhaDaBusca({ item }: { item: ItemDaBusca }) {
       linkPartida={item.lp}
       linkVideo={item.vi && `https://www.youtube.com/watch?v=${item.vi}`}
       inicio={item.ini}
+      situacao={item.si}
       marcavel={!item.sv}
     />
   );

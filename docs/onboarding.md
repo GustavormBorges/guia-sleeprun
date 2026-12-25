@@ -13,7 +13,7 @@
 
 ## Resultados das partidas
 `dados/resultados.json` guarda a cor e o resultado de cada partida (código de 2 letras por partida). Ao incluir partidas novas, colete-as no Chess.com e gere o arquivo de novo com `node scripts/montar-resultados.mjs <arquivo-de-codigos>`; o passo a passo está em `docs/setup.md`. O teste `src/lib/resultados.test.ts` exige que toda partida tenha cor e resultado e confere o placar da série; atualize os números dele junto.
-`dados/inicios-das-partidas.json` guarda o segundo do vídeo em que cada partida começa (id da partida → segundos), só nos vídeos com 2 ou mais partidas e só quando o começo foi achado com segurança. O teste `src/lib/inicios.test.ts` confere que os ids existem nas planilhas e que, no mesmo vídeo, os começos seguem a ordem em que as partidas foram jogadas. Partidas novas precisam ser coletadas de novo (método em `docs/setup.md`).
+`dados/inicios-das-partidas.json` guarda, por id da partida, o id do vídeo e o segundo em que ela começa (`segundo`), só quando o começo foi achado com segurança; sem minuto, `situacao` diz se o vídeo já abre com a partida (`em-andamento`) ou não a mostra (`nao-aparece`). O teste `src/lib/inicios.test.ts` acusa se uma partida trocar de vídeo na planilha (o site ignora o minuto antigo), confere que toda partida cai em uma só situação e que, no mesmo vídeo, os começos seguem a ordem em que as partidas foram jogadas. Partidas novas precisam ser coletadas de novo (método em `docs/setup.md`).
 
 ## Famílias de abertura
 As regras ficam em `src/lib/aberturas.ts` (a primeira que combina vale). Se aparecer uma abertura nova em "Outras aberturas", acrescente uma regra; o teste `src/lib/aberturas.test.ts` avisa quando passam de 3 partidas.

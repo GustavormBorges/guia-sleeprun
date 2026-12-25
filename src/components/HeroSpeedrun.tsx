@@ -17,7 +17,7 @@ const POSICAO_INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
 
 const ultimoPasso = (s: Split | undefined) => Math.max(0, (s?.linha?.posicoes.length ?? 1) - 1);
 
-type Props = { splits: Split[]; numeros: { partidas: number; comMinuto: number } };
+type Props = { splits: Split[]; numeros: { partidas: number; comVideo: number; comMinuto: number } };
 
 /**
  * Hero da home: para que serve o site, as horas de vídeo, os splits das 7 temporadas e o tabuleiro.
@@ -90,7 +90,7 @@ export function HeroSpeedrun({ splits, numeros }: Props) {
         <div className="flex flex-col gap-4 pt-3 lg:order-1 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pt-0 lg:pb-5">
           <p className="max-w-2xl text-base leading-snug lg:text-lg">
             Estude uma abertura assistindo às partidas do GM Krikor na SleepReRun. São {numeros.partidas} partidas,{" "}
-            {numeros.comMinuto} delas com link direto para o minuto no vídeo.
+            {numeros.comVideo} com vídeo na série e {numeros.comMinuto} com link direto para o minuto.
           </p>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:gap-3">
             <Link

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { idDoVideo } from "./conteudo";
 import { carregarTemporadas, juntarInicios, type Partida } from "./dados";
 import { carregarInicios } from "./inicios";
 import { idDaPartida } from "./resultados";
@@ -15,17 +16,27 @@ const partida = (id: number, video: string): Partida => ({
   data: "",
 });
 
+const A = "aaaaaaaaaaa";
+const B = "bbbbbbbbbbb";
+
 describe("juntarInicios", () => {
-  it("acrescenta o início só às partidas que constam no mapa", () => {
-    const partidas = [partida(1, "a"), partida(2, "a")];
-    const r = juntarInicios(partidas, new Map([["2", 95]]));
-    expect(r[0].inicio).toBeUndefined();
-    expect(r[1].inicio).toBe(95);
+  it("dá a cada partida o minuto ou a situação dela no vídeo", () => {
+    const partidas = [partida(1, A), partida(2, A), partida(3, A), partida(4, B), { ...partida(5, ""), linkVideo: "" }];
+    const r = juntarInicios(
+      partidas,
+      new Map([
+        ["1", { video: A, situacao: "em-andamento" as const }],
+        ["2", { video: A, segundo: 95 }],
+      ]),
+    );
+    expect(r.map((p) => p.situacao)).toEqual(["em-andamento", "minuto", undefined, "video-proprio", "sem-video"]);
+    expect(r.map((p) => p.inicio)).toEqual([undefined, 95, undefined, undefined, undefined]);
   });
 
-  it("sem mapa, devolve as mesmas partidas", () => {
-    const partidas = [partida(1, "a")];
-    expect(juntarInicios(partidas, new Map())).toBe(partidas);
+  it("ignora o minuto conferido em outro vídeo", () => {
+    const [p] = juntarInicios([partida(1, B)], new Map([["1", { video: A, segundo: 95 }]]));
+    expect(p.inicio).toBeUndefined();
+    expect(p.situacao).toBe("video-proprio");
   });
 });
 
@@ -33,20 +44,22 @@ describe("dados/inicios-das-partidas.json", () => {
   const inicios = carregarInicios();
   const partidas = carregarTemporadas().flatMap((t) => t.episodios.flatMap((e) => e.partidas));
 
-  it("só tem partidas que existem nas planilhas, com segundos inteiros", () => {
-    const ids = new Set(partidas.map((p) => idDaPartida(p.linkPartida)));
-    for (const [id, segundos] of inicios) {
-      expect(ids.has(id), `partida ${id}`).toBe(true);
-      expect(Number.isInteger(segundos), `partida ${id}`).toBe(true);
+  it("cada registro é de uma partida da planilha, no mesmo vídeo em que foi conferido", () => {
+    const videoDaPartida = new Map(partidas.map((p) => [idDaPartida(p.linkPartida), idDoVideo(p.linkVideo)]));
+    for (const [id, registro] of inicios) {
+      expect(videoDaPartida.get(id), `partida ${id}: trocou de vídeo ou saiu da planilha`).toBe(registro.video);
+      if ("segundo" in registro) {
+        expect(Number.isInteger(registro.segundo) && registro.segundo >= 0, `partida ${id}`).toBe(true);
+      } else expect(["em-andamento", "nao-aparece"], `partida ${id}`).toContain(registro.situacao);
     }
   });
 
-  it("só marca partidas de vídeos com mais de uma partida", () => {
-    const porVideo = new Map<string, number>();
-    for (const p of partidas) porVideo.set(p.linkVideo, (porVideo.get(p.linkVideo) ?? 0) + 1);
-    for (const p of partidas) {
-      if (p.inicio !== undefined) expect(porVideo.get(p.linkVideo)).toBeGreaterThan(1);
-    }
+  it("toda partida cai em uma situação, e só em uma", () => {
+    const contagem: Record<string, number> = {};
+    for (const p of partidas) contagem[p.situacao ?? "sem situação"] = (contagem[p.situacao ?? "sem situação"] ?? 0) + 1;
+    expect(contagem).toEqual({ minuto: 559, "video-proprio": 950, "em-andamento": 4, "nao-aparece": 2, "sem-video": 31 });
+    expect(partidas).toHaveLength(1546);
+    for (const p of partidas) expect(p.inicio !== undefined, p.linkPartida).toBe(p.situacao === "minuto");
   });
 
   it("no mesmo vídeo, as partidas começam na ordem em que foram jogadas", () => {

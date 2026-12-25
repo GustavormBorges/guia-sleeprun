@@ -22,6 +22,6 @@ it("a contagem é a mesma da busca pelo nome, e cada tabuleiro é diferente", ()
   expect(new Set(entradas.map((e) => e.posicao)).size).toBe(entradas.length);
 });
 
-it("os números da apresentação vêm das partidas com link para o minuto", () => {
-  expect(numerosDaSerie()).toEqual({ partidas: itens.length, comMinuto: itens.filter((i) => i.ini !== undefined).length });
+it("os números da apresentação vêm das partidas", () => {
+  expect(numerosDaSerie()).toEqual({ partidas: 1546, comVideo: 1513, comMinuto: 559 });
 });

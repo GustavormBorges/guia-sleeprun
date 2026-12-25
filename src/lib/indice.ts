@@ -2,7 +2,7 @@ import { FAMILIAS, familiaDaAbertura, nomeSemLances, type FamiliaDeAbertura } fr
 import { idDaVariacao } from "./busca";
 import { idDoVideo, temResumo } from "./conteudo";
 import { traduzirAbertura } from "./traduzirAbertura";
-import { carregarTemporadas, type Partida, type Temporada } from "./dados";
+import { carregarTemporadas, type Partida, type SituacaoNoVideo, type Temporada } from "./dados";
 import { aproveitamento, placar, type Placar } from "./resultados";
 import { SISTEMAS, nomeGenerico, sistemaDaAbertura } from "./sistemas";
 
@@ -70,9 +70,12 @@ export type ItemDaBusca = {
   lp: string;
   c?: "b" | "p";
   r?: "v" | "d" | "e";
-  /** Id do vídeo e segundo em que a partida começa; só nas partidas cujo começo foi achado. */
+  /** Id do vídeo; ausente nas partidas sem vídeo na série. */
   vi?: string;
+  /** Segundo em que a partida começa; só nas partidas cujo começo foi achado. */
   ini?: number;
+  /** Situação da partida no vídeo. */
+  si?: SituacaoNoVideo;
   /** Partida sem vídeo na série: não tem o que marcar como visto. */
   sv?: true;
 };
@@ -102,11 +105,10 @@ export function paraItemDaBusca(p: PartidaNoGuia): ItemDaBusca {
   if (p.cor) item.c = COR_CURTA[p.cor];
   if (p.resultado) item.r = RESULTADO_CURTO[p.resultado];
   const video = idDoVideo(p.linkVideo);
-  if (!video) item.sv = true;
-  if (p.inicio !== undefined && video) {
-    item.vi = video;
-    item.ini = p.inicio;
-  }
+  if (video) item.vi = video;
+  else item.sv = true;
+  if (p.inicio !== undefined) item.ini = p.inicio;
+  if (p.situacao) item.si = p.situacao;
   return item;
 }
 

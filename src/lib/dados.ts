@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { chaveData } from "./busca";
 import { carregarConteudo, idDoVideo, type Conteudo } from "./conteudo";
-import { carregarInicios } from "./inicios";
+import { carregarInicios, type RegistroNoVideo } from "./inicios";
 import {
   carregarResultados,
   idDaPartida,
@@ -10,6 +10,9 @@ import {
   type InfoDaPartida,
   type Resultado,
 } from "./resultados";
+
+/** Como a partida aparece no vídeo ligado a ela; cada partida cai em uma só. */
+export type SituacaoNoVideo = "minuto" | "video-proprio" | "em-andamento" | "nao-aparece" | "sem-video";
 
 export type Partida = {
   linkPartida: string;
@@ -26,6 +29,8 @@ export type Partida = {
   resultado?: Resultado;
   /** Segundo do vídeo em que a partida começa, quando foi achado com segurança. */
   inicio?: number;
+  /** Ausente só em vídeo de várias partidas ainda não conferido. */
+  situacao?: SituacaoNoVideo;
 };
 
 export type Episodio = {
@@ -241,12 +246,22 @@ export function juntarResultados(
   });
 }
 
-/** Acrescenta o segundo do vídeo em que cada partida começa, para as que constam em `inicios`. */
-export function juntarInicios(partidas: Partida[], inicios: Map<string, number>): Partida[] {
-  if (inicios.size === 0) return partidas;
-  return partidas.map((p) => {
-    const inicio = inicios.get(idDaPartida(p.linkPartida) ?? "");
-    return inicio === undefined ? p : { ...p, inicio };
+/**
+ * Acrescenta o segundo em que cada partida começa e a situação dela no vídeo. Um registro conferido
+ * em outro vídeo é ignorado: melhor ficar sem minuto do que abrir no lugar errado.
+ */
+export function juntarInicios(partidas: Partida[], registros: Map<string, RegistroNoVideo>): Partida[] {
+  const porVideo = new Map<string, number>();
+  for (const p of partidas) porVideo.set(p.linkVideo, (porVideo.get(p.linkVideo) ?? 0) + 1);
+  return partidas.map((p): Partida => {
+    if (p.linkVideo === "") return { ...p, situacao: "sem-video" };
+    const registro = registros.get(idDaPartida(p.linkPartida) ?? "");
+    if (registro && registro.video === idDoVideo(p.linkVideo)) {
+      return "segundo" in registro
+        ? { ...p, inicio: registro.segundo, situacao: "minuto" }
+        : { ...p, situacao: registro.situacao };
+    }
+    return porVideo.get(p.linkVideo) === 1 ? { ...p, situacao: "video-proprio" } : p;
   });
 }
 

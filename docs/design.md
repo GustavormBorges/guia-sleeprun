@@ -66,7 +66,7 @@ Muito movimento na apresentação, nenhum atraso no uso.
 ## Componentes-chave
 - **Hero: timer + tabuleiro.** Um timer gigante conta as horas de vídeo da série (~546 h). Cada temporada é um split (T1 43:42 … T7 56:54) e, a cada split, o tabuleiro joga a abertura mais enfrentada daquela temporada.
 - **Split.** Uma linha em mono: temporada, horas, rating inicial→final e partidas. Fica dourada quando ativa.
-- **Linha de partida.** Bolinha com a cor do Krikor (sem selo V/E/D), abertura e, à direita, "Rating 1071" (do Krikor, nas buscas e nas páginas de abertura), "▶ 1:50" (começo da partida no vídeo) e Chess.com em mono.
+- **Linha de partida.** Bolinha com a cor do Krikor (sem selo V/E/D), abertura e, à direita, "Rating 1071" (do Krikor, nas buscas e nas páginas de abertura), botão "▶ 1:50" (começo da partida no vídeo) ou "▶ Vídeo" (sem minuto), com borda dourada e Chess.com em mono.
 - **Ficha de run.** Rótulo em caixa alta à esquerda e valor em mono à direita, uma linha por dado (`Ficha.tsx`): nos capítulos da home e no topo da temporada.
 - **Capítulos da home.** As 7 temporadas (sem painel de busca) num carrossel infinito que gira sozinho (não pausa com o mouse); quando a seção chega ao topo, ela prende e a rolagem empurra o carrossel.
 - **Página da temporada.** "T4" gigante (sem "/ 7") com a ficha ao lado; faixa T1…T7 para trocar; filtros recolhidos num botão com a contagem dos ativos e um peão no lugar da setinha (de cabeça para baixo fechado, em pé aberto); episódios como linhas de split.

@@ -1,3 +1,4 @@
+import type { SituacaoNoVideo } from "./dados";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
 import { linhasDaFamilia } from "./linhasDeAbertura";
 
@@ -35,8 +36,14 @@ export function montarEntradas(): Entrada[] {
   });
 }
 
-/** Números da apresentação: total de partidas e quantas têm o começo achado no vídeo. */
-export function numerosDaSerie(): { partidas: number; comMinuto: number } {
+const COM_VIDEO_UTIL = new Set<SituacaoNoVideo | undefined>(["minuto", "video-proprio", "em-andamento"]);
+
+/** Números da apresentação: total de partidas, quantas um vídeo mostra e quantas têm o minuto. */
+export function numerosDaSerie(): { partidas: number; comVideo: number; comMinuto: number } {
   const partidas = todasAsPartidas();
-  return { partidas: partidas.length, comMinuto: partidas.filter((p) => p.inicio !== undefined).length };
+  return {
+    partidas: partidas.length,
+    comVideo: partidas.filter((p) => COM_VIDEO_UTIL.has(p.situacao)).length,
+    comMinuto: partidas.filter((p) => p.situacao === "minuto").length,
+  };
 }
