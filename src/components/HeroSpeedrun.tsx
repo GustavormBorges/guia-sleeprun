@@ -7,6 +7,7 @@ import type { Split } from "@/lib/splits";
 import { somDoLance } from "@/lib/tabuleiro";
 import { formatarTimer } from "@/lib/timer";
 import { TabuleiroSvg } from "./TabuleiroSvg";
+import { ContinueEstudando } from "./ContinueEstudando";
 import { ContinuarAssistindo } from "./ContinuarAssistindo";
 
 /** Onde o clique passa os lances um a um; nas outras telas ele mostra direto a posição final. */
@@ -88,10 +89,14 @@ export function HeroSpeedrun({ splits, numeros }: Props) {
         </p>
 
         <div className="flex flex-col gap-4 pt-3 lg:order-1 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pt-0 lg:pb-5">
-          <p className="max-w-2xl text-base leading-snug lg:text-lg">
-            Estude uma abertura assistindo às partidas do GM Krikor na SleepReRun. São {numeros.partidas} partidas,{" "}
-            {numeros.comVideo} com vídeo na série e {numeros.comMinuto} com link direto para o minuto.
-          </p>
+          <ContinueEstudando
+            senao={
+              <p className="max-w-2xl text-base leading-snug lg:text-lg">
+                Estude uma abertura assistindo às partidas do GM Krikor na SleepReRun. São {numeros.partidas} partidas,{" "}
+                {numeros.comVideo} com vídeo na série e {numeros.comMinuto} com link direto para o minuto.
+              </p>
+            }
+          />
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:gap-3">
             <Link
               href="/aberturas/"

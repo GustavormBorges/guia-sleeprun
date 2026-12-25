@@ -6,16 +6,18 @@ import {
   chaveData,
   contarPorCor,
   corDoEndereco,
+  idDaVariacao,
   normalizar,
   passaNosFiltros,
   type CorCurta,
   type Filtros,
 } from "@/lib/busca";
 import { buscarPartidas } from "@/lib/buscaPorAbertura";
+import { guardarEstudo } from "@/lib/estudo";
 import type { ItemDaBusca } from "@/lib/indice";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
-import { plural } from "@/lib/placar";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
+import { chaveDaPartida } from "@/lib/vistos";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
 import {
   Campo,
@@ -25,10 +27,13 @@ import {
   type Ordem,
   type Sentido,
 } from "./Controles";
+import { ContagemDaLista } from "./ContagemDaLista";
 import { ForaDaContagem } from "./ForaDaContagem";
 import { ListaDeVideos } from "./ListaDeVideos";
+import { ProgressoDoEstudo } from "./ProgressoDoEstudo";
 import { SeletorDeCor } from "./SeletorDeCor";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
+import { useVistos } from "./useVistos";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { Peao } from "./Peao";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
@@ -38,8 +43,8 @@ type Familia = { slug: string; nome: string };
 type Props = {
   itens: ItemDaBusca[];
   familias: Familia[];
-  /** Na página de uma família, o filtro de família não faz sentido. */
-  ocultarFamilia?: boolean;
+  /** Na página de uma família: o nome do que está sendo estudado (família, sistema ou variação). Some o filtro de família. */
+  estudo?: string;
   /** Na página de uma família: a variação escolhida na tabela (vai para o endereço como `v`). */
   variacoes?: Array<{ id: string; nome: string }>;
   variacao?: string;
@@ -65,13 +70,15 @@ const ORDENS: Record<Ordem, (a: ItemDaBusca, b: ItemDaBusca) => number> = {
 export function BuscaGeral({
   itens,
   familias,
-  ocultarFamilia = false,
+  estudo,
   variacoes = [],
   variacao = "",
   sistema = "",
   aoMudarVariacao = () => {},
 }: Props) {
   const params = useSearchParams();
+  const vistos = useVistos();
+  const [soNaoVistas, setSoNaoVistas] = useState(estudo !== undefined && params.get("nv") === "1");
   const [q, setQ] = useState(params.get("q") ?? "");
   const [temporada, setTemporada] = useState(() => escolha(params.get("t"), ["1", "2", "3", "4", "5", "6", "7"]));
   const [familia, setFamilia] = useState(() => escolha(params.get("f"), familias.map((f) => f.slug)));
@@ -101,28 +108,30 @@ export function BuscaGeral({
     c: cor,
     o: ordem === "data" ? "" : ordem,
     s: sentido === sentidoPadrao(ordem) ? "" : sentido,
+    nv: soNaoVistas ? "1" : "",
     n: limite > POR_PAGINA ? String(limite) : "",
   });
 
   const busca = useMemo(() => buscarPartidas(q, itens, textoLivre), [q, itens, textoLivre]);
   const { reconhecida, abertura } = busca;
 
-  const { filtrados, fora, porCor } = useMemo(() => {
+  const { filtrados, fora, porCor, doEstudo } = useMemo(() => {
     const filtros: Filtros = { temporada, familia, variacao, resultado, cor };
-    const filtrar = (lista: ItemDaBusca[]) =>
-      lista
-        .filter((i) => passaNosFiltros(i, filtros))
-        .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
+    const ordenar = (lista: ItemDaBusca[]) => lista.sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
+    const naoVista = (i: ItemDaBusca) => !soNaoVistas || !vistos.has(chaveDaPartida(i.lp));
+    const filtrar = (lista: ItemDaBusca[]) => ordenar(lista.filter((i) => passaNosFiltros(i, filtros) && naoVista(i)));
     return {
       filtrados: filtrar(busca.itens),
-      porCor: contarPorCor(busca.itens, filtros),
+      porCor: contarPorCor(busca.itens.filter(naoVista), filtros),
+      // O estudo é o recorte e a cor: temporada, resultado e texto só mudam a lista.
+      doEstudo: ordenar(itens.filter((i) => !i.sv && passaNosFiltros(i, { temporada: "", familia: "", variacao, resultado: "", cor }))),
       fora: busca.fora && {
         nome: filtrar(busca.fora.nome),
         titulo: filtrar(busca.fora.titulo),
         adversario: filtrar(busca.fora.adversario),
       },
     };
-  }, [busca, temporada, familia, variacao, resultado, cor, ordem, sentido]);
+  }, [busca, itens, temporada, familia, variacao, resultado, cor, ordem, sentido, soNaoVistas, vistos]);
 
   const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
   // A troca de variação ou sistema vem da tabela, fora deste componente: volta à primeira página da lista.
@@ -133,15 +142,9 @@ export function BuscaGeral({
     setLimite(POR_PAGINA);
   }
 
-  const v = filtrados.filter((i) => i.r === "v").length;
-  const d = filtrados.filter((i) => i.r === "d").length;
-  const e = filtrados.filter((i) => i.r === "e").length;
-  const comResultado = v + d + e;
-  const aproveitamento = comResultado ? Math.round(((v + e / 2) / comResultado) * 100) : null;
-
   // Quantos filtros do painel fogem do padrão (a busca por texto e a cor ficam sempre à vista).
   const filtrosAtivos =
-    [temporada, ocultarFamilia ? "" : familia, resultado].filter(Boolean).length +
+    [temporada, estudo ? "" : familia, resultado].filter(Boolean).length +
     (ordem !== "data" ? 1 : 0) +
     (sentido !== sentidoPadrao(ordem) ? 1 : 0);
 
@@ -164,7 +167,16 @@ export function BuscaGeral({
     mudar(setQ)(termo);
   }
 
+  /** Abrir um vídeo ou marcar uma partida diz à home o que a pessoa está estudando. */
+  function lembrarEstudo(alvo: EventTarget) {
+    if (!estudo || !(alvo instanceof Element) || !alvo.closest("[data-estudo]")) return;
+    const recorte = new URLSearchParams(Object.entries({ v: variacao, sistema, c: cor }).filter(([, valor]) => valor));
+    const href = `/aberturas/${familias[0].slug}/${recorte.size > 0 ? `?${recorte}` : ""}`;
+    guardarEstudo({ href, nome: estudo, cor, partidas: doEstudo.map((i) => chaveDaPartida(i.lp)) });
+  }
+
   function limparFiltros() {
+    setSoNaoVistas(false);
     setTemporada("");
     setFamilia("");
     setResultado("");
@@ -173,10 +185,10 @@ export function BuscaGeral({
     if (variacao) aoMudarVariacao("");
   }
 
-  const comFiltro = Boolean(temporada || familia || resultado || cor || variacao);
+  const comFiltro = Boolean(temporada || familia || resultado || cor || variacao || soNaoVistas);
 
   return (
-    <section aria-label="Busca de partidas">
+    <section aria-label="Busca de partidas" onClick={(ev) => lembrarEstudo(ev.target)}>
       <div className="flex items-end gap-2">
         <div className="min-w-0 flex-1">
           <Campo rotulo="Buscar uma partida">
@@ -216,7 +228,7 @@ export function BuscaGeral({
             ))}
           </select>
         </Campo>
-        {!ocultarFamilia && (
+        {!estudo && (
           <Campo rotulo="Família de abertura">
             <select
               value={familia}
@@ -280,7 +292,7 @@ export function BuscaGeral({
           itens={itens}
           reconhecida={reconhecida}
           textoLivre={textoLivre}
-          familiaDaPagina={ocultarFamilia ? familias[0].slug : undefined}
+          familiaDaPagina={estudo ? familias[0].slug : undefined}
           aoMudarModo={mudar(setTextoLivre)}
           aoBuscar={buscar}
           aoVerVariacao={aoMudarVariacao}
@@ -288,21 +300,19 @@ export function BuscaGeral({
       )}
 
       <SeletorDeCor cor={cor} contagem={porCor} aoMudar={escolherCor} />
+      {estudo && (
+        <ProgressoDoEstudo
+          nome={estudo}
+          cor={cor}
+          partidas={doEstudo}
+          daOutraCor={cor ? itens.filter((i) => !i.sv && i.c && i.c !== cor && (!variacao || idDaVariacao(i.a) === variacao)).length : 0}
+          aoMudarCor={escolherCor}
+          soNaoVistas={soNaoVistas}
+          aoMudarNaoVistas={mudar(setSoNaoVistas)}
+        />
+      )}
 
-      <p className="mt-5 font-mono text-xs text-suave" aria-live="polite">
-        <strong className="text-foreground">{filtrados.length}</strong>
-        {abertura && comFiltro && ` de ${abertura.itens.length}`}{" "}
-        {(abertura && comFiltro ? abertura.itens.length : filtrados.length) === 1 ? "partida" : "partidas"}
-        {aproveitamento !== null && (
-          <>
-            {" "}
-            · <span className="text-vitoria">{plural(v, "vitória", "vitórias")}</span> ·{" "}
-            <span className="text-empate">{plural(e, "empate", "empates")}</span> ·{" "}
-            <span className="text-derrota">{plural(d, "derrota", "derrotas")}</span> · aproveitamento de{" "}
-            <strong className="text-foreground">{aproveitamento}%</strong>
-          </>
-        )}
-      </p>
+      <ContagemDaLista itens={filtrados} total={abertura && comFiltro ? abertura.itens.length : undefined} />
 
       {filtrados.length === 0 && (
         <p className="mt-6 rounded-sm border border-borda p-6 text-suave">

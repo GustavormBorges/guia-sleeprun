@@ -9,8 +9,10 @@ import { VARIACOES_DIVIDIDAS } from "@/lib/linksAntigos";
 import { plural } from "@/lib/placar";
 import { BuscaGeral } from "./BuscaGeral";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
+import { chaveDaPartida } from "@/lib/vistos";
 import { CelulaDoPlacar, NomeClicavel, estiloDaLinha } from "./CelulasDaTabela";
 import { TabelaDeSistemas } from "./TabelaDeSistemas";
+import { useVistos } from "./useVistos";
 import { VariacaoQueMudou } from "./VariacaoQueMudou";
 
 const MAIS_FREQUENTES = 12;
@@ -190,6 +192,17 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
     return ids ? itens.filter((i) => ids.has(idDaVariacao(i.a))) : itens;
   }, [itens, escolhido]);
 
+  const vistos = useVistos();
+  const vistas = useMemo(() => {
+    const porVariacao = new Map<string, number>();
+    for (const i of itens) {
+      if (!vistos.has(chaveDaPartida(i.lp))) continue;
+      const id = idDaVariacao(i.a);
+      porVariacao.set(id, (porVariacao.get(id) ?? 0) + 1);
+    }
+    return porVariacao;
+  }, [itens, vistos]);
+
   return (
     <>
       {naoEncontrado && <AvisoDeLinkInvalido filtro={naoEncontrado} familia={familia.nome} />}
@@ -198,6 +211,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
           grupos={grupos}
           sistema={sistema}
           variacao={variacao}
+          vistas={vistas}
           aoEscolherSistema={(id) => escolher({ sistema: id })}
           aoEscolherVariacao={(id) => escolher({ variacao: id })}
         />
@@ -250,7 +264,7 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia, temTabuleiro }: P
         <BuscaGeral
           itens={itensDoRecorte}
           familias={[familia]}
-          ocultarFamilia
+          estudo={escolhido?.nome ?? (variacaoEscolhida ? lancesEmPortugues(variacaoEscolhida.nome) : familia.nome)}
           variacoes={variacoes}
           variacao={variacao}
           sistema={sistema}

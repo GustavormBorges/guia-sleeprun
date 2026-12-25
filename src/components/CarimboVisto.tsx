@@ -18,6 +18,7 @@ export function CarimboVisto({
   return (
     <button
       type="button"
+      data-estudo
       onClick={() => alternarVisto(id)}
       aria-pressed={visto}
       title={visto ? "Desmarcar como visto" : "Marcar como visto"}

@@ -9,12 +9,14 @@ type Props = {
   grupos: GrupoDeVariacoes[];
   sistema?: string;
   variacao?: string;
+  /** Quantas partidas de cada variação a pessoa já viu. */
+  vistas?: ReadonlyMap<string, number>;
   aoEscolherSistema?: (id: string) => void;
   aoEscolherVariacao?: (id: string) => void;
 };
 
 /** Sistemas da família com o total e a cor do Krikor; o peão abre as variações de cada um. */
-export function TabelaDeSistemas({ grupos, sistema = "", variacao = "", aoEscolherSistema, aoEscolherVariacao }: Props) {
+export function TabelaDeSistemas({ grupos, sistema = "", variacao = "", vistas, aoEscolherSistema, aoEscolherVariacao }: Props) {
   // Quem chega por um link de variação já encontra o sistema dela aberto.
   const [abertos, setAbertos] = useState(
     () => new Set(grupos.filter((g) => g.variacoes.some((v) => v.id === variacao)).map((g) => g.id)),
@@ -90,6 +92,7 @@ export function TabelaDeSistemas({ grupos, sistema = "", variacao = "", aoEscolh
                           aoClicar={filtra && (() => filtra(g.id === sistema ? "" : g.id))}
                         />
                         <CoresNoCelular linha={g} />
+                        <Vistas n={g.variacoes.reduce((s, v) => s + (vistas?.get(v.id) ?? 0), 0)} de={g.partidas} />
                         {outras && (
                           <span className="block text-xs text-suave">
                             O nome da partida é genérico demais para classificar, ou a linha apareceu poucas vezes.
@@ -118,6 +121,16 @@ export function TabelaDeSistemas({ grupos, sistema = "", variacao = "", aoEscolh
         })}
       </table>
     </div>
+  );
+}
+
+/** Só aparece para quem já começou este sistema. */
+function Vistas({ n, de }: { n: number; de: number }) {
+  if (n === 0) return null;
+  return (
+    <span className="block font-mono text-xs text-destaque">
+      {n} de {de} vistas
+    </span>
   );
 }
 

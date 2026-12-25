@@ -11,7 +11,7 @@ const COR: Record<string, Cor> = { b: "brancas", p: "pretas" };
 const LINK_SUAVE = "text-suave transition-colors hover:text-destaque";
 
 /** O vídeo da partida: abre no minuto dela, no começo do vídeo, ou avisa que ele não a mostra. */
-function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean }) {
+export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean }) {
   if (situacao === "nao-aparece") return <span className="text-suave">Partida não aparece no vídeo</span>;
   const tempo = inicio === undefined ? null : formatarTempo(inicio);
   if (tempo === null && situacao !== "video-proprio" && situacao !== "em-andamento") return null;
@@ -24,6 +24,7 @@ function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVideo: str
       : "O vídeo já abre na partida";
   return (
     <a
+      data-estudo
       href={inicio === undefined ? linkVideo : linkDaPartida(linkVideo, inicio)}
       target="_blank"
       rel="noopener noreferrer"
