@@ -26,7 +26,7 @@ Alunos de xadrez que querem estudar uma abertura assistindo às partidas do Krik
 - Visual escuro único (direção "Speedrun", ver `docs/design.md`).
 - Instalável como app (PWA) e usável offline: as páginas visitadas, e a busca, funcionam sem internet.
 - Conceitos por faixa de rating (400–800, 800–1200, 1200–1600, 1600+): as regras de ouro dos resumos agrupadas em 23 temas (roque, trocas, estrutura de peões, finais…), com as lições em destaque e os episódios de cada faixa. O agrupamento é automático, por palavras-chave.
-- Tabuleiro nas aberturas: cada família mostra de 2 a 10 linhas principais, na ordem das mais jogadas pelo Krikor (ex.: Alapin, Dragão e Najdorf na Siciliana) com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
+- Tabuleiro nas aberturas: escolher um capítulo mostra a formação tirada das partidas dele; o seletor traz também de 2 a 10 linhas clássicas por família (ex.: Alapin, Dragão e Najdorf na Siciliana), com os lances em português, passo a passo (botões, setas do teclado, tecla F para girar), e uma miniatura da posição no cartão da lista.
 - Aberturas agrupadas em 27 famílias em português, cada uma com página própria. A lista mostra quantas partidas são de brancas e de pretas e as horas de vídeo.
 - Temporadas 1 a 7: título, número do episódio e uma página de resumo e lições para cada episódio (regras de ouro, erros do adversário, padrões e fases do jogo). Na T2, os episódios 54, 57, 178 e 179 e, na T5, o 159 e o 160 (que o guia de referência não tem) aparecem só com título e link, sem página de resumo.
 - Página de créditos.

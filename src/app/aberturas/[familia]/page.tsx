@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { CapitulosDaAbertura } from "@/components/CapitulosDaAbertura";
+import { EstudoDaAbertura } from "@/components/EstudoDaAbertura";
 import { LinhaDeEdicao } from "@/components/LinhaDeEdicao";
 import { ProgressoDaAbertura } from "@/components/ProgressoDaAbertura";
-import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
-import { TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
 import { imagemDaAbertura } from "@/lib/enderecos";
-import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
+import { formacoesDaAbertura } from "@/lib/formacoes";
 import { plural } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { resumoDaAbertura } from "@/lib/resumoDaAbertura";
@@ -41,7 +38,6 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
   if (!e) notFound();
 
   const { variacoes, grupos } = e;
-  const linhas = linhasDaFamilia(familia);
   const resumo = resumoDaAbertura(e.partidas);
   const numeros = [
     ["Partidas", String(resumo.partidas)],
@@ -72,26 +68,7 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
         </dl>
       </header>
 
-      {/* O tabuleiro é a âncora: no computador fica parado ao lado enquanto capítulos e episódios rolam. */}
-      <div className={`mt-8 grid gap-10 ${linhas.length > 0 ? "lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-12" : ""}`}>
-        {linhas.length > 0 && (
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <TabuleiroDeAbertura linhas={linhas} />
-          </div>
-        )}
-        <div className="min-w-0">
-          <Suspense
-            fallback={
-              <>
-                <CapitulosDaAbertura grupos={grupos} variacoes={variacoes} />
-                <TituloDasPartidas />
-              </>
-            }
-          >
-            <VariacoesDaFamilia variacoes={variacoes} grupos={grupos} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} />
-          </Suspense>
-        </div>
-      </div>
+      <EstudoDaAbertura formacoes={formacoesDaAbertura(e)} variacoes={variacoes} grupos={grupos} itens={e.partidas.map(paraItemDaBusca)} familia={e.familia} />
     </>
   );
 }

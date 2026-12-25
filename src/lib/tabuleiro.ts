@@ -38,7 +38,7 @@ export function indiceDaCasa(casa: string): number {
 }
 
 /** As duas casas do lance de índice `passo` (1 = primeiro lance); vazio na posição inicial. */
-export function casasDoLance(linha: LinhaDeAbertura, passo: number): number[] {
+export function casasDoLance(linha: Pick<LinhaDeAbertura, "movimentos">, passo: number): number[] {
   const m = linha.movimentos[passo - 1];
   return m ? [indiceDaCasa(m.slice(0, 2)), indiceDaCasa(m.slice(2, 4))] : [];
 }
@@ -88,8 +88,36 @@ export function lanceEmPortugues(san: string): string {
 }
 
 /** "3. Cf3" ou "3... Cc6": o lance dito em voz alta. */
-export function rotuloDoLance(linha: LinhaDeAbertura, passo: number): string {
+export function rotuloDoLance(linha: Pick<LinhaDeAbertura, "lances">, passo: number): string {
   if (passo === 0) return "Posição inicial";
   const numero = Math.ceil(passo / 2);
   return `${numero}${passo % 2 === 1 ? "." : "..."} ${lanceEmPortugues(linha.lances[passo - 1])}`;
+}
+
+/** Primeiro campo do FEN a partir das 64 casas (o inverso de `lerPosicao`). */
+function escreverPosicao(casas: Peca[]): string {
+  const fileiras = Array.from({ length: 8 }, (_, i) => casas.slice(i * 8, i * 8 + 8).map((c) => c ?? "1").join(""));
+  return fileiras.join("/").replace(/1+/g, (vazias) => String(vazias.length));
+}
+
+/** A posição inicial e a de depois de cada lance. Confia nos lances, que já vêm conferidos (legais). */
+export function posicoesDosLances(lances: string[], movimentos: string[]): string[] {
+  const casas = lerPosicao("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR");
+  const mover = (de: number, para: number) => {
+    casas[para] = casas[de];
+    casas[de] = null;
+  };
+  const posicoes = [escreverPosicao(casas)];
+  movimentos.forEach((m, i) => {
+    const [de, para] = [indiceDaCasa(m.slice(0, 2)), indiceDaCasa(m.slice(2, 4))];
+    const peca = casas[de] ?? "";
+    // Peão que captura em casa vazia: en passant, o peão tomado está na fileira de onde ele saiu.
+    if (peca.toLowerCase() === "p" && de % 8 !== para % 8 && casas[para] === null) casas[Math.floor(de / 8) * 8 + (para % 8)] = null;
+    mover(de, para);
+    if (lances[i].startsWith("O-O-O")) mover(para - 2, para + 1);
+    else if (lances[i].startsWith("O-O")) mover(para + 1, para - 1);
+    if (m[4]) casas[para] = peca === "P" ? m[4].toUpperCase() : m[4];
+    posicoes.push(escreverPosicao(casas));
+  });
+  return posicoes;
 }

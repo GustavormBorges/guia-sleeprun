@@ -152,6 +152,13 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Quem anda por Tab não perde o foco atrás da faixa do tabuleiro (celular). */
+@media (max-width: 1023px) {
+  html:has([data-faixa-do-tabuleiro]) {
+    scroll-padding-bottom: 9rem;
+  }
+}
+
 /* No celular o menu quebra em duas linhas e o cabeçalho fica mais alto. */
 @media (max-width: 639px) {
   html {

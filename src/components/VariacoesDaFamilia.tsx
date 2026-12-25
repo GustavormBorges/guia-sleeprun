@@ -48,11 +48,13 @@ function AvisoDeLinkInvalido({ filtro, familia }: { filtro: string; familia: str
   );
 }
 
-type PropsDaFamilia = {
+export type PropsDaFamilia = {
   variacoes: Variacao[];
   grupos: GrupoDeVariacoes[];
   itens: ItemDaBusca[];
   familia: Familia;
+  /** Avisa qual formação o tabuleiro deve mostrar ("s:alapin", "v:…"); vazio sem capítulo. */
+  aoMudarCapitulo: (formacao: string) => void;
 };
 
 export function VariacoesDaFamilia(props: PropsDaFamilia) {
@@ -71,7 +73,7 @@ function conjuntoDividido(familia: string, variacoes: Variacao[]) {
 }
 
 /** Sistemas, variações e partidas da família, com a escolha no endereço (`?sistema=` ou `?v=`). */
-function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia) {
+function RecorteDaFamilia({ variacoes, grupos, itens, familia, aoMudarCapitulo }: PropsDaFamilia) {
   const params = useSearchParams();
   const dividida = conjuntoDividido(familia.slug, variacoes);
   // Um recorte por vez. Se o endereço trouxer os dois, vale a variação, que é o mais específico.
@@ -92,11 +94,20 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia)
 
   const titulo = useRef<HTMLHeadingElement>(null);
 
-  /** Escolher rola até a lista e leva o foco a ela; desmarcar na tabela só limpa o filtro. */
-  function escolher(novo: { sistema?: string; variacao?: string }) {
+  // Vale também para quem chega por link. O conjunto dividido não tem formação própria: fica a da parte maior.
+  const formacao = variacao ? `v:${variacao}` : sistema && sistema === dividida?.id ? `v:${dividida.variacoes[0].id}` : sistema && `s:${sistema}`;
+  useEffect(() => aoMudarCapitulo(formacao), [formacao, aoMudarCapitulo]);
+
+  /** Nos capítulos a tela não se mexe: o que muda é o tabuleiro e a lista. */
+  function escolherCapitulo(novo: { sistema?: string; variacao?: string }) {
     setSistema(novo.sistema ?? "");
     setVariacao(novo.variacao ?? "");
     setNaoEncontrado("");
+  }
+
+  /** De dentro da lista, escolher volta ao começo dela e leva o foco junto. */
+  function escolher(novo: { sistema?: string; variacao?: string }) {
+    escolherCapitulo(novo);
     if (!novo.sistema && !novo.variacao) return;
     titulo.current?.scrollIntoView({ block: "start" });
     titulo.current?.focus({ preventScroll: true });
@@ -139,8 +150,8 @@ function RecorteDaFamilia({ variacoes, grupos, itens, familia }: PropsDaFamilia)
         sistema={sistema}
         variacao={variacao}
         progresso={progresso}
-        aoEscolherSistema={(id) => escolher({ sistema: id })}
-        aoEscolherVariacao={(id) => escolher({ variacao: id })}
+        aoEscolherSistema={(id) => escolherCapitulo({ sistema: id })}
+        aoEscolherVariacao={(id) => escolherCapitulo({ variacao: id })}
       />
       <TituloDasPartidas ref={titulo} recorte={recorte} aoLimpar={limpar} />
       {dividida && variacao === dividida.variacoes[0].id && (

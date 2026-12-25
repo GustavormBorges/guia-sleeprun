@@ -1,36 +1,59 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useMemo, useState, type KeyboardEvent } from "react";
+import type { Formacao } from "@/lib/formacoes";
 import {
   andar,
   somDoLance,
   casasDoLance,
   lanceEmPortugues,
   paresDeLances,
+  posicoesDosLances,
   rotuloDoLance,
-  type LinhaDeAbertura,
 } from "@/lib/tabuleiro";
 import { tocar } from "@/lib/som";
 import { ESTILO_CONTROLE } from "./Controles";
+import { Esmaecer } from "./Esmaecer";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
 // aria-disabled, e não disabled: desligar o botão no fim da linha tirava o foco e as setas paravam.
 const BOTAO =
   "min-h-11 min-w-11 rounded-sm border border-suave/60 px-3 font-mono text-sm text-suave transition-colors hover:border-destaque hover:text-foreground aria-disabled:opacity-40 aria-disabled:hover:border-borda aria-disabled:hover:text-suave";
 
+/** `limpa`: a pessoa saiu do capítulo, e o tabuleiro volta ao lado das brancas. */
+export type Escolha = { id: string; limpa?: boolean };
+
+type Props = {
+  formacoes: Formacao[];
+  /** A formação no tabuleiro; um objeto novo a cada escolha, mesmo que repita o id. */
+  escolha: Escolha;
+  /** Formação do capítulo escolhido na lista; vazio sem capítulo. */
+  capitulo: string;
+  aoTrocar: (id: string) => void;
+  aoVerPartidas: () => void;
+};
+
 /**
- * Tabuleiro de uma família de abertura: escolha a linha, ande lance a lance (botões ou setas
+ * Tabuleiro de uma família de abertura: segue o capítulo escolhido (ou a linha do seletor), ande lance a lance (botões ou setas
  * do teclado), gire com F. Começa na posição final da linha, que é a que mostra o "jeitão" da abertura.
  */
-export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
-  const [indice, setIndice] = useState(0);
-  const [passo, setPasso] = useState(linhas[0]?.lances.length ?? 0);
-  const [invertido, setInvertido] = useState(false);
+export function TabuleiroDeAbertura({ formacoes, escolha, capitulo, aoTrocar, aoVerPartidas }: Props) {
+  const formacao = formacoes.find((f) => f.id === escolha.id) ?? formacoes[0];
+  const linha = useMemo(() => ({ ...formacao, posicoes: posicoesDosLances(formacao.lances, formacao.movimentos) }), [formacao]);
+  const total = linha.lances.length;
+  const [passoGuardado, setPasso] = useState(total);
+  // Na troca para uma linha mais curta, o passo antigo passaria do fim dela.
+  const passo = Math.min(passoGuardado, total);
+  const [invertido, setInvertido] = useState(formacao.pretas ?? false);
   // Peça que desliza no último avanço de um lance (recuar ou pular troca a posição direto).
   const [deslize, setDeslize] = useState<{ de: number; para: number; id: number } | null>(null);
-  const linha = linhas[indice];
-  if (!linha) return null;
-  const total = linha.lances.length;
+  const [escolhaAnterior, setEscolhaAnterior] = useState(escolha);
+  if (escolha !== escolhaAnterior) {
+    setEscolhaAnterior(escolha);
+    setDeslize(null);
+    setPasso(total);
+    if (formacao.pretas !== undefined || escolha.limpa) setInvertido(formacao.pretas ?? false);
+  }
 
   const irPara = (novo: number) => {
     const alvo = andar(novo, 0, total);
@@ -38,11 +61,6 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
     setDeslize(alvo === passo + 1 && de !== undefined ? { de, para, id: alvo } : null);
     if (alvo !== passo) tocar(alvo > 0 ? somDoLance(linha.lances, linha.posicoes, alvo, para) : "lance");
     setPasso(alvo);
-  };
-  const escolher = (i: number) => {
-    setIndice(i);
-    setDeslize(null);
-    setPasso(linhas[i].lances.length);
   };
   const ir = (delta: number) => irPara(passo + delta);
 
@@ -59,11 +77,46 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
     e.preventDefault();
   };
 
+  // As variações só entram no seletor quando escolhidas: a Siciliana tem mais de cem.
+  const opcoes = [
+    ["Capítulos", formacoes.filter((f) => f.tipo === "capitulo")],
+    ["Variação escolhida", formacoes.filter((f) => f.tipo === "variacao" && (f === formacao || f.id === capitulo))],
+    ["Linhas clássicas", formacoes.filter((f) => f.tipo === "classica")],
+  ] as const;
+
   return (
-    <section aria-labelledby="titulo-tabuleiro" >
+    <section aria-labelledby="titulo-tabuleiro">
       <h2 id="titulo-tabuleiro" className="sr-only">
         Tabuleiro
       </h2>
+      {/* O seletor fica em cima e serve de título: diz qual formação está no tabuleiro. */}
+      <div className="mb-3">
+        <div className="flex min-h-11 items-center justify-between gap-4 font-mono text-xs text-suave">
+          <label htmlFor="linha-no-tabuleiro">Linha no tabuleiro</label>
+          {capitulo && (
+            <button type="button" onClick={aoVerPartidas} className="min-h-11 cursor-pointer underline underline-offset-4 hover:text-destaque">
+              Ver partidas ↓
+            </button>
+          )}
+        </div>
+        <select id="linha-no-tabuleiro" value={formacao.id} onChange={(e) => aoTrocar(e.target.value)} className={ESTILO_CONTROLE}>
+          {opcoes.map(
+            ([grupo, lista]) =>
+              lista.length > 0 && (
+                <optgroup key={grupo} label={grupo}>
+                  {lista.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.curto}
+                    </option>
+                  ))}
+                </optgroup>
+              ),
+          )}
+        </select>
+        <p className="sr-only" aria-live="polite">
+          No tabuleiro: {formacao.nome}
+        </p>
+      </div>
       <div
         role="group"
         className="outline-offset-4 focus-visible:outline-2 focus-visible:outline-destaque"
@@ -72,15 +125,17 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
         aria-label={`Tabuleiro: ${linha.nome}`}
       >
         <div>
-          <TabuleiroSvg
-            posicao={linha.posicoes[passo]}
-            destaque={casasDoLance(linha, passo)}
-            deslize={deslize}
-            invertido={invertido}
-            coordenadas
-            className="w-full"
-            rotulo={`Posição depois de ${rotuloDoLance(linha, passo)}`}
-          />
+          <Esmaecer sinal={escolha}>
+            <TabuleiroSvg
+              posicao={linha.posicoes[passo]}
+              destaque={casasDoLance(linha, passo)}
+              deslize={deslize}
+              invertido={invertido}
+              coordenadas
+              className="w-full"
+              rotulo={`${formacao.nome}: ${passo === 0 ? "posição inicial" : `posição depois de ${rotuloDoLance(linha, passo)}`}, ${invertido ? "pretas" : "brancas"} embaixo`}
+            />
+          </Esmaecer>
           {/* Os botões de lance têm o som da peça; o clique genérico fica de fora. */}
           <div data-som-silencio className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" className={BOTAO} onClick={() => irPara(0)} aria-disabled={passo === 0} aria-label="Ir para o início">
@@ -130,18 +185,6 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
           </ol>
         </div>
       </div>
-      {linhas.length > 1 && (
-        <label className="mt-3 block font-mono text-xs text-suave">
-          Linha no tabuleiro
-          <select value={indice} onChange={(e) => escolher(Number(e.target.value))} className={`${ESTILO_CONTROLE} mt-1`}>
-            {linhas.map((l, i) => (
-              <option key={l.nome} value={i}>
-                {l.nome}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
     </section>
   );
 }
