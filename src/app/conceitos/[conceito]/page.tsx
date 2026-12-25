@@ -66,7 +66,7 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
                     <li key={`${l.temporada}-${l.episodio}-${l.texto.slice(0, 20)}`} className="border-b border-borda py-4">
                       <p>{l.texto}</p>
                       <p className="mt-2 font-mono text-xs text-suave">
-                        <Link href={href(l)} className="-my-2.5 inline-block py-2.5 text-destaque underline decoration-destaque/40 underline-offset-2 hover:decoration-destaque">
+                        <Link href={href(l)} className="-my-3.5 inline-block py-3.5 text-destaque underline decoration-destaque/40 underline-offset-2 hover:decoration-destaque">
                           {rotulo(l)}
                         </Link>{" "}
                         · {l.titulo} · rating {l.rating}
