@@ -26,6 +26,16 @@ export function caminhosDoSite(): string[] {
   ];
 }
 
+/** Imagem de compartilhamento de uma abertura (public/og/abertura-SLUG.png). */
+export function imagemDaAbertura(slug: string, nome: string) {
+  return {
+    url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/og/abertura-${slug}.png`,
+    width: 1200,
+    height: 630,
+    alt: `${nome}: partidas do GM Krikor na SleepReRun`,
+  };
+}
+
 /** Imagem de compartilhamento de uma temporada (public/og/temporada-N.png), com o basePath. */
 export function imagemDaTemporada(numero: number) {
   return {

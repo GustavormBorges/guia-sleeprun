@@ -4,6 +4,7 @@ import type { CorCurta } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { chaveDaPartida } from "@/lib/vistos";
+import { BotaoCompartilhar } from "./BotaoCompartilhar";
 import { BotaoDoVideo } from "./LinhaDePartida";
 import { useVistos } from "./useVistos";
 
@@ -11,6 +12,8 @@ export const DE_QUE_COR = { "": "", b: "Krikor de brancas", p: "Krikor de pretas
 
 type Props = {
   nome: string;
+  /** "?sistema=alapin&c=b": o endereço deste estudo, para compartilhar. */
+  recorte: string;
   cor: CorCurta | "";
   /** As partidas do recorte e da cor que têm vídeo, na ordem da lista. */
   partidas: ItemDaBusca[];
@@ -23,7 +26,7 @@ type Props = {
 
 /** Quantas partidas deste estudo a pessoa já viu e qual é a próxima. */
 export function ProgressoDoEstudo(props: Props) {
-  const { nome, cor, partidas, daOutraCor, aoMudarCor, soNaoVistas, aoMudarNaoVistas } = props;
+  const { nome, recorte, cor, partidas, daOutraCor, aoMudarCor, soNaoVistas, aoMudarNaoVistas } = props;
   const vistos = useVistos();
   if (partidas.length === 0) return null;
   const total = partidas.length;
@@ -86,6 +89,7 @@ export function ProgressoDoEstudo(props: Props) {
         >
           Só as que não vi
         </button>
+        <BotaoCompartilhar key={recorte} titulo={`${nome}: partidas do GM Krikor`} busca={recorte} />
       </div>
     </section>
   );

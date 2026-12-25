@@ -8,6 +8,7 @@ import { LinhaDeEdicao } from "@/components/LinhaDeEdicao";
 import { TabuleiroDeAbertura } from "@/components/TabuleiroDeAbertura";
 import { TabelaDeSistemas } from "@/components/TabelaDeSistemas";
 import { TabelaDeVariacoes, TituloDasPartidas, VariacoesDaFamilia } from "@/components/VariacoesDaFamilia";
+import { imagemDaAbertura } from "@/lib/enderecos";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { plural } from "@/lib/placar";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
@@ -30,6 +31,7 @@ export async function generateMetadata(
   return {
     title: e?.familia.nome ?? "Aberturas",
     description: e ? `${plural(e.partidas.length, "partida", "partidas")} do GM Krikor na família ${e.familia.nome}.` : undefined,
+    openGraph: e && { locale: "pt_BR", type: "website", images: [imagemDaAbertura(familia, e.familia.nome)] },
   };
 }
 

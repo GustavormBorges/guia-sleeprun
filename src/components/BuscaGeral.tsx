@@ -167,11 +167,14 @@ export function BuscaGeral({
     mudar(setQ)(termo);
   }
 
+  // O recorte do estudo no endereço, sem os filtros que só mudam a lista.
+  const parametros = new URLSearchParams(Object.entries({ v: variacao, sistema, c: cor }).filter(([, valor]) => valor));
+  const enderecoDoRecorte = parametros.size > 0 ? `?${parametros}` : "";
+
   /** Abrir um vídeo ou marcar uma partida diz à home o que a pessoa está estudando. */
   function lembrarEstudo(alvo: EventTarget) {
     if (!estudo || !(alvo instanceof Element) || !alvo.closest("[data-estudo]")) return;
-    const recorte = new URLSearchParams(Object.entries({ v: variacao, sistema, c: cor }).filter(([, valor]) => valor));
-    const href = `/aberturas/${familias[0].slug}/${recorte.size > 0 ? `?${recorte}` : ""}`;
+    const href = `/aberturas/${familias[0].slug}/${enderecoDoRecorte}`;
     guardarEstudo({ href, nome: estudo, cor, partidas: doEstudo.map((i) => chaveDaPartida(i.lp)) });
   }
 
@@ -303,6 +306,7 @@ export function BuscaGeral({
       {estudo && (
         <ProgressoDoEstudo
           nome={estudo}
+          recorte={enderecoDoRecorte}
           cor={cor}
           partidas={doEstudo}
           daOutraCor={cor ? itens.filter((i) => !i.sv && i.c && i.c !== cor && (!variacao || idDaVariacao(i.a) === variacao)).length : 0}

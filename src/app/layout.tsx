@@ -117,6 +117,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     {l.rotulo}
                   </Link>
                 ))}
+                <a
+                  href="https://github.com/GustavormBorges/guia-sleeprun/issues/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-suave hover:text-destaque"
+                >
+                  Reportar erro
+                </a>
               </nav>
             </div>
             <p
