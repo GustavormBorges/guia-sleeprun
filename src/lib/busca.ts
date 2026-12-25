@@ -1,6 +1,7 @@
 import { familiaDaAbertura } from "./aberturas";
 import { traduzirAbertura } from "./traduzirAbertura";
 import type { Partida } from "./dados";
+import type { ItemDaBusca } from "./indice";
 
 /**
  * Normaliza texto para busca: sem acentos, minúsculo e com qualquer pontuação
@@ -27,6 +28,31 @@ export function idDaVariacao(nomeEmPortugues: string): string {
 export function combinaTodas(texto: string, termoNormalizado: string): boolean {
   const normalizado = normalizar(texto);
   return termoNormalizado.split(" ").every((palavra) => normalizado.includes(palavra));
+}
+
+export type CorCurta = "b" | "p";
+
+/** Filtros da busca geral e da página da família; vazio é desligado. */
+export type Filtros = { temporada: string; familia: string; variacao: string; resultado: string; cor: CorCurta | "" };
+
+/** A cor do Krikor no endereço (`?c=b`); qualquer outro valor é "todas". */
+export function corDoEndereco(params: { get(nome: string): string | null }): CorCurta | "" {
+  const c = params.get("c");
+  return c === "b" || c === "p" ? c : "";
+}
+
+export function passaNosFiltros(i: ItemDaBusca, f: Filtros): boolean {
+  if (f.temporada && String(i.t) !== f.temporada) return false;
+  if (f.familia && i.f !== f.familia) return false;
+  if (f.variacao && idDaVariacao(i.a) !== f.variacao) return false;
+  if (f.resultado && i.r !== f.resultado) return false;
+  return !f.cor || i.c === f.cor;
+}
+
+/** Quantas partidas cada opção de cor mostraria: todos os filtros valem, menos o da própria cor. */
+export function contarPorCor(itens: ItemDaBusca[], filtros: Filtros): Record<CorCurta | "", number> {
+  const contar = (cor: CorCurta | "") => itens.filter((i) => passaNosFiltros(i, { ...filtros, cor })).length;
+  return { "": contar(""), b: contar("b"), p: contar("p") };
 }
 
 /** Como `Map.groupBy`, que falta no Safari anterior ao 17.4. */

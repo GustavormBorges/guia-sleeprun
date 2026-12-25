@@ -21,7 +21,9 @@ const MINIMO_NO_ADVERSARIO = 4;
 export function palavras(texto: string): string[] {
   return normalizar(texto.replace(/['’]/g, ""))
     .split(" ")
-    .filter((p) => p && !LIGACOES.has(p));
+    .filter((p) => p && !LIGACOES.has(p))
+    // "Ataque Clássico" e "Variação Clássica": o gênero vem do substantivo, a busca é a mesma.
+    .map((p) => (p === "classico" ? "classica" : p));
 }
 
 type NomesDoItem = { pt: string[]; en: string[]; aberturaPt: string[]; aberturaEn: string[] };

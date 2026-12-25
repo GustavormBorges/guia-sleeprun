@@ -36,6 +36,8 @@ const APROVADO: Array<[string, string, number, [number, number, number]]> = [
   ["réti", "abertura", 15, [1, 0, 0]],
   ["moderna", "abertura", 20, [62, 0, 0]],
   ["peão da dama", "abertura", 93, [0, 0, 0]],
+  ["clássica", "nome", 87, [0, 1, 0]],
+  ["clássico", "nome", 87, [0, 1, 0]],
   ["siciliana fechada", "sistema", 17, [0, 0, 0]],
   ["caro kann avanço", "sistema", 33, [0, 0, 0]],
   ["siciliana quatro cavalos", "sistema", 8, [0, 0, 0]],

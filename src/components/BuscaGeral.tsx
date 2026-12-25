@@ -2,7 +2,16 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { chaveData, combinaTodas, idDaVariacao, normalizar } from "@/lib/busca";
+import {
+  chaveData,
+  combinaTodas,
+  contarPorCor,
+  corDoEndereco,
+  normalizar,
+  passaNosFiltros,
+  type CorCurta,
+  type Filtros,
+} from "@/lib/busca";
 import { foraDaContagem, reconhecerAbertura } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
@@ -18,7 +27,9 @@ import {
 } from "./Controles";
 import { ForaDaContagem } from "./ForaDaContagem";
 import { ListaDeVideos } from "./ListaDeVideos";
+import { SeletorDeCor } from "./SeletorDeCor";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
+import { useVoltarDaCor } from "./useVoltarDaCor";
 import { Peao } from "./Peao";
 
 type Familia = { slug: string; nome: string };
@@ -64,7 +75,7 @@ export function BuscaGeral({
   const [temporada, setTemporada] = useState(() => escolha(params.get("t"), ["1", "2", "3", "4", "5", "6", "7"]));
   const [familia, setFamilia] = useState(() => escolha(params.get("f"), familias.map((f) => f.slug)));
   const [resultado, setResultado] = useState(() => escolha(params.get("r"), ["v", "e", "d"]));
-  const [cor, setCor] = useState(() => escolha(params.get("c"), ["b", "p"]));
+  const [cor, setCor] = useState(() => corDoEndereco(params));
   const [ordem, setOrdem] = useState<Ordem>(() => (escolha(params.get("o"), ["rating", "precisao"]) || "data") as Ordem);
   const [sentido, setSentido] = useState<Sentido>(
     () => (escolha(params.get("s"), ["crescente", "decrescente"]) || sentidoPadrao(ordem)) as Sentido,
@@ -96,28 +107,25 @@ export function BuscaGeral({
   const reconhecida = useMemo(() => reconhecerAbertura(q, itens), [q, itens]);
   const abertura = textoLivre ? undefined : reconhecida;
 
-  const { filtrados, fora } = useMemo(() => {
+  const { filtrados, fora, porCor } = useMemo(() => {
     const termo = normalizar(q.trim());
+    const filtros: Filtros = { temporada, familia, variacao, resultado, cor };
     const filtrar = (lista: ItemDaBusca[]) =>
       lista
-        .filter((i) => {
-          if (temporada && String(i.t) !== temporada) return false;
-          if (familia && i.f !== familia) return false;
-          if (variacao && idDaVariacao(i.a) !== variacao) return false;
-          if (resultado && i.r !== resultado) return false;
-          return !cor || i.c === cor;
-        })
+        .filter((i) => passaNosFiltros(i, filtros))
         .sort((a, b) => (sentido === "crescente" ? 1 : -1) * ORDENS[ordem](a, b));
     if (abertura) {
       const { nome, titulo, adversario } = foraDaContagem(q, abertura, itens);
       return {
         filtrados: filtrar(abertura.itens),
+        porCor: contarPorCor(abertura.itens, filtros),
         fora: { nome: filtrar(nome), titulo: filtrar(titulo), adversario: filtrar(adversario) },
       };
     }
     const comTexto = (i: ItemDaBusca) =>
       !termo || combinaTodas(`${i.a} ${i.ao} ${i.v} ${i.ti} ${nomeDaFamilia.get(i.f) ?? ""}`, termo);
-    return { filtrados: filtrar(itens.filter(comTexto)), fora: undefined };
+    const comTermo = itens.filter(comTexto);
+    return { filtrados: filtrar(comTermo), porCor: contarPorCor(comTermo, filtros), fora: undefined };
   }, [itens, q, abertura, temporada, familia, variacao, resultado, cor, ordem, sentido, nomeDaFamilia]);
 
   const nomeDaVariacao = variacoes.find((x) => x.id === variacao)?.nome;
@@ -135,9 +143,9 @@ export function BuscaGeral({
   const comResultado = v + d + e;
   const aproveitamento = comResultado ? Math.round(((v + e / 2) / comResultado) * 100) : null;
 
-  // Quantos filtros fogem do padrão (a busca por texto fica sempre à vista, então não conta).
+  // Quantos filtros do painel fogem do padrão (a busca por texto e a cor ficam sempre à vista).
   const filtrosAtivos =
-    [temporada, ocultarFamilia ? "" : familia, resultado, cor].filter(Boolean).length +
+    [temporada, ocultarFamilia ? "" : familia, resultado].filter(Boolean).length +
     (ordem !== "data" ? 1 : 0) +
     (sentido !== sentidoPadrao(ordem) ? 1 : 0);
 
@@ -146,6 +154,13 @@ export function BuscaGeral({
       definir(valor);
       setLimite(POR_PAGINA);
     };
+  }
+
+  const marcarNoHistorico = useVoltarDaCor(mudar(setCor));
+  function escolherCor(nova: CorCurta | "") {
+    if (nova === cor) return;
+    marcarNoHistorico();
+    mudar(setCor)(nova);
   }
 
   function buscar(termo: string) {
@@ -157,7 +172,8 @@ export function BuscaGeral({
     setTemporada("");
     setFamilia("");
     setResultado("");
-    mudar(setCor)("");
+    escolherCor("");
+    setLimite(POR_PAGINA);
     if (variacao) aoMudarVariacao("");
   }
 
@@ -189,7 +205,7 @@ export function BuscaGeral({
           Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
         </button>
       </div>
-      <div id="filtros-busca" hidden={!filtrosAbertos} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div id="filtros-busca" hidden={!filtrosAbertos} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Campo rotulo="Temporada">
           <select
             value={temporada}
@@ -232,17 +248,6 @@ export function BuscaGeral({
             <option value="d">Derrotas</option>
           </select>
         </Campo>
-        <Campo rotulo="Cor do Krikor">
-          <select
-            value={cor}
-            onChange={(ev) => mudar(setCor)(ev.target.value)}
-            className={ESTILO_CONTROLE}
-          >
-            <option value="">Qualquer</option>
-            <option value="b">Brancas</option>
-            <option value="p">Pretas</option>
-          </select>
-        </Campo>
         <SeletorDeOrdem
           ordem={ordem}
           sentido={sentido}
@@ -283,6 +288,8 @@ export function BuscaGeral({
           aoVerVariacao={aoMudarVariacao}
         />
       )}
+
+      <SeletorDeCor cor={cor} contagem={porCor} aoMudar={escolherCor} />
 
       <p className="mt-5 font-mono text-xs text-suave" aria-live="polite">
         <strong className="text-foreground">{filtrados.length}</strong>
