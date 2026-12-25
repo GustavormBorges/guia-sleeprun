@@ -7,17 +7,22 @@ export type VideoDaOrdem = [string, number, 0 | 1, string[]];
 export type OrdemDosVideos = {
   versao: 2;
   temporadas: { n: number; videos: VideoDaOrdem[] }[];
+  /** Partidas que entraram depois: vão no fim do código de transferência, para não deslocar as outras. */
+  novas: string[];
 };
+
+/** Partidas que ganharam vídeo quando já havia códigos por aí. Só acrescente no fim. */
+const NOVAS = ["82150214299", "107271665845"];
 
 /**
  * Todos os vídeos e partidas numa ordem fixa (temporada por temporada, na ordem da planilha).
- * É a base do "já vi" e do código de transferência: vídeos novos entram no fim da sua temporada,
- * e como a T7 é a última, códigos antigos continuam valendo.
- * shortcut: partida incluída no meio da planilha desloca os códigos já gerados; se isso acontecer, versionar a ordem.
+ * É a base do "já vi" e do código de transferência. Partida incluída no meio da planilha tem de entrar
+ * em `NOVAS`; no fim da T7, que é a última, não precisa.
  */
 export function ordemDosVideos(): OrdemDosVideos {
   return {
     versao: 2,
+    novas: NOVAS,
     temporadas: TEMPORADAS.map((n) => {
       const porId = new Map<string, VideoDaOrdem>();
       const videos: VideoDaOrdem[] = [];

@@ -117,9 +117,13 @@ export function carregarOrdem(): Promise<OrdemDosVideos> {
   return ordem;
 }
 
-/** Os ids das partidas em ordem, de todas as temporadas. */
-export const idsEmOrdem = (o: OrdemDosVideos) =>
-  o.temporadas.flatMap((t) => t.videos.flatMap((v) => v[3]));
+/** Os ids das partidas na ordem do código de transferência: as que entraram depois vão no fim. */
+export function idsEmOrdem(o: OrdemDosVideos): string[] {
+  const ids = o.temporadas.flatMap((t) => t.videos.flatMap((v) => v[3]));
+  // Um videos.json guardado pelo app antes de `novas` existir vem sem o campo.
+  const novas = o.novas ?? [];
+  return [...ids.filter((id) => !novas.includes(id)), ...novas];
+}
 
 /** Id de 11 caracteres de um link do YouTube (versão sem dependências do servidor). */
 export function idDoLink(link: string): string | null {
