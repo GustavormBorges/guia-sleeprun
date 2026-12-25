@@ -11,7 +11,7 @@ A primeira cena da partida no vídeo já tem lances feitos: o primeiro lance nã
 - tico10011, T7, `XlBDrZDoalw`: aos 6 s, com um aviso na tela de que houve problema com o microfone.
 - ngahandze, T7, `5-WWT8-Lc0w`: aos 6 s, com 2 lances de cada lado.
 - Skydawg1001, T3, `xcA6-fdvIxM`: aos 6 s, com os cavalos já fora; aos 13 s ele volta a posição e refaz os lances.
-- jadraki11, T6, `M1sr8mh3YUg`: tabuleiro inicial até os 32 s e corte, aos 33 s, para a partida já na dama.
+- jadraki11, T6, `M1sr8mh3YUg`: tabuleiro inicial até os 32 s e corte, aos 33 s, para a partida com uns 7 lances feitos.
 
 ## Sem vídeo (26)
 
