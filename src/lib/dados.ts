@@ -211,8 +211,8 @@ export function montarTemporada(numero: number, partidas: Partida[]): Temporada 
   };
 }
 
-/** Rating do Krikor no episódio ("1049–1057", ou um número só); vazio se não houver. */
-export function faixaDeRating(ep: Episodio): string {
+/** Rating do Krikor num episódio ou em qualquer grupo de partidas ("1049–1057", ou um número só); vazio se não houver. */
+export function faixaDeRating(ep: Pick<Episodio, "partidas">): string {
   const r = ratingsDaSerie(ep.partidas);
   if (r.length === 0) return "";
   const min = Math.min(...r);
@@ -222,7 +222,7 @@ export function faixaDeRating(ep: Episodio): string {
 
 /**
  * Junta o conteúdo aos episódios pelo id do vídeo e ordena pelo número do episódio.
- * Um vídeo de fora da série (live de outro canal, episódio bônus) não tem número: fica logo depois do
+ * Um vídeo de fora da série (fora da playlist, episódio bônus) não tem número: fica logo depois do
  * vídeo que o antecede na planilha. As partidas sem vídeo na série ficam no fim.
  */
 export function juntarConteudo(

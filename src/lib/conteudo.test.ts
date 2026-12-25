@@ -19,13 +19,13 @@ const COM_CONTEUDO: Record<number, number> = {
   2: 192,
   3: 206,
   4: 271,
-  5: 158,
+  5: 160,
   6: 169,
   7: 104,
 };
 
 /** Episódios que o guia de referência não cobre: entram só com título. */
-const SEM_RESUMO = new Set(["RYSHNV6mb4U", "79HZ3F6nV_s", "qqNxfVPfofA", "-ZiiNYYBTw0"]);
+const SEM_RESUMO = new Set(["RYSHNV6mb4U", "79HZ3F6nV_s", "qqNxfVPfofA", "-ZiiNYYBTw0", "eObxrWhgEO0", "Uk9U1itCFUI"]);
 
 describe.each(Object.entries(COM_CONTEUDO).map(([n, total]) => [Number(n), total]))(
   "conteúdo da temporada %i (%i episódios)",
@@ -93,11 +93,11 @@ describe("temporada 2", () => {
     }
   });
 
-  it("deixa a live de outro canal logo depois do episódio 181, sem número", () => {
+  it("deixa o vídeo fora da playlist logo depois do episódio 186, sem número", () => {
     const i = episodios.findIndex((x) => x.conteudo?.foraDaSerie);
     expect(i).toBeGreaterThan(0);
-    expect(episodios[i - 1].numero).toBe(181);
-    expect(episodios[i + 1].numero).toBe(182);
+    expect(episodios[i - 1].numero).toBe(186);
+    expect(episodios[i + 1].numero).toBe(187);
     expect(temResumo(episodios[i].conteudo)).toBe(false);
   });
 });

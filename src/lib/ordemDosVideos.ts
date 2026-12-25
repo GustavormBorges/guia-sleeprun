@@ -12,7 +12,7 @@ export type OrdemDosVideos = {
 };
 
 /** Partidas que ganharam vídeo quando já havia códigos por aí. Só acrescente no fim. */
-const NOVAS = ["82150214299", "107271665845", "48382134443"];
+const NOVAS = ["82150214299", "107271665845", "48382134443", "117392406885", "117460778315"];
 
 /**
  * Todos os vídeos e partidas numa ordem fixa (temporada por temporada, na ordem da planilha).
