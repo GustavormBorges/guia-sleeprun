@@ -32,7 +32,7 @@ export function TituloDePagina({
           {voltar && (
             <Link
               href={voltar.href}
-              className="mb-4 inline-block font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground"
+              className="relative z-10 mb-1 inline-flex min-h-11 items-center font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground"
             >
               ← {voltar.rotulo}
             </Link>

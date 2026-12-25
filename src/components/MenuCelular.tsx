@@ -25,16 +25,19 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
   useEffect(() => {
     if (!aberto) return;
     const fechar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setAberto(false);
-        botao.current?.focus();
-      }
+      if (e.key === "Escape") setAberto(false);
     };
+    // O resto da página sai do Tab e do leitor de tela enquanto o menu cobre tudo.
+    const atras = [...document.body.children].filter((el) => el !== painel.current && !el.hasAttribute("inert"));
+    for (const el of atras) el.setAttribute("inert", "");
+    const botaoDoMenu = botao.current;
     document.documentElement.style.overflow = "hidden";
     painel.current?.querySelector<HTMLElement>("input")?.focus();
     window.addEventListener("keydown", fechar);
     return () => {
       document.documentElement.style.overflow = "";
+      for (const el of atras) el.removeAttribute("inert");
+      botaoDoMenu?.focus({ preventScroll: true });
       window.removeEventListener("keydown", fechar);
     };
   }, [aberto]);
@@ -47,7 +50,7 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
         onClick={() => setAberto((a) => !a)}
         aria-expanded={aberto}
         aria-controls="menu-celular"
-        className="flex h-10 items-center gap-2 rounded-sm border border-borda px-2.5 font-mono text-xs tracking-widest uppercase sm:px-3"
+        className="flex h-11 items-center gap-2 rounded-sm border border-borda px-2.5 font-mono text-xs tracking-widest uppercase sm:px-3"
       >
         Menu ☰
       </button>
@@ -65,11 +68,8 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
           <div className="mb-6 flex justify-end">
             <button
               type="button"
-              onClick={() => {
-                setAberto(false);
-                botao.current?.focus();
-              }}
-              className="flex h-10 items-center rounded-sm border border-sobre-destaque px-3 font-mono text-xs tracking-widest uppercase"
+              onClick={() => setAberto(false)}
+              className="flex h-11 items-center rounded-sm border border-sobre-destaque px-3 font-mono text-xs tracking-widest uppercase"
             >
               Fechar ✕
             </button>
@@ -80,7 +80,11 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
           <nav aria-label="Principal (celular)" className="mt-8 flex-1">
             <ul>
               <li>
-                <Link href="/" className="block border-b border-sobre-destaque/20 py-2 font-display text-5xl uppercase">
+                <Link
+                  href="/"
+                  onClick={() => setAberto(false)}
+                  className="block border-b border-sobre-destaque/20 py-2 font-display text-[clamp(2rem,12vw,3rem)] leading-none uppercase"
+                >
                   Início
                 </Link>
               </li>
@@ -88,8 +92,9 @@ export function MenuCelular({ links }: { links: LinkDoMenu[] }) {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    onClick={() => setAberto(false)}
                     aria-current={rota === l.href ? "page" : undefined}
-                    className="block border-b border-sobre-destaque/20 py-2 font-display text-5xl uppercase aria-[current=page]:underline"
+                    className="block border-b border-sobre-destaque/20 py-2 font-display text-[clamp(2rem,12vw,3rem)] leading-none uppercase aria-[current=page]:underline"
                   >
                     {l.rotulo}
                   </Link>

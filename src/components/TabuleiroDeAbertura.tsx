@@ -13,8 +13,9 @@ import {
 import { tocar } from "@/lib/som";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 
+// aria-disabled, e não disabled: desligar o botão no fim da linha tirava o foco e as setas paravam.
 const BOTAO =
-  "rounded-sm border border-borda px-3 py-1.5 font-mono text-sm text-suave transition-colors hover:border-destaque hover:text-foreground disabled:opacity-40 disabled:hover:border-borda disabled:hover:text-suave";
+  "rounded-sm border border-borda px-3 py-1.5 font-mono text-sm text-suave transition-colors hover:border-destaque hover:text-foreground aria-disabled:opacity-40 aria-disabled:hover:border-borda aria-disabled:hover:text-suave";
 
 /**
  * Tabuleiro de uma família de abertura: escolha a linha, ande lance a lance (botões ou setas
@@ -45,6 +46,8 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
   const ir = (delta: number) => irPara(passo + delta);
 
   const aoTeclar = (e: KeyboardEvent<HTMLDivElement>) => {
+    // Ctrl+F, Alt+← e companhia são do navegador.
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.target instanceof HTMLElement && e.target.tagName === "BUTTON" && e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     if (e.key === "ArrowRight") ir(1);
     else if (e.key === "ArrowLeft") ir(-1);
@@ -100,16 +103,16 @@ export function TabuleiroDeAbertura({ linhas }: { linhas: LinhaDeAbertura[] }) {
           />
           {/* Os botões de lance têm o som da peça; o clique genérico fica de fora. */}
           <div data-som-silencio className="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" className={BOTAO} onClick={() => irPara(0)} disabled={passo === 0} aria-label="Ir para o início">
+            <button type="button" className={BOTAO} onClick={() => irPara(0)} aria-disabled={passo === 0} aria-label="Ir para o início">
               «
             </button>
-            <button type="button" className={BOTAO} onClick={() => ir(-1)} disabled={passo === 0} aria-label="Lance anterior">
+            <button type="button" className={BOTAO} onClick={() => ir(-1)} aria-disabled={passo === 0} aria-label="Lance anterior">
               ‹
             </button>
-            <button type="button" className={BOTAO} onClick={() => ir(1)} disabled={passo === total} aria-label="Próximo lance">
+            <button type="button" className={BOTAO} onClick={() => ir(1)} aria-disabled={passo === total} aria-label="Próximo lance">
               ›
             </button>
-            <button type="button" className={BOTAO} onClick={() => irPara(total)} disabled={passo === total} aria-label="Ir para o último lance">
+            <button type="button" className={BOTAO} onClick={() => irPara(total)} aria-disabled={passo === total} aria-label="Ir para o último lance">
               »
             </button>
             <button type="button" className={`${BOTAO} ml-auto`} onClick={() => {

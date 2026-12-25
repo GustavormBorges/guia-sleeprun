@@ -41,11 +41,12 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
         esquerda={`Guia SleepReRun · Edição nº ${n}`}
         direita={`${temporada.primeiraData} a ${temporada.ultimaData}`}
       />
-      <Link href="/temporada/" className="font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
+      {/* z-10: o "T4" gigante, de linha curta, cobria o link e engolia o clique. */}
+      <Link href="/temporada/" className="relative z-10 inline-flex min-h-11 items-center font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
         ← Todas as temporadas
       </Link>
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
+      <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
         <h1 className="font-display text-[clamp(6rem,22vw,14rem)] leading-[0.78] uppercase">
           <span className="sr-only">Temporada </span>
           <span aria-hidden="true">T</span>

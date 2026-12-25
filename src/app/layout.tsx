@@ -95,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="hidden shrink-0 lg:block">
               <BuscaDoTopo />
             </div>
-            <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+            <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
               <BotaoDeSom />
               <MenuCelular links={LINKS} />
             </div>

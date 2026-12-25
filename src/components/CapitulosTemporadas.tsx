@@ -17,7 +17,11 @@ function NumeroDaTemporada({ n, className }: { n: number; className: string }) {
 
 function PainelDoCapitulo({ c }: { c: Capitulo }) {
   return (
-    <article className="flex w-[86vw] shrink-0 snap-start flex-col justify-center gap-5 border-r border-borda px-5 sm:px-10 lg:w-auto lg:flex-row lg:items-center lg:gap-12 lg:px-14">
+    <article
+      // O Tab parava com o botão cortado na borda: o painel do foco vem inteiro para a tela.
+      onFocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest", inline: "start" })}
+      className="flex w-[86vw] shrink-0 snap-start flex-col justify-center gap-5 border-r border-borda px-5 sm:px-10 lg:w-auto lg:flex-row lg:items-center lg:gap-12 lg:px-14"
+    >
       {/* No celular, tabuleiro pequeno e número lado a lado; no desktop, o número vai para a ficha. */}
       <div className="flex items-end gap-4 lg:block">
         <div className="w-[min(40vw,24svh)] shrink-0 lg:w-[min(42svh,420px)]">

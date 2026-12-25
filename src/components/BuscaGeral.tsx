@@ -274,7 +274,7 @@ export function BuscaGeral({
         </p>
       )}
 
-      {q.trim() && (
+      {normalizar(q) && (
         <CaminhoDaBusca
           busca={q}
           itens={itens}

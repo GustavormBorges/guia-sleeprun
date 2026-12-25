@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -10,6 +10,7 @@ export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
   const roteador = useRouter();
   const naBusca = usePathname().startsWith("/busca");
   const campo = useRef<HTMLInputElement>(null);
+  const id = useId();
   const [termo, setTermo] = useState("");
 
   useEffect(() => {
@@ -39,12 +40,12 @@ export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
       }}
       className="relative w-full md:w-56 lg:w-64"
     >
-      <label htmlFor="busca-topo" className="sr-only">
+      <label htmlFor={id} className="sr-only">
         Buscar abertura, adversário ou título
       </label>
       <input
         ref={campo}
-        id="busca-topo"
+        id={id}
         type="search"
         value={termo}
         onChange={(e) => setTermo(e.target.value)}

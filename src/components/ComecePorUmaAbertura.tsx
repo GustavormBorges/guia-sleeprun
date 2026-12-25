@@ -10,7 +10,7 @@ export function ComecePorUmaAbertura({ entradas }: { entradas: Entrada[] }) {
         <h2 id="titulo-entradas" className="font-display text-3xl uppercase sm:text-5xl">
           Comece por uma abertura
         </h2>
-        <Link href="/aberturas/" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-destaque">
+        <Link href="/aberturas/" className="relative z-10 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-destaque">
           Ver todas as aberturas
         </Link>
       </div>

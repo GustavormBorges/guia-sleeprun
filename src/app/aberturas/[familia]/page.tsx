@@ -46,10 +46,10 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
       <LinhaDeEdicao esquerda="Guia SleepReRun · Caderno de aberturas" direita="Edição especial · 7 temporadas" />
       <header className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
         <div>
-          <Link href="/aberturas/" className="font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
+          <Link href="/aberturas/" className="relative z-10 inline-flex min-h-11 items-center font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
             ← Todas as aberturas
           </Link>
-          <h1 className="mt-4 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.85] uppercase">{e.familia.nome}</h1>
+          <h1 className="mt-1 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.85] uppercase">{e.familia.nome}</h1>
         </div>
         <div>
           <dl className="font-mono">

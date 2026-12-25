@@ -20,7 +20,8 @@ export default function PaginaDeBusca() {
           abertura, resultado e cor do Krikor. Os números de vitórias consideram só as partidas filtradas.
         </p>
       </TituloDePagina>
-      <div className="mt-10">
+      {/* Altura reservada: sem ela o rodapé aparecia no alto e pulava quando a lista chegava. */}
+      <div className="mt-10 min-h-svh">
         <Suspense fallback={<p className="text-suave">Carregando a busca…</p>}>
           <BuscaGeral itens={itens} familias={FAMILIAS} />
         </Suspense>

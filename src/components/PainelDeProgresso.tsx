@@ -14,6 +14,16 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const BOTAO =
   "inline-flex h-11 items-center px-5 font-mono text-sm transition-colors";
 
+/** O código que veio no endereço; um link cortado no meio de um "%" fica como está, sem derrubar a página. */
+function codigoDoEndereco(): string {
+  const texto = window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(texto);
+  } catch {
+    return texto;
+  }
+}
+
 /** Progresso por temporada, código e QR para levar a outro aparelho, e o campo para trazer de outro. */
 export function PainelDeProgresso() {
   const ordem = useOrdemDosVideos();
@@ -21,9 +31,7 @@ export function PainelDeProgresso() {
   // Quem abre o link do QR chega com o código no endereço (#1ABC-…): já vem no campo. O campo só
   // aparece depois que a lista de vídeos carrega, então ler o endereço aqui não diverge do HTML estático.
   const [digitado, setDigitado] = useState(() =>
-    typeof window === "undefined"
-      ? ""
-      : decodeURIComponent(window.location.hash.slice(1)),
+    typeof window === "undefined" ? "" : codigoDoEndereco(),
   );
   const [chegouComCodigo] = useState(
     () => typeof window !== "undefined" && window.location.hash.length > 1,

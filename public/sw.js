@@ -8,7 +8,7 @@
 // Ao instalar, guarda as páginas principais e os arquivos que elas usam, para a primeira
 // visita offline já funcionar. As outras páginas ficam guardadas conforme a pessoa as abre.
 
-const VERSAO = "v22";
+const VERSAO = "v23";
 const CACHE_ESTATICO = `guia-estatico-${VERSAO}`;
 const CACHE_PAGINAS = `guia-paginas-${VERSAO}`;
 const CACHE_ARQUIVOS = `guia-arquivos-${VERSAO}`;
@@ -103,7 +103,11 @@ async function redePrimeiro(requisicao, nomeDoCache = CACHE_PAGINAS, reserva = B
     if (resposta.ok) await cache.put(requisicao, resposta.clone());
     return resposta;
   } catch (erro) {
-    const guardada = (await cache.match(requisicao)) ?? (reserva ? await cache.match(reserva) : undefined);
+    // Os filtros ficam no endereço (?q=, ?sistema=), mas a página guardada é a mesma.
+    const guardada =
+      (await cache.match(requisicao)) ??
+      (await cache.match(requisicao, { ignoreSearch: true })) ??
+      (reserva ? await cache.match(reserva) : undefined);
     if (guardada) return guardada;
     throw erro;
   }
