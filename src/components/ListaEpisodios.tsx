@@ -21,11 +21,12 @@ import {
 import { chaveDaPartida } from "@/lib/vistos";
 import { CaminhoNaTemporada, NadaNaTemporada, useBuscaDaTemporada } from "./BuscaDaTemporada";
 import { ForaDaContagem } from "./ForaDaContagem";
+import { SO_NAO_VISTAS } from "./ProgressoDoEstudo";
 import { ListaDeVideos } from "./ListaDeVideos";
 import { SeletorDeCor } from "./SeletorDeCor";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
-import { Peao } from "./Peao";
+import { Seta } from "./Seta";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { useVistos } from "./useVistos";
 
@@ -185,7 +186,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
 
   return (
     <>
-      <div className="mt-8 space-y-3">
+      <div className="mt-5 space-y-3">
         <div className="flex items-end gap-2">
           <div className="min-w-0 flex-1">
             <Campo rotulo={`Buscar na temporada ${temporada}`}>
@@ -204,11 +205,11 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
             onClick={() => setFiltrosAbertos((a) => !a)}
             aria-expanded={filtrosAbertos}
             aria-controls="filtros-temporada"
-            className={`min-h-11 shrink-0 rounded-sm border px-4 py-2 font-mono text-sm transition-colors ${
-              filtrosAbertos || filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-suave/60 hover:border-suave"
+            className={`min-h-11 shrink-0 rounded-sm border px-4 py-2 font-meta text-sm transition-colors ${
+              filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-suave/60 text-suave hover:text-foreground"
             }`}
           >
-            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao emPe={filtrosAbertos} />
+            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Seta aberta={filtrosAbertos} />
           </button>
         </div>
         <div id="filtros-temporada" hidden={!filtrosAbertos} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -240,6 +241,9 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           }}
           aoMudarSentido={setSentido}
         />
+        <Link href="/busca/" className="inline-flex min-h-11 items-center self-end font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
+          Filtrar nas 7 temporadas
+        </Link>
         </div>
       </div>
       {familiaDividida && <AvisoDaFamiliaDividida />}
@@ -251,7 +255,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
         aoBuscar={buscar}
       />
       <SeletorDeCor cor={cor} contagem={porCor} aoMudar={escolherCor} />
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-suave">
+      <div className="mt-1 flex flex-wrap items-center gap-x-5 font-meta text-sm text-suave">
         <p aria-live="polite">
           {contagem}
         </p>
@@ -259,16 +263,10 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           type="button"
           onClick={() => setSoNaoVistos((v) => !v)}
           aria-pressed={soNaoVistos}
-          className="min-h-11 rounded-sm border border-suave/60 px-3 transition-colors hover:border-suave aria-pressed:border-destaque aria-pressed:text-destaque"
+          className={SO_NAO_VISTAS}
         >
-          Só as que não vi
+          {soNaoVistos && "✓ "}Só as que não vi
         </button>
-        <Link href="/busca/" className="inline-flex min-h-11 items-center underline decoration-suave/50 underline-offset-2 hover:text-foreground">
-          Filtrar nas 7 temporadas
-        </Link>
-        <Link href="/progresso/" className="inline-flex min-h-11 items-center underline decoration-suave/50 underline-offset-2 hover:text-foreground">
-          Seu progresso
-        </Link>
       </div>
 
       {visiveis.length === 0 && (

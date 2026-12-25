@@ -7,7 +7,7 @@ import type { ForaDaContagem as Grupos } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
 import { ListaDeItens } from "./ListaDeVideos";
-import { Peao } from "./Peao";
+import { Seta } from "./Seta";
 
 const MOTIVOS: Array<[keyof Grupos, string]> = [
   ["nome", "Outras aberturas com esse nome"],
@@ -35,16 +35,17 @@ export function ForaDaContagem({ fora, abrirSozinha }: { fora: Grupos; abrirSozi
   if (grupos.length === 0) return null;
   const total = grupos.reduce((s, [motivo]) => s + fora[motivo].length, 0);
   return (
-    <div className="mt-5 rounded-sm border border-borda p-4 sm:p-6">
+    <div className="mt-3 border-y border-borda">
       <button
         type="button"
         onClick={() => setEscolha(!aberta)}
         aria-expanded={aberta}
         aria-controls="fora-da-contagem"
-        className="min-h-11 w-full cursor-pointer text-left hover:text-destaque"
+        className="min-h-11 w-full cursor-pointer text-left font-meta text-sm text-suave hover:text-foreground"
       >
-        <Peao emPe={aberta} /> Fora da contagem: {plural(total, "partida", "partidas")}
+        <Seta aberta={aberta} /> Fora da contagem: {plural(total, "partida", "partidas")}
       </button>
+      <div id="fora-da-contagem" hidden={!aberta} className="pb-4">
       <ul className="mt-2 space-y-1 text-sm text-suave">
         {grupos.map(([motivo, rotulo]) => (
           <li key={motivo}>
@@ -53,11 +54,10 @@ export function ForaDaContagem({ fora, abrirSozinha }: { fora: Grupos; abrirSozi
           </li>
         ))}
       </ul>
-      <div id="fora-da-contagem" hidden={!aberta}>
         {aberta &&
           grupos.map(([motivo, rotulo]) => (
             <section key={motivo} aria-label={rotulo} className="mt-8">
-              <h3 className="font-mono text-xs tracking-widest text-suave uppercase">
+              <h3 className="font-meta text-xs text-suave">
                 {rotulo} ({fora[motivo].length})
               </h3>
               <ListaDeItens itens={fora[motivo]} />

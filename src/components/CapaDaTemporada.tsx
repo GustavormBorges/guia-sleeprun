@@ -4,9 +4,9 @@ import type { Temporada } from "@/lib/dados";
 import { contarVideos } from "@/lib/dados";
 import { placar } from "@/lib/placar";
 import { formatarTimer } from "@/lib/timer";
-import { BarraDoPlacar } from "./BarraDoPlacar";
-import { LinhaDeEdicao } from "./LinhaDeEdicao";
+import { FaixaDeNumeros } from "./FaixaDeNumeros";
 import { ProgressoDaTemporada } from "./ProgressoDaTemporada";
+import { ESTILO_TITULO, Voltar } from "./TituloDePagina";
 
 /** Família de abertura que mais apareceu na temporada. */
 function familiaMaisJogada(t: Temporada) {
@@ -23,9 +23,7 @@ function familiaMaisJogada(t: Temporada) {
 }
 
 /**
- * Topo da página da temporada como primeira página de jornal (Gazeta do xadrez): linha de edição,
- * o número gigante, manchete com a subida de rating e uma faixa de colunas
- * com os números da temporada.
+ * Topo da página da temporada: título, subida de rating e os números numa faixa fina.
  */
 export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada; segundos: number }) {
   const n = temporada.numero;
@@ -37,75 +35,32 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
 
   return (
     <header>
-      <LinhaDeEdicao
-        esquerda={`Guia SleepReRun · Edição nº ${n}`}
-        direita={`${temporada.primeiraData} a ${temporada.ultimaData}`}
-      />
-      {/* z-10: o "T4" gigante, de linha curta, cobria o link e engolia o clique. */}
-      <Link href="/temporada/" className="relative z-10 inline-flex min-h-11 items-center font-mono text-xs tracking-widest text-suave uppercase hover:text-foreground">
-        ← Todas as temporadas
-      </Link>
-
-      <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
-        <h1 className="font-display text-[clamp(6rem,22vw,14rem)] leading-[0.78] uppercase">
-          <span className="sr-only">Temporada </span>
-          <span aria-hidden="true">T</span>
-          {n}
-        </h1>
-        <div className="lg:border-l lg:border-borda lg:pl-12">
-          {temRating && (
-            <p className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase">
-              De {temporada.ratingMin} a {temporada.ratingMax}.
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Faixa de colunas com os números da edição. */}
-      <dl className="mt-8 grid grid-cols-2 border-y-4 border-double border-borda font-mono lg:grid-cols-4">
-        <div className="border-r border-b border-borda p-4 lg:border-b-0">
-          <dt className="text-[11px] tracking-widest text-suave uppercase">Tempo de vídeo</dt>
-          <dd className="mt-1 text-xl text-destaque sm:text-2xl">{formatarTimer(segundos)}</dd>
-        </div>
-        <div className="border-b border-borda p-4 lg:border-r lg:border-b-0">
-          <dt className="text-[11px] tracking-widest text-suave uppercase">Partidas</dt>
-          <dd className="mt-1 text-xl sm:text-2xl">
-            {temporada.totalPartidas}
-            <span className="text-sm text-suave"> em {videos} vídeos</span>
-          </dd>
-        </div>
-        <div className="border-r border-borda p-4">
-          <dt className="text-[11px] tracking-widest text-suave uppercase">Placar</dt>
-          <dd className="mt-1 text-xl sm:text-2xl">
-            {pl.total > 0 ? (
-              <>
-                <span className="text-vitoria">{pl.vitorias}V</span> <span className="text-empate">{pl.empates}E</span>{" "}
-                <span className="text-derrota">{pl.derrotas}D</span>
-              </>
-            ) : (
-              "—"
-            )}
-            <div className="mt-2">
-              <BarraDoPlacar placar={pl} />
-            </div>
-          </dd>
-        </div>
-        <div className="p-4">
-          <dt className="text-[11px] tracking-widest text-suave uppercase">Mais jogada</dt>
-          <dd className="mt-1 text-sm sm:text-base">
-            {top ? (
-              <Link href={`/aberturas/${top.slug}/`} className="underline decoration-destaque/50 underline-offset-4 hover:text-destaque">
+      <Voltar href="/temporada/" rotulo="Todas as temporadas" />
+      <h1 className={ESTILO_TITULO}>Temporada {n}</h1>
+      {temRating && (
+        <p className="mt-1 text-lg text-suave">
+          De {temporada.ratingMin} a {temporada.ratingMax}, entre {temporada.primeiraData} e {temporada.ultimaData}.
+        </p>
+      )}
+      <FaixaDeNumeros
+        numeros={[
+          ["Partidas", `${temporada.totalPartidas} em ${videos} vídeos`],
+          ["Vídeo", formatarTimer(segundos)],
+          ["Placar", pl.total > 0 ? `${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D` : "—"],
+          [
+            "Mais jogada",
+            top ? (
+              <Link key="top" href={`/aberturas/${top.slug}/`} className="-my-3 inline-block py-3 underline decoration-suave/40 underline-offset-4 hover:text-destaque">
                 {top.nome}
               </Link>
             ) : (
               "—"
-            )}
-          </dd>
-        </div>
-      </dl>
-      <div className="mt-5">
+            ),
+          ],
+        ]}
+      >
         <ProgressoDaTemporada temporada={n} />
-      </div>
+      </FaixaDeNumeros>
     </header>
   );
 }

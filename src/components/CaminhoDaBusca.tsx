@@ -47,7 +47,7 @@ function partes(r: Reconhecida, itens: ItemDaBusca[]): Parte[] {
     }));
 }
 
-const ESTILO_LINK = "cursor-pointer text-foreground underline underline-offset-4 hover:text-destaque";
+const ESTILO_LINK = "-my-3 inline-block cursor-pointer py-3 text-foreground underline underline-offset-4 hover:text-destaque";
 
 type Props = {
   busca: string;

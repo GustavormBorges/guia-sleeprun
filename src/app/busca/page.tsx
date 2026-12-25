@@ -20,7 +20,7 @@ export default function PaginaDeBusca() {
         </p>
       </TituloDePagina>
       {/* Altura reservada: sem ela o rodapé aparecia no alto e pulava quando a lista chegava. */}
-      <div className="mt-10 min-h-svh">
+      <div className="mt-4 min-h-svh">
         <Suspense fallback={<p className="text-suave">Carregando a busca…</p>}>
           <BuscaGeral itens={itens} familias={FAMILIAS} />
         </Suspense>

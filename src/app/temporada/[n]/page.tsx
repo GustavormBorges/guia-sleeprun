@@ -40,15 +40,15 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
     <>
       <CapaDaTemporada temporada={temporada} segundos={duracaoDaTemporada(numero)} />
 
-      {/* Troca de temporada como a faixa de splits do hero. */}
-      <nav aria-label="Trocar de temporada" className="mt-10">
-        <ul className="grid grid-cols-7 border-y border-borda font-mono text-sm">
+      {/* Troca de temporada: navegação secundária, só o sublinhado marca a atual. */}
+      <nav aria-label="Trocar de temporada" className="mt-3">
+        <ul className="grid max-w-xl grid-cols-7 font-meta text-sm">
           {TEMPORADAS.map((t) => (
-            <li key={t} className="border-r border-borda last:border-r-0">
+            <li key={t}>
               <Link
                 href={`/temporada/${t}/`}
                 aria-current={t === numero ? "page" : undefined}
-                className="flex min-h-11 items-center justify-center transition-colors hover:bg-card-alto aria-[current=page]:bg-destaque aria-[current=page]:text-sobre-destaque"
+                className="flex min-h-11 items-center justify-center border-b-2 border-borda text-suave transition-colors hover:text-foreground aria-[current=page]:border-destaque aria-[current=page]:text-foreground"
               >
                 T{t}
               </Link>
@@ -75,14 +75,14 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
 
       <nav className="mt-16 flex justify-between border-t border-borda pt-6" aria-label="Temporadas">
         {anterior ? (
-          <Link href={`/temporada/${anterior}/`} className="inline-flex min-h-11 items-center font-display text-2xl uppercase hover:text-destaque">
+          <Link href={`/temporada/${anterior}/`} className="inline-flex min-h-11 items-center font-meta text-sm text-suave hover:text-destaque">
             ← Temporada {anterior}
           </Link>
         ) : (
           <span />
         )}
         {proxima ? (
-          <Link href={`/temporada/${proxima}/`} className="inline-flex min-h-11 items-center font-display text-2xl uppercase hover:text-destaque">
+          <Link href={`/temporada/${proxima}/`} className="inline-flex min-h-11 items-center font-meta text-sm text-suave hover:text-destaque">
             Temporada {proxima} →
           </Link>
         ) : (

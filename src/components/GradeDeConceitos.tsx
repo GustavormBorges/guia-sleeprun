@@ -22,9 +22,7 @@ function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => voi
       type="button"
       onClick={onClick}
       aria-pressed={ativo}
-      className={`border-r border-borda min-h-11 px-1 py-2.5 text-center font-mono text-xs transition-colors last:border-r-0 sm:text-sm ${
-        ativo ? "bg-destaque text-sobre-destaque" : "text-suave hover:bg-card-alto hover:text-foreground"
-      }`}
+      className="-mb-px min-h-11 cursor-pointer border-b-2 border-transparent px-1 font-meta text-sm text-suave transition-colors hover:text-foreground aria-pressed:border-destaque aria-pressed:text-foreground sm:px-4"
     >
       {children}
     </button>
@@ -48,7 +46,7 @@ export function GradeDeConceitos({ conceitos, faixas }: { conceitos: ConceitoPar
 
   return (
     <>
-      <div className="mt-10 grid grid-cols-5 border-y border-borda" role="group" aria-label="Faixa de rating">
+      <div className="mt-5 grid grid-cols-5 border-b border-borda sm:flex" role="group" aria-label="Faixa de rating">
         <Chip ativo={faixa === ""} onClick={() => setFaixa("")}>
           Todas
         </Chip>
@@ -62,26 +60,18 @@ export function GradeDeConceitos({ conceitos, faixas }: { conceitos: ConceitoPar
         {atual ? `Rating do Krikor de ${atual.nome}: ${atual.resumo}` : "Escolha uma faixa para ver o que ele ensina em cada fase."}
       </p>
       {/* Muda com o filtro de faixa: fora das entradas ao rolar (ver MovimentoGlobal). */}
-      <ul data-sem-revelar className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul data-sem-revelar className="mt-4 grid border-t border-borda lg:grid-cols-2 lg:gap-x-12">
         {visiveis.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/conceitos/${c.slug}/${faixa ? `#faixa-${faixa}` : ""}`} className="cartao block h-full p-5">
-              <h2 className="font-display text-2xl leading-tight uppercase">{c.nome}</h2>
-              <p className="mt-2 text-sm text-suave">{c.resumo}</p>
-              {faixa ? (
-                <p className="mt-4 font-mono text-sm text-destaque">{c.episodios[faixa]} episódios nesta faixa</p>
-              ) : (
-                <ul className="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]" aria-label="Episódios por faixa">
-                  {faixas.map((f) => (
-                    <li
-                      key={f.id}
-                      className="rounded-sm border border-borda px-2 py-1 text-suave transition-[border-color,box-shadow] duration-200 hover:border-destaque hover:shadow-[0_0_0_1px_var(--destaque)]"
-                    >
-                      {f.nome}: <span className="text-foreground">{c.episodios[f.id]}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+          <li key={c.slug} className="border-b border-borda">
+            <Link
+              href={`/conceitos/${c.slug}/${faixa ? `#faixa-${faixa}` : ""}`}
+              className="linha-clicavel group grid h-full grid-cols-[1fr_auto] items-baseline gap-x-4 py-4"
+            >
+              <h2 className="font-display text-xl leading-snug group-hover:text-destaque">{c.nome}</h2>
+              <span className="font-meta text-sm text-suave">
+                {faixa ? c.episodios[faixa] : Object.values(c.episodios).reduce((s, n) => s + n, 0)} episódios
+              </span>
+              <p className="col-span-2 mt-1 text-suave">{c.resumo}</p>
             </Link>
           </li>
         ))}

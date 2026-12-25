@@ -5,7 +5,7 @@ import { TituloDePagina } from "@/components/TituloDePagina";
 import { notFound } from "next/navigation";
 import { CONCEITOS, FAIXAS, acharConceito } from "@/lib/conceitos";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
-import { chaveDoEpisodio, indiceDeConceitos, type EpisodioDoConceito } from "@/lib/indiceDeConceitos";
+import { chaveDoEpisodio, indiceDeConceitos, type EpisodioDoConceito, type Licao as LicaoDaFaixa } from "@/lib/indiceDeConceitos";
 
 export const dynamicParams = false;
 
@@ -27,6 +27,23 @@ function partidasDe(episodios: EpisodioDoConceito[]) {
   return todasAsPartidas().filter((p) => chaves.has(chaveDoEpisodio(p))).map(paraItemDaBusca);
 }
 
+/** Lições abertas em cada faixa; as outras ficam com a lista de episódios, recolhidas. */
+const A_VISTA = 3;
+
+function Licao({ l }: { l: LicaoDaFaixa }) {
+  return (
+    <li className="border-b border-borda py-3">
+      <p>{l.texto}</p>
+      <p className="font-meta text-sm text-suave">
+        <Link href={href(l)} className="-my-1 inline-flex min-h-11 items-center underline decoration-suave/40 underline-offset-4 hover:text-foreground">
+          {rotulo(l)}
+        </Link>{" "}
+        · {l.titulo} · rating {l.rating}
+      </p>
+    </li>
+  );
+}
+
 export default async function PaginaDoConceito(props: PageProps<"/conceitos/[conceito]">) {
   const conceito = acharConceito((await props.params).conceito);
   if (!conceito) notFound();
@@ -37,12 +54,12 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
       <TituloDePagina caderno="conceitos" titulo={conceito.nome} voltar={{ href: "/conceitos/", rotulo: "Todos os conceitos" }}>
         <p>{conceito.resumo}</p>
       </TituloDePagina>
-      <nav aria-label="Faixas de rating" className="mt-10 grid grid-cols-2 border-y border-borda sm:grid-cols-4">
+      <nav aria-label="Faixas de rating" className="mt-5 flex flex-wrap gap-x-6 border-b border-borda">
         {FAIXAS.map((f) => (
           <a
             key={f.id}
             href={`#faixa-${f.id}`}
-            className="border-r border-b border-borda px-3 py-3.5 text-center font-mono text-xs text-suave transition-colors last:border-r-0 hover:bg-card-alto hover:text-foreground sm:border-b-0 sm:text-sm"
+            className="inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground"
           >
             {f.nome} · {porFaixa?.get(f.id)?.episodios.length ?? 0}
           </a>
@@ -51,8 +68,8 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
       {FAIXAS.map((f) => {
         const dados = porFaixa?.get(f.id);
         return (
-          <section key={f.id} id={`faixa-${f.id}`} className="mt-16 scroll-mt-24" aria-labelledby={`titulo-${f.id}`}>
-            <h2 id={`titulo-${f.id}`} className="font-display text-3xl uppercase sm:text-4xl">
+          <section key={f.id} id={`faixa-${f.id}`} className="mt-12 scroll-mt-24" aria-labelledby={`titulo-${f.id}`}>
+            <h2 id={`titulo-${f.id}`} className="font-display text-2xl">
               Rating {f.nome}
             </h2>
             <p className="mt-1 text-suave">{f.resumo}</p>
@@ -60,26 +77,23 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
               <p className="mt-4 text-suave">Nenhum episódio desta faixa trata disso com destaque.</p>
             ) : (
               <>
-                <h3 className="mt-5 text-sm font-medium tracking-widest text-destaque uppercase">Lições em destaque</h3>
+                <h3 className="sr-only">Lições em destaque</h3>
                 <ul className="mt-3 border-t border-borda">
-                  {dados.destaques.map((l) => (
-                    <li key={`${l.temporada}-${l.episodio}-${l.texto.slice(0, 20)}`} className="border-b border-borda py-4">
-                      <p>{l.texto}</p>
-                      <p className="mt-2 font-mono text-xs text-suave">
-                        <Link href={href(l)} className="-my-3.5 inline-block py-3.5 text-destaque underline decoration-destaque/40 underline-offset-2 hover:decoration-destaque">
-                          {rotulo(l)}
-                        </Link>{" "}
-                        · {l.titulo} · rating {l.rating}
-                      </p>
-                    </li>
-                  ))}
+                  {dados.destaques.slice(0, A_VISTA).map((l) => <Licao key={l.temporada + l.texto} l={l} />)}
                 </ul>
-                <details className="mt-6">
-                  <summary className="linha-clicavel flex min-h-11 cursor-pointer items-center border-b border-borda text-sm font-medium tracking-widest text-destaque uppercase">
+                <details className="mt-1" data-sem-revelar>
+                  <summary className="linha-clicavel flex min-h-11 cursor-pointer items-center border-b border-borda font-meta text-sm text-suave hover:text-foreground">
                     <h3>
-                      <span aria-hidden="true">▾ </span>Os {dados.episodios.length} episódios da faixa
+                      <span aria-hidden="true">▾ </span>
+                      {dados.destaques.length > A_VISTA && `Mais ${dados.destaques.length - A_VISTA} lições e os `}
+                      {dados.episodios.length} episódios da faixa
                     </h3>
                   </summary>
+                  {dados.destaques.length > A_VISTA && (
+                    <ul>
+                      {dados.destaques.slice(A_VISTA).map((l) => <Licao key={l.temporada + l.texto} l={l} />)}
+                    </ul>
+                  )}
                   <ListaDeItens itens={partidasDe(dados.episodios)} />
                 </details>
               </>

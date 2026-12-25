@@ -40,7 +40,7 @@ export default function Creditos() {
         </li>
       </ul>
 
-      <h2 className="mt-16 font-display text-3xl uppercase sm:text-4xl">Sobre este projeto</h2>
+      <h2 className="mt-16 font-display text-2xl sm:text-3xl">Sobre este projeto</h2>
       <div className="mt-4 max-w-2xl space-y-3">
         <p>
           Este site foi feito por <strong>Gustavo Borges</strong>. As partidas da série ficam numa

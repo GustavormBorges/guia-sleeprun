@@ -11,9 +11,9 @@ export default function NaoEncontrada() {
       <TituloDePagina caderno="erratas" titulo="Lance ilegal.">
         <p>Essa casa não existe no tabuleiro: o endereço mudou ou foi digitado errado.</p>
       </TituloDePagina>
-      <ul className="mt-12 flex flex-wrap gap-3 font-mono text-sm">
+      <ul className="mt-6 flex flex-wrap gap-3 font-meta text-sm">
         <li>
-          <Link href="/" className="inline-flex h-11 items-center rounded-sm bg-destaque px-5 text-sobre-destaque">
+          <Link href="/" className="inline-flex h-11 items-center rounded-sm bg-destaque px-5 font-semibold text-sobre-destaque">
             Voltar ao início
           </Link>
         </li>

@@ -11,48 +11,39 @@ export const metadata: Metadata = {
   description: "As 7 temporadas do SleepReRun do GM Krikor, com período, faixa de rating e número de partidas.",
 };
 
-function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
-  return (
-    <span className="block">
-      <span className="block text-[11px] tracking-widest text-suave uppercase">{rotulo}</span>
-      <span className="block text-sm sm:text-base">{valor}</span>
-    </span>
-  );
-}
-
 export default function PaginaDeTemporadas() {
   const capitulos = montarCapitulos(montarSplits());
   return (
     <>
       <TituloDePagina caderno="temporadas" titulo="Temporadas">
-        <p>As 7 runs do 400 a mais de 2000. Escolha uma para ver os episódios, as partidas e os resumos.</p>
+        <p>Sete subidas do 400 a mais de 2000. Escolha uma para ver os episódios e os resumos.</p>
       </TituloDePagina>
-      <ol className="mt-12 border-t border-borda">
+      <ol className="mt-8 border-t border-borda">
         {capitulos.map((c) => (
           <li key={c.temporada} data-revela>
             <Link
               href={`/temporada/${c.temporada}/`}
-              className="linha-clicavel group grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4 border-b border-borda py-6 transition-colors hover:bg-card-alto sm:grid-cols-[auto_auto_1fr_auto]"
+              className="linha-clicavel group grid grid-cols-[3.5rem_1fr] items-center gap-x-5 border-b border-borda py-4 transition-colors hover:bg-card"
             >
-              <span className="font-display text-[clamp(3.5rem,8vw,6rem)] leading-[0.8] uppercase transition-colors group-hover:text-destaque">
-                T{c.temporada}
-              </span>
-              {c.posicao ? (
-                <TabuleiroSvg posicao={c.posicao} className="hidden w-20 sm:block" />
-              ) : (
-                <span className="hidden sm:block" />
-              )}
-              <span className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-3 font-mono sm:col-span-1 lg:grid-cols-4">
-                <Dado rotulo="Período" valor={`${c.primeiraData} → ${c.ultimaData}`} />
-                <Dado rotulo="Tempo de vídeo" valor={formatarTimer(c.segundos)} />
-                <Dado rotulo="Partidas" valor={`${c.partidas} em ${c.videos} vídeos`} />
-                <Dado rotulo="Rating" valor={`${c.ratingMin} → ${c.ratingMax}`} />
-              </span>
-              <span
-                aria-hidden="true"
-                className="hidden font-display text-3xl transition-transform duration-300 group-hover:translate-x-1 group-hover:text-destaque sm:block"
-              >
-                →
+              {c.posicao ? <TabuleiroSvg posicao={c.posicao} className="tabuleiro-quieto w-14" /> : <span />}
+              <span className="grid gap-x-6 gap-y-1 lg:grid-cols-[12rem_1fr] lg:items-baseline">
+                <span className="font-display text-xl group-hover:text-destaque">Temporada {c.temporada}</span>
+                <span className="flex flex-wrap gap-x-6 gap-y-0.5 font-meta text-sm text-suave lg:grid lg:grid-cols-[12rem_7rem_6rem_1fr]">
+                  <span className="text-foreground">
+                    {c.partidas} partidas em {c.videos} vídeos
+                  </span>
+                  <span>
+                    <span className="sr-only">Rating </span>
+                    {c.ratingMin}–{c.ratingMax}
+                  </span>
+                  <span>
+                    <span className="sr-only">Tempo de vídeo </span>
+                    {formatarTimer(c.segundos)}
+                  </span>
+                  <span>
+                    {c.primeiraData} a {c.ultimaData}
+                  </span>
+                </span>
               </span>
             </Link>
           </li>

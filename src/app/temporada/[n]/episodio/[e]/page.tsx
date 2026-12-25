@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtalhosDeEpisodio } from "@/components/AtalhosDeEpisodio";
-import { Ficha } from "@/components/Ficha";
 import { LinhaDePartida } from "@/components/LinhaDePartida";
+import { ESTILO_TITULO } from "@/components/TituloDePagina";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
 import { idDoVideo, temResumo } from "@/lib/conteudo";
@@ -39,20 +40,20 @@ export async function generateMetadata(
   };
 }
 
-/** Regras de ouro: lista editorial com números grandes em mono (01, 02…). */
+/** Regras de ouro: a parte do resumo que fica aberta. */
 function RegrasDeOuro({ itens }: { itens: string[] }) {
   return (
-    <section aria-labelledby="regras" className="mt-16">
-      <h2 id="regras" className="font-display text-3xl uppercase sm:text-4xl">
+    <section aria-labelledby="regras" className="mt-12">
+      <h2 id="regras" className="font-display text-2xl">
         Regras de ouro
       </h2>
-      <ol className="mt-6 border-t border-borda">
+      <ol className="mt-3 border-t border-borda">
         {itens.map((item, i) => (
-          <li key={item} data-revela className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-borda py-5 sm:grid-cols-[5rem_1fr]">
-            <span aria-hidden="true" className="font-mono text-2xl text-destaque sm:text-3xl">
+          <li key={item} data-revela className="grid grid-cols-[2.5rem_1fr] items-baseline gap-2 border-b border-borda py-3.5">
+            <span aria-hidden="true" className="font-mono text-sm text-suave">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <p className="max-w-3xl text-base leading-relaxed sm:text-lg">{item}</p>
+            <p className="max-w-3xl leading-relaxed">{item}</p>
           </li>
         ))}
       </ol>
@@ -60,19 +61,28 @@ function RegrasDeOuro({ itens }: { itens: string[] }) {
   );
 }
 
-function ListaDeTopicos({ titulo, itens }: { titulo: string; itens: string[] }) {
+/** O resto do resumo, fechado até a pessoa pedir. */
+function Recolhido({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section>
-      <h2 className="font-display text-2xl uppercase">{titulo}</h2>
-      <ul className="mt-4 border-t border-borda">
-        {itens.map((item) => (
-          <li key={item} className="flex gap-3 border-b border-borda py-3 text-suave">
-            <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-destaque" />
-            <span className="text-foreground/90">{item}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <details className="group border-b border-borda">
+      <summary className="linha-clicavel flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 hover:text-destaque [&::-webkit-details-marker]:hidden">
+        <h2 className="font-display text-xl">{titulo}</h2>
+        <span aria-hidden="true" className="text-suave transition-transform group-open:rotate-180 motion-reduce:transition-none">
+          ▾
+        </span>
+      </summary>
+      <div className="pb-6">{children}</div>
+    </details>
+  );
+}
+
+function ListaDeTopicos({ itens }: { itens: string[] }) {
+  return (
+    <ul className="max-w-3xl list-disc space-y-2 pl-5 leading-relaxed marker:text-suave">
+      {itens.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -84,21 +94,14 @@ function Fases({ fases }: { fases: { abertura: string; meioJogo: string; final: 
     { nome: "Final", texto: fases.final },
   ];
   return (
-    <section aria-labelledby="fases" className="mt-16">
-      <h2 id="fases" className="font-display text-3xl uppercase sm:text-4xl">
-        Fases do jogo
-      </h2>
-      <ol className="mt-6 grid border-y border-borda md:grid-cols-3">
-        {lista.map((f) => (
-          <li key={f.nome} data-revela className="border-borda py-5 md:border-r md:px-5 md:last:border-r-0 md:first:pl-0 max-md:border-b max-md:last:border-b-0">
-            <p className="font-mono text-[11px] tracking-widest text-destaque uppercase">
-              {f.nome}
-            </p>
-            <p className="mt-3 leading-relaxed text-foreground/90">{f.texto}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <ol className="grid gap-x-8 gap-y-5 md:grid-cols-3">
+      {lista.map((f) => (
+        <li key={f.nome}>
+          <h3 className="font-meta text-sm font-semibold">{f.nome}</h3>
+          <p className="mt-1 leading-relaxed">{f.texto}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -132,16 +135,16 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
         rota={`/temporada/${n}/episodio/${ep.numero}/`}
         hrefDaTemporada={`/temporada/${n}/#episodio-${ep.numero}`}
       />
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <p className="font-mono text-sm tracking-widest text-destaque uppercase">
-          T{n} · Ep {String(ep.numero).padStart(Math.max(3, digitos), "0")}
-        </p>
-      </div>
-      <h1 className="mt-2 max-w-5xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] uppercase">
-        {c.titulo}
-      </h1>
+      <p className="mt-1 font-mono text-sm text-suave">
+        T{n} · Ep {String(ep.numero).padStart(Math.max(3, digitos), "0")}
+      </p>
+      <h1 className={`mt-1 ${ESTILO_TITULO}`}>{c.titulo}</h1>
+      <p className="mt-2 flex flex-wrap gap-x-5 font-meta text-sm text-suave">
+        {faixa && <span>Rating {faixa}</span>}
+        {ep.partidas[0] && <span>{ep.partidas[0].data}</span>}
+      </p>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
         {idVideo && (
           <VideoDoYoutube
             id={idVideo}
@@ -150,18 +153,14 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           />
         )}
         <div>
-          <dl className="font-mono">
-            {faixa && <Ficha rotulo="Rating" valor={faixa.replace("–", " → ")} />}
-            {ep.partidas[0] && <Ficha rotulo="Data" valor={ep.partidas[0].data} />}
-          </dl>
-          <ol className="mt-2 divide-y divide-borda/60" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>
+          <ol className="divide-y divide-borda border-y border-borda" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>
             {partidas.map((item) => (
               <LinhaDePartida key={item.lp} partida={partidaDoItem(item)} />
             ))}
           </ol>
           {/* Só quando nenhuma partida tem o botão do minuto. */}
           {ep.partidas.every((p) => p.situacao === "nao-aparece") && (
-            <a href={ep.linkVideo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-xs text-suave hover:text-destaque">
+            <a href={ep.linkVideo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-meta text-xs text-suave hover:text-destaque">
               Abrir no YouTube ↗
             </a>
           )}
@@ -169,11 +168,18 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
       </div>
 
       <RegrasDeOuro itens={c.regrasDeOuro} />
-      <div className="mt-16 grid gap-10 lg:grid-cols-2">
-        <ListaDeTopicos titulo="Erros comuns do adversário" itens={c.errosDoAdversario} />
-        <ListaDeTopicos titulo="Padrões táticos e estratégicos" itens={c.padroes} />
+      {/* Fora das entradas ao rolar: um título escondido dentro do que está fechado poderia não voltar. */}
+      <div data-sem-revelar className="mt-10 border-t border-borda">
+        <Recolhido titulo="Erros comuns do adversário">
+          <ListaDeTopicos itens={c.errosDoAdversario} />
+        </Recolhido>
+        <Recolhido titulo="Padrões táticos e estratégicos">
+          <ListaDeTopicos itens={c.padroes} />
+        </Recolhido>
+        <Recolhido titulo="Fases do jogo">
+          <Fases fases={c.fases} />
+        </Recolhido>
       </div>
-      <Fases fases={c.fases} />
 
       <p className="mt-8 text-sm text-suave">
         Resumo baseado no guia de lucascmrg, usado com permissão. Veja os{" "}
@@ -183,11 +189,11 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
         .
       </p>
 
-      <nav className="mt-16 grid border-y border-borda sm:grid-cols-2" aria-label="Episódios">
+      <nav className="mt-12 grid border-y border-borda sm:grid-cols-2" aria-label="Episódios">
         {anterior && hrefAnterior ? (
-          <Link href={hrefAnterior} className="linha-clicavel group block py-6 transition-colors hover:bg-card-alto sm:border-r sm:border-borda sm:pr-6">
-            <span className="font-mono text-xs tracking-widest text-suave uppercase">← Ep {anterior.numero}</span>
-            <span className="mt-2 block font-display text-xl uppercase group-hover:text-destaque sm:text-2xl">
+          <Link href={hrefAnterior} className="linha-clicavel group block py-4 transition-colors hover:bg-card-alto sm:border-r sm:border-borda sm:pr-6">
+            <span className="font-meta text-xs text-suave">← Ep {anterior.numero}</span>
+            <span className="mt-1 block font-display text-lg group-hover:text-destaque">
               {anterior.conteudo?.titulo}
             </span>
           </Link>
@@ -195,9 +201,9 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           <span />
         )}
         {proximo && hrefProximo ? (
-          <Link href={hrefProximo} className="linha-clicavel group block border-t border-borda py-6 transition-colors hover:bg-card-alto sm:border-t-0 sm:pl-6 sm:text-right">
-            <span className="font-mono text-xs tracking-widest text-suave uppercase">Ep {proximo.numero} →</span>
-            <span className="mt-2 block font-display text-xl uppercase group-hover:text-destaque sm:text-2xl">
+          <Link href={hrefProximo} className="linha-clicavel group block border-t border-borda py-4 transition-colors hover:bg-card-alto sm:border-t-0 sm:pl-6 sm:text-right">
+            <span className="font-meta text-xs text-suave">Ep {proximo.numero} →</span>
+            <span className="mt-1 block font-display text-lg group-hover:text-destaque">
               {proximo.conteudo?.titulo}
             </span>
           </Link>
@@ -205,7 +211,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           <span />
         )}
       </nav>
-      <p className="mt-3 hidden text-center font-mono text-[11px] tracking-widest text-suave uppercase sm:block">
+      <p className="mt-3 hidden text-center font-meta text-xs text-suave sm:block">
         Use as setas ← → do teclado para trocar de episódio
       </p>
     </>

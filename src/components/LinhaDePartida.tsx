@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { SituacaoNoVideo } from "@/lib/dados";
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
@@ -8,7 +9,7 @@ import { PecaDaCor } from "./Selos";
 
 /** O vídeo da partida: abre no minuto dela, no começo do vídeo, ou avisa que ele não a mostra. */
 export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean }) {
-  if (situacao === "nao-aparece") return <span className="text-suave">Partida não aparece no vídeo</span>;
+  if (situacao === "nao-aparece") return <span className="max-w-28 text-right text-xs whitespace-normal text-suave sm:max-w-none">Partida não aparece no vídeo</span>;
   const tempo = inicio === undefined ? null : formatarTempo(inicio);
   if (tempo === null && situacao !== "video-proprio" && situacao !== "em-andamento") return null;
   const dica = analise
@@ -24,34 +25,48 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVid
       href={inicio === undefined ? linkVideo : linkDaPartida(linkVideo, inicio)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center border border-destaque/60 px-3 text-destaque hover:border-destaque hover:bg-destaque hover:text-sobre-destaque"
+      // 44 px de toque; o botão desenhado dentro é menor, para a lista não virar uma parede dourada.
+      className="group/play inline-flex min-h-11 min-w-11 items-center"
       title={dica}
       aria-label={tempo ? `▶ ${tempo}${analise ? " análise" : ""}: abre no YouTube. ${dica}` : `▶ Vídeo: abre no YouTube. ${dica}`}
     >
-      ▶ {tempo ?? "Vídeo"}
-      {analise && " · análise"}
+      <span className="inline-flex h-8 min-w-[4.75rem] items-center justify-center gap-1.5 rounded-sm bg-destaque px-2.5 text-[13px] font-semibold text-sobre-destaque transition-colors group-hover/play:bg-foreground">
+        <span aria-hidden="true" className="text-[10px]">▶</span>
+        {tempo ?? "Vídeo"}
+        {analise && " · análise"}
+      </span>
     </a>
   );
 }
 
 /**
- * A linha de partida do site: cor do Krikor, abertura e, à direita, o vídeo no minuto, o Chess.com e o
- * carimbo de visto. O rating fica no cabeçalho do episódio; o adversário não aparece (continua nos dados,
+ * A linha de partida do site: cor do Krikor, abertura e, à direita, Chess.com, visto e o play no minuto.
+ * `detalhe` traz rating e data quando o episódio tem uma partida só; o adversário não aparece (continua nos dados,
  * para a busca).
  */
-export function LinhaDePartida({ partida: p }: { partida: PartidaDaLista }) {
+export function LinhaDePartida({ partida: p, detalhe }: { partida: PartidaDaLista; detalhe?: ReactNode }) {
   return (
-    <li className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[auto_1fr_auto]">
-      <span className="flex items-center">
+    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 py-0.5 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-x-4">
+      <span className="flex w-8 items-center sm:w-auto">
         <PecaDaCor cor={p.cor} />
       </span>
-      <p className="min-w-0 text-sm">{lancesEmPortugues(p.abertura)}</p>
-      <span className="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs whitespace-nowrap sm:col-start-auto sm:justify-end">
-        {p.linkVideo && <BotaoDoVideo linkVideo={p.linkVideo} inicio={p.inicio} situacao={p.situacao} analise={p.analise} />}
-        <a href={p.linkPartida} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-suave transition-colors hover:text-destaque">
+      <p className="flex min-w-0 flex-wrap items-baseline gap-x-3 text-[15px] leading-snug">
+        {lancesEmPortugues(p.abertura)}
+        {detalhe}
+      </p>
+      <span className="col-start-2 row-start-2 flex items-center gap-x-5 font-meta sm:gap-x-4 text-[13px] whitespace-nowrap sm:col-start-3 sm:row-start-1">
+        <a
+          href={p.linkPartida}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center text-suave transition-colors hover:text-foreground hover:underline"
+        >
           Chess.com
         </a>
-        {p.linkVideo && <CarimboVisto id={chaveDaPartida(p.linkPartida)} />}
+        {p.linkVideo && <CarimboVisto id={chaveDaPartida(p.linkPartida)} className="sm:w-[4.75rem]" />}
+      </span>
+      <span className="col-start-3 row-span-2 row-start-1 flex justify-end font-meta whitespace-nowrap sm:col-start-4 sm:row-span-1">
+        {p.linkVideo && <BotaoDoVideo linkVideo={p.linkVideo} inicio={p.inicio} situacao={p.situacao} analise={p.analise} />}
       </span>
     </li>
   );

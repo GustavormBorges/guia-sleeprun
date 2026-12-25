@@ -35,7 +35,7 @@ export function ListaDeVideos({ videos, limite, aoMostrarMais, comTemporada = tr
         <button
           type="button"
           onClick={mostrarMais}
-          className="linha-clicavel mt-6 min-h-11 w-full rounded-sm border border-suave/60 py-3 font-mono text-sm hover:border-destaque"
+          className="linha-clicavel mt-6 min-h-11 w-full cursor-pointer rounded-sm border border-borda py-3 font-meta text-sm text-suave hover:border-suave hover:text-foreground"
         >
           {rotuloDeMais(videos.length, limite)}
         </button>

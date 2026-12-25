@@ -27,10 +27,10 @@ function valor(html, rotulo) {
 
 for (let n = 1; n <= 7; n++) {
   const html = readFileSync(`out/temporada/${n}/index.html`, "utf-8").replace(/<!-- -->/g, "");
-  const datas = /(\d+\/\d+\/\d{4}) a (\d+\/\d+\/\d{4})/.exec(html);
-  const rating = /De (\d+) a (\d+)\./.exec(html);
+  const datas = /entre (\d+\/\d+\/\d{4}) e (\d+\/\d+\/\d{4})/.exec(html);
+  const rating = /De (\d+) a (\d+),/.exec(html);
   const dados = [
-    ["Tempo de vídeo", valor(html, "Tempo de vídeo")],
+    ["Tempo de vídeo", valor(html, "Vídeo")],
     ["Partidas", valor(html, "Partidas")],
     ["Placar", valor(html, "Placar")],
   ];
