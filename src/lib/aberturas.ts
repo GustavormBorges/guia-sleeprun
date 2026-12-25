@@ -1,15 +1,19 @@
 /**
  * Agrupa os nomes de abertura da planilha (nomes do Chess.com, em inglês, às vezes com
- * lances no fim) em famílias com nome em português. A primeira regra que combinar vale,
- * então a ordem importa: as mais específicas vêm antes.
+ * lances no fim) em famílias com nome em português.
+ *
+ * 1. A família vem da abertura que encabeça o nome, que indica a ordem de lances de origem
+ *    (PELO_INICIO, testada primeiro). Transpor depois não muda a família.
+ * 2. Exceção: sistemas jogados contra quase tudo (Londres, Ataque Índio do Rei) ficam na família
+ *    do sistema.
+ * No resto vale a primeira palavra-chave de REGRAS que combinar: as mais específicas vêm antes.
  */
 
 export type FamiliaDeAbertura = { slug: string; nome: string };
 
 const REGRAS: Array<[RegExp, FamiliaDeAbertura]> = [
-  [/london system/, { slug: "londres", nome: "Sistema Londres" }],
-  // Siciliana é só 1.e4 c5: a "Siciliana Invertida" (1.c4 e5) é Inglesa e a "Sicilian Invitation" é Réti.
-  [/^(?!english opening|reti opening).*sicilian/, { slug: "siciliana", nome: "Defesa Siciliana" }],
+  [/london system|accelerated london/, { slug: "londres", nome: "Sistema Londres" }],
+  [/sicilian/, { slug: "siciliana", nome: "Defesa Siciliana" }],
   [/caro kann/, { slug: "caro-kann", nome: "Defesa Caro-Kann" }],
   [/scandinavian|center counter/, { slug: "escandinava", nome: "Defesa Escandinava" }],
   [/alekhine/, { slug: "alekhine", nome: "Defesa Alekhine" }],
@@ -31,10 +35,21 @@ const REGRAS: Array<[RegExp, FamiliaDeAbertura]> = [
   [/kings indian attack/, { slug: "ataque-india-do-rei", nome: "Ataque Índia do Rei" }],
   [/kings indian|indian game|old indian/, { slug: "india-do-rei", nome: "Defesa Índia do Rei e jogos índios" }],
   [/dutch|englund|elephant|latvian|staunton/, { slug: "gambitos-raros", nome: "Holandesa e gambitos de defesa" }],
-  // "Queens Pawn Opening" é 1.d4, mesmo com English Defense ou Zukertort no nome: fica no Peão da Dama.
-  [/^(?!queens pawn opening).*(?:english|reti|bird|larsen|zukertort|polish|sokolsky|anglo|fianchetto|ware opening|kadas|anderssen)/, { slug: "flancos", nome: "Inglesa, Réti e aberturas de flanco" }],
+  [/english|reti|bird|larsen|zukertort|polish|sokolsky|anglo|fianchetto|ware opening|kadas|anderssen/, { slug: "flancos", nome: "Inglesa, Réti e aberturas de flanco" }],
   [/trompowsky|veresov|torre|colle|blackmar|queens pawn|vant kruijs|van t kruijs|mieses|nimzowitsch|owen|st george|hungarian|grob|dunst|amar|clemenz|benko|saragossa/, { slug: "peao-da-dama", nome: "Peão da Dama e aberturas irregulares" }],
   [/kings pawn|wayward|ponziani|king s pawn|napoleon|portuguese|damiano|lopez|hippopotamus|leonardis|mengarini|lasker/, { slug: "peao-do-rei", nome: "Peão do Rei (outras)" }],
+];
+
+/** Aberturas cujo nome continua com a palavra-chave de outra família ("Scotch Game ... Modern Defense"). */
+const PELO_INICIO: Array<[RegExp, string]> = [
+  [/^(?:english|reti|birds) opening(?!.*kings indian attack)/, "flancos"],
+  [/^scotch game/, "escocesa"],
+  [/^kings gambit/, "gambito-do-rei"],
+  [/^alekhines defense/, "alekhine"],
+  [/^french defense/, "francesa"],
+  [/^tarrasch defense/, "gambito-da-dama"],
+  [/^englund gambit/, "gambitos-raros"],
+  [/^(?:torre attack|nimzowitsch defense|queens pawn opening (?:english|zukertort))/, "peao-da-dama"],
 ];
 
 const OUTRAS: FamiliaDeAbertura = { slug: "outras", nome: "Outras aberturas" };
@@ -49,6 +64,8 @@ export function nomeSemLances(abertura: string): string {
 
 export function familiaDaAbertura(abertura: string): FamiliaDeAbertura {
   const nome = nomeSemLances(abertura).toLowerCase();
+  const slug = PELO_INICIO.find(([regra]) => regra.test(nome))?.[1];
+  if (slug) return FAMILIAS.find((f) => f.slug === slug) ?? OUTRAS;
   for (const [regra, familia] of REGRAS) if (regra.test(nome)) return familia;
   return OUTRAS;
 }

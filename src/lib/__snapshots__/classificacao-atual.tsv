@@ -1,10 +1,10 @@
 alekhine	1	Alekhines Defense Hunt Variation
 alekhine	1	Alekhines Defense Modern Alburt Variation
 alekhine	1	Alekhines Defense Modern Larsen Variation
-alekhine	1	Englund Gambit Declined Reversed Alekhine Reversed Krebs Variation
 alekhine	2	Alekhines Defense Exchange Variation
 alekhine	2	Alekhines Defense Modern Main Line
 alekhine	2	Alekhines Defense Modern Variation
+alekhine	3	Alekhines Defense Scandinavian Variation
 alekhine	4	Alekhines Defense Normal Variation
 ataque-india-do-rei	1	Kings Indian Attack
 ataque-india-do-rei	1	Kings Indian Attack Double Fianchetto Variation
@@ -44,18 +44,13 @@ centro	1	Danish Gambit Accepted Copenhagen Defense
 centro	3	Danish Gambit
 centro	3	Danish Gambit Declined Sorensen Defense
 centro	7	Center Game Accepted Normal Variation
-escandinava	1	English Opening Anglo Indian Scandinavian Exchange Variation
-escandinava	1	Nimzowitsch Defense Scandinavian Bogoljubov Berlin Gambit
 escandinava	1	Scandinavian Defense Closed
 escandinava	1	Scandinavian Defense Mieses Kotrc Main Line Lasker Variation
 escandinava	1	Scandinavian Defense Modern Marshall Gipslis Variation
 escandinava	1	Scandinavian Defense Modern Portuguese Variation
-escandinava	2	English Opening Anglo Scandinavian Malvinas Variation
 escandinava	2	Scandinavian Defense Mieses Kotrc Gubinsky Melts Defense
 escandinava	2	Scandinavian Defense Modern Marshall Variation
 escandinava	26	Scandinavian Defense Mieses Kotrc Variation
-escandinava	3	Alekhines Defense Scandinavian Variation
-escandinava	5	English Opening Anglo Scandinavian Defense
 escandinava	7	Scandinavian Defense Mieses Kotrc Main Line
 escocesa	1	Scotch Game Classical Intermezzo Variation
 escocesa	1	Scotch Game Classical Potter Variation
@@ -67,44 +62,63 @@ escocesa	14	Scotch Game Classical Variation
 escocesa	2	Scotch Game Malaniuk Variation
 escocesa	3	Scotch Game Scotch Gambit
 escocesa	4	Scotch Game Schmidt Mieses Variation
+escocesa	4	Scotch Game Steinitz Modern Defense
 escocesa	62	Scotch Game
 flancos	1	Anderssen Opening
+flancos	1	Birds Opening Dutch Batavo Gambit
+flancos	1	Birds Opening Dutch Lasker Variation
 flancos	1	English Opening
 flancos	1	English Opening Agincourt Defense
+flancos	1	English Opening Anglo Indian Anglo Grunfeld Smyslov Defense
+flancos	1	English Opening Anglo Indian Scandinavian Exchange Variation
 flancos	1	English Opening Carls Bremen Fianchetto Line
 flancos	1	English Opening Carls Bremen Keres Variation
 flancos	1	English Opening Fianchetto Ultra Symmetrical Botvinnik System
 flancos	1	English Opening Fianchetto Ultra Symmetrical Mecking Variation
+flancos	1	English Opening Four Knights Quiet Line
+flancos	1	English Opening Neo Catalan Defense Accepted
 flancos	1	English Opening Nimzo English Opening
 flancos	1	English Opening Reversed Sicilian Troger Defense
+flancos	1	English Opening Symmetrical Anti Benoni Variation
+flancos	1	English Opening Symmetrical Four Knights Variation
 flancos	1	English Opening Symmetrical Three Knights System
+flancos	1	English Opening Symmetrical Two Knights Variation
 flancos	1	Kadas Opening
 flancos	1	Kings Fianchetto Opening Indian Defense
 flancos	1	Kings Fianchetto Opening Regan Variation
 flancos	1	Polish Opening Bugayev Attack
 flancos	1	Polish Opening Kucharkowski Meybohm Gambit
+flancos	1	Reti Opening Pirc Invitation
+flancos	1	Reti Opening Queens Gambit Invitation
 flancos	1	Reti Opening Sicilian Invitation
-flancos	1	Torre Attack Fianchetto Defense
 flancos	1	Ware Opening
 flancos	11	English Opening Reversed Sicilian Closed
 flancos	2	English Opening Anglo Indian Defense
 flancos	2	English Opening Anglo Indian Queens Knight Variation
+flancos	2	English Opening Anglo Scandinavian Malvinas Variation
 flancos	2	English Opening Carls Bremen Reversed Dragon Variation
 flancos	2	English Opening Carls Bremen System
 flancos	2	English Opening Fianchetto Ultra Symmetrical Line
 flancos	2	English Opening Mikenas Carls Variation
+flancos	2	English Opening Neo Catalan Defense
 flancos	2	English Opening Symmetrical Hedgehog Defense
+flancos	2	English Opening Two Knights Variation
 flancos	2	Nimzowitsch Larsen Attack Classical Variation
 flancos	2	Polish Opening
 flancos	2	Reti Opening
 flancos	2	Reti Opening Quiet System
+flancos	3	English Opening Anglo Dutch Defense
+flancos	3	English Opening Anglo Indian Kings Indian Defense
 flancos	3	English Opening Great Snake Variation
 flancos	3	English Opening Symmetrical Variation
 flancos	3	Nimzowitsch Larsen Attack Indian Variation
 flancos	3	Nimzowitsch Larsen Attack Modern Variation
+flancos	3	Reti Opening Dutch Variation
 flancos	3	Reti Opening Reti Gambit Accepted
 flancos	4	Birds Opening
+flancos	4	Birds Opening Dutch Variation
 flancos	4	Kings Fianchetto Opening
+flancos	5	English Opening Anglo Scandinavian Defense
 flancos	5	English Opening Reversed Sicilian Variation
 flancos	8	English Opening Kings English Variation
 francesa	1	French Defense Advance Paulsen Attack
@@ -124,6 +138,7 @@ francesa	1	French Defense Winawer Advance Variation
 francesa	1	Kings Indian Attack French Variation
 francesa	2	French Defense Advance Paulsen Main Line Lputian Variation
 francesa	2	French Defense Advance Wade Variation
+francesa	2	French Defense Knight Variation Two Knights Variation
 francesa	2	French Defense Marshall Variation
 francesa	2	French Defense Rubinstein Variation
 francesa	2	French Defense Schlechter Variation
@@ -151,10 +166,10 @@ gambito-da-dama	1	Queens Gambit Declined Janowski Variation
 gambito-da-dama	1	Queens Gambit Declined Queens Knight Variation
 gambito-da-dama	1	Queens Gambit Declined Semi Tarrasch Main Line Exchange Variation
 gambito-da-dama	1	Queens Pawn Opening Anglo Slav Opening
-gambito-da-dama	1	Reti Opening Queens Gambit Invitation
 gambito-da-dama	1	Semi Slav Defense Main Line
 gambito-da-dama	1	Slav Defense Modern Alapin Variation Czech Dutch Main Line
 gambito-da-dama	1	Tarrasch Defense Symmetrical Variation
+gambito-da-dama	1	Tarrasch Defense Two Knights Rubinstein Prague Variation
 gambito-da-dama	11	Queens Gambit Accepted Old Variation
 gambito-da-dama	2	Queens Gambit Accepted
 gambito-da-dama	2	Queens Gambit Accepted Rosenthal Variation
@@ -183,14 +198,14 @@ gambito-do-rei	1	Kings Gambit Accepted Kings Knight Gambit
 gambito-do-rei	1	Kings Gambit Accepted MacLeod Defense
 gambito-do-rei	1	Kings Gambit Declined Falkbeer Countergambit
 gambito-do-rei	2	Kings Gambit Accepted Schallopp Defense
+gambito-do-rei	3	Kings Gambit Accepted Modern Defense
 gambito-do-rei	5	Kings Gambit Accepted Modern Abbazia Defense
-gambitos-raros	1	Birds Opening Dutch Batavo Gambit
-gambitos-raros	1	Birds Opening Dutch Lasker Variation
 gambitos-raros	1	Dutch Defense Alapin Variation Anti Modern Variation
 gambitos-raros	1	Dutch Defense Classical Rubinstein Variation
 gambitos-raros	1	Dutch Defense Classical Stonewall Variation Modern Variation
 gambitos-raros	1	Dutch Defense Queens Knight Variation
 gambitos-raros	1	Dutch Defense Raphael Variation
+gambitos-raros	1	Englund Gambit Declined Reversed Alekhine Reversed Krebs Variation
 gambitos-raros	1	Englund Gambit Felbecker Gambit
 gambitos-raros	1	Englund Gambit Soller Gambit
 gambitos-raros	1	Englund Gambit Zilbermints Gambit
@@ -200,9 +215,6 @@ gambitos-raros	2	Dutch Defense Queens Knight Ozols Variation
 gambitos-raros	2	Englund Gambit Hartlaub Charlick Gambit
 gambitos-raros	2	Kings Pawn Opening Kings Knight Elephant Paulsen Countergambit
 gambitos-raros	2	Kings Pawn Opening Kings Knight Latvian Gambit Accepted
-gambitos-raros	3	English Opening Anglo Dutch Defense
-gambitos-raros	3	Reti Opening Dutch Variation
-gambitos-raros	4	Birds Opening Dutch Variation
 gambitos-raros	8	Englund Gambit
 grunfeld-benoni	1	Benoni Defense
 grunfeld-benoni	1	Benoni Defense Modern Classical Argentine Counterattack
@@ -210,8 +222,6 @@ grunfeld-benoni	1	Benoni Defense Modern Classical Czerniak Tal Line
 grunfeld-benoni	1	Benoni Defense Modern Classical Variation
 grunfeld-benoni	1	Benoni Defense Weenink Variation
 grunfeld-benoni	1	Budapest Gambit
-grunfeld-benoni	1	English Opening Anglo Indian Anglo Grunfeld Smyslov Defense
-grunfeld-benoni	1	English Opening Symmetrical Anti Benoni Variation
 grunfeld-benoni	1	Grunfeld Defense Brinckmann Attack
 grunfeld-benoni	1	Grunfeld Defense Russian Hungarian Variation
 grunfeld-benoni	1	Grunfeld Defense Schlechter Makogonov Variation
@@ -245,13 +255,11 @@ india-do-rei	2	Kings Indian Defense Fianchetto Debrecen Classical Main Line
 india-do-rei	2	Kings Indian Defense Gligoric System
 india-do-rei	2	Kings Indian Defense Orthodox Positional Defense
 india-do-rei	2	Old Indian Defense Czech Variation
-india-do-rei	3	English Opening Anglo Indian Kings Indian Defense
 india-do-rei	3	Kings Indian Defense Fianchetto Yugoslav Panno System
 india-do-rei	3	Kings Indian Defense Orthodox Variation
 india-do-rei	30	Indian Game
 india-do-rei	4	Indian Game Knights Variation East Indian Defense
 india-do-rei	5	Indian Game Knights Variation
-italiana	1	English Opening Symmetrical Two Knights Variation
 italiana	1	Giuoco Piano Game Evans Accepted McDonnell Defense
 italiana	1	Giuoco Piano Game Main Line La Bourdonnais Variation
 italiana	1	Italian Game Anti Fried Liver Defense
@@ -259,9 +267,6 @@ italiana	1	Italian Game Fried Liver Attack
 italiana	1	Italian Game Knight Attack Polerio Bishop Check Line
 italiana	1	Italian Game Knight Attack Polerio Defense
 italiana	1	Italian Game Traxler Knight Sacrifice Line
-italiana	1	Tarrasch Defense Two Knights Rubinstein Prague Variation
-italiana	2	English Opening Two Knights Variation
-italiana	2	French Defense Knight Variation Two Knights Variation
 italiana	2	Giuoco Piano Game Evans Accepted Bronstein Defense
 italiana	2	Giuoco Piano Game Giuoco Pianissimo Variation
 italiana	2	Giuoco Piano Game Main Line Birds Attack
@@ -269,6 +274,7 @@ italiana	2	Italian Game Knight Attack
 italiana	2	Italian Game Two Knights Modern Bishops Opening
 italiana	5	Italian Game
 italiana	6	Giuoco Piano Game
+londres	1	Queens Pawn Opening Accelerated London Steinitz Countergambit
 londres	12	Indian Game East Indian London System
 londres	16	London System
 londres	19	Queens Pawn Opening Accelerated London System
@@ -277,7 +283,6 @@ nimzo-catala	1	Bogo Indian Defense Exchange Variation
 nimzo-catala	1	Bogo Indian Defense Grunfeld Variation
 nimzo-catala	1	Bogo Indian Defense Vitolins Variation
 nimzo-catala	1	Bogo Indian Defense Wade Smyslov Variation
-nimzo-catala	1	English Opening Neo Catalan Defense Accepted
 nimzo-catala	1	Indian Game East Indian Anti Nimzo Indian Variation
 nimzo-catala	1	Nimzo Indian Defense Bishop Attack
 nimzo-catala	1	Nimzo Indian Defense Hubner Rubinstein Variation
@@ -294,7 +299,6 @@ nimzo-catala	1	Queens Indian Defense Fianchetto Nimzowitsch Variation Nimzowitsc
 nimzo-catala	1	Queens Indian Defense Miles Variation
 nimzo-catala	1	Queens Indian Defense Petrosian Variation
 nimzo-catala	2	Catalan Opening Closed
-nimzo-catala	2	English Opening Neo Catalan Defense
 nimzo-catala	2	Nimzo Indian Defense Kmoch Variation
 nimzo-catala	2	Queens Indian Defense Fianchetto Nimzowitsch Variation Quiet Check Variation Intermezzo Line
 nimzo-catala	2	Queens Indian Defense Spassky System
@@ -308,8 +312,8 @@ peao-da-dama	1	Grob Opening Grob Gambit Fritz Gambit
 peao-da-dama	1	Grob Opening Keene Defense
 peao-da-dama	1	Kings Pawn Opening St George Defense
 peao-da-dama	1	Mieses Opening Reversed Rat Variation
+peao-da-dama	1	Nimzowitsch Defense Scandinavian Bogoljubov Berlin Gambit
 peao-da-dama	1	Owens Defense Matovinsky Gambit
-peao-da-dama	1	Queens Pawn Opening Accelerated London Steinitz Countergambit
 peao-da-dama	1	Queens Pawn Opening Amazon Attack
 peao-da-dama	1	Queens Pawn Opening Anti Torre Attack
 peao-da-dama	1	Queens Pawn Opening Blackmar Blackmar Diemer Gambit
@@ -323,6 +327,7 @@ peao-da-dama	1	Queens Pawn Opening Levitsky Attack
 peao-da-dama	1	Queens Pawn Opening Symmetrical Variation
 peao-da-dama	1	Richter Veresov Attack
 peao-da-dama	1	Saragossa Opening
+peao-da-dama	1	Torre Attack Fianchetto Defense
 peao-da-dama	1	Trompowsky Attack Classical Defense
 peao-da-dama	2	Colle System Anti Colle Variation
 peao-da-dama	2	Nimzowitsch Defense
@@ -400,17 +405,12 @@ pirc-moderna	1	Pirc Defense Main Line Austrian Attack
 pirc-moderna	1	Pirc Defense Main Line Austrian Unzicker Attack
 pirc-moderna	1	Pirc Defense Main Line Austrian Weiss Variation
 pirc-moderna	1	Pirc Defense Modern Defense Geller System
-pirc-moderna	1	Reti Opening Pirc Invitation
 pirc-moderna	2	Modern Defense Standard Pseudo Austrian Attack
 pirc-moderna	2	Modern Defense with 1 e4
 pirc-moderna	2	Pirc Defense Czech Defense
-pirc-moderna	3	Kings Gambit Accepted Modern Defense
-pirc-moderna	4	Scotch Game Steinitz Modern Defense
 pirc-moderna	5	Pirc Defense Main Line
 pirc-moderna	6	Pirc Defense
 pirc-moderna	9	Modern Defense Standard Line
-quatro-cavalos	1	English Opening Four Knights Quiet Line
-quatro-cavalos	1	English Opening Symmetrical Four Knights Variation
 quatro-cavalos	1	Four Knights Game Halloween Gambit
 quatro-cavalos	1	Four Knights Game Spanish Variation Rubinstein Henneberger Variation
 quatro-cavalos	1	Giuoco Piano Game Four Knights Game
