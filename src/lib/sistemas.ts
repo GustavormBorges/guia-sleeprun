@@ -65,11 +65,50 @@ export const SISTEMAS: Record<string, Array<[RegExp, Sistema]>> = {
     [/Semi Slav|Triangle/, { id: "semi-eslava", nome: "Semi-Eslava e Triângulo (...c6 e ...e6)" }],
     [/Tarrasch/, { id: "tarrasch", nome: "Tarrasch e Semi-Tarrasch (...e6 e ...c5)" }],
   ],
+  flancos: [
+    [
+      /^English Opening (?:Reversed Sicilian|Kings English|Carls Bremen|Two Knights|Four Knights)/,
+      { id: "inglesa-e5", nome: "Inglesa com ...e5 (Siciliana Invertida)" },
+    ],
+    [/^English Opening.*Symmetrical/, { id: "inglesa-simetrica", nome: "Inglesa Simétrica (...c5)" }],
+    [
+      /^English Opening (?:Anglo Indian(?! Scandinavian)|Mikenas|Nimzo English)/,
+      { id: "inglesa-cf6", nome: "Inglesa com 1...Cf6 (Anglo-Índia)" },
+    ],
+    [/^English Opening Anglo (?:Indian )?Scandinavian/, { id: "inglesa-d5", nome: "Inglesa com 1...d5 (Anglo-Escandinava)" }],
+    [
+      /^English Opening(?:$| (?:Neo Catalan|Agincourt|Great Snake|Anglo Dutch))/,
+      { id: "inglesa-outras", nome: "Outras Inglesas (...e6, ...f5, ...g6)" },
+    ],
+    [/^Reti Opening/, { id: "reti", nome: "Réti (1.Cf3)" }],
+    [/^Birds Opening/, { id: "bird", nome: "Bird (1.f4)" }],
+    [/^Nimzowitsch Larsen/, { id: "larsen", nome: "Nimzowitsch-Larsen (1.b3)" }],
+    [/^Kings Fianchetto/, { id: "fianchetto-do-rei", nome: "Fianchetto do Rei (1.g3)" }],
+    [/^Polish/, { id: "polonesa", nome: "Polonesa (1.b4)" }],
+  ],
+  "peao-da-dama": [
+    // "Zukertort Chigorin" é 2.Cf3: a regra exige Chigorin logo depois de "Opening".
+    [/^Queens Pawn Opening Chigorin|Veresov/, { id: "cavalo-c3", nome: "2.Cc3 contra ...d5 (Jobava e Veresov)" }],
+    [
+      /^Queens Pawn Opening (?:Tartakower|Horwitz|English|Mikenas|Keres)/,
+      { id: "respostas-raras", nome: "Respostas raras a 1.d4 (...d6, ...e6, ...Cc6)" },
+    ],
+    [
+      /^Colle|^Queens Pawn Opening (?:Krause|Zukertort|Symmetrical|Anti Torre)/,
+      { id: "colle", nome: "2.Cf3 contra ...d5 (Colle e afins)" },
+    ],
+    [/^Trompowsky|^Torre|Torre Gossip|Levitsky/, { id: "bispo-g5", nome: "Bg5 (Trompowsky, Torre e Levitsky)" }],
+    [/^Van t Kruijs/, { id: "van-t-kruijs", nome: "Van't Kruijs (1.e3)" }],
+    [/^Nimzowitsch Defense/, { id: "nimzowitsch", nome: "Defesa Nimzowitsch (...Cc6 contra e4)" }],
+    [/^Owens|St George/, { id: "owen", nome: "Owen e St. George (...b6 ou ...b5 contra e4)" }],
+    [/^Englund/, { id: "englund", nome: "Gambito Englund (1...e5)" }],
+    [/Blackmar/, { id: "blackmar", nome: "Blackmar-Diemer (e4 contra ...d5)" }],
+  ],
 };
 
 /** Nomes que não dizem o sistema. O que sobra sem sistema e não está aqui é linha rara. */
 const GENERICOS =
-  /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?|French Defense(?: Normal Variation)?|Queens Gambit)$/;
+  /^(?:Caro Kann Defense|Sicilian Defense(?: Open| Open Variation| Normal Line| Open Franco Sicilian Variation)?|French Defense(?: Normal Variation)?|Queens Gambit|Queens Pawn Opening)$/;
 
 export function sistemaDaAbertura(familia: string, nomeSemLances: string): Sistema | undefined {
   return SISTEMAS[familia]?.find(([regra]) => regra.test(nomeSemLances))?.[1];

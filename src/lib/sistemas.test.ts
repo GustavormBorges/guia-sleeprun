@@ -61,8 +61,40 @@ const APROVADO: Record<string, Record<string, [number, number, number]>> = {
     tarrasch: [3, 2, 1],
     outras: [3, 3, 0],
   },
+  flancos: {
+    "inglesa-e5": [34, 32, 2],
+    "inglesa-simetrica": [13, 7, 6],
+    reti: [13, 8, 5],
+    "inglesa-cf6": [11, 7, 4],
+    "inglesa-outras": [11, 9, 2],
+    bird: [10, 2, 8],
+    "inglesa-d5": [8, 8, 0],
+    larsen: [8, 1, 7],
+    "fianchetto-do-rei": [6, 1, 5],
+    polonesa: [4, 0, 4],
+    outras: [3, 0, 3],
+  },
+  "peao-da-dama": {
+    "cavalo-c3": [26, 0, 26],
+    "respostas-raras": [17, 17, 0],
+    colle: [14, 6, 8],
+    englund: [14, 13, 1],
+    "bispo-g5": [11, 1, 10],
+    "van-t-kruijs": [9, 0, 9],
+    nimzowitsch: [7, 7, 0],
+    owen: [6, 6, 0],
+    blackmar: [4, 0, 4],
+    outras: [17, 2, 15],
+  },
 };
-const TOTAIS: Record<string, number> = { siciliana: 266, "caro-kann": 83, francesa: 76, "gambito-da-dama": 97 };
+const TOTAIS: Record<string, number> = {
+  siciliana: 266,
+  "caro-kann": 83,
+  francesa: 76,
+  "gambito-da-dama": 97,
+  flancos: 121,
+  "peao-da-dama": 125,
+};
 
 describe.each(Object.entries(APROVADO))("sistemas de %s", (slug, aprovado) => {
   const e = familia(slug);

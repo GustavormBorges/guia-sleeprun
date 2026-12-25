@@ -104,9 +104,9 @@ export function TabelaDeSistemas({ grupos, sistema = "", variacao = "", aoEscolh
               <tbody id={`variacoes-${g.id}`} hidden={!aberto}>
                 {outras ? (
                   <>
-                    {subtitulo("Nomes genéricos")}
+                    {g.variacoes.some((v) => v.generica) && subtitulo("Nomes genéricos")}
                     {g.variacoes.filter((v) => v.generica).map(linhaDaVariacao)}
-                    {subtitulo("Linhas raras")}
+                    {g.variacoes.some((v) => !v.generica) && subtitulo("Linhas raras")}
                     {g.variacoes.filter((v) => !v.generica).map(linhaDaVariacao)}
                   </>
                 ) : (
