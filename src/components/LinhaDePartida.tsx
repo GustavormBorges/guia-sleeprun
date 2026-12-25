@@ -46,7 +46,7 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVid
  */
 export function LinhaDePartida({ partida: p, detalhe }: { partida: PartidaDaLista; detalhe?: ReactNode }) {
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 py-0.5 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-x-4">
+    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 pt-2 pb-0.5 sm:pt-0.5 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-x-4">
       <span className="flex w-8 items-center sm:w-auto">
         <PecaDaCor cor={p.cor} />
       </span>

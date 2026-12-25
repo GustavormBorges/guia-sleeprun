@@ -95,8 +95,8 @@ export function TabuleiroDeAbertura({ formacoes, escolha, capitulo, aoTrocar, ao
   ] as const;
 
   return (
-    // Um painel só: seletor, tabuleiro, botões e lances. No celular vai de borda a borda da tela.
-    <section aria-labelledby="titulo-tabuleiro" className="border-borda max-sm:-mx-4 sm:max-lg:max-w-md sm:border">
+    // Um painel só: seletor, tabuleiro, botões e lances. No celular vai de borda a borda; em tela baixa encolhe para os lances caberem.
+    <section aria-labelledby="titulo-tabuleiro" className="border-borda max-sm:-mx-4 sm:max-lg:max-w-md sm:border lg:max-w-[max(18rem,calc(100dvh-22.5rem))]">
       <h2 id="titulo-tabuleiro" className="sr-only">
         Tabuleiro
       </h2>

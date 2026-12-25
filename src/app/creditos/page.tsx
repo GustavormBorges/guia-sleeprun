@@ -22,7 +22,7 @@ export default function Creditos() {
         </li>
         <li className="border-b border-borda py-4">
           Dados de partidas: <a
-            className="text-destaque underline"
+            className="underline underline-offset-4 hover:text-destaque"
             href="https://www.chess.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -33,7 +33,7 @@ export default function Creditos() {
         </li>
         <li className="border-b border-borda py-4">
           Sons de máquina de escrever (ninari) e de jornal (freesound_community), do{" "}
-          <a className="text-destaque underline" href="https://pixabay.com/sound-effects/">
+          <a className="underline underline-offset-4 hover:text-destaque" href="https://pixabay.com/sound-effects/">
             Pixabay
           </a>{" "}
           (licença de conteúdo do Pixabay).
@@ -51,7 +51,7 @@ export default function Creditos() {
         <ul className="border-t border-borda">
           <li className="border-b border-borda py-4">
             <a
-              className="text-destaque underline"
+              className="underline underline-offset-4 hover:text-destaque"
               href="https://docs.google.com/spreadsheets/d/1mwx8qUnzEAgUCR_7CNAGpaCUVPFIyFPcXFJawwWsrEk/edit"
               target="_blank"
               rel="noopener noreferrer"
@@ -62,7 +62,7 @@ export default function Creditos() {
           </li>
           <li className="border-b border-borda py-4">
             <a
-              className="text-destaque underline"
+              className="underline underline-offset-4 hover:text-destaque"
               href="https://github.com/GustavormBorges"
               target="_blank"
               rel="noopener noreferrer"

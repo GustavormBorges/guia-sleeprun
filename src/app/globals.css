@@ -170,6 +170,8 @@ a.cartao:hover {
 
 /* Âncoras e foco pelo teclado não ficam escondidos sob o cabeçalho fixo. */
 html {
+  /* Com o clip também aqui, o do body corta de fato em vez de passar para a janela. */
+  overflow-x: clip;
   scroll-padding-top: 6rem;
 }
 

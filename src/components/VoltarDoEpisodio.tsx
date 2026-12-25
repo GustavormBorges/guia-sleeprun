@@ -12,7 +12,7 @@ type Props = {
   hrefDaTemporada: string;
 };
 
-const ESTILO = "inline-flex min-h-11 items-center text-sm text-suave hover:text-foreground";
+const ESTILO = "inline-flex min-h-11 items-center font-meta text-sm text-suave hover:text-foreground";
 
 /**
  * Links do topo do episódio: "← Voltar para a busca" (se a pessoa veio de uma lista, com os mesmos
