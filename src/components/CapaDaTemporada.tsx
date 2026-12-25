@@ -67,8 +67,11 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
         Em {videos} vídeos e {plural(temporada.totalPartidas, "partida", "partidas")}, o GM Krikor
         {temRating ? ` vai do rating ${temporada.ratingMin} ao ${temporada.ratingMax}` : " segue a subida"}, de{" "}
         {temporada.primeiraData} a {temporada.ultimaData}.
-        {pl.total > 0 &&
-          ` O placar da temporada fecha em ${plural(pl.vitorias, "vitória", "vitórias")}, ${plural(pl.empates, "empate", "empates")} e ${plural(pl.derrotas, "derrota", "derrotas")}.`}
+        {pl.total > 0 && (
+          <span data-resultado>
+            {` O placar da temporada fecha em ${plural(pl.vitorias, "vitória", "vitórias")}, ${plural(pl.empates, "empate", "empates")} e ${plural(pl.derrotas, "derrota", "derrotas")}.`}
+          </span>
+        )}
         {top && ` A abertura que mais apareceu foi ${top.nome}, em ${plural(top.n, "partida", "partidas")}.`}
       </p>
 
@@ -87,7 +90,7 @@ export function CapaDaTemporada({ temporada, segundos }: { temporada: Temporada;
         </div>
         <div className="border-r border-borda p-4">
           <dt className="text-[11px] tracking-widest text-suave uppercase">Placar</dt>
-          <dd className="mt-1 text-xl sm:text-2xl">
+          <dd data-resultado className="mt-1 text-xl sm:text-2xl">
             {pl.total > 0 ? (
               <>
                 <span className="text-vitoria">{pl.vitorias}V</span> <span className="text-empate">{pl.empates}E</span>{" "}

@@ -155,7 +155,7 @@ export default async function PaginaEpisodio(props: PageProps<"/temporada/[n]/ep
           <dl className="font-mono">
             {faixa && <Ficha rotulo="Rating" valor={faixa.replace("–", " → ")} />}
             {ep.partidas[0] && <Ficha rotulo="Data" valor={ep.partidas[0].data} />}
-            {pl.total > 0 && <Ficha rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
+            {pl.total > 0 && <Ficha resultado rotulo="Placar" valor={`${pl.vitorias}V ${pl.empates}E ${pl.derrotas}D`} />}
             <Ficha rotulo="Partidas" valor={String(ep.partidas.length)} />
           </dl>
           <ol className="mt-2 divide-y divide-borda/60" aria-label={ep.partidas.length === 1 ? "A partida" : `As ${ep.partidas.length} partidas`}>

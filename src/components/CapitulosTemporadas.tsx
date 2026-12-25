@@ -40,7 +40,7 @@ function PainelDoCapitulo({ c }: { c: Capitulo }) {
           <Ficha rotulo="Tempo de vídeo" valor={formatarTimer(c.segundos)} />
           <Ficha rotulo="Partidas" valor={`${c.partidas} em ${c.videos} vídeos`} />
           <Ficha rotulo="Rating" valor={`${c.ratingMin} → ${c.ratingMax}`} />
-          <Ficha rotulo="Placar" valor={`${c.placar.vitorias}V ${c.placar.empates}E ${c.placar.derrotas}D`} />
+          <Ficha resultado rotulo="Placar" valor={`${c.placar.vitorias}V ${c.placar.empates}E ${c.placar.derrotas}D`} />
           {c.familia && <Ficha rotulo="Mais enfrentada" valor={`${c.familia.nome} · ${c.familia.vezes}×`} />}
         </dl>
         <Link

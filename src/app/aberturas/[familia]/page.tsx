@@ -56,8 +56,8 @@ export default async function PaginaDaFamilia(props: PageProps<"/aberturas/[fami
         <div>
           <dl className="font-mono">
             <Ficha rotulo="Partidas" valor={String(e.partidas.length)} />
-            {placar.total > 0 && <Ficha rotulo="Placar" valor={`${placar.vitorias}V ${placar.empates}E ${placar.derrotas}D`} />}
-            {aproveitamento !== null && <Ficha rotulo="Aproveitamento" valor={`${aproveitamento}%`} />}
+            {placar.total > 0 && <Ficha resultado rotulo="Placar" valor={`${placar.vitorias}V ${placar.empates}E ${placar.derrotas}D`} />}
+            {aproveitamento !== null && <Ficha resultado rotulo="Aproveitamento" valor={`${aproveitamento}%`} />}
             {variacoes[0] && <Ficha rotulo="Mais frequente" valor={variacoes[0].nome} />}
           </dl>
           <div className="mt-4">
