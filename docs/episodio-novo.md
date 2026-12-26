@@ -64,3 +64,24 @@ não tente contornar. Cada página é pedida uma vez por dia e cada vídeo uma v
 16 episódios e 53 partidas na conta: 49 provadas e 4 sem vídeo. Três das 49 foram conferidas a olho pela regra dos
 vídeos parecidos: leonk140408 e jarrad2009 (ep. 8) e vin-iow (ep. 11). A planilha pública tem 39 dessas partidas e
 bate em tudo, menos no vídeo da 186395944300: ela diz ep. 2, e os quadros mostram o ep. 1.
+
+## O que falta da T8 (conferido em 25/12/2026, sem acessar o YouTube)
+
+**4 partidas de 23/12, fora do site.** Existem na API do Chess.com, e o Krikor venceu as quatro. São posteriores à
+última partida que está no site. O episódio 16 saiu em 24/12, e as miniaturas dele, já baixadas, não mostram nenhuma
+delas. A planilha pública para em 1/12 e não as lista.
+
+| Adversário | Hora (Brasil) | Krikor | Rating | Abertura no Chess.com | Lances reconhecidos em algum vídeo |
+| --- | --- | --- | --- | --- | --- |
+| [Andrey6164](https://www.chess.com/game/live/190601651690) | 19:54 | pretas | 793 × 785 | Indian Game, East Indian, Przepiorka | 0 |
+| [FranciscoHAS](https://www.chess.com/game/live/190602193990) | 20:06 | pretas | 801 × 773 | Sicilian Defense, French Variation | 1 |
+| [bhaswati_cho](https://www.chess.com/game/live/190604286684) | 20:38 | brancas | 809 × 803 | Queens Pawn Opening 1...c6 2.c4 | 2 |
+| [Bertie_27](https://www.chess.com/game/live/190605006830) | 20:50 | pretas | 817 × 802 | Sicilian Defense | 1 |
+
+Para entrar, cada uma precisa de um vídeo que mostre pelo menos 6 lances dela. O provável é o episódio 17: quando ele
+sair, e o YouTube não estiver mais pedindo CAPTCHA, rode o passo 1.
+
+**Resumo dos episódios 15 e 16.** O site só tem o título, o vídeo e as partidas. Os resumos da T8 vêm todos do guia de
+`lucascmrg`, que em 25/12 ainda para no episódio 14 (última mudança em 19/12). Faltam, para cada um: regras de ouro, erros
+do adversário e padrões. Escrever sem ter visto o vídeo seria inventar, então fica assim até o guia ter os dois. Depois é só
+importar, como está no fim do passo a passo.
