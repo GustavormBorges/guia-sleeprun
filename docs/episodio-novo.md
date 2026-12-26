@@ -12,7 +12,7 @@ Rode tudo na pasta do projeto (a que tem o `package.json`). Precisa do [uv](http
 3. `uv run scripts/lances-das-partidas.py` atualiza os 12 primeiros lances (tabuleiro da abertura).
 4. `pnpm build && node scripts/imagens-das-temporadas.mjs` refaz as imagens de compartilhamento cujos números mudaram.
 5. Veja se cada partida nova caiu na família certa: abra o site com `pnpm dev`, página da temporada, e clique na abertura.
-   A família sai do nome do Chess.com pelas regras de `src/lib/aberturas.ts`, e um nome inédito pode enganar a regra.
+   A família sai do nome do Chess.com pelas regras de `src/lib/aberturas.ts`, e um nome inédito pode enganar a regra. Se estiver errada, não publique: peça o ajuste da regra antes.
 6. `pnpm check`. Se algo ficou pela metade, um teste falha e diz qual arquivo e qual script rodar.
 7. Commit e push na `main`. Em uns 3 minutos o site muda: abra a home e a página da temporada e veja o total novo. Home, aberturas, busca, temporadas, sitemap e imagens saem dos mesmos dados: mudam juntos.
 
@@ -47,7 +47,7 @@ Para repetir: `uv run scripts/episodio-novo.py --controle 7`.
 ## Quando o script para
 
 Ele para com "PAROU:", o motivo e o que fazer, sem gravar: numeração com buraco, dois vídeos com o mesmo número,
-página do YouTube que mudou, partida que sumiu da API 429 (pedidos demais) ou CAPTCHA ("prove que não é um robô").
+página do YouTube que mudou, partida que sumiu da API, 429 (pedidos demais) ou CAPTCHA ("prove que não é um robô").
 Nos dois últimos, espere até o dia seguinte;
 não tente contornar. Cada página é pedida uma vez por dia e cada vídeo uma vez só.
 

@@ -94,7 +94,7 @@ def quadros(video: str) -> tuple[np.ndarray, float]:
         achado = re.search(r'"playerStoryboardSpecRenderer":\{"spec":"([^"]+)"', pagina)
         (pasta / "pagina.html").unlink()
         if not achado:
-            raise RuntimeError("o YouTube não entregou as miniaturas deste vídeo")
+            raise RuntimeError("o YouTube não entregou as miniaturas deste vídeo (se ele estiver pedindo CAPTCHA no navegador, espere até amanhã e não insista)")
         pronto.write_text(achado[1].replace("\\u0026", "&"))
     base, *niveis = pronto.read_text().split("|")
     k, nivel = next((k, n.split("#")) for k, n in enumerate(niveis) if n.split("#")[1] == ALTURA)
