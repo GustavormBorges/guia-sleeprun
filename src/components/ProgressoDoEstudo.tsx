@@ -44,7 +44,7 @@ export function ProgressoDoEstudo(props: Props) {
       {recorte && <BarraDeProgresso rotulo={cor ? DE_QUE_COR[cor] : undefined} vistas={vistas} total={total} />}
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm ${recorte ? "mt-3" : ""}`}>
         {recomendacao ? (
-          <div className="flex-1 basis-64">
+          <div data-retomada="abertura" className="flex-1 basis-64">
             <ProximaPartida recomendacao={recomendacao} comecou={vistas > 0} />
           </div>
         ) : (

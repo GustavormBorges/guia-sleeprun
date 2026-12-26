@@ -43,7 +43,7 @@ export function ContinueEstudando({ senao }: { senao: ReactNode }) {
       <h2 id="titulo-continue" className="font-mono text-xs text-suave">
         Continue estudando
       </h2>
-      <p className="mt-1 mb-2 font-display text-2xl leading-snug">
+      <p data-retomada="home" className="mt-1 mb-2 font-display text-2xl leading-snug">
         <Link href={`${estudo.href}#partidas`} className="-my-2.5 inline-block py-2.5 hover:text-destaque hover:underline">
           {estudo.nome}
           {DE_QUE_COR[estudo.cor] && `, ${DE_QUE_COR[estudo.cor]}`}
@@ -51,7 +51,7 @@ export function ContinueEstudando({ senao }: { senao: ReactNode }) {
       </p>
       <BarraDeProgresso vistas={vistas} total={estudo.partidas.length} />
       {/* A altura fica guardada enquanto o índice carrega, para a página não pular. */}
-      <div className="mt-4 min-h-28">
+      <div data-retomada="home" className="mt-4 min-h-28">
         {recomendacao ? (
           <ProximaPartida recomendacao={recomendacao} comecou={vistas > 0} principal />
         ) : (

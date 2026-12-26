@@ -49,7 +49,7 @@ export function useRevisar(id: string) {
       {visivel && (
         <div role="group" aria-label="Revisão desta partida" className="flex flex-wrap items-center gap-x-2 font-meta text-[13px]">
           {(Object.keys(MOTIVOS) as Motivo[]).map((m) => (
-            <button key={m} type="button" data-estudo aria-pressed={motivo === m} onClick={(ev) => (motivo === m ? tirar(ev) : marcarRevisao(id, m))} className="group/motivo inline-flex min-h-11 cursor-pointer items-center">
+            <button key={m} type="button" data-estudo data-motivo aria-pressed={motivo === m} onClick={(ev) => (motivo === m ? tirar(ev) : marcarRevisao(id, m))} className="group/motivo inline-flex min-h-11 cursor-pointer items-center">
               <span className={`inline-flex h-8 items-center rounded-sm border px-2.5 transition-colors ${motivo === m ? "border-foreground bg-card-alto text-foreground" : "border-borda text-suave group-hover/motivo:border-suave"}`}>
                 {MOTIVOS[m]}
               </span>

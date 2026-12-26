@@ -25,6 +25,7 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise, principal }
   return (
     <a
       data-estudo
+      data-video
       href={inicio === undefined ? linkVideo : linkDaPartida(linkVideo, inicio)}
       target="_blank"
       rel="noopener noreferrer"

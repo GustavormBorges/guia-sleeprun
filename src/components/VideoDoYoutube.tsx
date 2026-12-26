@@ -28,6 +28,7 @@ export function VideoDoYoutube({ id, titulo, inicio = 0 }: { id: string; titulo:
       ) : (
         <button
           type="button"
+          data-video
           onClick={() => setTocando(true)}
           className="group absolute inset-0 flex items-center justify-center rounded focus-visible:-outline-offset-4"
           aria-label={`Assistir: ${titulo}`}

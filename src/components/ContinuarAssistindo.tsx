@@ -41,7 +41,7 @@ export function ContinuarAssistindo({
       <span className={`font-meta text-sm text-suave ${className}`}>Série completa ✓</span>
     );
   return (
-    <Link href={hrefDoVideo(proximo)} className={`inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground ${className}`}>
+    <Link data-retomada="serie" href={hrefDoVideo(proximo)} className={`inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground ${className}`}>
       Continuar: T{proximo.t} · {proximo.ep > 0 ? `Ep ${proximo.ep}` : "vídeo extra"} →
     </Link>
   );

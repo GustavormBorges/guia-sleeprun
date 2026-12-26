@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TituloDePagina } from "@/components/TituloDePagina";
 import { canonico } from "@/lib/enderecos";
+import { medicaoLigada } from "@/lib/medicao";
 
 export const metadata: Metadata = {
   title: "Créditos",
@@ -74,6 +75,37 @@ export default function Creditos() {
             : perfil do autor.
           </li>
         </ul>
+      </div>
+
+      <h2 id="medicao" className="mt-16 font-display text-2xl sm:text-3xl">O que medimos</h2>
+      <div className="mt-4 max-w-2xl space-y-3">
+        <p>
+          {medicaoLigada
+            ? "O Guia conta como o site é usado, para saber o que melhorar. Conta totais, não pessoas."
+            : "Hoje, nada: a medição de uso está desligada, e o Guia não envia nada sobre a sua visita. Se um dia for ligada, vai funcionar assim, contando totais, não pessoas."}
+        </p>
+        <h3 className="font-display text-xl">O que é contado</h3>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Quantas visitas o site teve e quais páginas foram abertas, como a da Siciliana.</li>
+          <li>Em que página um vídeo foi aberto e em que página a visita terminou.</li>
+          <li>Quantas vezes o “Continue estudando” e a revisão foram usados.</li>
+        </ul>
+        <h3 className="font-display text-xl">O que não é</h3>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Seu nome, e-mail ou qualquer cadastro: o site não tem login.</li>
+          <li>O que você escreve na busca, e quais partidas você marcou. Isso fica só no seu aparelho.</li>
+          <li>De que site você veio, nem o que você faz fora daqui.</li>
+        </ul>
+        <p>
+          Não há cookie nem propaganda, e nada é vendido. A contagem usa o{" "}
+          <a className="underline underline-offset-4 hover:text-destaque" href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">
+            GoatCounter
+          </a>
+          . Para não contar a mesma visita duas vezes, ele lembra o endereço de internet e o navegador por até 8 horas, sem gravar em
+          disco. Guarda só totais, como quantas visitas vieram de cada navegador e país. Se o seu navegador pede para não ser rastreado,
+          nada é enviado.
+        </p>
+        <p>Os vídeos são do YouTube: ao abrir um, valem as regras de privacidade de lá.</p>
       </div>
     </>
   );

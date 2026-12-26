@@ -12,8 +12,10 @@ import { RastreadorDeRota } from "@/components/RastreadorDeRota";
 import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import { RolagemSuave } from "@/components/RolagemSuave";
 import { SomGlobal } from "@/components/SomGlobal";
+import { Medicao } from "@/components/Medicao";
 import { MenuCelular } from "@/components/MenuCelular";
 import "./globals.css";
+import { medicaoLigada } from "@/lib/medicao";
 import { TEMPORADAS } from "@/lib/temporadas";
 
 // Cara de jornal: manchete em Playfair, texto em Newsreader, dados e controles em Libre Franklin;
@@ -117,7 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-20 border-t border-borda">
           <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-8">
               <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-8 font-meta text-sm sm:flex sm:flex-wrap">
-                {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/revisao/", rotulo: "Sua revisão" }, { href: "/creditos/", rotulo: "Créditos" }].map((l) => (
+                {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/revisao/", rotulo: "Sua revisão" }, { href: "/creditos/", rotulo: "Créditos" }, { href: "/creditos/#medicao", rotulo: "O que medimos" }].map((l) => (
                   <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-suave hover:text-destaque">
                     {l.rotulo}
                   </Link>
@@ -145,6 +147,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MovimentoGlobal />
         <TrocaDePagina />
         <SomGlobal />
+        {medicaoLigada && <Medicao />}
       </body>
     </html>
   );
