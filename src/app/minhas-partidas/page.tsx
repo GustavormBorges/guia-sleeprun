@@ -4,9 +4,9 @@ import { TituloDePagina } from "@/components/TituloDePagina";
 import { canonico } from "@/lib/enderecos";
 
 export const metadata: Metadata = {
-  title: "Analisar minhas partidas do Chess.com por abertura",
+  title: "Analisar minhas partidas do Chess.com por abertura e erro",
   description:
-    "Digite seu nome no Chess.com e veja as aberturas que você mais jogou nas últimas partidas, onde mais perdeu e três episódios do GM Krikor para começar. Grátis, sem login.",
+    "Digite seu nome no Chess.com e veja as aberturas que você mais jogou nas últimas partidas, em que lance cada derrota virou e três episódios do GM Krikor para começar. Grátis, sem login.",
   alternates: canonico("/minhas-partidas/"),
 };
 
@@ -14,7 +14,7 @@ export default function PaginaDasMinhasPartidas() {
   return (
     <>
       <TituloDePagina caderno="leitores" titulo="Analisar minhas partidas">
-        <p>Veja quais aberturas você mais jogou, onde mais perdeu e por quais episódios do Krikor começar.</p>
+        <p>Veja quais aberturas você mais jogou, em que lance cada derrota virou e por quais episódios do Krikor começar.</p>
       </TituloDePagina>
       <AnaliseDasPartidas />
     </>

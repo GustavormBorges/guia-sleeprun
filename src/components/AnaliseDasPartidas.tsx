@@ -3,14 +3,17 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { QUANTIDADES, buscarNoChessCom, type Falha, type Quantidade } from "@/lib/chessCom";
 import { diagnosticar, type Diagnostico } from "@/lib/diagnostico";
+import type { ItemDaBusca } from "@/lib/indice";
 import { carregarIndice } from "@/lib/indiceDaBusca";
+import type { Revisao } from "@/lib/revisao";
 import { Campo, ESTILO_CONTROLE } from "./Controles";
 import { PRIMARIO } from "./HeroSpeedrun";
 import { ResultadoDaAnalise } from "./ResultadoDaAnalise";
 import { useRevisao } from "./useRevisar";
 import { useVistos } from "./useVistos";
 
-export type Analise = Diagnostico & { nome: string; pedidas: Quantidade };
+/** `indice`, `vistos` e `revisao` são os do momento do pedido: marcar um episódio como visto não troca a recomendação na cara da pessoa. */
+export type Analise = Diagnostico & { nome: string; pedidas: Quantidade; indice: ItemDaBusca[]; vistos: ReadonlySet<string>; revisao: Revisao };
 
 const AVISOS: Record<Falha | "guia", string> = {
   "nome-invalido": "Digite seu nome de usuário no Chess.com: só letras sem acento, números, _ e -.",
@@ -49,7 +52,7 @@ export function AnaliseDasPartidas() {
     if ("falha" in busca) return busca.falha;
     const itens = await indice;
     if (!itens) return "guia";
-    ultima = { ...diagnosticar(busca.partidas, itens, vistos, revisao), nome: nome.trim(), pedidas: quantidade };
+    ultima = { ...diagnosticar(busca.partidas, itens, vistos, revisao), nome: nome.trim(), pedidas: quantidade, indice: itens, vistos, revisao };
     acabou.current = true;
     setAnalise(ultima);
     return null;
@@ -115,7 +118,7 @@ export function AnaliseDasPartidas() {
           {falha && AVISOS[falha]}
         </p>
         <p id="privacidade-da-analise" className="mt-4 text-sm text-suave">
-          Seu navegador pede ao Chess.com só a lista das suas partidas públicas, sem senha. O Guia não recebe nem guarda seu nome ou suas partidas: ao
+          Seu navegador pede ao Chess.com só a lista das suas partidas públicas, sem senha. A análise roda no seu aparelho. O Guia não recebe nem guarda seu nome ou suas partidas: ao
           recarregar ou fechar a página, tudo some. Uma partida que acabou agora pode demorar a aparecer.
         </p>
       </form>

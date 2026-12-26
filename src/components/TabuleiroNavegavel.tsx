@@ -124,7 +124,7 @@ export function TabuleiroNavegavel({ linha, escolha, pretas, marcas, numaLinha =
         <p className="sr-only" aria-live="polite">
           {rotuloDoLance(linha, passo)}, {passo} de {total}
         </p>
-        <ol data-som-silencio ref={lista} aria-label="Lances" className={`flex items-center gap-x-1 border-t border-borda px-3 font-meta text-sm ${numaLinha ? "overflow-x-auto overflow-y-hidden overscroll-x-contain" : "max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:overscroll-x-contain lg:flex-wrap lg:py-1"}`}>
+        <ol data-som-silencio ref={lista} aria-label="Lances" className={`relative flex items-center gap-x-1 border-t border-borda px-3 font-meta text-sm ${numaLinha ? "overflow-x-auto overflow-y-hidden overscroll-x-contain" : "max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:overscroll-x-contain lg:flex-wrap lg:py-1"}`}>
           {paresDeLances(linha.lances).map((par) => (
             <li key={par.numero} className="flex shrink-0 items-center">
               <span className="text-suave">{par.numero}.</span>

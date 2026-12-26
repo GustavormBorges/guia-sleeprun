@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { RefObject } from "react";
 import type { AberturaJogada, Indicacao } from "@/lib/diagnostico";
+import { PAGINA_DO_CONCEITO } from "@/lib/conceitoDoErro";
+import { agruparConceitos, combinar, type ConceitoNasPartidas, type IndicacaoPorConceito } from "@/lib/diagnosticoPorConceito";
+import { explicarConceito, lanceJogado, NOME_DO_CONCEITO, numeroDoLance } from "@/lib/explicarErro";
 import { descreverPlacar, plural } from "@/lib/placar";
 import type { Analise } from "./AnaliseDasPartidas";
 import { ListaDeItens } from "./ListaDeVideos";
 import { PartidasAnalisadas } from "./PartidasAnalisadas";
+import { analiseDe, useAnalisador } from "./useAnalisador";
 
 const LINK = "-my-2.5 inline-block py-2.5 underline decoration-suave/40 underline-offset-4 hover:text-destaque";
 const partidas = (n: number) => plural(n, "partida", "partidas");
@@ -26,7 +30,46 @@ function motivo({ abertura: a, paraRever }: Indicacao, total: number): string {
   return paraRever ? `${jogou} Você marcou esta para rever.` : jogou;
 }
 
+function motivoDoConceito({ conceito: c, paraRever }: IndicacaoPorConceito, analisadas: number): string {
+  const apareceu = `${NOME_DO_CONCEITO[c.tatica]}: apareceu nos seus erros em ${c.partidas} de ${plural(analisadas, "partida analisada", "partidas analisadas")}.`;
+  return paraRever ? `${apareceu} Você marcou este episódio para rever.` : apareceu;
+}
+
+/** Os conceitos que o motor provou nos erros, com a contagem e onde aconteceram. */
+function ConceitosNasPartidas({ conceitos, analisadas, total }: { conceitos: ConceitoNasPartidas[]; analisadas: number; total: number }) {
+  return (
+    <>
+      <h3 className="mt-10 font-display text-xl">Conceitos nos seus erros</h3>
+      <p className="mt-2 max-w-2xl text-suave">
+        {analisadas < total ? `Com base em ${analisadas} das suas últimas ${total} partidas.` : `Nas suas últimas ${partidas(total)}.`}{" "}
+        {conceitos.length === 0
+          ? "Nenhum erro teve um conceito que desse para apontar com segurança."
+          : "Só contamos os erros em que o conceito ficou provado no tabuleiro."}
+      </p>
+      <ul className="mt-2 divide-y divide-borda">
+        {conceitos.map((c) => (
+          <li key={c.tatica} className="py-2.5">
+            <Link href={`/conceitos/${PAGINA_DO_CONCEITO[c.tatica]}/`} className={LINK}>
+              {NOME_DO_CONCEITO[c.tatica]}
+            </Link>
+            <span className="font-meta text-sm text-suave"> · {partidas(c.partidas)}</span>
+            <p className="text-sm text-suave">
+              {c.vezes.slice(0, 3).map(({ partida, erro, conceito }) => `Lance ${numeroDoLance(erro.passo)} (${lanceJogado(partida, erro.passo)}): ${explicarConceito(conceito)}.`).join(" ")}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; titulo: RefObject<HTMLHeadingElement | null> }) {
+  const analisador = useAnalisador();
+  const analisando = analisador.andamento.fase === "analisando";
+  const analisadas = a.partidas.filter(analiseDe).length;
+  // Durante a análise a recomendação não muda: troca uma vez, quando ela termina ou é interrompida.
+  const conceitos = analisando ? [] : agruparConceitos(a.partidas, analiseDe);
+  const indicacoes = combinar(a.indicacoes, conceitos, a.indice, a.vistos, a.revisao);
   const semEpisodio = a.jogadas.filter((j) => j.noGuia === 0);
   return (
     <section aria-labelledby="titulo-da-analise" className="mt-12 border-t border-borda pt-8">
@@ -36,6 +79,14 @@ export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; t
       <p className="mt-2 text-suave">
         {descreverPlacar(a.placar)}.{a.total < a.pedidas && ` Você pediu ${a.pedidas}, e só achamos ${a.total} nos meses mais recentes.`}
       </p>
+
+      <a href="#episodios-da-analise" className="mt-1 inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
+        Ir para os episódios ↓
+      </a>
+
+      <h3 className="mt-6 font-display text-xl">Suas partidas, lance a lance</h3>
+      <PartidasAnalisadas partidas={a.partidas} analisador={analisador} />
+      {analisadas > 0 && !analisando && <ConceitosNasPartidas conceitos={conceitos} analisadas={analisadas} total={a.total} />}
 
       <h3 className="mt-10 font-display text-xl">Aberturas que você mais jogou</h3>
       <div className="mt-3 grid gap-x-12 gap-y-6 sm:grid-cols-2">
@@ -74,10 +125,10 @@ export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; t
         </ul>
       )}
 
-      <h3 className="mt-10 font-display text-xl">
-        {a.indicacoes.length > 1 ? `${a.indicacoes.length} episódios do Krikor para começar` : "Por onde começar"}
+      <h3 id="episodios-da-analise" className="mt-10 scroll-mt-24 font-display text-xl">
+        {indicacoes.length > 1 ? `${indicacoes.length} episódios do Krikor para começar` : "Por onde começar"}
       </h3>
-      {a.indicacoes.length === 0 ? (
+      {indicacoes.length === 0 ? (
         <p className="mt-2 max-w-2xl text-suave">
           {semEpisodio.length === a.jogadas.length
             ? "O Guia ainda não tem episódios para as aberturas destas partidas."
@@ -91,28 +142,27 @@ export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; t
           <p className="mt-2 max-w-2xl text-suave">
             Cada partida sua conta 1 ponto para a abertura, e cada derrota conta em dobro. As aberturas com mais pontos vêm primeiro, com o Krikor
             jogando da mesma cor que você.
+            {indicacoes.some((i) => "licao" in i) && " O conceito que apareceu em mais partidas entra com uma lição sobre ele."}
           </p>
           <ol>
-            {a.indicacoes.map((i) => (
+            {indicacoes.map((i) => (
               <li key={i.item.lp} className="mt-8">
-                <p>{motivo(i, a.total)}</p>
+                <p>{"licao" in i ? motivoDoConceito(i, analisadas) : motivo(i, a.total)}</p>
+                {"licao" in i && <p className="mt-1 max-w-2xl text-sm text-suave">Neste episódio, uma das lições é: {i.licao.texto} O vídeo abre no começo da partida.</p>}
                 <ListaDeItens itens={[i.item]} />
                 <Link href={i.href} className="inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
-                  Continuar em {i.abertura.familia.nome}, de {i.abertura.cor} →
+                  {"licao" in i ? "Mais episódios sobre este conceito" : `Continuar em ${i.abertura.familia.nome}, de ${i.abertura.cor}`} →
                 </Link>
               </li>
             ))}
           </ol>
         </>
       )}
-      {semEpisodio.length > 0 && a.indicacoes.length > 0 && (
+      {semEpisodio.length > 0 && indicacoes.length > 0 && (
         <p className="mt-8 max-w-2xl text-sm text-suave">
           Sem episódio no Guia, por enquanto: {semEpisodio.map((j) => `${nomeDa(j)} de ${j.cor} (${partidas(j.partidas.length)})`).join("; ")}.
         </p>
       )}
-
-      <h3 className="mt-12 font-display text-xl">Suas partidas, lance a lance</h3>
-      <PartidasAnalisadas partidas={a.partidas} />
     </section>
   );
 }
