@@ -16,7 +16,7 @@ export const MIN_MEIOS_LANCES = 5;
 export const GANHO_MINIMO = 2;
 
 export const lerCasas = (posicao: string): Casas => [...posicao.replace(/\//g, "")].flatMap((c): Casas => (/\d/.test(c) ? Array(+c).fill(null) : [c]));
-const nomeDaCasa = (i: number) => "abcdefgh"[i % 8] + (8 - Math.floor(i / 8));
+export const nomeDaCasa = (i: number) => "abcdefgh"[i % 8] + (8 - Math.floor(i / 8));
 export const lado = (p: string): Lado => (p === p.toUpperCase() ? "w" : "b");
 export const outro = (c: Lado): Lado => (c === "w" ? "b" : "w");
 export const tipo = (p: string) => p.toLowerCase();
@@ -88,28 +88,49 @@ export function saldo(casas: Casas, quem: Lado) {
   return casas.reduce<number>((s, p) => (p && tipo(p) !== "k" ? s + (lado(p) === quem ? 1 : -1) * valor(p) : s), 0);
 }
 
-/** Mate de verdade, conferido no tabuleiro: `quem` está em xeque e nenhum lance o tira dele. */
-export function ehMate(casas: Casas, quem: Lado, ultimo?: string) {
-  if (!emXeque(casas, quem)) return false;
-  for (let i = 0; i < 64; i++) {
-    const p = casas[i];
-    if (!p || lado(p) !== quem) continue;
-    const destinos = ataques(casas, i).filter((j) => (casas[j] ? lado(casas[j]) !== quem : tipo(p) !== "p"));
-    if (tipo(p) === "p") {
-      const passo = quem === "w" ? -8 : 8, inicio = quem === "w" ? 6 : 1;
-      if (!casas[i + passo]) {
-        destinos.push(i + passo);
-        if (Math.floor(i / 8) === inicio && !casas[i + 2 * passo]) destinos.push(i + 2 * passo);
-      }
-      if (ultimo) {
-        const a = de(ultimo), b = para(ultimo);
-        if (tipo(casas[b]!) === "p" && Math.abs(a - b) === 16 && ataques(casas, i).includes((a + b) / 2)) destinos.push((a + b) / 2);
-      }
-    }
-    if (destinos.some((j) => !emXeque(aplicar(casas, nomeDaCasa(i) + nomeDaCasa(j)), quem))) return false;
+/** Para onde a peça em `i` pode ir, sem olhar o próprio rei. `ultimo` é o lance anterior, para a captura en passant. */
+function destinos(casas: Casas, i: number, ultimo?: string): number[] {
+  const p = casas[i]!, quem = lado(p);
+  const saida = ataques(casas, i).filter((j) => (casas[j] ? lado(casas[j]) !== quem : tipo(p) !== "p"));
+  if (tipo(p) !== "p") return saida;
+  const passo = quem === "w" ? -8 : 8, inicio = quem === "w" ? 6 : 1;
+  if (!casas[i + passo]) {
+    saida.push(i + passo);
+    if (Math.floor(i / 8) === inicio && !casas[i + 2 * passo]) saida.push(i + 2 * passo);
   }
-  return true;
+  if (ultimo) {
+    const a = de(ultimo), b = para(ultimo);
+    if (tipo(casas[b]!) === "p" && Math.abs(a - b) === 16 && ataques(casas, i).includes((a + b) / 2)) saida.push((a + b) / 2);
+  }
+  return saida;
 }
+
+/** Os roques que `quem` pode fazer agora: nem rei nem torre saíram do lugar (nem a torre foi capturada) em `jogados`. */
+function roques(casas: Casas, quem: Lado, jogados: string[]): string[] {
+  const f = quem === "w" ? "1" : "8", rei = indiceDaCasa(`e${f}`), rival = outro(quem);
+  const mexeu = (casa: string) => jogados.some((l) => l.slice(0, 2) === casa || l.slice(2, 4) === casa);
+  if (reiDe(casas, quem) !== rei || mexeu(`e${f}`) || emXeque(casas, quem)) return [];
+  return ([["h", [1, 2], [1, 2]], ["a", [-1, -2, -3], [-1, -2]]] as const)
+    .filter(([torre, vazias, caminho]) =>
+      tipo(casas[indiceDaCasa(torre + f)] ?? "") === "r" && !mexeu(torre + f) && vazias.every((d) => !casas[rei + d]) && caminho.every((d) => atacantes(casas, rei + d, rival).length === 0))
+    .map(([torre]) => `e${f}${torre === "h" ? "g" : "c"}${f}`);
+}
+
+/** Todos os lances que `quem` pode fazer. `jogados` são os lances da partida até aqui (para en passant e roque). */
+export function lancesLegais(casas: Casas, quem: Lado, jogados: string[]): string[] {
+  const lances = casas.flatMap((p, i) =>
+    p && lado(p) === quem
+      ? destinos(casas, i, jogados.at(-1))
+          .map((j) => nomeDaCasa(i) + nomeDaCasa(j))
+          .filter((l) => !emXeque(aplicar(casas, l), quem))
+          .flatMap((l) => (tipo(p) === "p" && /[18]$/.test(l) ? [..."qrbn"].map((x) => l + x) : [l]))
+      : [],
+  );
+  return [...lances, ...roques(casas, quem, jogados)];
+}
+
+/** Mate de verdade, conferido no tabuleiro: `quem` está em xeque e nenhum lance o tira dele. */
+export const ehMate = (casas: Casas, quem: Lado, ultimo?: string) => emXeque(casas, quem) && lancesLegais(casas, quem, ultimo ? [ultimo] : []).length === 0;
 
 /** Mate com o rei na própria última fileira, xeque pela fileira e fuga barrada só pelas próprias peças. */
 export function ehCorredor(casas: Casas, quem: Lado) {

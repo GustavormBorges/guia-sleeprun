@@ -96,7 +96,7 @@ export function rotuloDoLance(linha: Pick<LinhaDeAbertura, "lances">, passo: num
 }
 
 /** Primeiro campo do FEN a partir das 64 casas (o inverso de `lerPosicao`). */
-function escreverPosicao(casas: Peca[]): string {
+export function escreverPosicao(casas: Peca[]): string {
   const fileiras = Array.from({ length: 8 }, (_, i) => casas.slice(i * 8, i * 8 + 8).map((c) => c ?? "1").join(""));
   return fileiras.join("/").replace(/1+/g, (vazias) => String(vazias.length));
 }
