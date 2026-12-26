@@ -89,6 +89,6 @@ Muito movimento na apresentação, nenhum atraso no uso.
 - **O tabuleiro segue o capítulo:** a troca é um esmaecer de 0,28 s, sem rolar a página. No celular, uma faixa compacta no pé da tela mostra a formação durante a leitura dos capítulos e some nos episódios.
 - **Abertura como curso** (`/aberturas/[familia]/`): no topo, partidas, vídeo, rating e quanto já foi estudado. Embaixo, o tabuleiro fixo à esquerda (primeiro, no celular) e, à direita, os capítulos numerados (um por sistema, com partidas e progresso) e os episódios.
 - **Catálogo de aberturas** (`/aberturas/`): nome, partidas, rating, vídeo, cor mais jogada pelo Krikor e progresso de quem começou, sempre nas mesmas colunas. Sistema não aparece aqui, só como capítulo.
-- **Progresso** (`BarraDeProgresso`): a mesma barra com "X de Y vistas · N%" na abertura, no capítulo e na temporada. "Continue estudando" leva ao próximo episódio não visto. Sem pontos, medalhas nem ranking.
+- **Progresso** (`BarraDeProgresso`): a mesma barra com "X de Y vistas · N%" na abertura, no capítulo e na temporada. "Continue estudando" mostra a próxima partida (`ProximaPartida`: título, rating, quantas faltam no capítulo, play no minuto e "Marcar"). Sem pontos, medalhas nem ranking.
 - **Página "Progresso"** (`/progresso/`, Caderno de leitores): barras por temporada, código e QR para levar a outro aparelho, campo para trazer de outro (juntar ou trocar). Quem chega pelo QR vê primeiro o campo com o código já preenchido.
 

@@ -5,20 +5,9 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { normalizar } from "@/lib/busca";
 import { buscarPartidas, type ResultadoDaBusca } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
+import { carregarIndice } from "@/lib/indiceDaBusca";
 import { plural } from "@/lib/placar";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
-
-let indice: Promise<ItemDaBusca[]> | null = null;
-
-/** O índice das 7 temporadas, baixado uma vez por visita e só quando a pessoa busca. */
-function carregarIndice(): Promise<ItemDaBusca[]> {
-  indice ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/busca.json`).then((r) => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.json() as Promise<ItemDaBusca[]>;
-  });
-  indice.catch(() => (indice = null));
-  return indice;
-}
 
 export type BuscaNaTemporada = {
   estado: "parada" | "carregando" | "erro" | "pronta";

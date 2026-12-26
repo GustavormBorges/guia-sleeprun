@@ -2,11 +2,11 @@
 
 import type { CorCurta } from "@/lib/busca";
 import type { ItemDaBusca } from "@/lib/indice";
-import { lancesEmPortugues } from "@/lib/traduzirAbertura";
+import { recomendar } from "@/lib/recomendacao";
 import { chaveDaPartida } from "@/lib/vistos";
 import { BotaoCompartilhar } from "./BotaoCompartilhar";
 import { BarraDeProgresso } from "./BarraDeProgresso";
-import { BotaoDoVideo } from "./LinhaDePartida";
+import { ProximaPartida } from "./ProximaPartida";
 import { useVistos } from "./useVistos";
 
 export const DE_QUE_COR = { "": "", b: "Krikor de brancas", p: "Krikor de pretas" } as const;
@@ -36,28 +36,17 @@ export function ProgressoDoEstudo(props: Props) {
   if (partidas.length === 0) return null;
   const total = partidas.length;
   const vistas = partidas.filter((i) => vistos.has(chaveDaPartida(i.lp))).length;
-  const proxima = partidas.find((i) => !vistos.has(chaveDaPartida(i.lp)));
+  const recomendacao = recomendar(partidas, vistos);
   const outra = cor === "b" ? "p" : "b";
   return (
     <section aria-label="Continue nesta abertura" className="mt-2 border-y border-borda py-2">
       {/* Sem recorte, a barra seria a mesma do topo da página. */}
       {recorte && <BarraDeProgresso rotulo={cor ? DE_QUE_COR[cor] : undefined} vistas={vistas} total={total} />}
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm ${recorte ? "mt-3" : ""}`}>
-        {proxima ? (
-          <>
-            <span className="font-meta text-xs">
-              <BotaoDoVideo
-                linkVideo={`https://www.youtube.com/watch?v=${proxima.vi}`}
-                inicio={proxima.ini}
-                situacao={proxima.si}
-                analise={proxima.an}
-              />
-            </span>
-            <span className="min-w-0 flex-1 basis-48 text-suave">
-              {vistas === 0 ? "Comece por aqui: " : "Próxima: "}
-              <span className="text-foreground">{proxima.ti || lancesEmPortugues(proxima.a)}</span>
-            </span>
-          </>
+        {recomendacao ? (
+          <div className="flex-1 basis-64">
+            <ProximaPartida recomendacao={recomendacao} comecou={vistas > 0} />
+          </div>
         ) : (
           <span className="flex-1">
             Você viu todas.{" "}

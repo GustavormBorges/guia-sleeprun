@@ -8,7 +8,7 @@ import { CarimboVisto } from "./CarimboVisto";
 import { PecaDaCor } from "./Selos";
 
 /** O vídeo da partida: abre no minuto dela, no começo do vídeo, ou avisa que ele não a mostra. */
-export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean }) {
+export function BotaoDoVideo({ linkVideo, inicio, situacao, analise, principal }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean; /** A ação da tela: grande e por extenso. */ principal?: boolean }) {
   if (situacao === "nao-aparece") return <span className="max-w-28 text-right text-xs whitespace-normal text-suave sm:max-w-none">Partida não aparece no vídeo</span>;
   const tempo = inicio === undefined ? null : formatarTempo(inicio);
   if (tempo === null && situacao !== "video-proprio" && situacao !== "em-andamento") return null;
@@ -30,9 +30,10 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise }: { linkVid
       title={dica}
       aria-label={tempo ? `▶ ${tempo}${analise ? " análise" : ""}: abre no YouTube. ${dica}` : `▶ Vídeo: abre no YouTube. ${dica}`}
     >
-      <span className="inline-flex h-8 min-w-[4.75rem] items-center justify-center gap-1.5 rounded-sm bg-destaque px-2.5 text-[13px] font-semibold text-sobre-destaque transition-colors group-hover/play:bg-foreground">
+      <span className={`inline-flex items-center justify-center gap-1.5 rounded-sm bg-destaque font-semibold text-sobre-destaque transition-colors group-hover/play:bg-foreground ${principal ? "h-12 px-6 text-base" : "h-8 min-w-[4.75rem] px-2.5 text-[13px]"}`}>
         <span aria-hidden="true" className="text-[10px]">▶</span>
-        {tempo ?? "Vídeo"}
+        {principal && (tempo ? "Assistir em " : "Assistir ao ")}
+        {tempo ?? (principal ? "vídeo" : "Vídeo")}
         {analise && " · análise"}
       </span>
     </a>

@@ -6,11 +6,11 @@ import type { OrdemDosVideos } from "@/lib/ordemDosVideos";
 import { useOrdemDosVideos, useVistos } from "./useVistos";
 
 /** As partidas da série em ordem, com o episódio de cada uma. */
-export const partidasNaOrdem = (ordem: OrdemDosVideos) =>
+const partidasNaOrdem = (ordem: OrdemDosVideos) =>
   ordem.temporadas.flatMap((t) => t.videos.flatMap(([, ep, resumo, ids]) => ids.map((id) => ({ id, t: t.n, ep, resumo }))));
 
 /** Onde está o episódio no site: a página de resumo, se houver, ou o lugar dele na lista da temporada. */
-export const hrefDoVideo = (v: { t: number; ep: number; resumo: 0 | 1 }) =>
+const hrefDoVideo = (v: { t: number; ep: number; resumo: 0 | 1 }) =>
   v.resumo ? `/temporada/${v.t}/episodio/${v.ep}/` : `/temporada/${v.t}/#episodio-${v.ep}`;
 
 /**
