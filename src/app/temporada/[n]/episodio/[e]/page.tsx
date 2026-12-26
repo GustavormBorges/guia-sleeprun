@@ -13,7 +13,7 @@ import { TEMPORADAS, carregarTemporada, faixaDeRating } from "@/lib/dados";
 import { segundoDaPartida } from "@/lib/tempoNoVideo";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { partidaDoItem } from "@/lib/videosDaLista";
-import { imagemDaTemporada } from "@/lib/enderecos";
+import { canonico, imagemDaTemporada } from "@/lib/enderecos";
 
 export const dynamicParams = false;
 
@@ -37,6 +37,7 @@ export async function generateMetadata(
     description: regra
       ? `Resumo do episódio ${e} da temporada ${n} do SleepReRun. Regra de ouro: ${regra}`.slice(0, 158)
       : `Partidas do episódio ${e} da temporada ${n} do SleepReRun do GM Krikor, com abertura, rating e o minuto no vídeo.`,
+    alternates: canonico(`/temporada/${n}/episodio/${e}/`),
     openGraph: { locale: "pt_BR", type: "website", images: [imagemDaTemporada(Number(n))] },
   };
 }

@@ -6,10 +6,12 @@ import { montarCapitulos } from "@/lib/capitulos";
 import { montarSplits } from "@/lib/splits";
 import { formatarTimer } from "@/lib/timer";
 import { TEMPORADAS } from "@/lib/temporadas";
+import { canonico } from "@/lib/enderecos";
 
 export const metadata: Metadata = {
   title: "Temporadas",
   description: `As ${TEMPORADAS.length} temporadas do SleepReRun do GM Krikor, com período, faixa de rating e número de partidas.`,
+  alternates: canonico("/temporada/"),
 };
 
 export default function PaginaDeTemporadas() {

@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { CONCEITOS, FAIXAS, acharConceito } from "@/lib/conceitos";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { chaveDoEpisodio, indiceDeConceitos, type EpisodioDoConceito, type Licao as LicaoDaFaixa } from "@/lib/indiceDeConceitos";
+import { canonico } from "@/lib/enderecos";
 
 export const dynamicParams = false;
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/conceitos/[conceito]">): Promise<Metadata> {
   const c = acharConceito((await props.params).conceito);
-  return { title: c ? `${c.nome}: o que o Krikor ensina` : "Conceitos", description: c?.resumo };
+  return { title: c ? `${c.nome}: o que o Krikor ensina` : "Conceitos", description: c?.resumo, alternates: c && canonico(`/conceitos/${c.slug}/`) };
 }
 
 const href = (e: { temporada: number; episodio: number }) => `/temporada/${e.temporada}/episodio/${e.episodio}/`;

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { TituloDePagina } from "@/components/TituloDePagina";
+import { canonico } from "@/lib/enderecos";
 
 export const metadata: Metadata = {
   title: "Créditos",
   description: "De onde vêm os vídeos, as partidas, os dados, as peças e os sons do Guia SleepReRun, e quem fez o projeto.",
+  alternates: canonico("/creditos/"),
 };
 
 export default function Creditos() {

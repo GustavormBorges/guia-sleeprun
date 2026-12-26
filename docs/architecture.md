@@ -17,7 +17,7 @@ Site 100% estático gerado pelo Next.js (`output: "export"`). Não há banco, AP
 | `/` | `src/app/page.tsx` | Hero com o objetivo do site, botões, splits e tabuleiro; faixa "Comece por uma abertura" (`src/lib/entradas.ts`); as temporadas em capítulos |
 | `/busca/` | `src/app/busca/page.tsx` | Busca em todas as temporadas com filtros (temporada, família, resultado, cor) e ordenação; aceita `?q=` e `?modo=texto` |
 | `/curva/` | `src/app/curva/page.tsx` | Só redireciona para a página inicial (a curva saiu do site; o endereço antigo não dá 404) |
-| `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | Gerados no build a partir de `src/lib/enderecos.ts` (todas as páginas do site) |
+| `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | Gerados no build a partir de `src/lib/enderecos.ts` (todas as páginas públicas). O cadastro no Google está em `docs/search-console.md` |
 | `/conceitos/` | `src/app/conceitos/page.tsx` | Temas que o Krikor ensina, com filtro por faixa de rating (`?faixa=`) |
 | `/conceitos/[conceito]/` | `src/app/conceitos/[conceito]/page.tsx` | Por faixa: lições em destaque (no máximo 2 por temporada) e chips de todos os episódios |
 | `/aberturas/` | `src/app/aberturas/page.tsx` | Famílias de abertura com contagem, cores e os três sistemas mais jogados |

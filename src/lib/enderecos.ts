@@ -22,6 +22,7 @@ export function caminhosDoSite(): string[] {
     "/aberturas/",
     "/conceitos/",
     "/creditos/",
+    "/revisao/",
     "/temporada/",
     ...TEMPORADAS.map((n) => `/temporada/${n}/`),
     // Família sem apresentação ("Outras aberturas", com uma partida só) fica fora do Google.

@@ -5,10 +5,12 @@ import { TituloDePagina } from "@/components/TituloDePagina";
 import { FAMILIAS } from "@/lib/aberturas";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
 import { TEMPORADAS } from "@/lib/temporadas";
+import { canonico } from "@/lib/enderecos";
 
 export const metadata: Metadata = {
   title: "Busca",
   description: `Busque nas ${TEMPORADAS.length} temporadas por abertura, adversário, resultado ou cor.`,
+  alternates: canonico("/busca/"),
 };
 
 export default function PaginaDeBusca() {

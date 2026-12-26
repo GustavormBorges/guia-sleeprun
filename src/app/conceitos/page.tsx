@@ -4,11 +4,13 @@ import { TituloDePagina } from "@/components/TituloDePagina";
 import { GradeDeConceitos, type ConceitoParaGrade } from "@/components/GradeDeConceitos";
 import { CONCEITOS, FAIXAS, type FaixaId } from "@/lib/conceitos";
 import { indiceDeConceitos } from "@/lib/indiceDeConceitos";
+import { canonico } from "@/lib/enderecos";
 
 export const metadata: Metadata = {
   title: "Conceitos por faixa de rating",
   description:
     "O que o GM Krikor ensina em cada fase da série, do 400 ao 1600+: táticas, aberturas, finais e mentalidade, com os episódios de cada tema.",
+  alternates: canonico("/conceitos/"),
 };
 
 export default function PaginaDeConceitos() {
