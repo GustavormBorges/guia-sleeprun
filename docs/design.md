@@ -68,7 +68,7 @@ Muito movimento na apresentação, nenhum atraso no uso.
 ## Componentes-chave
 - **Botões.** Principal: mostarda sólido com texto escuro (`PRIMARIO` e o play, pequeno e repetido). Secundário: texto sublinhado ou contorno fino. Alvo de pelo menos 44 px mesmo quando o desenho é menor.
 - **Faixa de números** (`FaixaDeNumeros`): partidas, vídeo, rating e progresso numa linha fina sob o título, na home, na abertura e na temporada.
-- **Home** (`HeroSpeedrun`): manchete, uma frase, uma ação e a faixa de números. Quem já começou vê "Continue estudando" no lugar da frase. Depois vêm "Comece por uma abertura" e as temporadas (`AsTemporadas`), numa lista que joga no tabuleiro quieto a abertura mais enfrentada.
+- **Home** (`HeroSpeedrun`): manchete, uma frase, uma ação e a faixa de números. Quem já começou vê "Continue estudando" no lugar da frase. Depois vêm "Comece por uma abertura" e as temporadas (`AsTemporadas`), numa lista que joga no tabuleiro quieto a abertura mais enfrentada, da posição inicial até a formação. Esse movimento é do Guia: não abrir o tabuleiro já pronto.
 - **Página da temporada** (`CapaDaTemporada`): título, subida de rating, faixa de números, T1 a T7 em texto e a lista.
 - **Filtros.** Recolhidos num botão com a contagem dos ativos; a cor do Krikor fica em abas leves. O indicador de abrir e fechar é sempre o peão do logo (`Peao`): em pé fechado, inclinado aberto.
 - **Tabuleiro.** Peças em SVG (não em caracteres de texto) e casas nas cores do tema. Ao avançar um lance, a peça desliza da origem ao destino (0,28 s, `expo.out`). Nomes de linhas e lances nunca em caixa alta (a notação muda de sentido).

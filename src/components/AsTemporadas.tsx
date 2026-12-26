@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Capitulo } from "@/lib/capitulos";
 import { tocar } from "@/lib/som";
 import type { Split } from "@/lib/splits";
@@ -10,41 +10,66 @@ import { formatarTimer } from "@/lib/timer";
 import { TabuleiroSvg } from "./TabuleiroSvg";
 import { TEMPORADAS } from "@/lib/temporadas";
 
-/** Onde o clique passa os lances um a um; nas outras telas ele mostra direto a posição final. */
-const PASSA_OS_LANCES = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+const MOVIMENTO_REDUZIDO = "(prefers-reduced-motion: reduce)";
 /** Tempo entre um lance e outro, em ms. */
 const RITMO = 350;
 
 const ultimoPasso = (s: Split | undefined) => Math.max(0, (s?.linha?.posicoes.length ?? 1) - 1);
 
-/** As temporadas: escolher uma mostra os números dela e joga no tabuleiro a abertura mais enfrentada. */
+function ouvirMovimentoReduzido(avisar: () => void) {
+  const preferencia = matchMedia(MOVIMENTO_REDUZIDO);
+  preferencia.addEventListener("change", avisar);
+  return () => preferencia.removeEventListener("change", avisar);
+}
+
+/**
+ * As temporadas: escolher uma mostra os números dela e joga no tabuleiro a abertura mais enfrentada, da
+ * posição inicial até a formação. Com movimento reduzido, a formação aparece direto.
+ */
 export function AsTemporadas({ splits, capitulos }: { splits: Split[]; capitulos: Capitulo[] }) {
-  const relogio = useRef<number | undefined>(undefined);
-  const [ativo, setAtivo] = useState(0);
-  const [passo, setPasso] = useState(ultimoPasso(splits[0]));
+  const figura = useRef<HTMLElement>(null);
+  /** Um objeto novo por escolha: tocar de novo na mesma temporada repete os lances. */
+  const [escolha, setEscolha] = useState({ k: 0, clicada: false });
+  const [passoGuardado, setPasso] = useState(0);
   const [deslize, setDeslize] = useState<{ de: number; para: number; id: number } | null>(null);
-  useEffect(() => () => window.clearInterval(relogio.current), []);
+  const calmo = useSyncExternalStore(ouvirMovimentoReduzido, () => matchMedia(MOVIMENTO_REDUZIDO).matches, () => false);
+  const ativo = escolha.k;
+  const passo = calmo ? ultimoPasso(splits[ativo]) : passoGuardado;
 
   function irPara(k: number) {
-    window.clearInterval(relogio.current);
-    const linha = splits[k]?.linha;
-    const fim = ultimoPasso(splits[k]);
-    setAtivo(k);
-    setDeslize(null);
-    if (!linha || !matchMedia(PASSA_OS_LANCES).matches) return setPasso(fim);
+    setEscolha({ k, clicada: true });
     setPasso(0);
-    let n = 0;
-    relogio.current = window.setInterval(() => {
-      if (n >= fim) return window.clearInterval(relogio.current);
-      n += 1;
-      const casas = linha.destaques[n] ?? [];
-      if (casas.length === 2) {
-        setDeslize({ de: casas[0], para: casas[1], id: k * 1000 + n });
-        tocar(somDoLance(linha.lances, linha.posicoes, n, casas[1]));
-      } else setDeslize(null);
-      setPasso(n);
-    }, RITMO);
+    setDeslize(null);
   }
+
+  // Os lances só começam com o tabuleiro na tela: no celular ele pode estar acima da lista na hora do toque.
+  useEffect(() => {
+    const linha = splits[escolha.k]?.linha;
+    if (calmo || !linha || !figura.current) return;
+    let relogio: number | undefined;
+    let n = 0;
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return;
+        observador.disconnect();
+        relogio = window.setInterval(() => {
+          if (n >= ultimoPasso(splits[escolha.k])) return window.clearInterval(relogio);
+          n += 1;
+          const [de, para] = linha.destaques[n] ?? [];
+          setDeslize(para === undefined ? null : { de, para, id: escolha.k * 1000 + n });
+          // Som só para quem clicou: rolar a página não faz barulho.
+          if (escolha.clicada && para !== undefined) tocar(somDoLance(linha.lances, linha.posicoes, n, para));
+          setPasso(n);
+        }, RITMO);
+      },
+      { threshold: 0.5 },
+    );
+    observador.observe(figura.current);
+    return () => {
+      observador.disconnect();
+      window.clearInterval(relogio);
+    };
+  }, [escolha, calmo, splits]);
 
   const linha = splits[ativo]?.linha;
   const c = capitulos[ativo];
@@ -54,7 +79,7 @@ export function AsTemporadas({ splits, capitulos }: { splits: Split[]; capitulos
         As {TEMPORADAS.length} temporadas
       </h2>
       <div className="mt-6 grid gap-8 lg:grid-cols-[22rem_1fr] lg:gap-14">
-        <figure className="mx-auto w-full max-w-[22rem]">
+        <figure ref={figura} className="mx-auto w-full max-w-[22rem]">
           {linha && (
             <TabuleiroSvg
               posicao={linha.posicoes[passo]}
