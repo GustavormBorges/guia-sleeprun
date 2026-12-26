@@ -22,7 +22,7 @@ export const FAMILIAS_APRESENTADAS: Record<string, Apresentacao> = {
   petrov: de(P, "a", "Defesa Petrov", "Em vez de defender e5, as pretas contra-atacam e4: 1.e4 e5 2.Cf3 Cf6. O cuidado mais conhecido vem depois de 3.Cxe5: primeiro ...d6, para expulsar o cavalo, e só então ...Cxe4. Também é chamada de Defesa Russa."),
   "peao-do-rei": de(undefined, "as", "aberturas raras do Peão do Rei", "São as partidas de 1.e4, quase todas com 1...e5, que fogem das aberturas clássicas: a dama branca saindo cedo para h5 ou f3, defesas incomuns do peão de e5 e gambitos pouco vistos."),
   "quatro-cavalos": de(undefined, "o", "Jogo dos Quatro Cavalos", "Os dois lados desenvolvem os cavalos primeiro: 1.e4 e5 2.Cf3 Cc6 3.Cc3 Cf6. Daí as brancas escolhem o caminho: 4.d4 (Escocesa), 4.Bb5 (Espanhola) ou 4.Bc4 (Italiana)."),
-  londres: de(B, "o", "Sistema Londres", "As brancas repetem quase sempre a mesma montagem: d4, Bf4, e3, c3 e Cf3. Como ela serve contra muitas respostas das pretas, estudar o Londres é mais entender planos do que decorar lances."),
+  londres: de(B, "o", "Sistema Londres", "As brancas repetem quase sempre a mesma montagem: d4, Bf4, e3 e Cf3, muitas vezes com c3. Como ela serve contra muitas respostas das pretas, estudar o Londres é mais entender planos do que decorar lances."),
   "ruy-lopez": de(B, "a", "Ruy Lopez", "Com 1.e4 e5 2.Cf3 Cc6 3.Bb5, as brancas pressionam o cavalo que defende e5. As pretas podem perguntar ao bispo com 3...a6, atacar e4 com 3...Cf6 ou segurar o centro com ...d6. Também é chamada de Abertura Espanhola."),
   escandinava: de(P, "a", "Defesa Escandinava", "As pretas atacam e4 no primeiro lance: 1.e4 d5. Depois de 2.exd5 Dxd5, 3.Cc3 ganha um tempo em cima da dama. A discussão da abertura é se esse tempo pesa mais do que o desenvolvimento simples das pretas."),
   "pirc-moderna": de(P, "as", "Defesas Pirc e Moderna", "As pretas deixam as brancas ocuparem o centro e jogam ...g6, ...Bg7 e ...d6 para atacá-lo depois. Na Pirc, o cavalo sai cedo para f6; na Moderna, ele espera."),
@@ -56,7 +56,7 @@ export const SISTEMAS_APRESENTADOS: Record<string, Record<string, Apresentacao>>
   },
   "peao-da-dama": {
     "cavalo-c3": de(B, "a", "linha com Cc3 (Jobava e Veresov)", "As brancas jogam d4 e Cc3 contra ...d5, com o peão c parado atrás do cavalo. Com Bf4 a seguir, é o Londres Jobava; com Bg5, a Veresov. O salto do cavalo para b5 é uma ideia comum quando o bispo está em f4."),
-    colle: de(B, "o", "Sistema Colle e afins (Cf3 sem c4)", "Contra ...d5, as brancas desenvolvem o cavalo de f3 e deixam o peão c para depois. No Colle, montam e3, Bd3 e c3 para preparar e4; no Zukertort, o bispo da dama sai por b2."),
+    colle: de(B, "o", "Sistema Colle e afins (Cf3)", "Contra ...d5, as brancas desenvolvem o cavalo de f3 e deixam o peão c para depois. No Colle, montam e3, Bd3 e c3 para preparar e4; no Zukertort, o bispo da dama sai por b2."),
     englund: de(P, "o", "Gambito Englund (1.d4 e5)", "As pretas entregam um peão no primeiro lance e contam com armadilhas. A mais conhecida usa ...De7 e ...Db4+ para atacar o bispo de f4 e o peão de b2 ao mesmo tempo. Com desenvolvimento calmo, as brancas ficam melhor."),
     "bispo-g5": de(B, "a", "linha com Bg5 (Trompowsky e Torre)", "As brancas levam o bispo a g5 cedo. Na Trompowsky, ele sai no segundo lance contra 1...Cf6; na Torre, depois de Cf3. Em geral, a ideia é incomodar o cavalo de f6 ou trocá-lo e mexer na estrutura das pretas."),
   },

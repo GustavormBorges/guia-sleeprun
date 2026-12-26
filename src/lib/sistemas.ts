@@ -120,7 +120,7 @@ export const SISTEMAS: Record<string, Array<[RegExp, Sistema]>> = {
     [/^Indian Game with Bf4/, { id: "indio-bf4", nome: "Londres por ordem índia (2.Bf4)" }],
     [
       /^Indian Game (?:Knights Variation|East Indian Colle|Yusupov)/,
-      { id: "indio-cf3", nome: "Jogo Índio com Cf3 e sem c4" },
+      { id: "indio-cf3", nome: "Jogo Índio com Cf3 (sem c4 no começo)" },
     ],
     [/^Kings Indian Defense (?:Orthodox|Gligoric)/, { id: "india-classica", nome: "Índia do Rei Clássica (Cf3 e Be2)" }],
     [/^Kings Indian Defense Fianchetto/, { id: "india-fianchetto", nome: "Índia do Rei com Fianchetto (g3)" }],
