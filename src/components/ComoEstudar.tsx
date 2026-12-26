@@ -10,7 +10,7 @@ const LINK = "underline decoration-suave/40 underline-offset-4 hover:text-destaq
 export function ComoEstudar({ texto, familia: e, sistema }: { texto: TextoDaAbertura; familia: EstatisticaDaFamilia; sistema?: string }) {
   const { slug, nome } = e.familia;
   const paginas = e.grupos.filter((g) => g.id !== sistema && sistemasComPagina(slug).includes(g.id));
-  const porRating = `/aberturas/${slug}/?${sistema ? `sistema=${sistema}&` : ""}o=rating&s=crescente#partidas`;
+  const porRating = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/aberturas/${slug}/?${sistema ? `sistema=${sistema}&` : ""}o=rating&s=crescente#partidas`;
   return (
     <section aria-labelledby="como-estudar" className="mt-16 border-t border-borda pt-8">
       <h2 id="como-estudar" className="max-w-2xl font-display text-2xl">
@@ -20,16 +20,17 @@ export function ComoEstudar({ texto, familia: e, sistema }: { texto: TextoDaAber
         <p>{texto.numeros}</p>
         <p>
           Comece pelas partidas perto do seu rating: os erros são parecidos com os seus.{" "}
-          <Link href={porRating} className={LINK}>
+          {/* Sem <Link>: na própria página da família, a lista só lê a ordem do endereço ao abrir. */}
+          <a href={porRating} className={LINK}>
             Ver do menor para o maior rating
-          </Link>
+          </a>
           . Marque as que já viu, e o Guia mostra a próxima.
         </p>
         {(sistema === "indio-bf4" || slug === "londres") && (
           <p>
             O Londres está em duas páginas:{" "}
             <Link href={sistema ? "/aberturas/londres/" : caminhoDoSistema("india-do-rei", "indio-bf4")} className={LINK}>
-              {sistema ? "Sistema Londres" : "Londres com ...Cf6 (Bf4 antes de Cf3)"}
+              {sistema ? "Sistema Londres" : "Londres pelo Jogo Índio (Bf4)"}
             </Link>{" "}
             traz as outras partidas.
           </p>

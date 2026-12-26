@@ -34,7 +34,7 @@ export function textoDaAbertura({ artigo, nome, lado, sobre }: Apresentacao, par
   const [min, max] = r.rating.split("–");
   const ratings = max ? `do rating ${min} ao ${max}` : `no rating ${min}`;
 
-  let titulo = `${maiuscula(nome)}: como jogar, em ${total}`;
+  let titulo = `${maiuscula(nome)}: como jogar`;
   let lados = `${de("brancas")} de brancas e ${de("pretas")} de pretas`;
   if (lado) {
     const aFavor = de(lado);

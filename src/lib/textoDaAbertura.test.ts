@@ -33,7 +33,7 @@ describe("páginas de abertura para a busca", () => {
   it("título, descrição e apresentação não se repetem e cabem na busca", () => {
     for (const campo of ["titulo", "descricao", "sobre"] as const) expect(new Set(textos.map((t) => t.texto[campo])).size).toBe(textos.length);
     for (const { id, texto } of textos) {
-      expect(texto.titulo.length, id).toBeLessThanOrEqual(75);
+      expect(texto.titulo.length, id).toBeLessThanOrEqual(66);
       expect(texto.descricao.length, id).toBeLessThanOrEqual(260);
     }
   });
