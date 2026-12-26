@@ -88,7 +88,7 @@ export default function Creditos() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Quantas visitas o site teve e quais páginas foram abertas, como a da Siciliana.</li>
           <li>Em que página um vídeo foi aberto e em que página a visita terminou.</li>
-          <li>Quantas vezes o “Continue estudando” e a revisão foram usados.</li>
+          <li>Quantas vezes os atalhos de continuar e a revisão foram usados.</li>
         </ul>
         <h3 className="font-display text-xl">O que não é</h3>
         <ul className="list-disc space-y-1 pl-5">
@@ -105,7 +105,7 @@ export default function Creditos() {
           disco. Guarda só totais, como quantas visitas vieram de cada navegador e país. Se o seu navegador pede para não ser rastreado,
           nada é enviado.
         </p>
-        <p>Os vídeos são do YouTube: ao abrir um, valem as regras de privacidade de lá.</p>
+        <p>Os vídeos e as imagens deles vêm do YouTube. Ao abrir a página de um episódio ou um vídeo, valem as regras de privacidade de lá.</p>
       </div>
     </>
   );
