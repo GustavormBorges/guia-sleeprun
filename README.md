@@ -22,4 +22,4 @@ Os CSVs em `dados/` vêm da planilha `sleeprerun_games`. Para atualizar, veja `d
 GM Krikor e canal SleepReRun; `lucascmrg`, autor do guia da temporada 7 usado como referência, com permissão; e a planilha original `sleeprerun_games`. Detalhes na página `/creditos/`.
 
 ## Licença
-O código está sob a licença MIT (ver `LICENSE`). Ela não cobre o conteúdo de terceiros: os dados das partidas (`dados/`), e os resumos dos episódios pertencem aos seus autores (GM Krikor / SleepReRun e `lucascmrg`) e são usados aqui com crédito e, no caso dos resumos, com permissão.
+O código está sob a licença MIT (ver `LICENSE`). Ela não cobre o conteúdo de terceiros: os dados das partidas (`dados/`), e os resumos dos episódios pertencem aos seus autores (GM Krikor / SleepReRun e `lucascmrg`) e são usados aqui com crédito e, no caso dos resumos, com permissão. O motor de xadrez em `public/motor/` é o Stockfish, sob a GNU GPL versão 3, sem modificações: licença, versão e link do código-fonte estão na pasta dele.

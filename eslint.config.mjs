@@ -28,6 +28,8 @@ const eslintConfig = defineConfig([
     // Pastas ocultas na raiz (ferramentas locais, fora do Git).
     ".*/**",
     "coverage/**",
+    // O motor de xadrez, de terceiros, como veio.
+    "public/motor/**",
   ]),
 ]);
 

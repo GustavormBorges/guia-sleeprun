@@ -35,6 +35,18 @@ export default function Creditos() {
           Peças do tabuleiro: conjunto <em>cburnett</em>, de Colin M. L. Burnett (licença BSD).
         </li>
         <li className="border-b border-borda py-4">
+          Motor de xadrez: <a className="underline underline-offset-4 hover:text-destaque" href="https://stockfishchess.org">Stockfish 19</a>, sem modificações, na versão para
+          navegador de Nathan Rugg (
+          <a className="underline underline-offset-4 hover:text-destaque" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/motor/stockfish-19.0.2/Copying.txt`}>
+            licença GPL 3
+          </a>
+          ,{" "}
+          <a className="underline underline-offset-4 hover:text-destaque" href="https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.tar.gz">
+            código-fonte
+          </a>
+          ).
+        </li>
+        <li className="border-b border-borda py-4">
           Sons de máquina de escrever (ninari) e de jornal (freesound_community), do{" "}
           <a className="underline underline-offset-4 hover:text-destaque" href="https://pixabay.com/sound-effects/">
             Pixabay

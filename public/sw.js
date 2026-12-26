@@ -1,6 +1,7 @@
 // Service worker do Guia SleepReRun: deixa o site instalável e usável sem internet.
 //
 // - Arquivos de /_next/static/ (com hash no nome, nunca mudam): cache primeiro.
+// - Motor de xadrez (/motor/, com a versão na pasta): cache primeiro, num cache só dele.
 // - Páginas: rede primeiro; sem rede, usa a cópia guardada.
 // - Demais arquivos do próprio site (ícones, sons): usa a cópia e atualiza em segundo plano.
 // - Vídeos e miniaturas do YouTube não passam por aqui (outro domínio).
@@ -8,10 +9,12 @@
 // Ao instalar, guarda as páginas principais e os arquivos que elas usam, para a primeira
 // visita offline já funcionar. As outras páginas ficam guardadas conforme a pessoa as abre.
 
-const VERSAO = "v27";
+const VERSAO = "v28";
 const CACHE_ESTATICO = `guia-estatico-${VERSAO}`;
 const CACHE_PAGINAS = `guia-paginas-${VERSAO}`;
 const CACHE_ARQUIVOS = `guia-arquivos-${VERSAO}`;
+/** O motor de xadrez: só entra quando a pessoa pede a análise, e não é baixado de novo quando a VERSAO sobe. */
+const CACHE_MOTOR = "guia-motor-stockfish-19.0.2";
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const PAGINAS_PRINCIPAIS = [
   "/",
@@ -78,7 +81,7 @@ self.addEventListener("install", (evento) => {
 });
 
 self.addEventListener("activate", (evento) => {
-  const atuais = new Set([CACHE_ESTATICO, CACHE_PAGINAS, CACHE_ARQUIVOS]);
+  const atuais = new Set([CACHE_ESTATICO, CACHE_PAGINAS, CACHE_ARQUIVOS, CACHE_MOTOR]);
   evento.waitUntil(
     (async () => {
       for (const nome of await caches.keys()) {
@@ -94,7 +97,8 @@ async function cachePrimeiro(requisicao, nomeDoCache) {
   const guardada = await cache.match(requisicao);
   if (guardada) return guardada;
   const resposta = await fetch(requisicao);
-  if (resposta.ok) await cache.put(requisicao, resposta.clone());
+  // Aparelho sem espaço para guardar: a resposta segue mesmo assim.
+  if (resposta.ok) await cache.put(requisicao, resposta.clone()).catch(() => {});
   return resposta;
 }
 
@@ -134,6 +138,8 @@ self.addEventListener("fetch", (evento) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/_next/static/")) {
     evento.respondWith(cachePrimeiro(requisicao, CACHE_ESTATICO));
+  } else if (url.pathname.startsWith(`${BASE}/motor/`)) {
+    evento.respondWith(cachePrimeiro(requisicao, CACHE_MOTOR));
   } else if (requisicao.mode === "navigate") {
     evento.respondWith(redePrimeiro(requisicao));
   } else if (DADOS.some((caminho) => url.pathname === BASE + caminho)) {
