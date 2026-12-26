@@ -7,12 +7,14 @@ import { lancesEmPortugues } from "@/lib/traduzirAbertura";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CarimboVisto } from "./CarimboVisto";
 import { BotaoDoVideo } from "./LinhaDePartida";
+import { useRevisar } from "./useRevisar";
 
 /** A próxima partida a assistir: título, rating, quantas faltam no capítulo, o play no minuto e o "Marcar". */
 export function ProximaPartida({ recomendacao: { proxima: p, capitulo, faltam }, comecou, principal }: { recomendacao: Recomendacao; comecou: boolean; principal?: boolean }) {
   const titulo = p.ti || lancesEmPortugues(p.a);
+  const { botao, opcoes } = useRevisar(chaveDaPartida(p.lp));
   return (
-    <div className="min-w-0">
+    <div data-linha-de-revisao className="min-w-0">
       <p className="leading-snug text-suave">
         {comecou ? "Próxima: " : "Comece por aqui: "}
         {p.rs ? (
@@ -32,7 +34,9 @@ export function ProximaPartida({ recomendacao: { proxima: p, capitulo, faltam },
       <div className={`flex flex-wrap items-center gap-x-5 font-meta text-[13px] ${principal ? "mt-3" : "mt-1"}`}>
         <BotaoDoVideo linkVideo={`https://www.youtube.com/watch?v=${p.vi}`} inicio={p.ini} situacao={p.si} analise={p.an} principal={principal} />
         <CarimboVisto id={chaveDaPartida(p.lp)} />
+        {botao}
       </div>
+      {opcoes}
     </div>
   );
 }

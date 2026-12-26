@@ -4,6 +4,7 @@ import type { Split } from "@/lib/splits";
 import { formatarTimer } from "@/lib/timer";
 import { ContinuarAssistindo } from "./ContinuarAssistindo";
 import { ContinueEstudando } from "./ContinueEstudando";
+import { LinkDaRevisao } from "./FilaDeRevisao";
 import { FaixaDeNumeros } from "./FaixaDeNumeros";
 import { LinhaDeEdicao } from "./LinhaDeEdicao";
 
@@ -37,6 +38,7 @@ export function HeroSpeedrun({ splits, numeros }: { splits: Split[]; numeros: Re
                     Escolher uma abertura
                   </Link>
                   <ContinuarAssistindo />
+                  <LinkDaRevisao />
                 </div>
               </>
             }

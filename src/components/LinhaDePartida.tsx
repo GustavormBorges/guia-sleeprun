@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import type { SituacaoNoVideo } from "@/lib/dados";
 import { formatarTempo, linkDaPartida } from "@/lib/tempoNoVideo";
@@ -6,6 +8,7 @@ import type { PartidaDaLista } from "@/lib/videosDaLista";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CarimboVisto } from "./CarimboVisto";
 import { PecaDaCor } from "./Selos";
+import { useRevisar } from "./useRevisar";
 
 /** O vídeo da partida: abre no minuto dela, no começo do vídeo, ou avisa que ele não a mostra. */
 export function BotaoDoVideo({ linkVideo, inicio, situacao, analise, principal }: { linkVideo: string; inicio?: number; situacao?: SituacaoNoVideo; analise?: boolean; /** A ação da tela: grande e por extenso. */ principal?: boolean }) {
@@ -41,13 +44,15 @@ export function BotaoDoVideo({ linkVideo, inicio, situacao, analise, principal }
 }
 
 /**
- * A linha de partida do site: cor do Krikor, abertura e, à direita, Chess.com, visto e o play no minuto.
+ * A linha de partida do site: cor do Krikor, abertura e, à direita, Chess.com, visto, revisão e o play no minuto.
  * `detalhe` traz rating e data quando o episódio tem uma partida só; o adversário não aparece (continua nos dados,
  * para a busca).
  */
 export function LinhaDePartida({ partida: p, detalhe }: { partida: PartidaDaLista; detalhe?: ReactNode }) {
+  const id = chaveDaPartida(p.linkPartida);
+  const { botao, opcoes } = useRevisar(id);
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 pt-2 pb-0.5 sm:pt-0.5 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-x-4">
+    <li data-linha-de-revisao className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 pt-2 pb-0.5 sm:pt-0.5 sm:grid-cols-[auto_1fr_auto_auto] sm:gap-x-4">
       <span className="flex w-8 items-center sm:w-auto">
         <PecaDaCor cor={p.cor} />
       </span>
@@ -55,7 +60,7 @@ export function LinhaDePartida({ partida: p, detalhe }: { partida: PartidaDaList
         {lancesEmPortugues(p.abertura)}
         {detalhe}
       </p>
-      <span className="col-start-2 row-start-2 flex items-center gap-x-5 font-meta sm:gap-x-4 text-[13px] whitespace-nowrap sm:col-start-3 sm:row-start-1">
+      <span className="col-span-2 col-start-1 row-start-2 flex items-center gap-x-4 font-meta text-[13px] whitespace-nowrap sm:col-span-1 sm:col-start-3 sm:row-start-1">
         <a
           href={p.linkPartida}
           target="_blank"
@@ -64,11 +69,14 @@ export function LinhaDePartida({ partida: p, detalhe }: { partida: PartidaDaList
         >
           Chess.com
         </a>
-        {p.linkVideo && <CarimboVisto id={chaveDaPartida(p.linkPartida)} className="sm:w-[4.75rem]" />}
+        {p.linkVideo && <CarimboVisto id={id} className="sm:w-[4.75rem]" />}
+        {/* No computador a coluna existe mesmo sem o botão, para as linhas ficarem alinhadas. */}
+        {p.linkVideo && <span className="sm:w-16">{botao}</span>}
       </span>
       <span className="col-start-3 row-span-2 row-start-1 flex justify-end font-meta whitespace-nowrap sm:col-start-4 sm:row-span-1">
         {p.linkVideo && <BotaoDoVideo linkVideo={p.linkVideo} inicio={p.inicio} situacao={p.situacao} analise={p.analise} />}
       </span>
+      {p.linkVideo && <div className="col-span-full sm:col-start-2">{opcoes}</div>}
     </li>
   );
 }

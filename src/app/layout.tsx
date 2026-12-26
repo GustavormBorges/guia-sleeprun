@@ -116,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-20 border-t border-borda">
           <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-8">
               <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-8 font-meta text-sm sm:flex sm:flex-wrap">
-                {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/creditos/", rotulo: "Créditos" }].map((l) => (
+                {[{ href: "/", rotulo: "Início" }, ...LINKS, { href: "/progresso/", rotulo: "Seu progresso" }, { href: "/revisao/", rotulo: "Sua revisão" }, { href: "/creditos/", rotulo: "Créditos" }].map((l) => (
                   <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-suave hover:text-destaque">
                     {l.rotulo}
                   </Link>

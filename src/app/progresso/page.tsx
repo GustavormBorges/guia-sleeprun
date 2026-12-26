@@ -14,9 +14,10 @@ export default function PaginaDeProgresso() {
     <>
       <TituloDePagina caderno="leitores" titulo="Progresso">
         <p>
-          Os vídeos que você marca como vistos ficam guardados só neste
+          As partidas que você marca como vistas ficam guardadas só neste
           navegador, sem login. Para continuar em outro aparelho, leve o código
-          ou o QR abaixo.
+          ou o QR abaixo. A fila de revisão não vai no código: ela fica neste
+          aparelho.
         </p>
       </TituloDePagina>
       <PainelDeProgresso />

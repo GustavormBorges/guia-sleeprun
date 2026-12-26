@@ -11,6 +11,7 @@ Alunos de xadrez que querem estudar uma abertura assistindo às partidas do Krik
 
 ## O que o site faz
 - **Estudar uma abertura:** a página da família separa as partidas por sistema (Alapin, Avanço, Troca...) e pela cor do Krikor; mostra quantas a pessoa já viu, qual é a próxima e um filtro "Só as que não vi". O recorte tem link próprio para compartilhar.
+- **Revisão:** partidas marcadas como "Fiquei confuso" ou "Quero rever" ficam numa fila por abertura, só neste aparelho.
 - **Continue estudando:** quem já começou uma abertura encontra na home o progresso, a próxima partida e o botão direto para o minuto dela.
 
 - **Direto no minuto:** quando o começo da partida foi medido com segurança, o link do vídeo abre 5 segundos antes do primeiro lance; senão, abre o vídeo.

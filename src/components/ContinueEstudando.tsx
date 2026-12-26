@@ -10,6 +10,7 @@ import { chaveDaPartida } from "@/lib/vistos";
 import { PRIMARIO } from "./HeroSpeedrun";
 import { BarraDeProgresso } from "./BarraDeProgresso";
 import { DE_QUE_COR } from "./ProgressoDoEstudo";
+import { LinkDaRevisao } from "./FilaDeRevisao";
 import { ProximaPartida } from "./ProximaPartida";
 import { useVistos } from "./useVistos";
 
@@ -61,9 +62,12 @@ export function ContinueEstudando({ senao }: { senao: ReactNode }) {
           )
         )}
       </div>
+      <div className="flex flex-wrap gap-x-6">
       <Link href="/aberturas/" className="inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
         Outra abertura
       </Link>
+      <LinkDaRevisao />
+      </div>
     </section>
   );
 }
