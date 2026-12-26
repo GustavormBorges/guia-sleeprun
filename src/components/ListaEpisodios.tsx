@@ -26,7 +26,7 @@ import { ListaDeVideos } from "./ListaDeVideos";
 import { SeletorDeCor } from "./SeletorDeCor";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
-import { Seta } from "./Seta";
+import { Peao } from "./Peao";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { useVistos } from "./useVistos";
 
@@ -209,7 +209,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
               filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-suave/60 text-suave hover:text-foreground"
             }`}
           >
-            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Seta aberta={filtrosAbertos} />
+            Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao aberto={filtrosAbertos} />
           </button>
         </div>
         <div id="filtros-temporada" hidden={!filtrosAbertos} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Seta } from "./Seta";
+import { Peao } from "./Peao";
 import { useState } from "react";
 import type { GrupoDeVariacoes, Variacao } from "@/lib/indice";
 import { lancesEmPortugues } from "@/lib/traduzirAbertura";
@@ -97,7 +97,7 @@ export function CapitulosDaAbertura({ grupos, variacoes, sistema = "", variacao 
                     title="Ver as variações"
                     className="relative z-10 inline-flex size-11 cursor-pointer items-center justify-center text-suave hover:text-destaque"
                   >
-                    <Seta aberta={aberto === c.id} />
+                    <Peao aberto={aberto === c.id} />
                   </button>
                 )}
               </div>

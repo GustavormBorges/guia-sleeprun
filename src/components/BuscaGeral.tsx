@@ -35,7 +35,7 @@ import { SeletorDeCor } from "./SeletorDeCor";
 import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { useVistos } from "./useVistos";
 import { useVoltarDaCor } from "./useVoltarDaCor";
-import { Seta } from "./Seta";
+import { Peao } from "./Peao";
 import { AvisoDaFamiliaDividida } from "./VariacaoQueMudou";
 
 type Familia = { slug: string; nome: string };
@@ -221,7 +221,7 @@ export function BuscaGeral({
             filtrosAtivos > 0 ? "border-destaque text-destaque" : "border-suave/60 text-suave hover:text-foreground"
           }`}
         >
-          Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Seta aberta={filtrosAbertos} />
+          Filtros{filtrosAtivos > 0 && ` (${filtrosAtivos})`} <Peao aberto={filtrosAbertos} />
         </button>
       </div>
       <div id="filtros-busca" hidden={!filtrosAbertos} className={`mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 ${estudo ? "" : "lg:grid-cols-5"}`}>

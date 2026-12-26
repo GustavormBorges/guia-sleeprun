@@ -7,7 +7,7 @@ import type { ForaDaContagem as Grupos } from "@/lib/buscaPorAbertura";
 import type { ItemDaBusca } from "@/lib/indice";
 import { plural } from "@/lib/placar";
 import { ListaDeItens } from "./ListaDeVideos";
-import { Seta } from "./Seta";
+import { Peao } from "./Peao";
 
 const MOTIVOS: Array<[keyof Grupos, string]> = [
   ["nome", "Outras aberturas com esse nome"],
@@ -43,7 +43,7 @@ export function ForaDaContagem({ fora, abrirSozinha }: { fora: Grupos; abrirSozi
         aria-controls="fora-da-contagem"
         className="min-h-11 w-full cursor-pointer text-left font-meta text-sm text-suave hover:text-foreground"
       >
-        <Seta aberta={aberta} /> Fora da contagem: {plural(total, "partida", "partidas")}
+        <Peao aberto={aberta} /> Fora da contagem: {plural(total, "partida", "partidas")}
       </button>
       <div id="fora-da-contagem" hidden={!aberta} className="pb-4">
       <ul className="mt-2 space-y-1 text-sm text-suave">
