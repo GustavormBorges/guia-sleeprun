@@ -4,6 +4,7 @@ import type { AberturaJogada, Indicacao } from "@/lib/diagnostico";
 import { descreverPlacar, plural } from "@/lib/placar";
 import type { Analise } from "./AnaliseDasPartidas";
 import { ListaDeItens } from "./ListaDeVideos";
+import { PartidasAnalisadas } from "./PartidasAnalisadas";
 
 const LINK = "-my-2.5 inline-block py-2.5 underline decoration-suave/40 underline-offset-4 hover:text-destaque";
 const partidas = (n: number) => plural(n, "partida", "partidas");
@@ -109,6 +110,9 @@ export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; t
           Sem episódio no Guia, por enquanto: {semEpisodio.map((j) => `${nomeDa(j)} de ${j.cor} (${partidas(j.partidas.length)})`).join("; ")}.
         </p>
       )}
+
+      <h3 className="mt-12 font-display text-xl">Suas partidas, lance a lance</h3>
+      <PartidasAnalisadas partidas={a.partidas} />
     </section>
   );
 }

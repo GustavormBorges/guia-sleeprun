@@ -31,7 +31,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("lerPartida", () => {
   it("lê cor, resultado e o nome da abertura como na planilha, sem ligar para maiúsculas", () => {
-    expect(lerPartida(jogo(9), "fulana")).toEqual({ link: "https://www.chess.com/game/live/9", cor: "brancas", resultado: "vitoria", abertura: "Alapin Sicilian Defense 2...Nc6", fim: 9 });
+    expect(lerPartida(jogo(9), "fulana")).toEqual({ link: "https://www.chess.com/game/live/9", cor: "brancas", resultado: "vitoria", abertura: "Alapin Sicilian Defense 2...Nc6", como: "desistência", fim: 9, lances: [], movimentos: [] });
     expect(lerPartida(jogo(9), "outro")).toMatchObject({ cor: "pretas", resultado: "derrota" });
   });
 

@@ -31,6 +31,7 @@ export type AberturaJogada = {
 export type Indicacao = { abertura: AberturaJogada; item: ItemDaBusca; href: string; paraRever: boolean };
 
 export type Diagnostico = {
+  partidas: PartidaDaPessoa[];
   total: number;
   placar: Placar;
   /** Da mais jogada para a menos. */
@@ -118,6 +119,7 @@ function indicar(jogadas: AberturaJogada[], indice: ItemDaBusca[], vistos: Reado
 export function diagnosticar(partidas: PartidaDaPessoa[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): Diagnostico {
   const jogadas = agruparJogadas(partidas, indice).sort((a, b) => b.partidas.length - a.partidas.length || maisRecente(a, b));
   return {
+    partidas,
     total: partidas.length,
     placar: placar(partidas),
     jogadas,

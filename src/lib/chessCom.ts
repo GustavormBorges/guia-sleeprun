@@ -1,6 +1,7 @@
 // As partidas públicas de uma pessoa, pedidas pelo navegador dela direto ao Chess.com (sem senha e sem servidor nosso).
 // Documentação: https://www.chess.com/news/view/published-data-api. Um pedido por vez, como ela recomenda.
 
+import { lerLances, type Lances } from "./lances";
 import type { Cor, Resultado } from "./placar";
 
 const API = "https://api.chess.com/pub/player";
@@ -12,13 +13,15 @@ const POSICAO_INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
 export const QUANTIDADES = [5, 10, 25] as const;
 export type Quantidade = (typeof QUANTIDADES)[number];
 
-/** Uma partida da pessoa. O link fica para uma análise futura, lance a lance, poder partir daqui. */
-export type PartidaDaPessoa = {
+/** Uma partida da pessoa, com os lances para o tabuleiro e a análise. */
+export type PartidaDaPessoa = Lances & {
   link: string;
   cor: Cor;
   resultado: Resultado;
   /** Nome do Chess.com como na planilha do Guia ("Sicilian Defense Alapin Variation"); vazio se não veio. */
   abertura: string;
+  /** Como acabou: "xeque-mate", "no tempo". Vazio quando o Chess.com manda um motivo que não conhecemos. */
+  como: string;
   /** Quando acabou, em segundos. */
   fim: number;
 };
@@ -27,7 +30,20 @@ export type Falha = "nome-invalido" | "nao-encontrado" | "sem-partidas" | "muito
 export type Busca = { partidas: PartidaDaPessoa[] } | { falha: Falha };
 
 type Lado = { username: string; result: string };
-type PartidaDaApi = { url: string; end_time: number; rules: string; initial_setup?: string; eco?: string; white: Lado; black: Lado };
+type PartidaDaApi = { pgn?: string; tcn?: string; url: string; end_time: number; rules: string; initial_setup?: string; eco?: string; white: Lado; black: Lado };
+
+const COMO_ACABOU: Record<string, string> = {
+  checkmated: "xeque-mate",
+  resigned: "desistência",
+  timeout: "no tempo",
+  abandoned: "abandono",
+  agreed: "acordo",
+  repetition: "repetição",
+  stalemate: "afogamento",
+  insufficient: "falta de peças",
+  "50move": "50 lances",
+  timevsinsufficient: "falta de peças",
+};
 
 /** O nome como o Chess.com o usa no endereço, ou null se não pode ser um nome de lá. */
 export function limparNome(digitado: string): string | null {
@@ -49,7 +65,9 @@ export function lerPartida(j: PartidaDaApi, nome: string): PartidaDaPessoa | nul
     cor: deBrancas ? "brancas" : "pretas",
     resultado: eu.result === "win" ? "vitoria" : outro.result === "win" ? "derrota" : "empate",
     abertura: nomeDaAbertura(j.eco),
+    como: COMO_ACABOU[eu.result === "win" ? outro.result : eu.result] ?? "",
     fim: j.end_time,
+    ...lerLances(j),
   };
 }
 

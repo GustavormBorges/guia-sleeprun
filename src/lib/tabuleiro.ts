@@ -57,7 +57,8 @@ export function somDoLance(lances: string[], posicoes: string[], passo: number, 
   const san = lances[passo - 1] ?? "";
   if (san.includes("=")) return "promocao";
   if (san.includes("+") || san.includes("#")) return "xeque";
-  return capturou(posicoes, passo, destino) ? "captura" : "lance";
+  // O "x" pega o en passant, em que a casa de destino estava vazia.
+  return san.includes("x") || capturou(posicoes, passo, destino) ? "captura" : "lance";
 }
 
 /** Anda `delta` passos sem sair de 0 (posição inicial) e `total` (último lance). */

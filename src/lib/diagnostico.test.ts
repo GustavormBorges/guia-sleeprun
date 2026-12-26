@@ -14,7 +14,7 @@ const LONDRES = "Queens Pawn Opening Accelerated London System 2...Nf6";
 
 /** Partidas da mais nova para a mais velha. */
 const jogar = (...lista: Array<[string, Cor, Resultado]>): PartidaDaPessoa[] =>
-  lista.map(([abertura, cor, resultado], i) => ({ link: `https://www.chess.com/game/live/${i}`, abertura, cor, resultado, fim: 1000 - i }));
+  lista.map(([abertura, cor, resultado], i) => ({ link: `https://www.chess.com/game/live/${i}`, abertura, cor, resultado, fim: 1000 - i, como: "", lances: [], movimentos: [] }));
 const analisar = (partidas: PartidaDaPessoa[], vistos: string[] = [], revisao: Array<[string, Motivo]> = []) =>
   diagnosticar(partidas, INDICE, new Set(vistos), new Map(revisao));
 const resumo = (d: ReturnType<typeof analisar>) => d.indicacoes.map((i) => `${i.abertura.familia.slug} ${i.item.c}`);
