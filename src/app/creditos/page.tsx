@@ -94,6 +94,7 @@ export default function Creditos() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Seu nome, e-mail ou qualquer cadastro: o site não tem login.</li>
           <li>O que você escreve na busca, e quais partidas você marcou. Isso fica só no seu aparelho.</li>
+          <li>O nome que você digita em Minhas partidas e as partidas analisadas.</li>
           <li>De que site você veio, nem o que você faz fora daqui.</li>
         </ul>
         <p>
@@ -106,6 +107,10 @@ export default function Creditos() {
           nada é enviado.
         </p>
         <p>Os vídeos e as imagens deles vêm do YouTube. Ao abrir a página de um episódio ou um vídeo, valem as regras de privacidade de lá.</p>
+        <p>
+          Em Minhas partidas, o seu navegador pede direto ao Chess.com as partidas públicas do nome que você digitar, e lá valem as regras de
+          privacidade deles. O Guia não recebe nem guarda esse nome.
+        </p>
       </div>
     </>
   );

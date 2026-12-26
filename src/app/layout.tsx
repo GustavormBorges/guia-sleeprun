@@ -63,6 +63,7 @@ const LINKS = [
   { href: "/temporada/", rotulo: "Temporadas" },
   { href: "/aberturas/", rotulo: "Aberturas" },
   { href: "/conceitos/", rotulo: "Conceitos" },
+  { href: "/minhas-partidas/", rotulo: "Minhas partidas" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

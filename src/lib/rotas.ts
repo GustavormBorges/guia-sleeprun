@@ -87,6 +87,7 @@ export function rotuloDaOrigem(rota: string): string {
   if (rota.startsWith("/busca")) return "a busca";
   if (/^\/aberturas\/?$/.test(rota)) return "as aberturas";
   if (rota.startsWith("/aberturas/")) return "a abertura";
+  if (rota.startsWith("/minhas-partidas")) return "suas partidas";
   const t = /^\/temporada\/(\d+)\/?$/.exec(rota);
   return t ? `a temporada ${t[1]}` : "a página anterior";
 }

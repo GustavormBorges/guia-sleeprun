@@ -24,6 +24,7 @@ Para desligar, apague a variável e publique de novo.
 | Quais aberturas são mais abertas | As páginas `/aberturas/...` |
 | Onde a pessoa para | `fim em /página/`: a página em que a visita terminou. Compare também `/aberturas/x/` com `video em /aberturas/x/`: a diferença é quem abriu a página e não abriu vídeo |
 | A retomada é usada | `retomada: home`, `retomada: abertura` e `retomada: serie` (o "Continuar: T3 · Ep 43") |
+| Minhas partidas é usada | A página `/minhas-partidas/` e `video em /minhas-partidas/`. Nunca o nome digitado nem as partidas |
 | A revisão é usada | `revisao: marcou`, `revisao: ja revisei`, a página `/revisao/` e `video em /revisao/` |
 
 O GoatCounter conta cada página ou ação uma vez por visita (até 8 horas).

@@ -11,7 +11,7 @@ describe("caminhosDoSite", () => {
   });
 
   it("tem as páginas principais, as temporadas e os episódios", () => {
-    for (const c of ["/", "/busca/", "/aberturas/", "/conceitos/", "/creditos/", "/revisao/", "/temporada/", ...TEMPORADAS.map((n) => `/temporada/${n}/`)]) {
+    for (const c of ["/", "/busca/", "/aberturas/", "/conceitos/", "/creditos/", "/minhas-partidas/", "/revisao/", "/temporada/", ...TEMPORADAS.map((n) => `/temporada/${n}/`)]) {
       expect(caminhos).toContain(c);
     }
     expect(caminhos.filter((c) => c.includes("/episodio/")).length).toBeGreaterThan(1000);

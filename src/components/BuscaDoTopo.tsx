@@ -38,7 +38,7 @@ export function BuscaDoTopo({ atalho = true }: { atalho?: boolean }) {
         else roteador.push(destino);
         campo.current?.blur();
       }}
-      className="relative w-full md:w-56 lg:w-64"
+      className="relative w-full md:w-56 lg:w-44 xl:w-64"
     >
       <label htmlFor={id} className="sr-only">
         Buscar abertura, adversário ou título

@@ -22,6 +22,7 @@ export function caminhosDoSite(): string[] {
     "/aberturas/",
     "/conceitos/",
     "/creditos/",
+    "/minhas-partidas/",
     "/revisao/",
     "/temporada/",
     ...TEMPORADAS.map((n) => `/temporada/${n}/`),

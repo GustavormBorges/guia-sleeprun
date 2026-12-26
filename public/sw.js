@@ -8,7 +8,7 @@
 // Ao instalar, guarda as páginas principais e os arquivos que elas usam, para a primeira
 // visita offline já funcionar. As outras páginas ficam guardadas conforme a pessoa as abre.
 
-const VERSAO = "v26";
+const VERSAO = "v27";
 const CACHE_ESTATICO = `guia-estatico-${VERSAO}`;
 const CACHE_PAGINAS = `guia-paginas-${VERSAO}`;
 const CACHE_ARQUIVOS = `guia-arquivos-${VERSAO}`;
@@ -19,6 +19,7 @@ const PAGINAS_PRINCIPAIS = [
   "/aberturas/",
   "/conceitos/",
   "/creditos/",
+  "/minhas-partidas/",
   "/progresso/",
   "/revisao/",
   "/temporada/",
