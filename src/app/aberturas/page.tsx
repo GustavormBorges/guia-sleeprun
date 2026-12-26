@@ -4,13 +4,15 @@ import { ProgressoDaAbertura } from "@/components/ProgressoDaAbertura";
 import { PecaDaCor } from "@/components/Selos";
 import { TituloDePagina } from "@/components/TituloDePagina";
 import { TabuleiroSvg } from "@/components/TabuleiroSvg";
+import { canonico } from "@/lib/enderecos";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { resumoDaAbertura } from "@/lib/resumoDaAbertura";
 
 export const metadata: Metadata = {
-  title: "Aberturas",
+  title: "Aberturas de xadrez com partidas em vídeo do GM Krikor",
   description: "As aberturas que o GM Krikor enfrentou no SleepReRun, com partidas, faixa de rating, horas de vídeo e a cor que ele mais jogou.",
+  alternates: canonico("/aberturas/"),
 };
 
 const GRADE = "grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 gap-y-1 lg:grid-cols-[3.5rem_minmax(0,1fr)_26rem_10rem] lg:gap-x-6";

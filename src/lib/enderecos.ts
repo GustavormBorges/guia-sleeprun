@@ -2,10 +2,14 @@ import { CONCEITOS } from "./conceitos";
 import { temResumo } from "./conteudo";
 import { TEMPORADAS, carregarTemporada } from "./dados";
 import { FAMILIAS } from "./aberturas";
+import { FAMILIAS_APRESENTADAS, caminhosDosSistemas } from "./apresentacoes";
 
 export const URL_DO_SITE = "https://gustavormborges.github.io/guia-sleeprun";
 
-/** Todas as páginas do site, como caminhos que terminam em barra (`/temporada/3/`). */
+/** O endereço que o Google deve guardar: sem os filtros (`?sistema=`, `?c=`) que mostram a mesma página. */
+export const canonico = (caminho: string) => ({ canonical: `${URL_DO_SITE}${caminho}` });
+
+/** As páginas do site para o sitemap, como caminhos que terminam em barra (`/temporada/3/`). */
 export function caminhosDoSite(): string[] {
   const episodios = TEMPORADAS.flatMap((n) =>
     carregarTemporada(n)
@@ -20,7 +24,9 @@ export function caminhosDoSite(): string[] {
     "/creditos/",
     "/temporada/",
     ...TEMPORADAS.map((n) => `/temporada/${n}/`),
-    ...FAMILIAS.map((f) => `/aberturas/${f.slug}/`),
+    // Família sem apresentação ("Outras aberturas", com uma partida só) fica fora do Google.
+    ...FAMILIAS.filter((f) => Object.hasOwn(FAMILIAS_APRESENTADAS, f.slug)).map((f) => `/aberturas/${f.slug}/`),
+    ...caminhosDosSistemas(),
     ...CONCEITOS.map((c) => `/conceitos/${c.slug}/`),
     ...episodios,
   ];

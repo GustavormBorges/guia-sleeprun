@@ -5,7 +5,7 @@ import { CapaDaTemporada } from "@/components/CapaDaTemporada";
 import { ListaEpisodios } from "@/components/ListaEpisodios";
 import { temResumo } from "@/lib/conteudo";
 import { TEMPORADAS, carregarTemporada, contarVideos, faixaDeRating } from "@/lib/dados";
-import { imagemDaTemporada } from "@/lib/enderecos";
+import { canonico, imagemDaTemporada } from "@/lib/enderecos";
 import { duracaoDaTemporada } from "@/lib/duracao";
 
 export const dynamicParams = false;
@@ -21,7 +21,8 @@ export async function generateMetadata(
   const t = carregarTemporada(Number(n));
   const faixa = t.ratingMin !== null && t.ratingMax !== null ? `, do rating ${t.ratingMin} ao ${t.ratingMax}` : "";
   return {
-    title: `Temporada ${n}`,
+    title: `Temporada ${n} da SleepReRun: ${t.totalPartidas} partidas em vídeo`,
+    alternates: canonico(`/temporada/${n}/`),
     description: `Temporada ${n} do SleepReRun do GM Krikor: ${t.totalPartidas} partidas em ${contarVideos(t.episodios)} vídeos${faixa}, com abertura, resultado e o minuto de cada partida no vídeo.`,
     openGraph: { locale: "pt_BR", type: "website", images: [imagemDaTemporada(Number(n))] },
   };

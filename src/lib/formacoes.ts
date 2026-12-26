@@ -126,7 +126,7 @@ export function formacoesDosCapitulos(e: EstatisticaDaFamilia) {
 export function formacoesDaAbertura(e: EstatisticaDaFamilia): Formacao[] {
   const classicas = linhasDaFamilia(e.familia.slug).map(({ nome, lances, movimentos }, i) => ({ id: `c:${i}`, nome, curto: nome, lances, movimentos, tipo: "classica" as const }));
   const todas: Formacao[] = [...classicas, ...formacoesDosCapitulos(e).map((f) => f.formacao)];
-  const semAbertura = (f: Formacao) => (f.tipo === "classica" ? f.nome : f.nome.replace(/^[^,]+, /, ""));
+  const semAbertura = (f: Formacao) => (f.tipo === "classica" ? f.nome : f.nome.replace(/^[^,]+, (?!ou )/, ""));
   const vezes = new Map<string, number>();
   for (const f of todas) for (const n of new Set([f.nome, semAbertura(f)])) vezes.set(n, (vezes.get(n) ?? 0) + 1);
   return todas.map((f) => ({ ...f, curto: vezes.get(semAbertura(f)) === 1 ? semAbertura(f) : f.nome }));
