@@ -6,7 +6,7 @@ import type { Valor } from "./motor";
 import { lanceEmPortugues } from "./tabuleiro";
 import { de, lerCasas, para, tipo } from "./taticas";
 
-const PECAS: Record<string, string> = { p: "peão", n: "cavalo", b: "bispo", r: "torre", q: "dama", k: "rei" };
+export const PECAS: Record<string, string> = { p: "peão", n: "cavalo", b: "bispo", r: "torre", q: "dama", k: "rei" };
 
 /** "e2e4" como se fala: "peão de e2 para e4". `posicao` é a de antes do lance. */
 export function lancePorExtenso(posicao: string, lance: string): string {
