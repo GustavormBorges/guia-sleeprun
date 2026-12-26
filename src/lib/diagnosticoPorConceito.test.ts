@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { AnaliseDaPartida } from "./analiseDaPartida";
 import type { PartidaDaPessoa } from "./chessCom";
-import type { ConceitoDoErro } from "./conceitoDoErro";
+import { PAGINA_DO_CONCEITO, type ConceitoDoErro } from "./conceitoDoErro";
+import { conceitosDaRegra } from "./conceitos";
 import { diagnosticar } from "./diagnostico";
 import { agruparConceitos, combinar } from "./diagnosticoPorConceito";
 import { paraItemDaBusca, todasAsPartidas } from "./indice";
@@ -68,4 +69,16 @@ it("toda lição existe no resumo do episódio, que tem uma partida só e o minu
     expect(itens, `T${l.t}E${l.e}`).toHaveLength(1);
     expect(itens[0].vi && itens[0].ini !== undefined && !itens[0].an, `T${l.t}E${l.e}`).toBe(true);
   }
+});
+
+it("toda lição recomendada está na página de Conceitos do erro que ela ensina, menos duas que só dizem 'ataque descoberto' depois do começo", () => {
+  const taticas = Object.keys(PAGINA_DO_CONCEITO) as ConceitoDoErro["tatica"][];
+  const fora = taticas.flatMap((tatica) =>
+    [true, false].flatMap((sofreu) =>
+      licoesDe({ tatica, sofreu })
+        .filter((l) => !conceitosDaRegra(l.texto).some((a) => a.slug === PAGINA_DO_CONCEITO[tatica]))
+        .map((l) => `${tatica} T${l.t}E${l.e}`),
+    ),
+  );
+  expect([...new Set(fora)]).toEqual(["descoberto T6E67", "descoberto T3E152"]);
 });
