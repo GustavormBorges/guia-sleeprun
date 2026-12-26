@@ -84,6 +84,8 @@ export type ItemDaBusca = {
   an?: true;
   /** Situação da partida no vídeo. */
   si?: SituacaoNoVideo;
+  /** Quanto do vídeo cabe a esta partida, em segundos. Só no `busca.json`. */
+  du?: number;
   /** Partida sem vídeo na série: não tem o que marcar como visto. */
   sv?: true;
 };

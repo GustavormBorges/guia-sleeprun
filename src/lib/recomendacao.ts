@@ -16,7 +16,7 @@ export type Recomendacao = {
 };
 
 /** O capítulo da partida: o sistema dela ou, em família sem sistemas, a variação. */
-export function capituloDaPartida(i: ItemDaBusca): { id: string; nome: string } {
+export function capituloDaPartida(i: Pick<ItemDaBusca, "f" | "ao" | "a">): { id: string; nome: string } {
   if (SISTEMAS[i.f]) return sistemaDaAbertura(i.f, i.ao) ?? { id: "outras", nome: "Outras linhas" };
   return { id: idDaVariacao(i.a), nome: lancesEmPortugues(i.a) };
 }

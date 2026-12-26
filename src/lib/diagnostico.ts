@@ -85,7 +85,7 @@ function candidatas(a: AberturaJogada, indice: ItemDaBusca[], vistos: ReadonlySe
       };
     })
     .filter((c) => c.rever || !c.visto)
-    // A ordem é estável: no empate vale a do índice, das primeiras temporadas (rating mais baixo) para as últimas.
+    // A ordem é estável: no empate vale a do índice, da primeira temporada para a última. Rating não entra: não há prova de que ajude.
     .sort((x, y) => y.rever - x.rever || y.noSistema - x.noSistema || y.naVariacao - x.naVariacao)
     .map((c) => c.item);
 }
@@ -96,11 +96,16 @@ function enderecoDaAbertura(a: AberturaJogada, item: ItemDaBusca): string {
   return `/aberturas/${a.familia.slug}/?${sistema ? `sistema=${sistema}&` : ""}c=${COR_CURTA[a.cor]}#partidas`;
 }
 
-/** Um episódio de cada abertura, na ordem dos pontos; se faltar abertura, dá mais voltas até completar três. */
-function indicar(jogadas: AberturaJogada[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): Indicacao[] {
-  const filas = [...jogadas]
+/** As aberturas na ordem dos pontos, cada uma com as partidas do Krikor que servem, da melhor para a pior. */
+export function filasPorAbertura(jogadas: AberturaJogada[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): { abertura: AberturaJogada; itens: ItemDaBusca[] }[] {
+  return [...jogadas]
     .sort((a, b) => b.pontos - a.pontos || b.placar.derrotas - a.placar.derrotas || maisRecente(a, b))
     .map((abertura) => ({ abertura, itens: candidatas(abertura, indice, vistos, revisao) }));
+}
+
+/** Um episódio de cada abertura, na ordem dos pontos; se faltar abertura, dá mais voltas até completar três. */
+function indicar(jogadas: AberturaJogada[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): Indicacao[] {
+  const filas = filasPorAbertura(jogadas, indice, vistos, revisao);
   const indicacoes: Indicacao[] = [];
   const episodios = new Set<string>();
   while (indicacoes.length < EPISODIOS && filas.some((f) => f.itens.length > 0)) {

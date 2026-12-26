@@ -33,14 +33,9 @@ export function agruparConceitos(partidas: PartidaDaPessoa[], analiseDe: (p: Par
   return lista;
 }
 
-/**
- * Até três episódios: os dois primeiros da conta por abertura e um do conceito que apareceu em mais partidas. Sem conceito, ou
- * com as lições dele já vistas, fica a recomendação por abertura como era. Se as aberturas derem menos de dois, os conceitos completam.
- */
-export function combinar(porAbertura: Indicacao[], conceitos: ConceitoNasPartidas[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): (Indicacao | IndicacaoPorConceito)[] {
-  const base = porAbertura.slice(0, EPISODIOS - 1);
-  const usados = new Set(base.map((i) => `${i.item.t}-${i.item.e}`));
-  const filas = conceitos.map((conceito) => {
+/** As lições de cada conceito, com o episódio delas: a marcada para rever na frente, as já vistas de fora. */
+export function filasPorConceito(conceitos: ConceitoNasPartidas[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): IndicacaoPorConceito[][] {
+  return conceitos.map((conceito) => {
     const daPessoa = conceito.vezes[0].conceito;
     const candidatas = licoesDe(daPessoa).flatMap((licao) => {
       const item = indice.find((i) => i.t === licao.t && i.e === licao.e && i.vi && i.ini !== undefined);
@@ -51,6 +46,16 @@ export function combinar(porAbertura: Indicacao[], conceitos: ConceitoNasPartida
     });
     return candidatas.sort((a, b) => Number(b.paraRever) - Number(a.paraRever));
   });
+}
+
+/**
+ * Até três episódios: os dois primeiros da conta por abertura e um do conceito que apareceu em mais partidas. Sem conceito, ou
+ * com as lições dele já vistas, fica a recomendação por abertura como era. Se as aberturas derem menos de dois, os conceitos completam.
+ */
+export function combinar(porAbertura: Indicacao[], conceitos: ConceitoNasPartidas[], indice: ItemDaBusca[], vistos: ReadonlySet<string>, revisao: Revisao): (Indicacao | IndicacaoPorConceito)[] {
+  const base = porAbertura.slice(0, EPISODIOS - 1);
+  const usados = new Set(base.map((i) => `${i.item.t}-${i.item.e}`));
+  const filas = filasPorConceito(conceitos, indice, vistos, revisao);
   const porConceito: IndicacaoPorConceito[] = [];
   while (base.length + porConceito.length < EPISODIOS && filas.some((f) => f.length > 0)) {
     for (const fila of filas) {
