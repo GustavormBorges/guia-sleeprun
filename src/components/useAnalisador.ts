@@ -10,6 +10,8 @@ const prontas = new Map<string, AnaliseDaPartida>();
 /** A mesma partida, vista do outro lado, é outra análise. */
 const chave = (p: PartidaDaPessoa) => `${p.link} ${p.cor}`;
 export const analiseDe = (p: PartidaDaPessoa) => prontas.get(chave(p));
+/** Para "Apagar tudo". */
+export const esquecerAnalises = () => prontas.clear();
 export const temLances = (p: PartidaDaPessoa) => p.movimentos.length > 0;
 
 export type Andamento =

@@ -121,7 +121,8 @@ export default function Creditos() {
         <p>Os vídeos e as imagens deles vêm do YouTube. Ao abrir a página de um episódio ou um vídeo, valem as regras de privacidade de lá.</p>
         <p>
           Em Minhas partidas, o seu navegador pede direto ao Chess.com as partidas públicas do nome que você digitar, e lá valem as regras de
-          privacidade deles. O Guia não recebe nem guarda esse nome.
+          privacidade deles. O Guia não recebe esse nome. Se você montar um curso, o nome, o resumo das
+          partidas, o curso e os seus erros ficam guardados só no seu navegador, com um botão para apagar tudo.
         </p>
       </div>
     </>

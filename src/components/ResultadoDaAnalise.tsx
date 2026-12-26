@@ -4,9 +4,11 @@ import type { AberturaJogada, Indicacao } from "@/lib/diagnostico";
 import { PAGINA_DO_CONCEITO } from "@/lib/conceitoDoErro";
 import { agruparConceitos, combinar, type ConceitoNasPartidas, type IndicacaoPorConceito } from "@/lib/diagnosticoPorConceito";
 import { explicarConceito, lanceJogado, NOME_DO_CONCEITO, numeroDoLance } from "@/lib/explicarErro";
+import type { MeuCurso } from "@/lib/meuCurso";
 import { descreverPlacar, plural } from "@/lib/placar";
 import type { Analise } from "./AnaliseDasPartidas";
 import { ListaDeItens } from "./ListaDeVideos";
+import { MontarCurso } from "./MontarCurso";
 import { PartidasAnalisadas } from "./PartidasAnalisadas";
 import { analiseDe, useAnalisador } from "./useAnalisador";
 
@@ -63,7 +65,9 @@ function ConceitosNasPartidas({ conceitos, analisadas, total }: { conceitos: Con
   );
 }
 
-export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; titulo: RefObject<HTMLHeadingElement | null> }) {
+type Props = { analise: Analise; titulo: RefObject<HTMLHeadingElement | null>; meu: MeuCurso | null; aoMontar: () => void };
+
+export function ResultadoDaAnalise({ analise: a, titulo, meu, aoMontar }: Props) {
   const analisador = useAnalisador();
   const analisando = analisador.andamento.fase === "analisando";
   const analisadas = a.partidas.filter(analiseDe).length;
@@ -82,6 +86,9 @@ export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; t
 
       <a href="#episodios-da-analise" className="mt-1 inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
         Ir para os episódios ↓
+      </a>
+      <a href="#montar-curso" className="mt-1 ml-6 inline-flex min-h-11 items-center font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
+        Montar meu curso ↓
       </a>
 
       <h3 className="mt-6 font-display text-xl">Suas partidas, lance a lance</h3>
@@ -163,6 +170,7 @@ export function ResultadoDaAnalise({ analise: a, titulo }: { analise: Analise; t
           Sem episódio no Guia, por enquanto: {semEpisodio.map((j) => `${nomeDa(j)} de ${j.cor} (${partidas(j.partidas.length)})`).join("; ")}.
         </p>
       )}
+      <MontarCurso analise={a} conceitos={conceitos} analisadas={analisadas} analisando={analisando} meu={meu} aoMontar={aoMontar} />
     </section>
   );
 }

@@ -72,17 +72,19 @@ export function aoMudarMeuCurso(f: () => void) {
 export const meuCursoAgora = () => (atual === undefined ? (atual = doNavegador()) : atual);
 export const meuCursoNoServidor = () => null;
 
-/** Devolve se ficou gravado: sem armazenamento (modo privado, cota cheia), vale só até fechar a página. */
-export function guardarMeuCurso(m: MeuCurso): boolean {
+let gravou = true;
+/** Falso sem armazenamento (modo privado, cota cheia): o curso vale só até fechar a página, e a tela avisa. */
+export const ficouGravado = () => gravou;
+
+export function guardarMeuCurso(m: MeuCurso) {
   atual = m;
-  let gravou = true;
   try {
     localStorage.setItem(CHAVE, JSON.stringify(m));
+    gravou = true;
   } catch {
     gravou = false;
   }
   for (const f of ouvintes) f();
-  return gravou;
 }
 
 /** Troca um erro pelo dele mesmo com o andamento novo. */

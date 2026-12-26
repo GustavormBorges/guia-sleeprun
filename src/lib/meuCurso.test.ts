@@ -23,7 +23,8 @@ describe("meu curso guardado", () => {
   it("volta igual depois de recarregar, com o andamento do erro", async () => {
     const m = await abrir();
     expect(m.meuCursoAgora()).toBeNull();
-    expect(m.guardarMeuCurso(MEU)).toBe(true);
+    m.guardarMeuCurso(MEU);
+    expect(m.ficouGravado()).toBe(true);
     m.guardarErro({ ...ERRO, acertos: 1 });
     expect((await abrir()).meuCursoAgora()).toEqual({ ...MEU, erros: [{ ...ERRO, acertos: 1 }] });
   });
@@ -39,7 +40,8 @@ describe("meu curso guardado", () => {
     const falha = () => { throw new Error("cota"); };
     vi.stubGlobal("localStorage", { getItem: falha, setItem: falha, removeItem: falha });
     const m = await abrir();
-    expect(m.guardarMeuCurso(MEU)).toBe(false);
+    m.guardarMeuCurso(MEU);
+    expect(m.ficouGravado()).toBe(false);
     expect(m.meuCursoAgora()).toEqual(MEU);
     expect(() => m.apagarMeuCurso()).not.toThrow();
   });

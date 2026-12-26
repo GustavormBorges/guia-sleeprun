@@ -16,8 +16,8 @@ export default function PaginaDeProgresso() {
         <p>
           As partidas que você marca como vistas ficam guardadas só neste
           navegador, sem login. Para continuar em outro aparelho, leve o código
-          ou o QR abaixo. A fila de revisão não vai no código: ela fica neste
-          aparelho.
+          ou o QR abaixo. A fila de revisão e o curso de Minhas partidas não vão no
+          código: ficam neste aparelho.
         </p>
       </TituloDePagina>
       <PainelDeProgresso />
