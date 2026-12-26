@@ -11,15 +11,16 @@ export function DesenhoDoPeao() {
 
 /**
  * O peão de tudo que abre e fecha no site: em pé fechado, inclinado aberto.
- * Quem diz o estado ao leitor de tela é o `aria-expanded` do botão.
+ * Quem diz o estado ao leitor de tela é o `aria-expanded` do botão. Num `<details className="group/recolhido">`
+ * não passe `aberto`: o peão acompanha o `open`.
  */
-export function Peao({ aberto }: { aberto: boolean }) {
+export function Peao({ aberto }: { aberto?: boolean }) {
   return (
     <svg
       viewBox="5.5 1.5 13 21"
       aria-hidden="true"
       fill="currentColor"
-      className={`inline-block h-[1.1em] w-[0.836em] origin-[50%_75%] align-[-0.15em] transition-transform motion-reduce:transition-none ${aberto ? "rotate-30" : ""}`}
+      className={`inline-block h-[1.1em] w-[0.836em] origin-[50%_75%] align-[-0.15em] transition-transform motion-reduce:transition-none group-open/recolhido:rotate-30 ${aberto ? "rotate-30" : ""}`}
     >
       <DesenhoDoPeao />
     </svg>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtalhosDeEpisodio } from "@/components/AtalhosDeEpisodio";
 import { LinhaDePartida } from "@/components/LinhaDePartida";
+import { Peao } from "@/components/Peao";
 import { ESTILO_TITULO } from "@/components/TituloDePagina";
 import { VideoDoYoutube } from "@/components/VideoDoYoutube";
 import { VoltarDoEpisodio } from "@/components/VoltarDoEpisodio";
@@ -64,11 +65,11 @@ function RegrasDeOuro({ itens }: { itens: string[] }) {
 /** O resto do resumo, fechado até a pessoa pedir. */
 function Recolhido({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <details className="group border-b border-borda">
+    <details className="group/recolhido border-b border-borda">
       <summary className="linha-clicavel flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 hover:text-destaque [&::-webkit-details-marker]:hidden">
         <h2 className="font-display text-xl">{titulo}</h2>
-        <span aria-hidden="true" className="text-suave transition-transform group-open:rotate-180 motion-reduce:transition-none">
-          ▾
+        <span className="shrink-0 text-suave">
+          <Peao />
         </span>
       </summary>
       <div className="pb-6">{children}</div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ListaDeItens } from "@/components/ListaDeVideos";
+import { Peao } from "@/components/Peao";
 import { TituloDePagina } from "@/components/TituloDePagina";
 import { notFound } from "next/navigation";
 import { CONCEITOS, FAIXAS, acharConceito } from "@/lib/conceitos";
@@ -81,10 +82,10 @@ export default async function PaginaDoConceito(props: PageProps<"/conceitos/[con
                 <ul className="mt-3 border-t border-borda">
                   {dados.destaques.slice(0, A_VISTA).map((l) => <Licao key={l.temporada + l.texto} l={l} />)}
                 </ul>
-                <details className="mt-1" data-sem-revelar>
+                <details className="group/recolhido mt-1" data-sem-revelar>
                   <summary className="linha-clicavel flex min-h-11 cursor-pointer items-center border-b border-borda font-meta text-sm text-suave hover:text-foreground">
                     <h3>
-                      <span aria-hidden="true">▾ </span>
+                      <Peao />{" "}
                       {dados.destaques.length > A_VISTA && `Mais ${dados.destaques.length - A_VISTA} lições e os `}
                       {dados.episodios.length} episódios da faixa
                     </h3>
