@@ -169,7 +169,11 @@ export function BuscaGeral({
   /** Abrir um vídeo ou marcar uma partida diz à home o que a pessoa está estudando. */
   function lembrarEstudo(alvo: EventTarget) {
     if (!estudo || !(alvo instanceof Element) || !alvo.closest("[data-estudo]")) return;
-    const href = `/aberturas/${familias[0].slug}/${enderecoDoRecorte}`;
+    // Com a ordem junto: a próxima partida da home é a mesma da página que o link abre.
+    const comOrdem = new URLSearchParams(parametros);
+    if (ordem !== "data") comOrdem.set("o", ordem);
+    if (sentido !== sentidoPadrao(ordem)) comOrdem.set("s", sentido);
+    const href = `/aberturas/${familias[0].slug}/${comOrdem.size > 0 ? `?${comOrdem}` : ""}`;
     guardarEstudo({ href, nome: estudo, cor, partidas: doEstudo.map((i) => chaveDaPartida(i.lp)) });
   }
 
