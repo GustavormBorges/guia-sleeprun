@@ -11,7 +11,7 @@ export const useRevisao = () => useSyncExternalStore(aoMudarRevisao, revisaoAgor
 function tirarDaFila(ev: MouseEvent<HTMLButtonElement>, id: string) {
   const linha = ev.currentTarget.closest("[data-linha-de-revisao]");
   const botoes = () => [...document.querySelectorAll<HTMLElement>("button[data-revisei]")];
-  const lugar = botoes().indexOf(ev.currentTarget);
+  const lugar = botoes().findIndex((b) => linha?.contains(b));
   marcarRevisao(id, null);
   setTimeout(() => {
     const alvo = linha?.isConnected ? linha.querySelector<HTMLElement>("button[data-revisar]") : (botoes()[lugar] ?? botoes().at(-1) ?? document.getElementById("fila"));
@@ -28,6 +28,10 @@ export function useRevisar(id: string) {
   const [aberto, setAberto] = useState(false);
   const painel = useId();
   const visivel = aberto || motivo !== undefined;
+  const tirar = (ev: MouseEvent<HTMLButtonElement>) => {
+    setAberto(false);
+    tirarDaFila(ev, id);
+  };
   const botao = motivo === undefined && (
     <button
       type="button"
@@ -45,7 +49,7 @@ export function useRevisar(id: string) {
       {visivel && (
         <div role="group" aria-label="Revisão desta partida" className="flex flex-wrap items-center gap-x-2 font-meta text-[13px]">
           {(Object.keys(MOTIVOS) as Motivo[]).map((m) => (
-            <button key={m} type="button" data-estudo aria-pressed={motivo === m} onClick={() => marcarRevisao(id, m)} className="group/motivo inline-flex min-h-11 cursor-pointer items-center">
+            <button key={m} type="button" data-estudo aria-pressed={motivo === m} onClick={(ev) => (motivo === m ? tirar(ev) : marcarRevisao(id, m))} className="group/motivo inline-flex min-h-11 cursor-pointer items-center">
               <span className={`inline-flex h-8 items-center rounded-sm border px-2.5 transition-colors ${motivo === m ? "border-foreground bg-card-alto text-foreground" : "border-borda text-suave group-hover/motivo:border-suave"}`}>
                 {MOTIVOS[m]}
               </span>
@@ -55,10 +59,7 @@ export function useRevisar(id: string) {
             <button
               type="button"
               data-revisei
-              onClick={(ev) => {
-                setAberto(false);
-                tirarDaFila(ev, id);
-              }}
+              onClick={tirar}
               className="min-h-11 cursor-pointer px-1 text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground"
             >
               Já revisei

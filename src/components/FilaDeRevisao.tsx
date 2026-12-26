@@ -29,14 +29,16 @@ export function FilaDeRevisao() {
     };
   }, [vazia, indice]);
 
-  const itens = Array.isArray(indice) ? indice.filter((i) => revisao.has(chaveDaPartida(i.lp))) : [];
+  const itens = Array.isArray(indice) ? indice.filter((i) => !i.sv && revisao.has(chaveDaPartida(i.lp))) : [];
+  // Com o índice à mão, conta só o que a lista mostra: um id que não existe mais não vira partida fantasma.
+  const total = Array.isArray(indice) ? itens.length : revisao.size;
   const grupos = agruparPor(itens, (i) => i.f).sort((a, b) => b[1].length - a[1].length);
   return (
     <section aria-labelledby="fila" className="mt-8">
       <h2 id="fila" tabIndex={-1} aria-live="polite" className="font-display text-2xl outline-none">
-        {vazia ? "Nada para revisar" : `${plural(revisao.size, "partida", "partidas")} para revisar`}
+        {total === 0 ? "Nada para revisar" : `${plural(total, "partida", "partidas")} para revisar`}
       </h2>
-      {vazia && (
+      {total === 0 && (
         <>
           <p className="mt-2 max-w-xl text-suave">Em qualquer lista, toque em “Revisar” na partida e escolha “Fiquei confuso” ou “Quero rever”. Ela aparece aqui, com o play no minuto certo.</p>
           <Link href="/aberturas/" className={`${PRIMARIO} mt-6`}>
