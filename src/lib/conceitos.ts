@@ -35,7 +35,10 @@ export type Conceito = {
   nome: string;
   /** Uma frase para o cartão do conceito. */
   resumo: string;
-  /** Palavras-chave, em texto sem acento e minúsculo. */
+  /**
+   * Palavras-chave, em texto sem acento e minúsculo. Só valem do início de uma palavra ("roque" não acha "troque"); o fim é livre,
+   * para pegar plural e flexão ("cravad" acha "cravadas"). Raiz que também começa outra palavra leva `\b` no fim ("mate", "material").
+   */
   padrao: RegExp;
 };
 
@@ -45,7 +48,7 @@ export const CONCEITOS: Conceito[] = [
     nome: "Segurança das peças",
     resumo: "Antes de cada lance, conferir se alguma peça ficou pendurada ou ameaçada.",
     padrao:
-      /pendurad|desprotegid|peca[s]? solta|sem protecao|checar? (as )?ameaca|ver (as )?ameaca|ameacas? do adversario|o que (ele|o adversario) (quer|ameaca)|blunder|entregar peca|piolho/,
+      /(anti)?pendurad|desprotegid|peca[s]? solta|sem protecao|checar? (as )?ameaca|ver (as )?ameaca|ameacas? do adversario|n?o que (ele|o adversario) (quer|ameaca)|blunder|entregar peca|piolho/,
   },
   {
     slug: "principios-da-abertura",
@@ -59,64 +62,64 @@ export const CONCEITOS: Conceito[] = [
     nome: "Roque e segurança do rei",
     resumo: "Quando rocar, onde o rei fica seguro e como atacar o rei adversário.",
     padrao:
-      /roque|rei (exposto|preso|no centro|inseguro|seguro)|seguranca do rei|caminhar com o rei|casas? do rei|arzinho|luft|fianco do rei|ataque ao rei|enroque/,
+      /roque|reis (expostos|seguros)|rei (exposto|preso|no centro|inseguro|seguro)|(in)?seguranca do rei|caminhar com o rei|casas? do rei|arzinho|luft|fianco do rei|ataque ao rei|enroque/,
   },
   {
     slug: "armadilhas",
     nome: "Armadilhas e ataques rápidos",
     resumo: "Mate do pastor, armadilhas de abertura e como se defender delas.",
-    padrao: /mate do pastor|armadilha|cilada|fegatello|mate do louco|ataques? rapido|ataque relampago|dama cedo|trap/,
+    padrao: /mate do pastor|armadilha|cilada|fegatello|mate do louco|ataques? rapido|ataque relampago|dama cedo/,
   },
   {
     slug: "garfos",
     nome: "Garfos e ataques duplos",
     resumo: "Uma peça atacando duas ao mesmo tempo.",
-    padrao: /garfo|ataque duplo|forquilha|atacar duas/,
+    padrao: /garfo|ataques? duplo|forquilha|atacar duas/,
   },
   {
     slug: "cravadas",
     nome: "Cravadas e raio-X",
     resumo: "Peça que não pode se mexer porque protege outra mais valiosa.",
-    padrao: /cravad|cravar|raio.?x/,
+    padrao: /cravad|(des)?cravar|raios?.?x/,
   },
   {
     slug: "taticas-avancadas",
     nome: "Desvio, atração e lance intermediário",
     resumo: "Táticas mais finas: remover defensores, atrair o rei, lances intermediários.",
     padrao:
-      /ataque descoberto|xeque descoberto|descoberto|desvio|atracao|interferencia|lance intermediario|zwischenzug|xeque duplo|sobrecarga|remover? o defensor|remocao do defensor/,
+      /ataque descoberto|xeque descoberto|descoberto|desvios?\b|atracao|interferencia|lances? intermediario|zwischenzug|xeques? duplo|sobrecarga|remover? o defensor|remocao do defensor/,
   },
   {
     slug: "sacrificios",
     nome: "Sacrifícios e gambitos",
     resumo: "Quando vale entregar material para atacar.",
-    padrao: /sacrific|gambito|oferecer (a )?(peca|torre|dama|bispo|cavalo)/,
+    padrao: /sacrific|(contra)?gambito|oferecer (a )?(peca|torre|dama|bispo|cavalo)/,
   },
   {
     slug: "mates",
     nome: "Padrões de mate",
     resumo: "Mates básicos, mate de corredor, afogamento e como evitá-los.",
-    padrao: /\bmate\b|mates\b|afogamento|corredor|escadinha|escada/,
+    padrao: /mates?\b|afogamento|corredor|escadinha|escada/,
   },
   {
     slug: "estrutura-de-peoes",
     nome: "Estrutura de peões",
     resumo: "Peões dobrados, isolados, cadeias e quebras de peão.",
     padrao:
-      /estrutura de peo|peoes? (dobrad|isolad|atrasad|fraco)|peao (dobrad|isolad|atrasad|fraco)|ilhas? de peo|cadeia de peo|quebr(a|ar) de peo|ruptura|maioria de peo|peoes? bloquead|peao-?(base|dama)/,
+      /estruturas? de peo|peoes? (dobrad|isolad|atrasad|fraco)|peao (dobrad|isolad|atrasad|fraco)|ilhas? de peo|cadeias? de peo|quebr(a|ar) de peo|ruptura|maiorias? de peo|(peao|peoes) bloquead/,
   },
   {
     slug: "peoes-passados",
     nome: "Peões passados e promoção",
     resumo: "Como criar, apoiar e empurrar peões passados.",
-    padrao: /peao passad|peoes passad|promo(cao|ver)|coroar|coroacao|casa de promocao|setima fileira.{0,20}peao/,
+    padrao: /peao passad|peoes passad|(sub)?promo(cao|ver)|coroar|coroacao|casa de promocao|setima fileira.{0,20}peao/,
   },
   {
     slug: "cavalos-e-casas-fracas",
     nome: "Cavalos, casas fracas e postos avançados",
     resumo: "Onde o cavalo brilha (e onde ele não deve ir).",
     padrao:
-      /casas? fraca|posto avancad|cavalo (no canto|na borda|na beira|forte|ativo|bem posicionado|em (e5|d5|c5|f5))|cavalo.{0,8}(canto|borda)|quinta fileira/,
+      /casas? fraca|postos? avancad|cavalo (no canto|na borda|na beira|forte|ativo|bem posicionado|em (e5|d5|c5|f5))|cavalo.{0,8}(canto|borda)|quinta fileira/,
   },
   {
     slug: "bispos",
@@ -130,7 +133,7 @@ export const CONCEITOS: Conceito[] = [
     nome: "Torres e colunas abertas",
     resumo: "Colunas abertas, sétima fileira e torres conectadas.",
     padrao:
-      /coluna (aberta|semiaberta)|colunas abertas|setima fileira|torres? (conectad|dobrad)|dobrar (as )?torres|conectar (as )?torres|torre.{0,12}coluna/,
+      /colunas? (aberta|semiaberta)|setima fileira|torres? (conectad|dobrad)|dobrar (as )?torres|conectar (as )?torres|torre.{0,12}coluna/,
   },
   {
     slug: "trocas-e-simplificacao",
@@ -150,28 +153,28 @@ export const CONCEITOS: Conceito[] = [
     nome: "Profilaxia e planos",
     resumo: "Pensar no que o adversário quer e ter um plano claro.",
     padrao:
-      /profilax|ter um plano|fazer um plano|plano claro|plano de jogo|melhor(ar)? a pior peca|pior peca|reposicion|lances? de espera|jogue com plano/,
+      /profilax|ter um plano|fazer um plano|planos? claro|plano de jogo|melhor(ar)? a pior peca|pior peca|reposicion|lances? de espera|jogue com plano/,
   },
   {
     slug: "dama",
     nome: "Uso da dama",
     resumo: "Quando (não) sair com a dama cedo e como lidar com a dama adversária.",
     padrao:
-      /dama (cedo|precoce|ao ataque|exposta)|saida (precoce )?da dama|sair com a dama|dama.{0,15}(expulsar|perseguir|tempo)|cacar a dama|ganhar a dama/,
+      /dama (cedo|precoce|ao ataque|exposta)|saida (precoce )?da dama|sair com a dama|dama\b.{0,15}(expulsar|perseguir|tempo)|cacar a dama|ganhar a dama/,
   },
   {
     slug: "finais",
     nome: "Finais",
     resumo: "Finais de peões, de torres e as técnicas para converter.",
     padrao:
-      /\bfinais?\b (de|com|em|e)|em finais|nos finais|final de|oposicao|rei e peao|regra do quadrado|tecnica de final|converter .{0,15}final|rei ativo no final/,
+      /finais (de|com|complexos|em|e)\b|em finais|nos finais|final (de|com)\b|oposicao|rei e peao|regra do quadrado|tecnica de final|converter .{0,15}final|rei ativo no final/,
   },
   {
     slug: "calculo",
     nome: "Cálculo e processo de pensamento",
     resumo: "Como calcular, em que ordem olhar os lances e como não pular etapas.",
     padrao:
-      /calcul|lances? candidat|ordem de prioridade|xeques?,? capturas|xeques depois|procedimento padrao|rotina de|checklist|visualiz/,
+      /(re)?calcul|lances? candidat|ordem de prioridade|xeques?,? capturas|xeques depois|procedimento padrao|rotina de|checklist|visualiz/,
   },
   {
     slug: "relogio",
@@ -214,15 +217,22 @@ export function ehBordao(texto: string): boolean {
 
 export type Achado = { slug: string; /** Onde, no começo do texto, a palavra-chave aparece; menor = mais central. */ posicao: number };
 
+/** O começo da regra, sem partir a última palavra: cortada, "material" viraria "mate". */
+function comecoDaRegra(texto: string): string {
+  const limpo = semAcentos(texto);
+  const resto = /\w/.test(limpo[TRECHO_QUE_VALE - 1] ?? "") ? /^\w*/.exec(limpo.slice(TRECHO_QUE_VALE))![0] : "";
+  return limpo.slice(0, TRECHO_QUE_VALE) + resto;
+}
+
+const PADROES = CONCEITOS.map((c) => ({ slug: c.slug, padrao: new RegExp(`\\b(?:${c.padrao.source})`) }));
+
 /** Conceitos de uma regra, com a posição da primeira palavra-chave de cada um. */
 export function conceitosDaRegra(texto: string): Achado[] {
-  const trecho = semAcentos(texto).slice(0, TRECHO_QUE_VALE);
-  const achados: Achado[] = [];
-  for (const c of CONCEITOS) {
-    const m = c.padrao.exec(trecho);
-    if (m) achados.push({ slug: c.slug, posicao: m.index });
-  }
-  return achados;
+  const trecho = comecoDaRegra(texto);
+  return PADROES.flatMap(({ slug, padrao }) => {
+    const m = padrao.exec(trecho);
+    return m ? [{ slug, posicao: m.index }] : [];
+  });
 }
 
 export function acharConceito(slug: string): Conceito | undefined {

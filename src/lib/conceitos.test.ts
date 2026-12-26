@@ -7,8 +7,9 @@ import {
   ehBordao,
   faixaDoRating,
   mediana,
+  semAcentos,
 } from "./conceitos";
-import { escolherDestaques, type Licao } from "./indiceDeConceitos";
+import { escolherDestaques, indiceDeConceitos, type Licao } from "./indiceDeConceitos";
 
 describe("faixaDoRating", () => {
   it("usa o início de cada faixa", () => {
@@ -46,9 +47,59 @@ describe("conceitosDaRegra", () => {
     expect(conceitosDaRegra(longa).map((a) => a.slug)).not.toContain("roque-e-seguranca-do-rei");
   });
 
+  // Trechos reais dos resumos que caíam no conceito errado.
+  it.each([
+    ["roque-e-seguranca-do-rei", "Troque torres quando estiver com vantagem."],
+    ["armadilhas", "O cavalo em c6 costuma atrapalhar o peão de c."],
+    ["armadilhas", "Precisão alta isolada não prova trapaça."],
+    ["armadilhas", "Um movimento contraproducente do adversário."],
+    ["mates", "Evite lances da preguiça para não deixar escapar arremates táticos."],
+    ["mates", "Vantagem material ajuda no final."],
+    ["finais", "Ao desenvolver um cavalo, pense sempre no endereço final dele."],
+    ["taticas-avancadas", "Confira onde você desviou da teoria."],
+    ["estrutura-de-peoes", "Em aberturas de peão-dama, avance o peão de c antes do cavalo."],
+    ["mentalidade-e-estudo", "Lance esquisito merece desconfiança."],
+    ["seguranca-das-pecas", "Só jogue b5 quando o branco realmente tiver ameaçando tomar em c6."],
+  ])("palavra maior ou de outro sentido não conta em %s: %s", (slug, texto) => {
+    expect(conceitosDaRegra(texto).map((a) => a.slug)).not.toContain(slug);
+  });
+
+  it.each([
+    ["roque-e-seguranca-do-rei", "Roques opostos: o ataque reina."],
+    ["roque-e-seguranca-do-rei", "A insegurança do rei vale mais que um peão."],
+    ["seguranca-das-pecas", "Hábito antipendurada em todo lance."],
+    ["garfos", "Procure sempre ataques duplos."],
+    ["cravadas", "Jogue De7 para descravar o cavalo."],
+    ["taticas-avancadas", "Lances intermediários ganham tempo."],
+    ["sacrificios", "Responda ao gambito com um contragambito."],
+    ["mates", "Procure mates forçados."],
+    ["peoes-passados", "O cavalo é a peça mais útil na subpromoção."],
+    ["calculo", "Volte do começo e recalcule do zero."],
+    ["estrutura-de-peoes", "Estude todas as estruturas de peões."],
+    ["finais", "No final com torre na sétima, não tenha pressa."],
+  ])("plural e palavra da mesma família contam em %s: %s", (slug, texto) => {
+    expect(conceitosDaRegra(texto).map((a) => a.slug)).toContain(slug);
+  });
+
+  it("não parte a palavra no limite do começo: 'material' não vira 'mate', e 'mates' inteiro conta", () => {
+    const ate = (palavra: string, corte: number) => `${"a ".repeat(100).slice(0, 150 - corte)}${palavra} e mais`;
+    expect(ate("material", 4).slice(0, 150).endsWith(" mate")).toBe(true);
+    expect(conceitosDaRegra(ate("material", 4))).toEqual([]);
+    expect(conceitosDaRegra(ate("mates", 4)).map((a) => a.slug)).toEqual(["mates"]);
+    expect(conceitosDaRegra(ate("mates", 0))).toEqual([]);
+  });
+
   it("texto sem palavra-chave não tem conceito", () => {
     expect(conceitosDaRegra("Jogue bonito.")).toEqual([]);
   });
+});
+
+it("nas lições de verdade, todo conceito é achado no início de uma palavra", () => {
+  for (const [slug, porFaixa] of indiceDeConceitos())
+    for (const { destaques, episodios, licoes } of porFaixa.values()) {
+      expect(licoes).toBeGreaterThanOrEqual(episodios.length);
+      for (const l of destaques) expect(semAcentos(l.texto)[l.posicao - 1] ?? " ", `${slug}: ${l.texto}`).not.toMatch(/\w/);
+    }
 });
 
 describe("ehBordao", () => {
