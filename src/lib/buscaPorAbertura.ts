@@ -41,7 +41,7 @@ function nomesDe(i: ItemDaBusca): NomesDoItem {
   return nomes;
 }
 
-/** Limpar nicks e títulos das 1546 partidas a cada tecla é o que mais pesa na busca: guarda o resultado. */
+/** Limpar nicks e títulos de todas as partidas a cada tecla é o que mais pesa na busca: guarda o resultado. */
 function guardando<T>(limpar: (texto: string) => T): (texto: string) => T {
   const prontos = new Map<string, T>();
   return (texto) => {

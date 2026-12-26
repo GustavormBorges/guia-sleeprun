@@ -18,7 +18,7 @@ export function duracaoDaTemporada(temporada: number): number {
   return (t?.episodios ?? []).reduce((soma, ep) => soma + duracaoDoVideo(ep.linkVideo), 0);
 }
 
-/** Tempo de vídeo somado das 7 temporadas, em segundos. */
+/** Tempo de vídeo somado da série, em segundos. */
 export function duracaoTotal(): number {
   return carregarTemporadas().reduce((soma, t) => soma + duracaoDaTemporada(t.numero), 0);
 }

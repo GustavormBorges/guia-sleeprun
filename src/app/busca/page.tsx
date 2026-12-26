@@ -4,10 +4,11 @@ import { BuscaGeral } from "@/components/BuscaGeral";
 import { TituloDePagina } from "@/components/TituloDePagina";
 import { FAMILIAS } from "@/lib/aberturas";
 import { paraItemDaBusca, todasAsPartidas } from "@/lib/indice";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 export const metadata: Metadata = {
   title: "Busca",
-  description: "Busque nas 7 temporadas por abertura, adversário, resultado ou cor.",
+  description: `Busque nas ${TEMPORADAS.length} temporadas por abertura, adversário, resultado ou cor.`,
 };
 
 export default function PaginaDeBusca() {
@@ -16,7 +17,7 @@ export default function PaginaDeBusca() {
     <>
       <TituloDePagina caderno="busca" titulo="Busca">
         <p>
-          Por abertura, adversário ou título de episódio, nas 7 temporadas.
+          Por abertura, adversário ou título de episódio, nas {TEMPORADAS.length} temporadas.
         </p>
       </TituloDePagina>
       {/* Altura reservada: sem ela o rodapé aparecia no alto e pulava quando a lista chegava. */}

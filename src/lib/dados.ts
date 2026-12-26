@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { chaveData } from "./busca";
+import { TEMPORADAS } from "./temporadas";
 import { carregarConteudo, idDoVideo, type Conteudo } from "./conteudo";
 import { carregarInicios, type RegistroNoVideo } from "./inicios";
 import {
@@ -54,7 +55,7 @@ export type Temporada = {
   ultimaData: string;
 };
 
-export const TEMPORADAS = [1, 2, 3, 4, 5, 6, 7] as const;
+export { TEMPORADAS };
 
 /** Lê CSV com suporte a aspas, vírgulas e quebras de linha dentro de campos. */
 export function parseCsv(texto: string): string[][] {

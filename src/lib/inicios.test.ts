@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { idDoVideo } from "./conteudo";
 import { carregarTemporadas, juntarInicios, type Partida } from "./dados";
+import { FECHADAS } from "./fechadas";
 import { carregarInicios } from "./inicios";
 import { idDaPartida } from "./resultados";
 
@@ -55,10 +56,11 @@ describe("dados/inicios-das-partidas.json", () => {
   });
 
   it("toda partida cai em uma situação, e só em uma", () => {
+    const fechadas = FECHADAS.flatMap((t) => t.episodios.flatMap((e) => e.partidas));
     const contagem: Record<string, number> = {};
-    for (const p of partidas) contagem[p.situacao ?? "sem situação"] = (contagem[p.situacao ?? "sem situação"] ?? 0) + 1;
+    for (const p of fechadas) contagem[p.situacao ?? "sem situação"] = (contagem[p.situacao ?? "sem situação"] ?? 0) + 1;
     expect(contagem).toEqual({ minuto: 1515, "em-andamento": 5, "sem-video": 26 });
-    expect(partidas).toHaveLength(1546);
+    expect(fechadas).toHaveLength(1546);
     for (const p of partidas) expect(p.inicio !== undefined, p.linkPartida).toBe(p.situacao === "minuto");
   });
 

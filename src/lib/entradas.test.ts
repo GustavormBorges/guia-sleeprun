@@ -1,18 +1,19 @@
 import { expect, it } from "vitest";
 import { reconhecerAbertura } from "./buscaPorAbertura";
+import { TEMPORADAS, carregarTemporada } from "./dados";
 import { montarEntradas, numerosDaSerie } from "./entradas";
 import { paraItemDaBusca, todasAsPartidas } from "./indice";
 
 const itens = todasAsPartidas().map(paraItemDaBusca);
 
-it("as 6 entradas da home têm o destino e a contagem da página", () => {
-  expect(montarEntradas().map((e) => [e.nome, e.href, e.partidas])).toEqual([
-    ["Siciliana", "/aberturas/siciliana/#partidas", 266],
-    ["Escocesa", "/aberturas/escocesa/#partidas", 95],
-    ["Caro-Kann", "/aberturas/caro-kann/#partidas", 83],
-    ["Francesa", "/aberturas/francesa/#partidas", 76],
-    ["Londres", "/aberturas/londres/#partidas", 51],
-    ["Alapin", "/aberturas/siciliana/?sistema=alapin#partidas", 47],
+it("as 6 entradas da home têm o destino certo", () => {
+  expect(montarEntradas().map((e) => [e.nome, e.href])).toEqual([
+    ["Siciliana", "/aberturas/siciliana/#partidas"],
+    ["Escocesa", "/aberturas/escocesa/#partidas"],
+    ["Caro-Kann", "/aberturas/caro-kann/#partidas"],
+    ["Francesa", "/aberturas/francesa/#partidas"],
+    ["Londres", "/aberturas/londres/#partidas"],
+    ["Alapin", "/aberturas/siciliana/?sistema=alapin#partidas"],
   ]);
 });
 
@@ -23,5 +24,7 @@ it("a contagem é a mesma da busca pelo nome, e cada tabuleiro é diferente", ()
 });
 
 it("os números da apresentação vêm das partidas", () => {
-  expect(numerosDaSerie()).toEqual({ partidas: 1546, comVideo: 1520, comMinuto: 1515 });
+  // Até a T7: 1546, 1520 e 1515. Tudo o que entrou depois foi provado, então tem vídeo e minuto.
+  const depois = TEMPORADAS.slice(7).reduce((soma, n) => soma + carregarTemporada(n).totalPartidas, 0);
+  expect(numerosDaSerie()).toEqual({ partidas: 1546 + depois, comVideo: 1520 + depois, comMinuto: 1515 + depois });
 });

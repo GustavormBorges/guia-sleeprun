@@ -33,5 +33,5 @@ As regras ficam em `src/lib/aberturas.ts` (a primeira que combina vale). Se apar
 
 ## Onde mexer
 - Dados, leitura do CSV e regras de agrupamento: `src/lib/dados.ts`. Normalização da busca: `src/lib/busca.ts`.
-- Visual das listas: `src/components/ListaEpisodios.tsx` (por temporada) e `src/components/BuscaGeral.tsx` (busca nas 7 temporadas). Famílias e estatísticas: `src/lib/aberturas.ts` e `src/lib/indice.ts`. Resultados: `src/lib/resultados.ts`.
+- Visual das listas: `src/components/ListaEpisodios.tsx` (por temporada) e `src/components/BuscaGeral.tsx` (busca em todas as temporadas). Famílias e estatísticas: `src/lib/aberturas.ts` e `src/lib/indice.ts`. Resultados: `src/lib/resultados.ts`.
 - Páginas: `src/app/`.

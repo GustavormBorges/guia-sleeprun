@@ -1,9 +1,9 @@
 // Confere se os vídeos da planilha ainda abrem no YouTube. Uso: node scripts/conferir-links.mjs
 // Só lê: imprime os que saíram do ar, com a temporada, e termina com código 1 se houver algum.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const videos = new Map(); // id → temporadas
-for (let t = 1; t <= 7; t++) {
+for (let t = 1; existsSync(new URL(`../dados/temporada_${t}.csv`, import.meta.url)); t++) {
   const csv = readFileSync(new URL(`../dados/temporada_${t}.csv`, import.meta.url), "utf-8");
   for (const [, id] of csv.matchAll(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|shorts\/))([\w-]{11})/g)) {
     videos.set(id, new Set([...(videos.get(id) ?? []), t]));

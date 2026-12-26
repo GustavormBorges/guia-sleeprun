@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { APELIDOS_DAS_FAMILIAS, APELIDOS_DOS_SISTEMAS } from "./apelidos";
 import { aberturaSugerida, buscarPartidas, foraDaContagem, palavras, reconhecerAbertura } from "./buscaPorAbertura";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "./indice";
+import { FECHADAS } from "./fechadas";
 import { SISTEMAS } from "./sistemas";
 
-const partidas = todasAsPartidas();
+const partidas = todasAsPartidas(FECHADAS);
 const itens = partidas.map(paraItemDaBusca);
 const familias = estatisticasPorFamilia(partidas);
 

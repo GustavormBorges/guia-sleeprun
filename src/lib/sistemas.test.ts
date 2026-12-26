@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { idDaVariacao } from "./busca";
 import { estatisticasPorFamilia, paraItemDaBusca, todasAsPartidas } from "./indice";
+import { FECHADAS } from "./fechadas";
 import { SISTEMAS } from "./sistemas";
 
-const familias = estatisticasPorFamilia(todasAsPartidas());
+const familias = estatisticasPorFamilia(todasAsPartidas(FECHADAS));
 const familia = (slug: string) => familias.find((e) => e.familia.slug === slug)!;
 
 /** [total, Krikor de brancas, Krikor de pretas], como aprovado na etapa 3. */

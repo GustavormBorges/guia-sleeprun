@@ -43,7 +43,7 @@ export default async function PaginaTemporada(props: PageProps<"/temporada/[n]">
 
       {/* Troca de temporada: navegação secundária, só o sublinhado marca a atual. */}
       <nav aria-label="Trocar de temporada" className="mt-3">
-        <ul className="grid max-w-xl grid-cols-7 font-meta text-sm">
+        <ul className="grid max-w-xl grid-cols-8 font-meta text-sm">
           {TEMPORADAS.map((t) => (
             <li key={t}>
               <Link

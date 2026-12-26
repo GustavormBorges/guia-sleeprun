@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { idDoVideo, temResumo } from "./conteudo";
 import { TEMPORADAS, carregarTemporada } from "./dados";
 import { chaveDaPartida } from "./vistos";
@@ -11,13 +13,13 @@ export type OrdemDosVideos = {
   novas: string[];
 };
 
-/** Partidas que ganharam vídeo quando já havia códigos por aí. Só acrescente no fim. */
-const NOVAS = ["82150214299", "107271665845", "48382134443", "117392406885", "117460778315"];
+/** Partidas que ganharam vídeo quando já havia códigos por aí. `scripts/episodio-novo.py` acrescenta no fim; nunca mude a ordem. */
+const NOVAS = JSON.parse(readFileSync(path.join(process.cwd(), "dados", "partidas-novas.json"), "utf-8")) as string[];
 
 /**
  * Todos os vídeos e partidas numa ordem fixa (temporada por temporada, na ordem da planilha).
- * É a base do "já vi" e do código de transferência. Partida incluída no meio da planilha tem de entrar
- * em `NOVAS`; no fim da T7, que é a última, não precisa.
+ * É a base do "já vi" e do código de transferência. Partida que entra depois, em qualquer temporada,
+ * tem de ir em `NOVAS`.
  */
 export function ordemDosVideos(): OrdemDosVideos {
   return {

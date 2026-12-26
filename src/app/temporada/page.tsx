@@ -5,10 +5,11 @@ import { TituloDePagina } from "@/components/TituloDePagina";
 import { montarCapitulos } from "@/lib/capitulos";
 import { montarSplits } from "@/lib/splits";
 import { formatarTimer } from "@/lib/timer";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 export const metadata: Metadata = {
   title: "Temporadas",
-  description: "As 7 temporadas do SleepReRun do GM Krikor, com período, faixa de rating e número de partidas.",
+  description: `As ${TEMPORADAS.length} temporadas do SleepReRun do GM Krikor, com período, faixa de rating e número de partidas.`,
 };
 
 export default function PaginaDeTemporadas() {
@@ -16,7 +17,7 @@ export default function PaginaDeTemporadas() {
   return (
     <>
       <TituloDePagina caderno="temporadas" titulo="Temporadas">
-        <p>Sete subidas do 400 a mais de 2000. Escolha uma para ver os episódios e os resumos.</p>
+        <p>Sete subidas do 400 a mais de 2000, e a {TEMPORADAS.length}ª em andamento. Escolha uma para ver os episódios e os resumos.</p>
       </TituloDePagina>
       <ol className="mt-8 border-t border-borda">
         {capitulos.map((c) => (

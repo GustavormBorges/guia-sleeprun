@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FAMILIAS, familiaDaAbertura, nomeSemLances } from "./aberturas";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
+import { FECHADAS } from "./fechadas";
 
 describe("nomeSemLances", () => {
   it("tira os lances no fim do nome", () => {
@@ -51,7 +52,7 @@ describe("familiaDaAbertura", () => {
   });
 
   it("classifica quase todas as partidas da planilha fora de 'Outras aberturas'", () => {
-    const todas = todasAsPartidas();
+    const todas = todasAsPartidas(FECHADAS);
     const outras = todas.filter((p) => p.familia.slug === "outras");
     expect(todas.length).toBe(1546);
     expect(outras.length).toBeLessThanOrEqual(3);
@@ -62,7 +63,7 @@ describe("familiaDaAbertura", () => {
 // é discutível vem marcado como AMBIGUIDADE CONHECIDA.
 // Ao mudar a taxonomia, atualize estes valores de propósito e confira no diff quais nomes mudaram.
 describe("caracterização da classificação atual", () => {
-  const todas = todasAsPartidas();
+  const todas = todasAsPartidas(FECHADAS);
   /** Quantas partidas há de cada nome sem lances. */
   const porNome = new Map<string, number>();
   for (const p of todas) porNome.set(p.aberturaLimpa, (porNome.get(p.aberturaLimpa) ?? 0) + 1);

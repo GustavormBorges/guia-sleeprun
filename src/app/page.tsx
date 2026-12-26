@@ -8,12 +8,13 @@ import { montarCapitulos } from "@/lib/capitulos";
 import { canonico } from "@/lib/enderecos";
 import { montarEntradas, numerosDaSerie } from "@/lib/entradas";
 import { montarSplits } from "@/lib/splits";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 export function generateMetadata(): Metadata {
   return {
     // Absoluto: o modelo "%s | Guia SleepReRun" do layout não vale para a página do mesmo nível.
     title: { absolute: "Aberturas nas partidas do GM Krikor | Guia SleepReRun" },
-    description: `Estude uma abertura pelas partidas do GM Krikor na série SleepReRun: ${numerosDaSerie().partidas} partidas de 7 temporadas, organizadas por abertura e cor, com links para os vídeos.`,
+    description: `Estude uma abertura pelas partidas do GM Krikor na série SleepReRun: ${numerosDaSerie().partidas} partidas de ${TEMPORADAS.length} temporadas, organizadas por abertura e cor, com links para os vídeos.`,
     alternates: canonico("/"),
   };
 }

@@ -17,6 +17,7 @@ import { guardarEstudo } from "@/lib/estudo";
 import type { ItemDaBusca } from "@/lib/indice";
 import { FAMILIA_DIVIDIDA } from "@/lib/linksAntigos";
 import { POR_PAGINA, videosDosItens } from "@/lib/videosDaLista";
+import { TEMPORADAS } from "@/lib/temporadas";
 import { chaveDaPartida } from "@/lib/vistos";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
 import {
@@ -76,7 +77,7 @@ export function BuscaGeral({
   const vistos = useVistos();
   const [soNaoVistas, setSoNaoVistas] = useState(estudo !== undefined && params.get("nv") === "1");
   const [q, setQ] = useState(params.get("q") ?? "");
-  const [temporada, setTemporada] = useState(() => escolha(params.get("t"), ["1", "2", "3", "4", "5", "6", "7"]));
+  const [temporada, setTemporada] = useState(() => escolha(params.get("t"), TEMPORADAS.map(String)));
   const [familia, setFamilia] = useState(() => escolha(params.get("f"), familias.map((f) => f.slug)));
   const [familiaDividida] = useState(params.get("f") === FAMILIA_DIVIDIDA);
   const [resultado, setResultado] = useState(() => escolha(params.get("r"), ["v", "e", "d"]));
@@ -236,7 +237,7 @@ export function BuscaGeral({
             className={ESTILO_CONTROLE}
           >
             <option value="">Todas</option>
-            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+            {TEMPORADAS.map((n) => (
               <option key={n} value={n}>
                 Temporada {n}
               </option>

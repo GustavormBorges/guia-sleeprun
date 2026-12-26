@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { idDaVariacao } from "./busca";
 import { escolherLinha, formacoesDaAbertura, formacoesDosCapitulos, lancesDaPartida } from "./formacoes";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
+import { FECHADAS } from "./fechadas";
 import { carregarLinhas } from "./linhasDeAbertura";
 import { lerPosicao, posicoesDosLances } from "./tabuleiro";
 
@@ -62,7 +63,7 @@ describe("formações dos capítulos", () => {
 
   it("a cobertura documentada em docs/architecture.md", () => {
     const conta: Record<string, number> = {};
-    for (const f of familias.flatMap(formacoesDosCapitulos)) {
+    for (const f of estatisticasPorFamilia(todasAsPartidas(FECHADAS)).flatMap(formacoesDosCapitulos)) {
       const chave = `${f.formacao.tipo} ${f.origem}`;
       conta[chave] = (conta[chave] ?? 0) + 1;
     }

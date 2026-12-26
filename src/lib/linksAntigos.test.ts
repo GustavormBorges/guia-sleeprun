@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
+import { FECHADAS } from "./fechadas";
 import { VARIACOES_DIVIDIDAS, VARIACOES_QUE_MUDARAM, familiaAtualDaVariacao } from "./linksAntigos";
 
-const familias = estatisticasPorFamilia(todasAsPartidas());
+const familias = estatisticasPorFamilia(todasAsPartidas(FECHADAS));
 const variacao = (familia: string, id: string) =>
   familias.find((e) => e.familia.slug === familia)?.variacoes.find((v) => v.id === id);
 

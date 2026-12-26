@@ -8,6 +8,7 @@ import type { ItemDaBusca } from "@/lib/indice";
 import { carregarIndice } from "@/lib/indiceDaBusca";
 import { plural } from "@/lib/placar";
 import { CaminhoDaBusca, nomeDaAbertura } from "./CaminhoDaBusca";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 export type BuscaNaTemporada = {
   estado: "parada" | "carregando" | "erro" | "pronta";
@@ -19,7 +20,7 @@ export type BuscaNaTemporada = {
 };
 
 /**
- * A busca da temporada é a busca geral recortada: reconhece o termo com as 1546 partidas, senão uma
+ * A busca da temporada é a busca geral recortada: reconhece o termo com todas as partidas, senão uma
  * abertura que não apareceu nesta temporada viraria texto livre e a soma das 7 não bateria.
  */
 export function useBuscaDaTemporada(temporada: number, busca: string, textoLivre: boolean): BuscaNaTemporada {
@@ -91,7 +92,7 @@ export function CaminhoNaTemporada({ busca, achado, textoLivre, aoMudarModo, aoB
         <p className="mt-2 text-sm text-suave">
           Nesta temporada: {plural(daTemporada.size, "partida", "partidas")}.{" "}
           <Link href={enderecoNaGeral(busca, textoLivre)} className={ESTILO_LINK}>
-            Nas 7 temporadas: {total}
+            Nas {TEMPORADAS.length} temporadas: {total}
           </Link>
         </p>
       )}

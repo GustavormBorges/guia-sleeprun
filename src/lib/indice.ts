@@ -51,7 +51,7 @@ function montarPartidas(temporadas: Temporada[]): PartidaNoGuia[] {
   );
 }
 
-/** Formato enxuto enviado ao navegador na busca geral (1546 itens, então chaves curtas). */
+/** Formato enxuto enviado ao navegador na busca geral (mais de 1500 itens, então chaves curtas). */
 export type ItemDaBusca = {
   t: number;
   e: number;

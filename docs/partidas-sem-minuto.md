@@ -1,6 +1,7 @@
 # Partidas sem minuto
 
-Das 1546 partidas, 1515 abrem no minuto. As outras 31 estão aqui, com o motivo. Conferido em 2026-12-25.
+Das 1595 partidas, 1564 abrem no minuto. As outras 31, todas das temporadas 1 a 7, estão aqui, com o motivo.
+Conferido em 2026-12-25. O que falta da T8 fica em `pendencias-da-temporada.md`.
 
 ## Em andamento (5)
 

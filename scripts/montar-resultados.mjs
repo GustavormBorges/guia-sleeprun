@@ -1,5 +1,5 @@
 // Monta dados/resultados.json a partir de uma sequência de códigos, um por partida,
-// na ordem das planilhas (temporada 1 a 7, linha por linha).
+// na ordem das planilhas (da temporada 1 à última, linha por linha).
 //
 // Uso: node scripts/montar-resultados.mjs <arquivo-com-os-codigos>
 //
@@ -7,7 +7,7 @@
 // de vista dele (V = vitória, D = derrota, E = empate). Exemplo: "PV BD BE PV".
 // Os códigos vêm do Chess.com (endpoint público de cada partida, que traz as peças de cada
 // jogador e o resultado); veja docs/setup.md para o passo a passo da coleta.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const [arquivo] = process.argv.slice(2);
 if (!arquivo) {
@@ -20,7 +20,7 @@ for (const c of codigos) {
 }
 
 const ids = [];
-for (let n = 1; n <= 7; n++) {
+for (let n = 1; existsSync(`dados/temporada_${n}.csv`); n++) {
   const csv = readFileSync(`dados/temporada_${n}.csv`, "utf-8");
   for (const linha of csv.split(/\r?\n/)) {
     const id = /chess\.com\/game\/\w+\/(\d+)/.exec(linha)?.[1];

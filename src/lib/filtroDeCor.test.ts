@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { contarPorCor, corDoEndereco, passaNosFiltros, type Filtros } from "./busca";
 import { foraDaContagem, reconhecerAbertura } from "./buscaPorAbertura";
 import { paraItemDaBusca, todasAsPartidas } from "./indice";
+import { FECHADAS } from "./fechadas";
 import { sistemaDaAbertura } from "./sistemas";
 
-const itens = todasAsPartidas().map(paraItemDaBusca);
+const itens = todasAsPartidas(FECHADAS).map(paraItemDaBusca);
 const siciliana = itens.filter((i) => i.f === "siciliana");
 const doSistema = (id: string) => siciliana.filter((i) => sistemaDaAbertura(i.f, i.ao)?.id === id);
 const semFiltro: Filtros = { temporada: "", familia: "", variacao: "", resultado: "", cor: "" };

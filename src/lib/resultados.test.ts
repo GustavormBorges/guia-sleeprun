@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { carregarTemporadas } from "./dados";
+import { FECHADAS } from "./fechadas";
 import { descreverPlacar } from "./placar";
 import { decodificar, idDaPartida, placar } from "./resultados";
 
@@ -39,14 +39,14 @@ describe("placar", () => {
 });
 
 describe("resultados coletados do Chess.com", () => {
-  const partidas = carregarTemporadas().flatMap((t) => t.episodios.flatMap((e) => e.partidas));
+  const partidas = FECHADAS.flatMap((t) => t.episodios.flatMap((e) => e.partidas));
 
-  it("todas as 1546 partidas têm cor e resultado", () => {
+  it("as 1546 partidas das temporadas 1 a 7 têm cor e resultado", () => {
     expect(partidas).toHaveLength(1546);
     expect(partidas.filter((p) => !p.cor || !p.resultado)).toEqual([]);
   });
 
-  it("o placar da série bate com a coleta (1515 vitórias, 9 empates, 22 derrotas)", () => {
+  it("o placar delas bate com a coleta (1515 vitórias, 9 empates, 22 derrotas)", () => {
     expect(placar(partidas)).toEqual({ vitorias: 1515, empates: 9, derrotas: 22, total: 1546 });
   });
 

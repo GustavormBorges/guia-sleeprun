@@ -235,7 +235,7 @@ def carregar(filtro: str) -> list[dict]:
     minutos = json.loads((RAIZ / "dados" / "inicios-das-partidas.json").read_text("utf-8"))
     cores = json.loads((RAIZ / "dados" / "resultados.json").read_text("utf-8"))
     saida = []
-    for t in range(1, 8):
+    for t in sorted(int(f.stem.rsplit("_", 1)[1]) for f in (RAIZ / "dados").glob("temporada_*.csv")):
         with open(RAIZ / "dados" / f"temporada_{t}.csv", encoding="utf-8-sig", newline="") as f:
             for c in csv.DictReader(f):
                 if not c["LINK DO VÍDEO"] or not re.search(filtro, c["ABERTURA"], re.I):
@@ -259,7 +259,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--abertura", required=True, help='expressão sobre a coluna ABERTURA, ex.: "alapin"')
-    p.add_argument("--temporadas", default="1234567", help="ex.: 123")
+    p.add_argument("--temporadas", default="12345678", help="ex.: 123")
     p.add_argument("--controle", action="store_true", help="roda nas que já têm minuto e mostra o erro")
     p.add_argument("--json", type=Path, help="grava os detalhes neste arquivo")
     a = p.parse_args()

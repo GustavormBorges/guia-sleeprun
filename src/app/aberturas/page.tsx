@@ -8,6 +8,7 @@ import { canonico } from "@/lib/enderecos";
 import { estatisticasPorFamilia, todasAsPartidas } from "@/lib/indice";
 import { linhasDaFamilia } from "@/lib/linhasDeAbertura";
 import { resumoDaAbertura } from "@/lib/resumoDaAbertura";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 export const metadata: Metadata = {
   title: "Aberturas de xadrez com partidas em vídeo do GM Krikor",
@@ -33,7 +34,7 @@ export default function PaginaDeAberturas() {
   return (
     <>
       <TituloDePagina caderno="aberturas" titulo="Aberturas">
-        <p>Da mais jogada para a menos jogada nas 7 temporadas.</p>
+        <p>Da mais jogada para a menos jogada nas {TEMPORADAS.length} temporadas.</p>
       </TituloDePagina>
 
       {/* Os nomes das colunas aparecem uma vez; em cada linha ficam só para o leitor de tela. */}

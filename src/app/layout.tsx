@@ -14,6 +14,7 @@ import { RolagemSuave } from "@/components/RolagemSuave";
 import { SomGlobal } from "@/components/SomGlobal";
 import { MenuCelular } from "@/components/MenuCelular";
 import "./globals.css";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 // Cara de jornal: manchete em Playfair, texto em Newsreader, dados e controles em Libre Franklin;
 // a máquina de escrever fica só nos carimbos (caderno, número do episódio e do capítulo).
@@ -41,7 +42,7 @@ const specialElite = Special_Elite({
 
 const TITULO = "Guia SleepReRun (não oficial)";
 const DESCRICAO =
-  "Todas as partidas da série SleepReRun do GM Krikor, temporadas 1 a 7: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.";
+  `Partidas da série SleepReRun do GM Krikor, temporadas 1 a ${TEMPORADAS.length}: busca por abertura, resultado e adversário, resumos dos episódios e o link de cada vídeo.`;
 
 export const metadata: Metadata = {
   // Só a origem: os caminhos das imagens já trazem o basePath (/guia-sleeprun).

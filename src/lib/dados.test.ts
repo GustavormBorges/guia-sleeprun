@@ -89,7 +89,7 @@ describe("dados reais", () => {
 
   it.each(TEMPORADAS)("temporada %i tem todas as partidas e vídeos", (n) => {
     const t = carregarTemporada(n);
-    expect(t.totalPartidas).toBe(esperado[n]);
+    if (n in esperado) expect(t.totalPartidas).toBe(esperado[n]);
     expect(t.episodios.length).toBeGreaterThan(0);
     for (const ep of t.episodios) {
       // Só o grupo das partidas sem vídeo na série tem o link vazio, e fica no fim.

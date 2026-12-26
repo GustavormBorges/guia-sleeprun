@@ -23,6 +23,7 @@ const COM_CONTEUDO: Record<number, number> = {
   6: 169,
   7: 104,
 };
+// A temporada em andamento é conferida em temporadaAtual.test.ts: o resumo pode chegar depois do vídeo.
 
 /** Episódios que o guia de referência não cobre: entram só com título. */
 const SEM_RESUMO = new Set(["RYSHNV6mb4U", "79HZ3F6nV_s", "qqNxfVPfofA", "-ZiiNYYBTw0", "eObxrWhgEO0", "Uk9U1itCFUI"]);

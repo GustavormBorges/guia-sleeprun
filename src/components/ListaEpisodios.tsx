@@ -29,6 +29,7 @@ import { useFiltrosNaUrl } from "./useFiltrosNaUrl";
 import { Peao } from "./Peao";
 import { useVoltarDaCor } from "./useVoltarDaCor";
 import { useVistos } from "./useVistos";
+import { TEMPORADAS } from "@/lib/temporadas";
 
 /** O episódio como a página o envia: a partida inteira, para os filtros. O resumo fica só na página dele. */
 type EpisodioDaTemporada = Omit<VideoDaLista, "partidas"> & { partidas: Partida[] };
@@ -242,7 +243,7 @@ export function ListaEpisodios({ temporada, episodios }: Props) {
           aoMudarSentido={setSentido}
         />
         <Link href="/busca/" className="inline-flex min-h-11 items-center self-end font-meta text-sm text-suave underline decoration-suave/40 underline-offset-4 hover:text-foreground">
-          Filtrar nas 7 temporadas
+          Filtrar nas {TEMPORADAS.length} temporadas
         </Link>
         </div>
       </div>

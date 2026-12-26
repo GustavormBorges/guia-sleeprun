@@ -6,11 +6,11 @@
 // Uso: node scripts/importar-conteudo.mjs <temporada> <caminho/para/episodes.json> [extras.json]
 // `extras.json` (opcional) traz episódios que o guia não tem, só com num, id e título
 // (ver scripts/extras/temporada_2.json); eles entram sem resumo.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const [temporada, origem, extras] = process.argv.slice(2);
-if (!/^[1-7]$/.test(temporada ?? "") || !origem) {
-  throw new Error("Uso: node scripts/importar-conteudo.mjs <1-7> <episodes.json>");
+if (!/^\d$/.test(temporada ?? "") || !origem) {
+  throw new Error("Uso: node scripts/importar-conteudo.mjs <temporada> <episodes.json>");
 }
 
 // O guia usa pontuação de largura total (：！？) em alguns títulos.
@@ -52,5 +52,11 @@ if (extras) {
 
 mkdirSync("dados/conteudo", { recursive: true });
 const destino = `dados/conteudo/temporada_${temporada}.json`;
+// Episódio que já está no site e o guia ainda não resumiu continua, só com o título.
+if (existsSync(destino)) {
+  const tem = new Set(episodios.map((e) => e.id));
+  episodios.push(...JSON.parse(readFileSync(destino, "utf-8")).filter((e) => !tem.has(e.id)));
+  episodios.sort((a, b) => a.num - b.num);
+}
 writeFileSync(destino, JSON.stringify(episodios, null, 1) + "\n");
 console.log(`${episodios.length} episódios -> ${destino}`);

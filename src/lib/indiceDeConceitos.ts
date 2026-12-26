@@ -73,7 +73,7 @@ type Indice = Map<string, Map<FaixaId, ConceitoNaFaixa>>;
 
 let memoizado: Indice | null = null;
 
-/** Para cada conceito e faixa de rating, as lições e os episódios (todo o conteúdo das 7 temporadas). */
+/** Para cada conceito e faixa de rating, as lições e os episódios (todo o conteúdo da série). */
 export function indiceDeConceitos(): Indice {
   if (memoizado) return memoizado;
   const licoes = new Map<string, Map<FaixaId, Licao[]>>();
