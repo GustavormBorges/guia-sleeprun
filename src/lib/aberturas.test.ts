@@ -34,6 +34,7 @@ describe("familiaDaAbertura", () => {
     ["Petrovs Defense Classical Cozio Attack", "petrov"],
     ["Slav Defense Modern Three Knights Variation", "gambito-da-dama"],
     ["Three Knights Opening", "viena"],
+    ["Queens Gambit Declined Three Knights Vienna Variation", "gambito-da-dama"],
     // "slav" e "nimzo" não podem pegar "Yugoslav" e "Nimzowitsch".
     ["Kings Indian Attack Yugoslav Variation", "ataque-india-do-rei"],
     ["Kings Indian Defense Fianchetto Yugoslav Panno System", "india-do-rei"],

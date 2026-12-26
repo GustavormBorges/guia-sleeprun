@@ -9,6 +9,9 @@ import { chaveDaPartida } from "./vistos";
 
 const lances = JSON.parse(readFileSync("dados/lances-das-partidas.json", "utf-8")) as Record<string, string>;
 
+/** Famílias que nascem de 1.e4 e5: uma partida de 1.d4 aqui é quase certo erro da regra de nomes. */
+const DE_E4_E5 = ["viena", "quatro-cavalos", "escocesa", "italiana", "bispo", "ruy-lopez", "petrov", "philidor", "gambito-do-rei", "centro"];
+
 it("o app instalado guarda todas as temporadas", () => {
   expect(readFileSync("public/sw.js", "utf-8")).toContain(`...[${TEMPORADAS.join(", ")}].map`);
 });
@@ -29,6 +32,8 @@ it.each(TEMPORADAS.slice(7))("temporada %i: toda partida está completa", (n) =>
       expect(p.ratingKrikor && p.ratingAdversario, `partida ${id} sem rating`).toBeTruthy();
       expect(familiaDaAbertura(p.abertura).slug, `partida ${id}: abertura "${p.abertura}" sem família em aberturas.ts`).not.toBe("outras");
       expect(lances[id], `partida ${id} sem lances: rode scripts/lances-das-partidas.py`).toBeTruthy();
+      if (lances[id].startsWith("d4:"))
+        expect(DE_E4_E5, `partida ${id} começa com 1.d4: "${p.abertura}" caiu na família errada em aberturas.ts`).not.toContain(familiaDaAbertura(p.abertura).slug);
       expect(novas.has(id), `partida ${id} fora de dados/partidas-novas.json: o código de transferência mudaria`).toBe(true);
     }
   }

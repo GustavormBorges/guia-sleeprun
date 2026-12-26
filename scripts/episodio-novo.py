@@ -51,7 +51,12 @@ class Erro(RuntimeError):
 def pagina(url: str) -> str:
     """Uma página pública, guardada até o fim do dia para não pedir a mesma coisa duas vezes."""
     nome = re.sub(r"[^\w-]+", "_", url.split("youtube.com/")[1])
-    return am.baixar(url, am.CACHE / "listas" / datetime.date.today().isoformat() / f"{nome}.txt").decode()
+    arquivo = am.CACHE / "listas" / datetime.date.today().isoformat() / f"{nome}.txt"
+    texto = am.baixar(url, arquivo).decode()
+    if "ytInitialData" not in texto and "<feed" not in texto:
+        arquivo.unlink()  # guardada, a página errada faria o script falhar até amanhã
+        raise Erro(f"O YouTube não mandou a página {url}. Abra-a no navegador: se ele pedir para provar que você não é um robô, espere até amanhã e não insista; se abrir normal, a página mudou e o script precisa de ajuste.")
+    return texto
 
 
 # ---------- os vídeos ----------
@@ -191,7 +196,7 @@ def provar(id_: str, fim: float, medidas: dict[str, dict], publicado: dict[str, 
     if m["inicio"] is None or m["lances"] < LANCES:
         return None, m, f"nenhum vídeo mostra a partida (melhor: {m['lances']} lances reconhecidos; precisa de {LANCES})"
     if m["lances"] < MARGEM * segundo and conferidas.get(id_) != video:
-        return None, m, f"dois vídeos parecidos demais: {video} com {m['lances']} lances e {ordem[1]} com {segundo}; confira com --ver {id_}={video}"
+        return None, m, f"dois vídeos parecidos demais: {video} com {m['lances']} lances e {ordem[1]} com {segundo}; confira com --ver {id_}={video} e, se bater, rode com --gravar --conferida {id_}={video}"
     if fim > publicado[video]:
         return video, m, "a partida terminou depois de o vídeo ser publicado"
     if m["largura"] > am.LARGURA_MAXIMA:
@@ -383,7 +388,7 @@ def ver(id_: str, video: str) -> None:
                     lapis.ellipse([cx + 6, cy + 6, cx + 23, cy + 23], fill="white" if peca == 1 else "black")
     destino = am.CACHE / f"ver-{id_}.png"
     folha.save(destino)
-    print(f"Começo em {r['inicio']} s. Abra {destino}\nBrancas e pretas têm de estar nas mesmas casas do quadro acima. Se estiverem, rode com --conferida {id_}={video}.")
+    print(f"Começo em {r['inicio']} s. Abra {destino}\nBrancas e pretas têm de estar nas mesmas casas do quadro acima. Se estiverem, rode com --gravar --conferida {id_}={video}.")
 
 
 def par(texto: str) -> tuple[str, str]:
@@ -398,7 +403,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--gravar", action="store_true", help="grava as provadas em dados/ e o relatório de pendências")
     p.add_argument("--ver", type=par, metavar="ID=VIDEO", help="desenha os quadros da partida para conferir no olho")
-    p.add_argument("--conferida", type=par, metavar="ID=VIDEO", action="append", default=[], help="partida que você conferiu com --ver")
+    p.add_argument("--conferida", type=par, metavar="ID=VIDEO", action="append", default=[], help="partida que você conferiu com --ver (use junto com --gravar)")
     p.add_argument("--controle", type=int, metavar="T", help="confere o método nos últimos episódios de uma temporada pronta")
     p.add_argument("--quantos", type=int, default=12, help="episódios do controle (padrão: 12)")
     a = p.parse_args()

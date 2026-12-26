@@ -5,17 +5,20 @@ abertura e mede o minuto. **Só grava o que provou**; o resto vai para `docs/pen
 
 ## Passo a passo
 
-Precisa do [uv](https://docs.astral.sh/uv/), do Node com pnpm e do Chrome (para as imagens).
+Rode tudo na pasta do projeto (a que tem o `package.json`). Precisa do [uv](https://docs.astral.sh/uv/), do Node com pnpm e do Chrome (para as imagens).
 
 1. `uv run scripts/episodio-novo.py` mostra o que há de novo. Não grava nada.
 2. `uv run scripts/episodio-novo.py --gravar` grava as provadas em `dados/`.
 3. `uv run scripts/lances-das-partidas.py` atualiza os 12 primeiros lances (tabuleiro da abertura).
 4. `pnpm build && node scripts/imagens-das-temporadas.mjs` refaz as imagens de compartilhamento cujos números mudaram.
-5. `pnpm check`. Se algo ficou pela metade, um teste falha e diz qual arquivo e qual script rodar.
-6. Commit e push. Home, aberturas, busca, temporadas, sitemap e imagens saem dos mesmos dados: mudam juntos.
+5. Veja se cada partida nova caiu na família certa: abra o site com `pnpm dev`, página da temporada, e clique na abertura.
+   A família sai do nome do Chess.com pelas regras de `src/lib/aberturas.ts`, e um nome inédito pode enganar a regra.
+6. `pnpm check`. Se algo ficou pela metade, um teste falha e diz qual arquivo e qual script rodar.
+7. Commit e push na `main`. Em uns 3 minutos o site muda: abra a home e a página da temporada e veja o total novo. Home, aberturas, busca, temporadas, sitemap e imagens saem dos mesmos dados: mudam juntos.
 
-O resumo do episódio vem depois, quando o guia de `lucascmrg` (`data/s08/episodes.json`) tiver o episódio:
-`node scripts/importar-conteudo.mjs 8 <episodes.json>`. Até lá ele aparece só com o título, sem página própria.
+O resumo do episódio vem depois, quando o guia de referência tiver o episódio. Baixe
+`data/s08/episodes.json` de <https://github.com/lucascmrg/guia-sleeprun-xadrez-gm-krikor> e rode
+`node scripts/importar-conteudo.mjs 8 <arquivo baixado>`. Até lá ele aparece só com o título, sem página própria.
 
 ## O que é "provado"
 
@@ -37,14 +40,15 @@ Para repetir: `uv run scripts/episodio-novo.py --controle 7`.
 ## Quando uma partida fica de fora
 
 - **"Dois vídeos parecidos demais":** `--ver ID=VIDEO` desenha os quadros ao lado das posições esperadas. Se as
-  peças baterem, rode com `--conferida ID=VIDEO`. Isso dispensa só essa regra; as outras continuam valendo.
+  peças baterem, rode com `--gravar --conferida ID=VIDEO`. Isso dispensa só essa regra; as outras continuam valendo.
 - **"Ler de 1 em 1 segundo":** o método está em `scripts/minutos/LEIA-ME.md`.
 - **"Nenhum vídeo mostra a partida":** costuma sair no episódio seguinte. Rode de novo quando ele for publicado.
 
 ## Quando o script para
 
 Ele para com "PAROU:", o motivo e o que fazer, sem gravar: numeração com buraco, dois vídeos com o mesmo número,
-página do YouTube que mudou, partida que sumiu da API ou 429 (pedidos demais). No 429, espere até o dia seguinte;
+página do YouTube que mudou, partida que sumiu da API 429 (pedidos demais) ou CAPTCHA ("prove que não é um robô").
+Nos dois últimos, espere até o dia seguinte;
 não tente contornar. Cada página é pedida uma vez por dia e cada vídeo uma vez só.
 
 ## O que não é automático, e por quê

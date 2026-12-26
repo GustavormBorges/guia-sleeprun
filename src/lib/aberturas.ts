@@ -45,6 +45,7 @@ const PELO_INICIO: Array<[RegExp, string]> = [
   [/^(?:english|reti|birds) opening(?!.*kings indian attack)/, "flancos"],
   [/^scotch game/, "escocesa"],
   [/^kings gambit/, "gambito-do-rei"],
+  [/^queens gambit/, "gambito-da-dama"],
   [/^alekhines defense/, "alekhine"],
   [/^french defense/, "francesa"],
   [/^tarrasch defense/, "gambito-da-dama"],
