@@ -9,6 +9,13 @@ export function formatarTempo(segundos: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
+/** 148800 → "41h20"; 2700 → "45min". */
+export function formatarHoras(segundos: number): string {
+  const minutos = Math.round(segundos / 60);
+  const h = Math.floor(minutos / 60);
+  return h > 0 ? `${h}h${String(minutos % 60).padStart(2, "0")}` : `${minutos}min`;
+}
+
 /** Segundos de folga antes do primeiro lance, para ver o tabuleiro sendo montado. */
 export const FOLGA_DO_INICIO = 5;
 

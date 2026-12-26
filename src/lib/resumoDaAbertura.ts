@@ -1,5 +1,6 @@
 import { faixaDeRating } from "./dados";
-import { formatarHoras, tempoDasPartidas } from "./duracao";
+import { tempoDasPartidas } from "./duracao";
+import { formatarHoras } from "./tempoNoVideo";
 import type { PartidaNoGuia } from "./indice";
 import type { Cor } from "./placar";
 import { chaveDaPartida } from "./vistos";

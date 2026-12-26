@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dividirDuracao, duracaoTotal, formatarHoras, tempoDasPartidas } from "./duracao";
+import { dividirDuracao, duracaoTotal, tempoDasPartidas } from "./duracao";
+import { formatarHoras } from "./tempoNoVideo";
 import { estatisticasPorFamilia, todasAsPartidas } from "./indice";
 
 describe("tempo de vídeo", () => {

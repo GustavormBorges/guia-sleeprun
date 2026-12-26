@@ -56,10 +56,3 @@ export function tempoDasPartidas(): Map<string, number> {
   );
   return memoria;
 }
-
-/** 148800 → "41h20"; 2700 → "45min". */
-export function formatarHoras(segundos: number): string {
-  const minutos = Math.round(segundos / 60);
-  const h = Math.floor(minutos / 60);
-  return h > 0 ? `${h}h${String(minutos % 60).padStart(2, "0")}` : `${minutos}min`;
-}
